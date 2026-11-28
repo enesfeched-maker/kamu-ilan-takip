@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-11-28T20:09:47.940356+00:00",
+ "guncelleme": "2026-11-28T20:42:23.718994+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-11-28T20:11:09.524191+00:00",
+   "kontrol": "2026-11-28T20:43:47.507693+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -574,7 +574,7 @@
      "donem": "( 27 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-27T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-11-28T11:10:57+03:00",
+     "detay_guncelleme": "2026-11-28T23:42:28+03:00",
      "belge_ozeti": "0770304ccade3dce5022bfedad6ba63bbd470ed3fc0b2a58f4aca5fadc76060d",
      "kaynaklar": [
       {
@@ -634,7 +634,7 @@
      "donem": "( 26 Kasım - 30 Kasım)",
      "baslangic_zaman": "2026-12-03T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-11-28T23:10:03+03:00",
+     "detay_guncelleme": "2026-11-28T23:42:33+03:00",
      "belge_ozeti": "5a42bf32213335e8a69ce170315acaabfc544d38092f76d32de9691b50199ced",
      "kaynaklar": [
       {
@@ -753,7 +753,7 @@
      "donem": "( 26 Kasım - 10 Aralık)",
      "baslangic_zaman": "2026-11-26T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-11-28T11:42:40+03:00",
+     "detay_guncelleme": "2026-11-28T23:42:49+03:00",
      "belge_ozeti": "d5e2ccac617c49c547fae9d0cbf1f2507341838483307ea27c85ca910b0a6845",
      "kaynaklar": [
       {
@@ -838,7 +838,7 @@
      "donem": "( 26 Kasım - 25 Aralık)",
      "baslangic_zaman": "2026-11-26T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-11-28T11:42:30+03:00",
+     "detay_guncelleme": "2026-11-28T23:42:59+03:00",
      "belge_ozeti": "9999e2238782059a35bdcb23d0fc2784d95c949013f2de3b8aa5c285a9005ab7",
      "kaynaklar": [
       {
@@ -930,7 +930,7 @@
      "donem": "( 26 Kasım - 10 Aralık)",
      "baslangic_zaman": "2026-11-26T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-11-28T11:10:59+03:00",
+     "detay_guncelleme": "2026-11-28T23:43:08+03:00",
      "belge_ozeti": "00e98051a8d5fde50963f211d82f71be6f4f94f1e2456e0b2b2f6087a10d276e",
      "kaynaklar": [
       {
@@ -1132,7 +1132,7 @@
      "donem": "( 24 Kasım - 8 Aralık)",
      "baslangic_zaman": "2026-11-24T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-11-28T11:43:12+03:00",
+     "detay_guncelleme": "2026-11-28T23:43:15+03:00",
      "belge_ozeti": "e022b7ef3f7e7c633491be30e5df00f4292902913a635c2f3dde0fc74c0e7ba8",
      "kaynaklar": [
       {
@@ -2672,7 +2672,7 @@
      "donem": "( 18 Kasım - 2 Aralık)",
      "baslangic_zaman": "2026-11-18T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-11-28T23:10:40+03:00",
+     "detay_guncelleme": "2026-11-28T23:43:25+03:00",
      "belge_ozeti": "3b96d3f990e76841ffe4d5e6dee66e4dd087373ccb520703d568740de592dd01",
      "kaynaklar": [
       {
@@ -4717,8 +4717,8 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-11-28T20:11:54.384666+00:00",
-   "hata_sayisi": 2,
+   "kontrol": "2026-11-28T20:43:56.986460+00:00",
+   "hata_sayisi": 1,
    "ilanlar": [
     {
      "id": "csb-479031",
@@ -5579,7 +5579,7 @@
      "kurum": "RİZE BELEDİYESİ",
      "kadro": "",
      "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "",
+     "son_tarih": null,
      "kaynak": "ÇŞB Yerel Yönetimler",
      "kaynak_turu": "csb",
      "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-jeoloji-muhendisi-alim-iptal-ilani-duyuru-478083",
@@ -5590,20 +5590,17 @@
       }
      ],
      "yayim_tarihi": "2026-10-06",
-     "detay_guncelleme": "2026-11-22T16:48:35+03:00",
+     "detay_guncelleme": "2026-11-28T23:43:53+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Rize Belediyesinin 02/10/2026 tarihli ve 49030 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (Jeoloji Mühendisi) alım ilanı iptal edilmiştir.",
-     "belgeler": [],
-     "yer": "Rize",
-     "duyuru_turu": "İptal duyurusu",
-     "ilk_gorulme": "2026-10-08T20:31:25+03:00",
-     "kaynak_kimlikleri": [
-      "csb-478083"
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      }
      ],
-     "kategori": "belediye",
-     "iller": [
-      "Rize"
-     ]
+     "yer": "Rize",
+     "duyuru_turu": "İptal duyurusu"
     },
     {
      "id": "csb-478081",
@@ -5640,7 +5637,7 @@
      "kurum": "RİZE BELEDİYESİ",
      "kadro": "",
      "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "",
+     "son_tarih": null,
      "kaynak": "ÇŞB Yerel Yönetimler",
      "kaynak_turu": "csb",
      "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-tekniker-alim-iptal-ilani-duyuru-478009",
@@ -5651,20 +5648,17 @@
       }
      ],
      "yayim_tarihi": "2026-10-01",
-     "detay_guncelleme": "2026-11-05T07:08:03+03:00",
+     "detay_guncelleme": "2026-11-28T23:43:56+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Rize Belediyesinin 30/09/2026 tarihli ve 48847 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (tekniker) alım ilanı iptal edilmiştir",
-     "belgeler": [],
-     "yer": "Rize",
-     "duyuru_turu": "İptal duyurusu",
-     "ilk_gorulme": "2026-10-01T20:47:43+03:00",
-     "kaynak_kimlikleri": [
-      "csb-478009"
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      }
      ],
-     "kategori": "belediye",
-     "iller": [
-      "Rize"
-     ]
+     "yer": "Rize",
+     "duyuru_turu": "İptal duyurusu"
     }
    ]
   }
@@ -27259,7 +27253,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-11-28T11:43:54+03:00",
+   "detay_guncelleme": "2026-11-28T23:43:57+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
