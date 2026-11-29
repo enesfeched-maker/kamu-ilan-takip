@@ -1924,6 +1924,84 @@
    "puan_turleri": []
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f": {
+  "zaman": "2026-11-29T11:10:06+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "48a65be1d792a97c",
+  "baslik": "HAKİMLER VE SAVCILAR KURULU BAŞKANLIĞI - 8 PERSONEL ALIMI",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "lisans",
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "lisans",
+     "ortaogretim"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "İstatistikçi",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin ilgili bölümünden mezun olmak.",
+      "KPSS-2026 (B) grubundan KPSSP3 puan türünden en az 70 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Veri Hazırlama ve Kontrol İşletmeni",
+     "adet": 7,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P3,P93,P94",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakülte/yüksekokulların bilgisayar bölümü, adalet yüksekokulu, meslek yüksekokullarının adalet bölümü, adalet ön lisans programı, adalet meslek lisesi veya diğer lise ve dengi okulların ticaret ya da bilgisayar bölümlerinden mezun olmak; ya da en az lise ve dengi okul mezunu olup başvuru tarihinde MEB onaylı ya da kamu kurumlarınca düzenlenen kurslardan daktilo veya bilgisayar sertifikasına sahip olmak.",
+      "Lisans mezunları KPSSP3, ön lisans mezunları KPSSP93, lise mezunları KPSSP94 puan türünden en az 70 puan almış olmak."
+     ]
+    }
+   ],
+   "toplam": 8,
+   "son_basvuru_tarihi": "2026-12-18",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": "2026-12-14",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "2026 yılı KPSS (B) grubu puanı esas alınır; sınav uygulamalı ve/veya sözlü yapılır.",
+    "Başvuru, Kariyer Kapısı'ndan e-Devlet şifresiyle yapılır; şahsen, kargo ya da posta ile başvuru kabul edilmez.",
+    "Her aday yalnızca bir kadroya başvurabilir.",
+    "Güvenlik soruşturması ve arşiv araştırması sonucu olumlu olmak."
+   ],
+   "ozet": "Hâkimler ve Savcılar Kurulu Ankara'da 1 istatistikçi ve 7 veri hazırlama ve kontrol işletmeni alacak. Başvurular 14–18 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P3,P93,P94"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4": {
   "zaman": "2026-11-27T21:10:44+03:00",
   "surum": 4,
