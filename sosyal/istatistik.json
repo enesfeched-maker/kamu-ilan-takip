@@ -6,14 +6,14 @@
   "yeni": -8.3,
   "buyuk": 3.5,
   "kategori": -6.2,
-  "ilan": -1.0,
+  "ilan": -0.6,
   "rehber": 1.3,
   "ozet": 5.3,
   "ozel": 20,
   "haftalik": 9.9,
-  "duzey": 13.5,
+  "duzey": 13.7,
   "meslek": 17.4,
-  "kimler": 0.4
+  "kimler": 0.5
  },
  "muzik": {
   "afro-pop.mp3": -2.9,
@@ -25,42 +25,42 @@
   "hip-hop.mp3": -0.8,
   "future-bass.mp3": -7.3,
   "mixkit-158-happy-times.mp3": 8.0,
-  "mixkit-702-pop-09.mp3": -0.3,
+  "mixkit-702-pop-09.mp3": 0.0,
   "mixkit-443-serene-view.mp3": 5.3
  },
  "vakit": {
   "aksam": -4.0,
   "sabah": 0.2,
-  "ilan": -0.2,
+  "ilan": 0.0,
   "ozel": 20,
   "haftalik": 9.9
  },
  "palet": {
   "kagit": 3.2,
   "bordo": 3.7,
-  "karmin": 13.5,
+  "karmin": 13.7,
   "indigo": 17.4,
-  "sari": 0.4
+  "sari": 0.5
  },
  "soru": {
   "Bu kadrolardan sana uygun olan var mı? 👇": 5.1,
   "Başvurunu yaptın mı, yoksa son güne mi bıraktın? 👇": 5.7,
-  "Başvurmayı düşünüyor musun? 👇": 8.8,
+  "Başvurmayı düşünüyor musun? 👇": 8.9,
   "Bu ilanlardan sana uygun olan var mı? 👇": 2.5,
   "Sen hangisine başvurmayı düşünüyorsun? 👇": 7.2,
   "Sen hangisine başvurdun? 👇": 9.5,
   "Bu hafta senin için bir ilan çıktı mı? 👇": 9.9,
   "Mezuniyet bölümün ne? 👇": 6.8,
-  "Hangisine başvuracaksın? 👇": 11.9,
-  "Hangi şehirdesin? 👇": 16.7,
-  "Sen başvurabiliyor musun? 👇": 0.4,
-  "Bu meslekte çalışan tanıdığın var mı? 👇": -0.4
+  "Hangisine başvuracaksın? 👇": 12.0,
+  "Hangi şehirdesin? 👇": 16.8,
+  "Sen başvurabiliyor musun? 👇": 0.5,
+  "Bu meslekte çalışan tanıdığın var mı? 👇": -0.3
  },
  "seri": {
   "kurum": 9.9
  },
  "sure_bandi": {
-  "kisa": 4.6,
+  "kisa": 4.8,
   "uzun": 8.2,
   "orta": 13.1
  },
@@ -136,51 +136,51 @@
    "son_gun": 0.255,
    "ozet": 0.428,
    "haftalik": 0.521,
-   "duzey": 0.33,
-   "meslek": 0.383,
-   "kimler": 0.37
+   "duzey": 0.329,
+   "meslek": 0.382,
+   "kimler": 0.366
   },
   "muzik": {
-   "mixkit-702-pop-09.mp3": 0.37,
+   "mixkit-702-pop-09.mp3": 0.366,
    "mixkit-158-happy-times.mp3": 0.319,
    "mixkit-443-serene-view.mp3": 0.428
   },
   "vakit": {
-   "ilan": 0.37,
+   "ilan": 0.366,
    "sabah": 0.31,
    "aksam": 0.428,
    "haftalik": 0.521
   },
   "palet": {
    "kagit": 0.281,
-   "bordo": 0.344,
-   "karmin": 0.33,
-   "indigo": 0.383,
-   "sari": 0.37
+   "bordo": 0.343,
+   "karmin": 0.329,
+   "indigo": 0.382,
+   "sari": 0.366
   },
   "soru": {
    "Bu kadrolardan sana uygun olan var mı? 👇": 0.315,
-   "Başvurmayı düşünüyor musun? 👇": 0.401,
+   "Başvurmayı düşünüyor musun? 👇": 0.4,
    "Başvurunu yaptın mı, yoksa son güne mi bıraktın? 👇": 0.252,
    "Bu ilanlardan sana uygun olan var mı? 👇": 0.445,
    "Sen hangisine başvurmayı düşünüyorsun? 👇": 0.386,
    "Sen hangisine başvurdun? 👇": 0.278,
    "Bu hafta senin için bir ilan çıktı mı? 👇": 0.521,
    "Mezuniyet bölümün ne? 👇": 0.31,
-   "Hangisine başvuracaksın? 👇": 0.355,
-   "Hangi şehirdesin? 👇": 0.59,
-   "Sen başvurabiliyor musun? 👇": 0.37,
-   "Bu meslekte çalışan tanıdığın var mı? 👇": 0.176
+   "Hangisine başvuracaksın? 👇": 0.354,
+   "Hangi şehirdesin? 👇": 0.589,
+   "Sen başvurabiliyor musun? 👇": 0.366,
+   "Bu meslekte çalışan tanıdığın var mı? 👇": 0.175
   },
   "seri": {
    "kurum": 0.521
   },
   "sure_bandi": {
-   "kisa": 0.401,
+   "kisa": 0.4,
    "uzun": 0.255,
    "orta": 0.315
   }
  },
- "tamamlama_genel": 0.337,
- "guncelleme": "2026-11-29T19:01:01+03:00"
+ "tamamlama_genel": 0.336,
+ "guncelleme": "2026-11-29T20:58:21+03:00"
 }
