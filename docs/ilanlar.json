@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-01T00:07:27+03:00",
+ "guncelleme": "2026-12-01T00:37:20+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -42789,42 +42789,7 @@
   "https://kariyerkapisi.gov.tr/IlanDetay?i=d6665f54-0008-46c3-b9c5-a8eb809e7c42",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6",
-  "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
-  "iskur-00ad41516ded7769e694101d",
-  "iskur-0400573bc1182becd3a21126",
-  "iskur-090fb7d39012e2f5024f6e1a",
-  "iskur-0af3b92f3bc53332b21344ec",
-  "iskur-1297f2230bae0ab64bde59fd",
-  "iskur-1447040f913261353bf46dd0",
-  "iskur-19c82fb7005fa2f62fc3646b",
-  "iskur-1ca8da1f856af5c4ebc75c5b",
-  "iskur-1e2acfa8ac4efdbef5d7ce28",
-  "iskur-21dfba2eebd5c383d4996f2c",
-  "iskur-25cc21500fa3b202c65ad41a",
-  "iskur-2779b3e3a72fb9fa634ba479",
-  "iskur-2d7269c85e40db10def8b1a7",
-  "iskur-2f9f8af77c3f0f5f7eba9633",
-  "iskur-3a3f594e08d8a90ad16a8008",
-  "iskur-3b3b365f913bb1ad6108c912",
-  "iskur-61c6334ab87620adf8a2b1ed",
-  "iskur-6b9b7003fbe53135144a7e2e",
-  "iskur-6db412b8905ea170d7c8e91b",
-  "iskur-8bdad6390d230c804ff68aec",
-  "iskur-a0350c6aaee8a0f62a97ca3d",
-  "iskur-bc6a2f1c69094431350d6242",
-  "iskur-bcab8840c8ff5def180da4d0",
-  "iskur-bdec3041224a377dc350424f",
-  "iskur-c73eadc3d3c573acc183bc22",
-  "iskur-d1c85719faccac13961ea9b4",
-  "iskur-ef51733cb5e328b633bf6e26",
-  "iskur-eff2c498c4b816ac6944fc4e",
-  "sbb-4465c3cc1f08e887dd0c0af8",
-  "sbb-6c7b00b43831e8e67a778d75",
-  "sbb-6fb367ee271dfcd5f58d9c5b",
-  "sbb-a00f639e934dfda13b150416",
-  "sbb-c20609c13e2d420b82d9c8f8",
-  "sbb-d1db4e07e1ad1623296751ca",
-  "sbb-f1f8102ee6f8f70be5cda855"
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505"
  ],
  "kaynak_durumlari": {
   "sbb": {
@@ -42833,12 +42798,13 @@
    "hata_sayisi": 1,
    "yerel_kontrol": "2026-11-29T19:43:33.090440+00:00",
    "calisma_yeri": "yerel",
-   "son_deneme": "2026-12-01T00:04:34+03:00"
+   "son_deneme": "2026-12-01T00:35:28+03:00"
   },
   "iskur": {
    "kontrol": "2026-12-01T00:05:56+03:00",
    "ilan_sayisi": 39,
-   "hata_sayisi": 0
+   "hata_sayisi": 1,
+   "son_deneme": "2026-12-01T00:35:29+03:00"
   },
   "csb": {
    "kontrol": "2026-11-29T23:05:52+03:00",
@@ -42846,7 +42812,7 @@
    "hata_sayisi": 1,
    "yerel_kontrol": "2026-11-29T19:43:35.762878+00:00",
    "calisma_yeri": "yerel",
-   "son_deneme": "2026-12-01T00:05:56+03:00"
+   "son_deneme": "2026-12-01T00:35:29+03:00"
   }
  }
 }
