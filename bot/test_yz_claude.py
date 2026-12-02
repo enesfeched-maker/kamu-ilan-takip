@@ -6,6 +6,7 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
+import okuma_istegi
 import yz_claude as yc
 import yz_isle
 from site_uret import TR
@@ -144,3 +145,25 @@ class Bekleme(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class OkumaIstegi(unittest.TestCase):
+    """2 Aralık 2026: rutin yalnız okunacak YENİ ilan çıkınca uyanır; okumalar dönünce boşuna uyanmaz."""
+    def test_yeni_ilan_istek_yazar_tekrar_yazmaz(self):
+        state = {'ilanlar': [ILAN], 'telegram_bekleyen': ['csb-1']}
+        ilk = okuma_istegi.istek_guncelle(state, {}, {}, SIMDI)
+        self.assertEqual([b.split('|')[0] for b in ilk['yeni']], ['csb-1'])
+        self.assertIsNone(okuma_istegi.istek_guncelle(state, {}, ilk, SIMDI))          # aynı durum: dokunma
+        ikinci = dict(ILAN, id='csb-2')
+        sonra = okuma_istegi.istek_guncelle(dict(state, ilanlar=[ILAN, ikinci]), {}, ilk, SIMDI)
+        self.assertEqual([b.split('|')[0] for b in sonra['yeni']], ['csb-2'])
+
+    def test_okununca_ve_kk_ayrintisizken_uyandirmaz(self):
+        from yz_denetim import imza
+        state = {'ilanlar': [ILAN]}
+        ilk = okuma_istegi.istek_guncelle(state, {}, {}, SIMDI)
+        okundu = {'csb-1': {'surum': SURUM, 'imza': imza(ILAN)}}
+        self.assertIsNone(okuma_istegi.istek_guncelle(state, okundu, ilk, SIMDI))      # liste küçüldü: dokunma
+        kk = {'id': 'https://kariyerkapisi.gov.tr/IlanDetay?i=x', 'baslik': 'Uzman alımı', 'kurum': 'Kurum',
+              'son_tarih': '', 'ilk_gorulme': '2026-10-30T12:00:00+03:00'}
+        self.assertIsNone(okuma_istegi.istek_guncelle({'ilanlar': [kk]}, {}, {}, SIMDI))

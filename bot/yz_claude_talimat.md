@@ -1,4 +1,4 @@
-# İlan okuma talimatı (Claude bulut rutini, 2 saatte bir)
+# İlan okuma talimatı (Claude bulut rutini; yeni ilan gelince uyanır, bkz. bot/okuma_istegi.py)
 
 Amaç: KPSS Tercihi sitesinde ve Telegram kanalında yayınlanan kamu personel ilanlarının bilgilerini **resmî belgeden,
 doğru** yazmak. Hız değil doğruluk önemli. Belgede açıkça yazmayan hiçbir şeyi yazma, tahmin etme.

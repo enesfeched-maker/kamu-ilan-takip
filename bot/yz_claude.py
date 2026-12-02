@@ -1,6 +1,8 @@
 """Claude ile ilan okuma (30 Ekim 2026, kullanıcı kararı: "aceleden ziyade doğruluk").
 
-Claude Code bulut rutini 2 saatte bir çalışır (talimat: bot/yz_claude_talimat.md):
+2 Aralık 2026'dan beri rutin saatle değil olayla çalışır (kullanıcı: "ilan gelirse Claude uyansın; 2 saatte bir
+çalışması çok token yiyor"): tarama okunacak YENİ bir ilan bulunca veri_kaydet denetim/okuma-istegi.json'u main'e yazar,
+bu dosyayı değiştiren push GitHub olay tetiği ile rutini başlatır (bot/okuma_istegi.py). Rutin adımları (bot/yz_claude_talimat.md):
   1. python bot/yz_claude.py hazirla   -> okunacak ilanlar ve belgeleri yz-is/ klasörüne (gorevler.json)
   2. Claude her belgeyi okur, yz-is/<anahtar>.json yazar (biçim talimatta)
   3. python bot/yz_claude.py kaydet    -> sonuçlar denetilip denetim/yz.json'a işlenir
@@ -21,7 +23,6 @@ ROOT = Path(__file__).resolve().parent.parent
 IS = ROOT / 'yz-is'
 YZ = ROOT / 'denetim' / 'yz.json'
 MODEL = 'claude'
-
 
 def anahtar(kimlik):
     return hashlib.sha1(str(kimlik).encode()).hexdigest()[:16]
