@@ -162,6 +162,16 @@ def ek_dosyalari_birlestir(state=None):
                 yollar.append(ARSIV_PATH)
         except Exception as hata:   # arşiv tarama kaydını asla düşürmez
             print(f'Uyarı: kurum arşivi güncellenemedi: {hata}')
+        try:   # 2 Aralık 2026: Claude okuma rutini saatle değil, bu dosyanın değişmesiyle uyanır (okuma_istegi.istek_guncelle)
+            import okuma_istegi
+            veri = json.loads(Path(YZ_PATH).read_text(encoding='utf-8')) if Path(YZ_PATH).exists() else _uzak_json(YZ_PATH)
+            istek = okuma_istegi.istek_guncelle(state, veri, _uzak_json(okuma_istegi.ISTEK))
+            if istek:
+                Path(okuma_istegi.ISTEK).write_text(json.dumps(istek, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+                yollar.append(okuma_istegi.ISTEK)
+                print(f'Claude okuma isteği: {len(istek["yeni"])} yeni ilan; rutin uyandırılıyor.')
+        except Exception as hata:   # istek tarama kaydını asla düşürmez
+            print(f'Uyarı: Claude okuma isteği yazılamadı: {hata}')
     return yollar
 
 
