@@ -270,7 +270,9 @@ def sbb_rows(data):
     return rows
 
 
-def read_sbb(previous):
+def read_sbb(previous,bitis=None):
+    """bitis (time.monotonic) geçince önbellekteki eski kayıt yeniden okunmaz, olduğu gibi kalır; yeni ilan yine okunur.
+    2 Aralık 2026: telefonda 29 Kasım'dan beri her tarama 25 dk sınırına takılıp hiçbir şey aktaramıyordu."""
     from sbb_detay import VERSION,pdf_govdesi
     op=session()
     data,_=get(op,SBB)
@@ -291,6 +293,9 @@ def read_sbb(previous):
                 if notice(cached['baslik']):
                     cached['duyuru_turu']='İptal duyurusu' if 'iptal' in norm(cached['baslik']) else 'Düzeltme / süre değişikliği'
             records.append(cached)
+            continue
+        if cached and bitis is not None and time.monotonic()>bitis:
+            records.append(cached)   # süre doldu: eski okuma kalır, sonraki taramada tazelenir
             continue
         try:
             data,url=get(op,row.pop('gecici_link'),SBB)

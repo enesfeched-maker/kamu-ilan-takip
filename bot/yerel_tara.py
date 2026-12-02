@@ -45,7 +45,14 @@ def decode(blob,token=''):
     return json.loads(base64.b64decode(icerik))
 
 
-def collect(registry,old):
+SURE_SN=int(os.environ.get('YEREL_SURE_SN','1200'))   # telefonda çalıştırıcı 1500 sn'de öldürür; ondan önce aktar
+
+
+def collect(registry,old,sure=None):
+    """Süre (sn) dolunca eski kayıtlar yeniden okunmaz, toplanan kadarı aktarılır (2 Aralık 2026: telefon 2,5 gün boyunca
+    her taramada süre sınırına takılıp hiçbir şey aktaramadı; önbellek de eskidiği için her tarama baştan başlıyordu).
+    Yeni ilanın Kariyer Kapısı ayrıntısı önce okunur."""
+    bitis=time.monotonic()+(SURE_SN if sure is None else sure)
     previous={i['id']:i for i in registry.get('ilanlar',[])}
     previous.update({i['id']:i for i in old.get('kaynaklar',{}).get('sbb',{}).get('ilanlar',[])})
     previous.update({i['id']:i for i in old.get('kaynaklar',{}).get('csb',{}).get('ilanlar',[])})
@@ -54,7 +61,7 @@ def collect(registry,old):
     if CATALOG.exists():
         result['logolar']=json.loads(CATALOG.read_text(encoding='utf-8'))
     try:
-        rows,errors=read_sbb(previous)
+        rows,errors=read_sbb(previous,bitis)
         result['kaynaklar']['sbb']={'kontrol':datetime.now(timezone.utc).isoformat(),'hata_sayisi':errors,'ilanlar':rows}
         print('SBB:',len(rows),'ilan;',errors,'okuma hatası.',flush=True)
     except Exception as exc:
@@ -66,11 +73,15 @@ def collect(registry,old):
     except Exception as exc:
         print('ÇŞB kontrolü ertelendi:',type(exc).__name__,flush=True)
     failures=0
-    for item in registry.get('ilanlar',[]):
-        if item.get('kaynak_turu') or not item.get('link','').startswith('https://kariyerkapisi.gov.tr/IlanDetay?'):
-            continue
+    ertelenen=set()
+    kk=[i for i in registry.get('ilanlar',[]) if not i.get('kaynak_turu') and i.get('link','').startswith('https://kariyerkapisi.gov.tr/IlanDetay?')]
+    kk.sort(key=lambda i: bool(result['detaylar'].get(i['id'])))   # ayrıntısı hiç inmemiş (yeni) ilan önce
+    for item in kk:
         cached=result['detaylar'].get(item['id'],{})
         if fresh(cached) and cached.get('kk_detay_surumu',1)==SURUM:
+            continue
+        if cached and time.monotonic()>bitis:
+            ertelenen.add(item['id'])   # süre doldu: eski ayrıntı kalsın, ilan sitede kaybolmasın
             continue
         try:
             result['detaylar'][item['id']]=detay_oku(item['link'])
@@ -80,7 +91,9 @@ def collect(registry,old):
             if failures>=3:
                 break
         time.sleep(.25)
-    result['detaylar']={k:v for k,v in result['detaylar'].items() if k in previous and fresh(v)}
+    result['detaylar']={k:v for k,v in result['detaylar'].items() if k in previous and (fresh(v) or k in ertelenen)}
+    if ertelenen:
+        print('Süre doldu; eski ayrıntısı korunan Kariyer Kapısı ilanı:',len(ertelenen),flush=True)
     print('Doğrulanmış Kariyer Kapısı ayrıntıları:',len(result['detaylar']),flush=True)
     result['_yeni_logolar']=eksik_logolar(registry,result['detaylar'])
     return result
