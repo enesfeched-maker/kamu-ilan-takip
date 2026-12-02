@@ -1327,6 +1327,55 @@
    ]
   }
  },
+ "csb-479360": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "1e8efe41bcb6518f",
+  "baslik": "BAŞYAYLA BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis (İnşaat)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 75,
+     "il": "Karaman",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin inşaat mühendisliği bölümünden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "2026 KPSS P3 puan türünden en az 75 puan almış olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-01-08",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2027-01-06",
+   "kpss_gerekli": true,
+   "iller": [
+    "Karaman"
+   ],
+   "ortak_kosullar": [
+    "Başvurular e-posta (basyayla@basyayla.bel.tr) veya şahsen Yazı İşleri Müdürlüğü'ne yapılır.",
+    "Sözlü sınav 19 Ocak 2027'de Başyayla Belediyesi'nde yapılacaktır."
+   ],
+   "ozet": "Başyayla Belediyesi (Karaman) 1 sözleşmeli inşaat mühendisi alacak. Başvurular 6-8 Ocak 2027'de yapılır; KPSS P3'ten en az 75 puan aranıyor.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd": {
   "zaman": "2026-11-27T21:10:44+03:00",
   "surum": 4,
@@ -3247,6 +3296,66 @@
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan",
    "ortak_kosullar": []
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=69b5a525-b69a-4bc9-ae9e-a92c05fc3e9c": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "c1c70f19f8d9b60c",
+  "baslik": "YURTDIŞI TÜRKLER VE AKRABA TOPLULUKLAR BAŞKANLIĞI - ALAN UZMANI ALIM İLANI 2026",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "lisans",
+     "ortaogretim"
+    ],
+    [
+     "lisans"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Alan Uzmanı",
+     "adet": 11,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Yurt içi veya yurt dışındaki üniversitelerin lisans düzeyinde eğitim veren bölümlerinden mezun olmak.",
+      "YDS'den en az (B) düzeyinde puan almak veya buna denk yabancı dil bilgisine sahip olmak.",
+      "Belgede belirtilen alan tecrübesi şartlarından birini sağlamak.",
+      "Fiilen çalışmıyor olmak."
+     ]
+    }
+   ],
+   "toplam": 11,
+   "son_basvuru_tarihi": "2026-12-25",
+   "son_basvuru_saati": "18:00",
+   "baslangic_tarihi": "2026-12-02",
+   "kpss_gerekli": false,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "01.01.1991 veya sonrasında doğmuş olmak.",
+    "Türkiye Cumhuriyeti vatandaşı olmak veya Mavi Kart sahibi olmak."
+   ],
+   "ozet": "Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı Ankara'da en çok 11 alan uzmanı (4/B sözleşmeli) alacak. Son başvuru 25 Aralık 2026 saat 18:00.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": []
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=6a34cb10-0ac0-41e0-a094-3ec83e29a644": {
@@ -5680,6 +5789,98 @@
    "puan_turleri": [
     "P13",
     "P3"
+   ]
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "738c87333d0955ec",
+  "baslik": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Destek Personeli (S2026-02) — Erkek",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Ortaöğretim (lise) mezunu olmak.",
+      "2026 KPSS (B) grubu P94 puan türünden en az 60 puan almış olmak.",
+      "Erkek olmak.",
+      "Temizlik alanında en az 3 ay mesleki tecrübeye sahip olmak (SGK hizmet dökümüyle belgelenir)."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (S2026-03) — Kadın",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Ortaöğretim (lise) mezunu olmak.",
+      "2026 KPSS (B) grubu P94 puan türünden en az 60 puan almış olmak.",
+      "Kadın olmak.",
+      "Temizlik alanında en az 3 ay mesleki tecrübeye sahip olmak (SGK hizmet dökümüyle belgelenir)."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (S2026-04) — Erkek, badana-boya",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Ortaöğretim (lise) mezunu olmak.",
+      "2026 KPSS (B) grubu P94 puan türünden en az 60 puan almış olmak.",
+      "Erkek olmak.",
+      "Badana, boya ve duvar işlerinden birinde en az 6 ay tecrübeli olmak veya MEB onaylı Yapı Duvar ve Sıva Sistemleri belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (S2026-05) — Erkek, kaplama",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Ortaöğretim (lise) mezunu olmak.",
+      "2026 KPSS (B) grubu P94 puan türünden en az 60 puan almış olmak.",
+      "Erkek olmak.",
+      "Fayans, mermer, granit veya karo kaplamadan birinde en az 6 ay tecrübeli olmak veya MEB onaylı Yapı Yüzey Kaplama belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 7,
+   "son_basvuru_tarihi": "2026-12-15",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-11-30",
+   "kpss_gerekli": true,
+   "iller": [
+    "Balıkesir"
+   ],
+   "ortak_kosullar": [
+    "Vardiyalı çalışma düzenine uyum göstermek.",
+    "Şahsen başvuru alınmaz; posta veya diğer yollarla yapılan başvurular da kabul edilmez."
+   ],
+   "ozet": "Bandırma Onyedi Eylül Üniversitesi 7 sözleşmeli destek personeli alacak (KPSS P94, en az 60 puan, lise mezunu). Son başvuru 15 Aralık 2026 saat 13:00.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P94"
    ]
   }
  },
@@ -9027,6 +9228,55 @@
    "ortak_kosullar": []
   }
  },
+ "sbb-321120c3a40b2fc439961e8a": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "120d5a5b63329d9a",
+  "baslik": "MUCUR BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Memur",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 55,
+     "il": "Kırşehir",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin İşletme, İstatistik veya İktisat programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "2026 KPSS P3 puan türünden en az 55 puan almış olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-01-20",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2027-01-18",
+   "kpss_gerekli": true,
+   "iller": [
+    "Kırşehir"
+   ],
+   "ortak_kosullar": [
+    "Başvurular e-posta (mucurinsankaynaklari@mucur.bel.tr), şahsen ya da iadeli taahhütlü postayla yapılır.",
+    "Sözlü sınav 18 Şubat 2027'de Mucur Belediyesi'nde yapılacaktır."
+   ],
+   "ozet": "Mucur Belediyesi (Kırşehir) 1 memur alacak. Başvurular 18-20 Ocak 2027'de belediyeye yapılır; KPSS P3'ten en az 55 puan aranıyor.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "sbb-34ff9b1619b2c88dbf5c05f2": {
   "zaman": "2026-11-27T17:11:01+03:00",
   "surum": 4,
@@ -9363,6 +9613,80 @@
    "akademik": false,
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "sbb-408d0d4e8f68329f245717f2": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "d59e0e82ad11dda9",
+  "baslik": "TÜRKİYE BİLİMLER AKADEMİSİ (TÜBA) - 5 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "TÜBA Uzmanı (TU1A — Ankara)",
+     "adet": 2,
+     "ogrenim": "yuksek_lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Sosyal ve beşerî bilimlerle ilgili alanlarda doktora derecesine sahip olmak veya tezli yüksek lisans derecesiyle alanında en az 5 yıl tecrübeli olmak.",
+      "Son 5 yıl içinde İngilizce YDS'den en az (C) puan almış olmak veya denk belgeye sahip olmak.",
+      "Başvuru tarihi itibarıyla 40 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "TÜBA Uzmanı (TU2A — Ankara, Mali Hizmetler)",
+     "adet": 1,
+     "ogrenim": "yuksek_lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "İktisat, işletme, maliye, finans, muhasebe, ekonometri gibi iktisadi ve idari bilimler alanlarında doktora veya tezli yüksek lisans derecesiyle alanında en az 5 yıl tecrübeli olmak.",
+      "Son 5 yıl içinde İngilizce YDS'den en az (C) puan almış olmak veya denk belgeye sahip olmak.",
+      "Başvuru tarihi itibarıyla 40 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "TÜBA Uzmanı (TU3A — İstanbul)",
+     "adet": 2,
+     "ogrenim": "yuksek_lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "İstanbul",
+     "kosullar": [
+      "Sosyal ve beşerî, fen ve mühendislik ya da sağlık ve yaşam bilimleri alanlarında doktora derecesine sahip olmak veya tezli yüksek lisans derecesiyle alanında en az 5 yıl tecrübeli olmak.",
+      "Son 5 yıl içinde İngilizce YDS'den en az (C) puan almış olmak veya denk belgeye sahip olmak.",
+      "Başvuru tarihi itibarıyla 40 yaşını doldurmamış olmak.",
+      "TÜBA'nın İstanbul'daki çalışma ofislerinde görev yapmayı kabul etmek."
+     ]
+    }
+   ],
+   "toplam": 5,
+   "son_basvuru_tarihi": "2026-12-14",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-04",
+   "kpss_gerekli": false,
+   "iller": [
+    "Ankara",
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "Başvurular e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım Platformu'ndan alınır.",
+    "Aday yalnızca bir başvuru koduna başvurabilir.",
+    "Başvurular ön değerlendirme puanıyla sıralanır, kadro sayısının 4 katı aday sınava çağrılır."
+   ],
+   "ozet": "TÜBA 5 uzman alacak: Ankara'da 3 (biri mali hizmetler), İstanbul'da 2. Başvurular 4-14 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [],
+   "puan_turleri": []
   }
  },
  "sbb-425e6e6d19d0265de78a8122": {
@@ -11912,6 +12236,30 @@
    ]
   }
  },
+ "sbb-97ab71f86ba5f0b1a5751d8d": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "5090d46c068121c2",
+  "baslik": "MİLLİ EĞİTİM BAKANLIĞI - 450 SÖZLEŞMELİ EĞİTİM PERSONELİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [],
+   "toplam": null,
+   "son_basvuru_tarihi": "2026-12-04",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2026-12-01",
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [],
+   "ozet": "Millî Eğitim Akademisi sözleşmeli eğitim personeli kılavuzu: yalnızca öğretim üyeleri, doktoralı MEB personeli ve uzman/başöğretmenler 1-4 Aralık 2026'da MEBAKBİS'ten başvurabilir.",
+   "okunabilirlik": "kotu",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan"
+  }
+ },
  "sbb-996152b017d1af5f445dfade": {
   "zaman": "2026-11-06T23:12:36+03:00",
   "surum": 4,
@@ -12591,6 +12939,67 @@
    ]
   }
  },
+ "sbb-ad246f1c84cf94cbe9432193": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "be9a1e0dd39ba03c",
+  "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - 2 ENGELLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Beden İşçisi-Genel (Engelli) — Erzincan",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Erzincan",
+     "kosullar": [
+      "En az ortaöğretim mezunu olmak.",
+      "18-35 yaş aralığında olmak.",
+      "Tüm vücut fonksiyon kaybının en az %40 olduğunu engelli sağlık kurulu raporuyla belgelemek."
+     ]
+    },
+    {
+     "unvan": "Beden İşçisi-Genel (Engelli) — Van",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Van",
+     "kosullar": [
+      "En az ortaöğretim mezunu olmak.",
+      "18-35 yaş aralığında olmak.",
+      "Tüm vücut fonksiyon kaybının en az %40 olduğunu engelli sağlık kurulu raporuyla belgelemek."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [
+    "Erzincan",
+    "Van"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır.",
+    "Alım, işçi alımı yönetmeliği uyarınca İŞKUR üzerinden yapılır."
+   ],
+   "ozet": "Et ve Süt Kurumu Erzincan ve Van'da 2 engelli sürekli işçi alacak. Başvurular İŞKUR il/şube müdürlüklerine yapılır; belgede başvuru tarihi yazmıyor.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-b5a1bedd2fcef5d2e3feaa48": {
   "zaman": "2026-11-13T11:12:08+03:00",
   "surum": 4,
@@ -12818,6 +13227,182 @@
    ]
   }
  },
+ "sbb-b843bed4bfeaf1faf4fac3cf": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "097433d31e377dab",
+  "baslik": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ - 5 MÜFETTİŞ YARDIMCISI ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Müfettiş Yardımcısı",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P48",
+     "en_dusuk_puan": 70,
+     "il": "İstanbul",
+     "kosullar": [
+      "Hukuk, Siyasal Bilgiler, İktisat, İşletme, İktisadi ve İdari Bilimler Fakülteleri ile bu alanlarda en az dört yıl lisans eğitimi veren ve denkliği YÖK'ce kabul edilen yerli ve yabancı fakültelerden birini bitirmiş olmak.",
+      "2025 veya 2026 KPSS A grubu P48 puan türünden en az 70 puan almış olmak.",
+      "01/01/1992 veya sonrasında doğmuş olmak (yazılı sınav yılının Ocak ayının 1'i itibarıyla 35 yaşını doldurmamış olmak).",
+      "Bu sınava en fazla iki defa katılmış olmak.",
+      "Müfettişlik karakter ve vasıflarına sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 5,
+   "son_basvuru_tarihi": "2026-12-28",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-21",
+   "kpss_gerekli": true,
+   "iller": [
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "Başvurular turkiye.gov.tr/svk-is-basvurusu adresinden e-Devlet ile yapılır.",
+    "KPSS puanına göre kadro sayısının 20 katı (100 kişi) aday yazılı sınava çağrılır.",
+    "Yazılı sınav 11 Ocak 2027'de İstanbul'da yapılır; ardından sözlü sınav vardır."
+   ],
+   "ozet": "İSKİ 5 müfettiş yardımcısı alacak. KPSS P48'den en az 70 puan şartı var; başvurular 21-28 Aralık 2026'da e-Devlet üzerinden yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P48"
+   ]
+  }
+ },
+ "sbb-b893ce235c28d900774a3065": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "820b1d36c2b584aa",
+  "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - 11 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Şoför (Yük Taşıma) — Ankara",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "En az ortaöğretim mezunu olmak.",
+      "18-40 yaş aralığında olmak.",
+      "CE sınıfı sürücü belgesi ile SRC3 ve/veya SRC4 belgesine sahip olmak.",
+      "Güncel psikoteknik belgesine ve dijital ehliyete sahip olmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu sağlık kurulu raporuyla belgelemek."
+     ]
+    },
+    {
+     "unvan": "Şoför (Yük Taşıma) — İstanbul",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "İstanbul",
+     "kosullar": [
+      "En az ortaöğretim mezunu olmak.",
+      "18-40 yaş aralığında olmak.",
+      "CE sınıfı sürücü belgesi ile SRC3 ve/veya SRC4 belgesine sahip olmak.",
+      "Güncel psikoteknik belgesine ve dijital ehliyete sahip olmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu sağlık kurulu raporuyla belgelemek."
+     ]
+    },
+    {
+     "unvan": "Şoför (Yük Taşıma) — Adana",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Adana",
+     "kosullar": [
+      "En az ortaöğretim mezunu olmak.",
+      "18-40 yaş aralığında olmak.",
+      "CE sınıfı sürücü belgesi ile SRC3 ve/veya SRC4 belgesine sahip olmak.",
+      "Güncel psikoteknik belgesine ve dijital ehliyete sahip olmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu sağlık kurulu raporuyla belgelemek."
+     ]
+    },
+    {
+     "unvan": "Soğutmacı ve Havalandırmacı (İklimlendirme) — Erzurum",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Erzurum",
+     "kosullar": [
+      "En az Meslek Liselerinin Tesisat Teknolojisi ve İklimlendirme Alanı mezunu olmak.",
+      "18-35 yaş aralığında olmak.",
+      "Vardiyalı çalışmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu sağlık kurulu raporuyla belgelemek."
+     ]
+    },
+    {
+     "unvan": "Soğutmacı ve Havalandırmacı (İklimlendirme) — İstanbul",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "İstanbul",
+     "kosullar": [
+      "En az Meslek Liselerinin Tesisat Teknolojisi ve İklimlendirme Alanı mezunu olmak.",
+      "18-35 yaş aralığında olmak.",
+      "Vardiyalı çalışmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu sağlık kurulu raporuyla belgelemek."
+     ]
+    },
+    {
+     "unvan": "Makine Bakım ve Onarımcısı",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "İstanbul",
+     "kosullar": [
+      "En az Meslek Liselerinin Endüstriyel Bakım Onarım, Endüstriyel Otomasyon Teknolojileri, Makine Bakım Onarım veya Mekatronik dallarından birinden mezun olmak.",
+      "18-35 yaş aralığında olmak.",
+      "Vardiyalı çalışmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu sağlık kurulu raporuyla belgelemek."
+     ]
+    }
+   ],
+   "toplam": 11,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [
+    "Ankara",
+    "İstanbul",
+    "Adana",
+    "Erzurum"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır.",
+    "Alım, işçi alımı yönetmeliği uyarınca İŞKUR üzerinden yapılır."
+   ],
+   "ozet": "Et ve Süt Kurumu Ankara, İstanbul, Adana ve Erzurum'da 11 sürekli işçi alacak. Başvurular İŞKUR il/şube müdürlüklerine yapılır; belgede başvuru tarihi yazmıyor.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-b8e350246ed989bd4d6c9b23": {
   "zaman": "2026-10-31T15:19:10+03:00",
   "surum": 4,
@@ -12838,6 +13423,120 @@
    "akademik": false,
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "sbb-ba64f036d28f7cdc45b05960": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "f7f1de787cc51ff6",
+  "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ - 7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
+  "farklar": [
+   [
+    "toplam",
+    7,
+    13,
+    true
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Proses İşçisi (Engelli) — Bandırma",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Engelli işçi kontenjanından başvurmak."
+     ]
+    },
+    {
+     "unvan": "Proses İşçisi (Eski Hükümlü) — Bandırma",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Eski Hükümlü işçi kontenjanından başvurmak."
+     ]
+    },
+    {
+     "unvan": "Proses İşçisi (Engelli) — Bigadiç",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Engelli işçi kontenjanından başvurmak."
+     ]
+    },
+    {
+     "unvan": "Proses İşçisi (Eski Hükümlü) — Emet",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Kütahya",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Eski Hükümlü işçi kontenjanından başvurmak."
+     ]
+    },
+    {
+     "unvan": "Proses İşçisi (Engelli) — Kırka",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Eskişehir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Engelli işçi kontenjanından başvurmak."
+     ]
+    },
+    {
+     "unvan": "Proses İşçisi (Eski Hükümlü) — Kırka",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Eskişehir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Eski Hükümlü işçi kontenjanından başvurmak."
+     ]
+    }
+   ],
+   "toplam": 13,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [
+    "Balıkesir",
+    "Eskişehir",
+    "Kütahya"
+   ],
+   "ortak_kosullar": [
+    "Şartlar ve başvuru ilanı 07.12.2026'da İŞKUR internet sayfasında (Ankara Çalışma ve İş Kurumu İl Müdürlüğü Çankaya Hizmet Merkezi) yayımlanacak."
+   ],
+   "ozet": "Eti Maden Balıkesir, Eskişehir ve Kütahya'daki işletmelerine 7 engelli ve 6 eski hükümlü olmak üzere 13 sürekli işçi alacak. Başvuru şartları 7 Aralık 2026'da İŞKUR'da yayımlanacak.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
   }
  },
  "sbb-c20609c13e2d420b82d9c8f8": {
@@ -12911,6 +13610,69 @@
    "akademik": false,
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "sbb-c2f5fae569aa611a74209136": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "789e4ae100e0f307",
+  "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - 2 ESKİ HüKüMLÜ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Beden İşçisi-Genel (Eski Hükümlü) — Diyarbakır",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Diyarbakır",
+     "kosullar": [
+      "En az ortaöğretim mezunu olmak.",
+      "18-35 yaş aralığında olmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu, kronik rahatsızlığı olmadığını ve vardiyalı çalışmaya uygun olduğunu sağlık kurulu raporuyla belgelemek.",
+      "Eski hükümlü veya terörle mücadelede malul sayılmayacak şekilde yaralanan statüsünde olduğunu belgelemek."
+     ]
+    },
+    {
+     "unvan": "Beden İşçisi-Genel (Eski Hükümlü) — Van",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Van",
+     "kosullar": [
+      "En az ortaöğretim mezunu olmak.",
+      "18-35 yaş aralığında olmak.",
+      "Tehlikeli sınıfa tabi işlerde çalışabilir olduğunu, kronik rahatsızlığı olmadığını ve vardiyalı çalışmaya uygun olduğunu sağlık kurulu raporuyla belgelemek.",
+      "Eski hükümlü veya terörle mücadelede malul sayılmayacak şekilde yaralanan statüsünde olduğunu belgelemek."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [
+    "Diyarbakır",
+    "Van"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır.",
+    "Alım, işçi alımı yönetmeliği uyarınca İŞKUR üzerinden yapılır."
+   ],
+   "ozet": "Et ve Süt Kurumu Diyarbakır ve Van'da 2 eski hükümlü sürekli işçi alacak. Başvurular İŞKUR il/şube müdürlüklerine yapılır; belgede başvuru tarihi yazmıyor.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
   }
  },
  "sbb-c799c2bf65cf136277930882": {
@@ -13620,6 +14382,127 @@
    "puan_turleri": [
     "P93"
    ]
+  }
+ },
+ "sbb-e42f54f6c5a3e6f7131e32b7": {
+  "zaman": "2026-12-02T14:49:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "fd73ce9bad2fe143",
+  "baslik": "TÜRKİYE RAYLI SİSTEM ARAÇLARI SANAYİİ ANONİM ŞİRKETİ - 100 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Kaloriferci — Sakarya Bölge Müdürlüğü",
+     "adet": 5,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Sakarya",
+     "kosullar": [
+      "Tesisat Teknolojisi ve İklimlendirme Alanının İklimlendirme Sistemleri, Soğutma Sistemleri veya Soğutma ve İklimlendirme Sistemleri dallarından birinden mezun olmak.",
+      "Ortaöğretim (meslek lisesi) düzeyinde mezun olmak."
+     ]
+    },
+    {
+     "unvan": "NC/CNC Tezgah Operatörü — Sakarya Bölge Müdürlüğü",
+     "adet": 10,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Sakarya",
+     "kosullar": [
+      "Makine Teknolojisi / Makine ve Tasarım Teknolojisi Alanının Bilgisayarlı Makine İmalatı veya Makine Bakım Onarım dallarından birinden mezun olmak.",
+      "Ortaöğretim (meslek lisesi) düzeyinde mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mekaniker-Vagon — Sakarya Bölge Müdürlüğü",
+     "adet": 16,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Sakarya",
+     "kosullar": [
+      "Raylı Sistemler Teknolojisi Alanının Raylı Sistemler Mekatronik veya Raylı Sistem Araçları dallarından birinden mezun olmak.",
+      "Ortaöğretim (meslek lisesi) düzeyinde mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Motor Teknisyeni — Sakarya Bölge Müdürlüğü",
+     "adet": 21,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Sakarya",
+     "kosullar": [
+      "Motorlu Araçlar Teknolojisi / Otomotiv Teknolojileri Alanının Otomotiv Elektromekanik veya Elektrikli Araçlar dallarından birinden mezun olmak.",
+      "Ortaöğretim (meslek lisesi) düzeyinde mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tren Teşkil İşçisi — Sakarya Bölge Müdürlüğü",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Sakarya",
+     "kosullar": [
+      "Raylı Sistemler Teknolojisi Alanının Raylı Sistemler Mekatronik, Raylı Sistem Araçları veya Raylı Sistemler Makine dallarından birinden ya da Makine Teknolojisi / Makine ve Tasarım Teknolojisi Alanından mezun olmak.",
+      "Ortaöğretim (meslek lisesi) düzeyinde mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tren Makinisti (Demiryolu) — Sakarya Bölge Müdürlüğü",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Sakarya",
+     "kosullar": [
+      "Raylı Sistemler Teknolojisi Alanının Raylı Sistemler Mekatronik veya Raylı Sistem Araçları dallarından birinden mezun olmak.",
+      "Ortaöğretim (meslek lisesi) düzeyinde mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Elektrikçi (Genel) — Sakarya Bölge Müdürlüğü",
+     "adet": 42,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Sakarya",
+     "kosullar": [
+      "Elektrik-Elektronik Teknolojisi Alanının Elektrik Tesisatları ve Pano Montörlüğü, Endüstriyel Bakım Onarım, Otomasyon Sistemleri, Yüksek Gerilim Sistemleri veya Elektrik Tesisatları ve Dağıtımı dallarından birinden mezun olmak.",
+      "Ortaöğretim (meslek lisesi) düzeyinde mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 100,
+   "son_basvuru_tarihi": "2026-12-04",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2026-11-30",
+   "kpss_gerekli": false,
+   "iller": [
+    "Sakarya"
+   ],
+   "ortak_kosullar": [
+    "İlan tarihi itibarıyla 18 yaşını tamamlamış ve 30 yaşını aşmamış olmak.",
+    "Başvurular Sakarya Çalışma ve İş Kurumu İl Müdürlüğü'ne veya İŞKUR internet sitesinden online yapılır.",
+    "Her aday listedeki yalnızca bir meslek dalına başvurabilir.",
+    "Belge teslimi 14-18 Aralık 2026'da Sakarya Bölge Müdürlüğü'ne elden yapılır.",
+    "Noter kurası 11 Ocak 2027'de Sakarya Bölge Müdürlüğü'nde yapılacaktır."
+   ],
+   "ozet": "TÜRASAŞ Sakarya Bölge Müdürlüğü için 7 meslek dalında 100 sürekli işçi alacak. Başvurular 30 Kasım - 4 Aralık 2026'da İŞKUR üzerinden ya da Sakarya İl Müdürlüğü'ne yapılır; işçiler noter kurasıyla belirlenir.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
   }
  },
  "sbb-e522c30465d0421cf5462b88": {
