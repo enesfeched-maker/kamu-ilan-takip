@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-02T17:16:31.941481+00:00",
+ "guncelleme": "2026-12-02T17:48:33.746160+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-02T17:17:06.737088+00:00",
+   "kontrol": "2026-12-02T17:49:06.696106+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -3961,7 +3961,7 @@
      "donem": "( 18 Kasım - 2 Aralık)",
      "baslangic_zaman": "2026-11-18T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-02T20:16:43+03:00",
+     "detay_guncelleme": "2026-12-02T20:48:45+03:00",
      "belge_ozeti": "3b96d3f990e76841ffe4d5e6dee66e4dd087373ccb520703d568740de592dd01",
      "kaynaklar": [
       {
@@ -5528,8 +5528,8 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-02T17:17:33.539681+00:00",
-   "hata_sayisi": 1,
+   "kontrol": "2026-12-02T17:50:03.832686+00:00",
+   "hata_sayisi": 0,
    "ilanlar": [
     {
      "id": "csb-479367",
@@ -6014,6 +6014,487 @@
       }
      ],
      "yer": "Ardahan",
+     "duyuru_turu": "İptal duyurusu"
+    },
+    {
+     "id": "csb-478686",
+     "baslik": "ELEŞKİRT BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIMI İLANI",
+     "kurum": "ELEŞKİRT BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 İtfaiye Eri",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-11",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/agri-ili-eleskirt-belediye-baskanligina-ilk-defa-atanmak-uzere-itfaiye-eri-alimi-ilani-duyuru-478686",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/agri-ili-eleskirt-belediye-baskanligina-ilk-defa-atanmak-uzere-itfaiye-eri-alimi-ilani-duyuru-478686"
+      }
+     ],
+     "yayim_tarihi": "2026-11-02",
+     "detay_guncelleme": "2026-12-02T20:49:13+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Ağrı ili Eleşkirt Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye İtfaiye Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla itfaiye eri alımı yapılacaktır. Son başvuru: 11.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "2-11-2026-eleskirt-belediyesi-itfaiye-eri-alim-ilani-1-20261102165015.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/2-11-2026-eleskirt-belediyesi-itfaiye-eri-alim-ilani-1-20261102165015.docx"
+      }
+     ],
+     "yer": "Ağrı",
+     "sartlar": [
+      {
+       "kadro": "İtfaiye Eri · 1 kadro",
+       "metin": "KPSS P3 puan türünden en az 70 puan. Hizmet sınıfı GİH, 11. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların herhangi birinden mezun olmak. En az (B) sınıfı Sürücü belgesine sahip olmak. Cinsiyet: Erkek."
+      },
+      {
+       "kadro": "Tüm kadrolar için",
+       "metin": "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak. Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boyun 1 metreden fazla kısmı ile kilo arasında en fazla 10 kg fark olmalı (ölçüm aç karnına, soyunuk ve çıplak ayakla)."
+      }
+     ],
+     "basvuru_notu": "Sözlü ve uygulamalı sınav 21 Aralık 2026 saat 10.00.",
+     "baslangic_zaman": "2026-12-09T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478618",
+     "baslik": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIMI İLANI",
+     "kurum": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI",
+     "kadro": "36 Zabıta Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": "2026-12-11",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/istanbul-ili-gaziosmanpasa-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alimi-ilani-duyuru-478618",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/istanbul-ili-gaziosmanpasa-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alimi-ilani-duyuru-478618"
+      }
+     ],
+     "yayim_tarihi": "2026-10-28",
+     "detay_guncelleme": "2026-12-02T20:49:16+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "İstanbul ili Gaziosmanpaşa Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır. Son başvuru: 11.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "28-10-2026-Gaziosmanpa-a-Belediye-Ba-kanl-lk-Defa-Atanmak-zere-Zab-ta-Memuru-Al-m-lan-20261028105659.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/28-10-2026-Gaziosmanpa-a-Belediye-Ba-kanl-lk-Defa-Atanmak-zere-Zab-ta-Memuru-Al-m-lan-20261028105659.docx"
+      }
+     ],
+     "yer": "İstanbul",
+     "sartlar": [
+      {
+       "kadro": "Zabıta Memuru · 18 kadro",
+       "metin": "KPSS P3 puan türünden en az 65 puan. Hizmet sınıfı GİH, 9. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların kamu yönetimi, yerel yönetimler, işletme, siyaset bilimi ve kamu yönetimi, siyaset bilimi, çalışma ekonomisi ve endüstri ilişkileri programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Zabıta Memuru · 5 kadro",
+       "metin": "KPSS P3 puan türünden en az 65 puan. Hizmet sınıfı GİH, 9. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların inşaat mühendisliği, çevre mühendisliği, veteriner, gıda mühendisliği programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Zabıta Memuru · 13 kadro",
+       "metin": "KPSS P93 puan türünden en az 65 puan. Hizmet sınıfı GİH, 10. derece. Öğrenim: Önlisans mezunu. Mahalli idareler, mahalli idareler (zabıta), yerel yönetimler, halkla ilişkiler, adalet, acil durum ve afet yönetimi, ilk ve acil yardım önlisans programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Tüm kadrolar için",
+       "metin": "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak. Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boyun 1 metreden fazla kısmı ile kilo arasında en fazla 10 kg fark olmalı (ölçüm aç karnına, soyunuk ve çıplak ayakla)."
+      }
+     ],
+     "basvuru_notu": "Başvuru 7 Aralık 2026 – 11 Aralık 2026 arasında; şahsen (posta ve diğer yollarla başvuru kabul edilmez). Sözlü ve uygulamalı sınav 28 Aralık 2026 saat 10.00.",
+     "baslangic_zaman": "2026-12-07T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478617",
+     "baslik": "EYYÜBİYE BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIMI İLANI",
+     "kurum": "EYYÜBİYE BELEDİYE BAŞKANLIĞI",
+     "kadro": "9 Zabıta Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": "2026-12-10",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/sanliurfa-ili-eyyubiye-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alimi-ilani-duyuru-478617",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/sanliurfa-ili-eyyubiye-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alimi-ilani-duyuru-478617"
+      }
+     ],
+     "yayim_tarihi": "2026-10-28",
+     "detay_guncelleme": "2026-12-02T20:49:46+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Şanlıurfa ili Eyyübiye Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır. Son başvuru: 10.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "28-10-2026-Eyy-biye-Belediyesi-lk-Defa-Atanmak-zere-Zab-ta-Memuru-Al-m-lan-20261028105426.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/28-10-2026-Eyy-biye-Belediyesi-lk-Defa-Atanmak-zere-Zab-ta-Memuru-Al-m-lan-20261028105426.docx"
+      }
+     ],
+     "yer": "Şanlıurfa",
+     "sartlar": [
+      {
+       "kadro": "Zabıta Memuru · 3 kadro",
+       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı GİH, 11. derece. Öğrenim: Lisans mezunu. Herhangi bir lisans programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak. Cinsiyet: Kadın."
+      },
+      {
+       "kadro": "Zabıta Memuru · 6 kadro",
+       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı GİH, 11. derece. Öğrenim: Lisans mezunu. Herhangi bir lisans programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak. Cinsiyet: Erkek."
+      },
+      {
+       "kadro": "Tüm kadrolar için",
+       "metin": "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak. Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boyun 1 metreden fazla kısmı ile kilo arasında en fazla 10 kg fark olmalı (ölçüm aç karnına, soyunuk ve çıplak ayakla)."
+      }
+     ],
+     "basvuru_notu": "Başvuru 7 Aralık 2026 – 10 Aralık 2026 arasında; şahsen (posta ve diğer yollarla başvuru kabul edilmez). Sözlü sınav 30 Aralık 2026 saat 09.30; Uygulamalı sınav 31 Aralık 2026 saat 10.00.",
+     "baslangic_zaman": "2026-12-07T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478583",
+     "baslik": "KARATAY BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIMI İLANI",
+     "kurum": "KARATAY BELEDİYE BAŞKANLIĞI",
+     "kadro": "9 Zabıta Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": "2026-12-18",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/konya-ili-karatay-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alimi-ilani-duyuru-478583",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/konya-ili-karatay-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alimi-ilani-duyuru-478583"
+      }
+     ],
+     "yayim_tarihi": "2026-10-26",
+     "detay_guncelleme": "2026-12-02T20:49:49+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Konya ili Karatay Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır. Son başvuru: 18.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "26-10-2026-karatay-ilan-son-7-20261026170144.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/26-10-2026-karatay-ilan-son-7-20261026170144.docx"
+      }
+     ],
+     "yer": "Konya",
+     "sartlar": [
+      {
+       "kadro": "Zabıta Memuru · 9 kadro",
+       "metin": "KPSS P93 puan türünden en az 60 puan. Hizmet sınıfı GİH. Öğrenim: Önlisans mezunu. Mahalli İdareler, Mahalli İdareler (Zabıta), Yerel Yönetimler, Pazarlama, Pazarlama ve Satış, Piyasa Araştırmaları ve Pazarlama önlisans programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Tüm kadrolar için",
+       "metin": "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak. Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boyun 1 metreden fazla kısmı ile kilo arasında en fazla 10 kg fark olmalı (ölçüm aç karnına, soyunuk ve çıplak ayakla)."
+      }
+     ],
+     "basvuru_notu": "Başvuru 14 Aralık 2026 – 18 Aralık 2026 arasında; şahsen (posta ve diğer yollarla başvuru kabul edilmez). Sözlü ve uygulamalı sınav 7 Ocak 2027 saat 09.00.",
+     "baslangic_zaman": "2026-12-14T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478574",
+     "baslik": "MALATYA İLİ DOĞANYOL BELEDİYESİNİN SÖZLEŞMELİ PERSONEL ALIM İPTAL İLANI",
+     "kurum": "",
+     "kadro": "",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/malatya-ili-doganyol-belediyesinin-sozlesmeli-personel-alim-iptal-ilani-duyuru-478574",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/malatya-ili-doganyol-belediyesinin-sozlesmeli-personel-alim-iptal-ilani-duyuru-478574"
+      }
+     ],
+     "yayim_tarihi": "2026-10-26",
+     "detay_guncelleme": "2026-12-02T14:17:52+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Doğanyol Belediyesinin 21/10/2026 tarihli ve 2676 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel alım ilanı iptal edilmiştir.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      }
+     ],
+     "yer": "Malatya",
+     "duyuru_turu": "İptal duyurusu",
+     "ilk_gorulme": "2026-10-26T15:38:26+03:00",
+     "kaynak_kimlikleri": [
+      "csb-478574"
+     ],
+     "kategori": "belediye",
+     "iller": [
+      "Malatya"
+     ]
+    },
+    {
+     "id": "csb-478573",
+     "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+     "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
+     "kadro": "Toplam 4 kişi — 2 Memur • 2 Evlendirme Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": "2026-12-11",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/izmir-ili-bergama-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478573",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/izmir-ili-bergama-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478573"
+      }
+     ],
+     "yayim_tarihi": "2026-10-26",
+     "detay_guncelleme": "2026-12-02T20:49:52+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "İzmir ili Bergama Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 11.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "26-10-2026-bergama-belediyesi-ilan-metni-1-20261026152153.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/26-10-2026-bergama-belediyesi-ilan-metni-1-20261026152153.docx"
+      }
+     ],
+     "yer": "İzmir",
+     "sartlar": [
+      {
+       "kadro": "Memur · 2 kadro",
+       "metin": "KPSS P3 puan türünden en az 80 puan. Hizmet sınıfı GİH, 7. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların ekonomi, iktisat, maliye bölümlerinin birinden mezun olmak."
+      },
+      {
+       "kadro": "Evlendirme Memuru · 2 kadro",
+       "metin": "KPSS P3 puan türünden en az 80 puan. Hizmet sınıfı GİH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların uluslararası ilişkiler, maliye, halkla ilişkiler ve tanıtım bölümlerinin birinden mezun olmak."
+      }
+     ],
+     "basvuru_notu": "Başvuru 9 Aralık 2026 – 11 Aralık 2026 arasında; e-postayla (insankaynaklari@bergama.bel.tr) ya da şahsen/postayla. Sözlü sınav 21 Aralık 2026 saat 10.00.",
+     "baslangic_zaman": "2026-12-09T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478532",
+     "baslik": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
+     "kurum": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
+     "kadro": "",
+     "ilan_turu": "Memur",
+     "son_tarih": "",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/izmir-buyuksehir-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-478532",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/izmir-buyuksehir-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-478532"
+      }
+     ],
+     "yayim_tarihi": "2026-10-22",
+     "detay_guncelleme": "2026-12-02T14:17:55+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "İzmir Büyükşehir Belediye Başkanlığı bünyesinde 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      }
+     ],
+     "ilk_gorulme": "2026-10-22T18:36:57+03:00",
+     "kaynak_kimlikleri": [
+      "csb-478532"
+     ],
+     "kategori": "belediye",
+     "kpss": "kpss"
+    },
+    {
+     "id": "csb-478481",
+     "baslik": "MUŞ İLİ ELMAKAYA BELEDİYESİNİN MEMUR ALIMI İPTAL İLANI",
+     "kurum": "",
+     "kadro": "",
+     "ilan_turu": "Memur",
+     "son_tarih": "",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/mus-ili-elmakaya-belediyesinin-memur-alimi-iptal-ilani-duyuru-478481",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/mus-ili-elmakaya-belediyesininmemur-alimi-iptal-ilani-duyuru-478481"
+      },
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/mus-ili-elmakaya-belediyesinin-memur-alimi-iptal-ilani-duyuru-478481"
+      }
+     ],
+     "yayim_tarihi": "2026-10-21",
+     "detay_guncelleme": "2026-12-02T14:17:56+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Muş ili Elmakaya Belediyesinin 19.10.2026 tarihli ve 1085 sayılı yazısına istinaden ilk defa memur alımı iptal edilmiştir.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      }
+     ],
+     "yer": "Muş",
+     "duyuru_turu": "İptal duyurusu",
+     "ilk_gorulme": "2026-10-21T11:21:47+03:00",
+     "kaynak_kimlikleri": [
+      "csb-478481"
+     ],
+     "kategori": "belediye",
+     "iller": [
+      "Muş"
+     ]
+    },
+    {
+     "id": "csb-478480",
+     "baslik": "AKHİSAR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+     "kurum": "AKHİSAR BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 Mühendis",
+     "ilan_turu": "Memur",
+     "son_tarih": "2026-12-11",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/manisa-ili-akhisar-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478480",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/manisa-ili-akhisar-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478480"
+      }
+     ],
+     "yayim_tarihi": "2026-10-21",
+     "detay_guncelleme": "2026-12-02T20:49:55+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Manisa ili Akhisar Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadroya açıktan atama yoluyla memur alınacaktır Son başvuru: 11.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "20-10-2026-AKHISAR-BELEDIYESI-ILAN-METNI-1-20261021100258.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/20-10-2026-AKHISAR-BELEDIYESI-ILAN-METNI-1-20261021100258.docx"
+      }
+     ],
+     "yer": "Manisa",
+     "sartlar": [
+      {
+       "kadro": "Mühendis · 1 kadro",
+       "metin": "KPSS P3 puan türünden en az 70 puan. Hizmet sınıfı TH, 5. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların makine mühendisliği programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      }
+     ],
+     "basvuru_notu": "Başvuru 30 Kasım 2026 – 11 Aralık 2026 arasında; e-postayla (insankaynaklari@akhisar.bel.tr) ya da şahsen/postayla. Sözlü sınav 29 Aralık 2026 saat 10.00.",
+     "baslangic_zaman": "2026-11-30T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478289",
+     "baslik": "KARABAĞLAR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+     "kurum": "KARABAĞLAR BELEDİYE BAŞKANLIĞI",
+     "kadro": "2 Mühendis",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-04",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/izmir-ili-karabaglar-belediye-baskanligina-ilk-defa-atanmak-uzere-sozlesmeli-personel-alim-ilani-duyuru-478289",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/izmir-ili-karabaglar-belediye-baskanligina-ilk-defa-atanmak-uzere-sozlesmeli-personel-alim-ilani-duyuru-478289"
+      }
+     ],
+     "yayim_tarihi": "2026-10-16",
+     "detay_guncelleme": "2026-12-02T20:49:59+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "İzmir ili Karabağlar Belediye Başkanlığı bünyesinde 5393 sayılı Belediye Kanununun 49 uncu maddesi ile Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla, belirtilen boş pozisyona tam zamanlı sözleşmeli personel alınacaktır. Son başvuru: 04.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "16-10-2026-Karabaglar-Belediyesi-Ilan-Metni-1-20261016095209.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/16-10-2026-Karabaglar-Belediyesi-Ilan-Metni-1-20261016095209.docx"
+      }
+     ],
+     "yer": "İzmir",
+     "sartlar": [
+      {
+       "kadro": "Mühendis · 2 pozisyon",
+       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı TH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların çevre mühendisliği programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      }
+     ],
+     "basvuru_notu": "Başvuru 30 Kasım 2026 – 4 Aralık 2026 arasında; şahsen.",
+     "baslangic_zaman": "2026-11-30T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478083",
+     "baslik": "RİZE BELEDİYESİ - İLK DEFA SÖZLEŞMELİ PERSONEL ( JEOLOJİ MÜHENDİSİ ) ALIM İPTAL İLANI",
+     "kurum": "RİZE BELEDİYESİ",
+     "kadro": "",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": null,
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-jeoloji-muhendisi-alim-iptal-ilani-duyuru-478083",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-jeoloji-muhendisi-alim-iptal-ilani-duyuru-478083"
+      }
+     ],
+     "yayim_tarihi": "2026-10-06",
+     "detay_guncelleme": "2026-12-02T20:50:01+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Rize Belediyesinin 02/10/2026 tarihli ve 49030 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (Jeoloji Mühendisi) alım ilanı iptal edilmiştir.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      }
+     ],
+     "yer": "Rize",
+     "duyuru_turu": "İptal duyurusu"
+    },
+    {
+     "id": "csb-478081",
+     "baslik": "RİZE BELEDİYESİ - İLK DEFA SÖZLEŞMELİ PERSONEL ( ZİRAAT MÜHENDİSİ ) ALIM İPTAL İLANI",
+     "kurum": "RİZE BELEDİYESİ",
+     "kadro": "",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": null,
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-ziraat-muhendisi-alim-iptal-ilani-duyuru-478081",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-ziraat-muhendisi-alim-iptal-ilani-duyuru-478081"
+      }
+     ],
+     "yayim_tarihi": "2026-10-06",
+     "detay_guncelleme": "2026-12-02T20:50:03+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Rize Belediyesinin 02/10/2026 tarihli ve 49031 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (Ziraat Mühendisi) alım ilanı iptal edilmiştir.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      }
+     ],
+     "yer": "Rize",
      "duyuru_turu": "İptal duyurusu"
     }
    ]
