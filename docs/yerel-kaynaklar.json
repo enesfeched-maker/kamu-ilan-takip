@@ -1,11 +1,41 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-03T08:52:26.736586+00:00",
+ "guncelleme": "2026-12-03T09:23:21.032954+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-03T08:52:44.402726+00:00",
+   "kontrol": "2026-12-03T09:24:08.341720+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
+    {
+     "id": "sbb-5b783f71a4bdca22f4fabbb3",
+     "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI - DÜZELTME İLANI",
+     "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
+     "kadro": "DÜZELTME İLANI",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-11",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 9 Aralık - 11 Aralık)",
+     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-03T12:23:27+03:00",
+     "belge_ozeti": "37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "duyuru_turu": "Düzeltme / süre değişikliği",
+     "ozet": "Başvuru formunda belirtilmiş olan adres tebligat adresi olarak kabul edilecek olup, hatalı adres bildirimleri başvuranın sorumluluğundadır.” şeklinde düzeltilmiştir.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220.pdf",
+     "belge_sha256": "37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "duyuru_cumlesi": "Başvuru formunda belirtilmiş olan adres tebligat adresi olarak kabul edilecek olup, hatalı adres bildirimleri başvuranın sorumluluğundadır.” şeklinde düzeltilmiştir."
+    },
     {
      "id": "sbb-570bc8c4c8f253a0c782b11d",
      "baslik": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - 14 SÖZLEŞMELİ PERSONEL ALACAK",
@@ -18,7 +48,7 @@
      "donem": "( 3 Aralık - 17 Aralık)",
      "baslangic_zaman": "2026-12-03T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-03T00:00:37+03:00",
+     "detay_guncelleme": "2026-12-03T12:23:34+03:00",
      "belge_ozeti": "2bf74be8bfb74c13b2303e26c5f7a1ccd6ad02e65dcd23603de82923b474d8cc",
      "kaynaklar": [
       {
@@ -46,7 +76,7 @@
      "donem": "( 3 Aralık - 17 Aralık)",
      "baslangic_zaman": "2026-12-03T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-03T00:00:56+03:00",
+     "detay_guncelleme": "2026-12-03T12:23:51+03:00",
      "belge_ozeti": "f4f7bae9c99556bb244fba7b44003c7ab4adc927c91e4e8cef41f2f82acd7a03",
      "kaynaklar": [
       {
@@ -304,7 +334,7 @@
      "donem": "( 3 Aralık - 17 Aralık)",
      "baslangic_zaman": "2026-12-03T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-03T00:01:08+03:00",
+     "detay_guncelleme": "2026-12-03T12:24:02+03:00",
      "belge_ozeti": "12025ffbf73fa39a0841560e4fb6c1c1c71da905ad1d9e07a736d528eafca6e3",
      "kaynaklar": [
       {
@@ -694,6 +724,34 @@
      ]
     },
     {
+     "id": "sbb-b893ce235c28d900774a3065",
+     "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - 11 SüREKLİ İŞÇİ ALACAK",
+     "kurum": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
+     "kadro": "11 SüREKLİ İŞÇİ ALACAK",
+     "ilan_turu": "İşçi",
+     "son_tarih": "2026-12-07",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 2 Aralık - 7 Aralık)",
+     "baslangic_zaman": "2026-12-02T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-03T02:36:12+03:00",
+     "belge_ozeti": "6eefbd165a3e4d480dbebf2ce019c54401d698154dff5188b3f5863d8ebde9e9",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "11 SüREKLİ İŞÇİ alımı. Son başvuru: 07.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/6eefbd165a3e4d480dbebf2ce019c54401d698154dff5188b3f5863d8ebde9e9.pdf",
+     "belge_sha256": "6eefbd165a3e4d480dbebf2ce019c54401d698154dff5188b3f5863d8ebde9e9",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
      "id": "sbb-321120c3a40b2fc439961e8a",
      "baslik": "MUCUR BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
      "kurum": "MUCUR BELEDİYE BAŞKANLIĞI",
@@ -736,34 +794,6 @@
      "belge_ogrenim": [
       "lisans"
      ]
-    },
-    {
-     "id": "sbb-b893ce235c28d900774a3065",
-     "baslik": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - 11 SüREKLİ İŞÇİ ALACAK",
-     "kurum": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
-     "kadro": "11 SüREKLİ İŞÇİ ALACAK",
-     "ilan_turu": "İşçi",
-     "son_tarih": "2026-12-07",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 2 Aralık - 7 Aralık)",
-     "baslangic_zaman": "2026-12-02T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-03T02:36:12+03:00",
-     "belge_ozeti": "6eefbd165a3e4d480dbebf2ce019c54401d698154dff5188b3f5863d8ebde9e9",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "11 SüREKLİ İŞÇİ alımı. Son başvuru: 07.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/6eefbd165a3e4d480dbebf2ce019c54401d698154dff5188b3f5863d8ebde9e9.pdf",
-     "belge_sha256": "6eefbd165a3e4d480dbebf2ce019c54401d698154dff5188b3f5863d8ebde9e9",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-408d0d4e8f68329f245717f2",
@@ -5614,9 +5644,97 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-03T08:52:47.307445+00:00",
-   "hata_sayisi": 0,
+   "kontrol": "2026-12-03T09:25:07.736041+00:00",
+   "hata_sayisi": 1,
    "ilanlar": [
+    {
+     "id": "csb-479460",
+     "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIMI DÜZELTME İLANI",
+     "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
+     "kadro": "Toplam 4 kişi — 2 Memur • 2 Evlendirme Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": "2026-12-11",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/izmir-ili-bergama-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alimi-duzeltme-ilani-duyuru-479460",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/izmir-ili-bergama-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alimi-duzeltme-ilani-duyuru-479460"
+      }
+     ],
+     "yayim_tarihi": "2026-12-03",
+     "detay_guncelleme": "2026-12-03T12:24:38+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "İzmir ili Bergama Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 11.12.2026.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "03-12-2026-Bergama-Belediyesi-D-zeltme-lan-20261203121117.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/12/03-12-2026-Bergama-Belediyesi-D-zeltme-lan-20261203121117.docx"
+      }
+     ],
+     "yer": "İzmir",
+     "duyuru_turu": "Düzeltme / süre değişikliği",
+     "sartlar": [
+      {
+       "kadro": "Memur · 2 kadro",
+       "metin": "KPSS P3 puan türünden en az 80 puan. Hizmet sınıfı GİH, 7. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların ekonomi, iktisat, maliye bölümlerinin birinden mezun olmak."
+      },
+      {
+       "kadro": "Evlendirme Memuru · 2 kadro",
+       "metin": "KPSS P3 puan türünden en az 80 puan. Hizmet sınıfı GİH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren kurumların uluslararası ilişkiler, maliye, halkla ilişkiler ve tanıtım bölümlerinin birinden mezun olmak."
+      }
+     ],
+     "basvuru_notu": "Başvuru 9 Aralık 2026 – 11 Aralık 2026 arasında; e-postayla (insankaynaklari@bergama.bel.tr) ya da şahsen/postayla. Sözlü sınav 21 Aralık 2026 saat 10.00.",
+     "baslangic_zaman": "2026-12-09T00:00:00+03:00"
+    },
+    {
+     "id": "csb-479458",
+     "baslik": "GEREDE BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
+     "kurum": "GEREDE BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 Zabıta Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": null,
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/bolu-ili-gerede-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-479458",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/bolu-ili-gerede-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-479458"
+      }
+     ],
+     "yayim_tarihi": "2026-12-03",
+     "detay_guncelleme": "2026-12-03T12:25:07+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Bolu ili Gerede Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "03-12-2026-GEREDE-BELEDIYE-BASKANLIGI-ZABITA-MEMURU-ALIM-SON-HALI-3-20261203115424.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/12/03-12-2026-GEREDE-BELEDIYE-BASKANLIGI-ZABITA-MEMURU-ALIM-SON-HALI-3-20261203115424.docx"
+      }
+     ],
+     "yer": "Bolu",
+     "sartlar": [
+      {
+       "kadro": "Zabıta Memuru · 1 kadro",
+       "metin": "KPSS P94 puan türünden en az 70 puan. Hizmet sınıfı GİH, 11. derece. Öğrenim: Ortaöğretim mezunu. Ortaöğretim kurumlarının Halkla İlişkiler, Halkla İlişkiler ve Organizasyon Hizmetleri, Kimya Teknolojisi alanlarının herhangi birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Tüm kadrolar için",
+       "metin": "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak. Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boyun 1 metreden fazla kısmı ile kilo arasında en fazla 10 kg fark olmalı (ölçüm aç karnına, soyunuk ve çıplak ayakla)."
+      }
+     ],
+     "basvuru_notu": "Başvuru 6 Ocak 2027 – 8 Ocak 2027 arasında; şahsen. Sözlü ve uygulamalı sınav 15 Ocak 2027 saat 09.30."
+    },
     {
      "id": "csb-479455",
      "baslik": "BOZKÖY BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIMI İPTAL İLANI",
@@ -6483,64 +6601,6 @@
      ],
      "basvuru_notu": "Başvuru 30 Kasım 2026 – 4 Aralık 2026 arasında; şahsen.",
      "baslangic_zaman": "2026-11-30T00:00:00+03:00"
-    },
-    {
-     "id": "csb-478083",
-     "baslik": "RİZE BELEDİYESİ - İLK DEFA SÖZLEŞMELİ PERSONEL ( JEOLOJİ MÜHENDİSİ ) ALIM İPTAL İLANI",
-     "kurum": "RİZE BELEDİYESİ",
-     "kadro": "",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": null,
-     "kaynak": "ÇŞB Yerel Yönetimler",
-     "kaynak_turu": "csb",
-     "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-jeoloji-muhendisi-alim-iptal-ilani-duyuru-478083",
-     "kaynaklar": [
-      {
-       "ad": "ÇŞB Yerel Yönetimler",
-       "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-jeoloji-muhendisi-alim-iptal-ilani-duyuru-478083"
-      }
-     ],
-     "yayim_tarihi": "2026-10-06",
-     "detay_guncelleme": "2026-12-03T10:50:22+03:00",
-     "csb_detay_surumu": 5,
-     "ozet": "Rize Belediyesinin 02/10/2026 tarihli ve 49030 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (Jeoloji Mühendisi) alım ilanı iptal edilmiştir.",
-     "belgeler": [
-      {
-       "ad": "pusula-rne-i-20261123102107.docx",
-       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
-      }
-     ],
-     "yer": "Rize",
-     "duyuru_turu": "İptal duyurusu"
-    },
-    {
-     "id": "csb-478081",
-     "baslik": "RİZE BELEDİYESİ - İLK DEFA SÖZLEŞMELİ PERSONEL ( ZİRAAT MÜHENDİSİ ) ALIM İPTAL İLANI",
-     "kurum": "RİZE BELEDİYESİ",
-     "kadro": "",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": null,
-     "kaynak": "ÇŞB Yerel Yönetimler",
-     "kaynak_turu": "csb",
-     "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-ziraat-muhendisi-alim-iptal-ilani-duyuru-478081",
-     "kaynaklar": [
-      {
-       "ad": "ÇŞB Yerel Yönetimler",
-       "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-ziraat-muhendisi-alim-iptal-ilani-duyuru-478081"
-      }
-     ],
-     "yayim_tarihi": "2026-10-06",
-     "detay_guncelleme": "2026-12-03T10:50:25+03:00",
-     "csb_detay_surumu": 5,
-     "ozet": "Rize Belediyesinin 02/10/2026 tarihli ve 49031 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (Ziraat Mühendisi) alım ilanı iptal edilmiştir.",
-     "belgeler": [
-      {
-       "ad": "pusula-rne-i-20261123102107.docx",
-       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
-      }
-     ],
-     "yer": "Rize",
-     "duyuru_turu": "İptal duyurusu"
     }
    ]
   }
