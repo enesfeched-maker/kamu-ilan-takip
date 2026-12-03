@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-03T05:13:51.119953+00:00",
+ "guncelleme": "2026-12-03T05:44:38.371078+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-03T05:13:55.276699+00:00",
+   "kontrol": "2026-12-03T05:44:44.927173+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -115,6 +115,34 @@
       "lisans",
       "onlisans"
      ]
+    },
+    {
+     "id": "sbb-66e21938676add3d2e5b4b79",
+     "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - 7 ÖĞRETİM ELEMANI ALACAK",
+     "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
+     "kadro": "7 ÖĞRETİM ELEMANI ALACAK",
+     "ilan_turu": "Öğretim Elemanı",
+     "son_tarih": "2026-12-17",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 3 Aralık - 17 Aralık)",
+     "baslangic_zaman": "2026-12-03T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-03T08:44:44+03:00",
+     "belge_ozeti": "d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "7 ÖĞRETİM ELEMANI alımı. Son başvuru: 17.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23.pdf",
+     "belge_sha256": "d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-bebe86073e1d3f84b06de90b",
@@ -1386,46 +1414,6 @@
      "sbb_detay_surumu": 6
     },
     {
-     "id": "sbb-d84234358c225b9981ab31fe",
-     "baslik": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ - 1 ÖĞRETİM ELEMANI ALACAK",
-     "kurum": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
-     "kadro": "1 ÖĞRETİM ELEMANI ALACAK",
-     "ilan_turu": "Öğretim Elemanı",
-     "son_tarih": "2026-12-14",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 30 Kasım - 14 Aralık)",
-     "baslangic_zaman": "2026-11-30T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-03T02:41:41+03:00",
-     "belge_ozeti": "9677a9fe2b7a0df7562081039c912673027a7f1a7b33ffb618d5b05681f4605d",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 ÖĞRETİM ELEMANI alımı. Son başvuru: 14.12.2026. Birim Başvuru Adresi ve İletişim Bilgileri Rektörlük Kütahya Sağlık Bilimleri Üniversitesi Rektörlüğü Personel Daire Başkanlığı Merkez / Kütahya Adres : Alipaşa Mahallesi Fatih Sultan Mehmet Bulvarı No./22 2- Adaylar aynı ilan dönemi içerisinde özel şartlarını taşıdığı sadece bir ilana başvurabilecektir. Birden fazla ilana başvurusu bulunduğu tespit edilen adayların başvuruları iptal edilecektir. 3- Yurt dışından alınmış diplomaların Yükseköğretim Kurulu Başkanlığınca denkliğinin onaylandığını gösterir belgenin aslının veya onaylı suretinin istenen belgelere eklenmesi gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1- Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, meslek yüksekokullarının Yükseköğretim Kurulu tarafından belirlenen uzmanlık alanlarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz. Başvuru Şekli, Yerleri ve Eklenecek Belgeler:"
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "2- ALES’ten en az 70 puan almış olmak gerekir."
-      }
-     ],
-     "basvuru_notu": "1- Adaylar, son başvuru tarihi mesai saati bitimine kadar bu ilandaki ilgili birimlerin aşağıda belirtilen adreslerine şahsen veya posta ile başvuruda bulunacaklardır. İlgili birimlere yapılmayan veya süresi içinde yapılmayan ya da eksik belgeyle yapılan başvurular işleme alınmayacaktır. Birim Başvuru Adresi ve İletişim Bilgileri Rektörlük Kütahya Sağlık Bilimleri Üniversitesi Rektörlüğü Personel Daire Başkanlığı Merkez / Kütahya Adres : Alipaşa Mahallesi Fatih Sultan Mehmet Bulvarı No./22",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/9677a9fe2b7a0df7562081039c912673027a7f1a7b33ffb618d5b05681f4605d.pdf",
-     "belge_sha256": "9677a9fe2b7a0df7562081039c912673027a7f1a7b33ffb618d5b05681f4605d",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
      "id": "sbb-81cd63a6ed6df2e738180f5a",
      "baslik": "BARTIN ÜNİVERSİTESİ - 4 ÖĞRETİM ELEMANI ALACAK",
      "kurum": "BARTIN ÜNİVERSİTESİ",
@@ -1476,6 +1464,46 @@
      "belge_ogrenim": [
       "lisans",
       "onlisans"
+     ]
+    },
+    {
+     "id": "sbb-d84234358c225b9981ab31fe",
+     "baslik": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ - 1 ÖĞRETİM ELEMANI ALACAK",
+     "kurum": "KÜTAHYA SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+     "kadro": "1 ÖĞRETİM ELEMANI ALACAK",
+     "ilan_turu": "Öğretim Elemanı",
+     "son_tarih": "2026-12-14",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 30 Kasım - 14 Aralık)",
+     "baslangic_zaman": "2026-11-30T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-03T02:41:41+03:00",
+     "belge_ozeti": "9677a9fe2b7a0df7562081039c912673027a7f1a7b33ffb618d5b05681f4605d",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 ÖĞRETİM ELEMANI alımı. Son başvuru: 14.12.2026. Birim Başvuru Adresi ve İletişim Bilgileri Rektörlük Kütahya Sağlık Bilimleri Üniversitesi Rektörlüğü Personel Daire Başkanlığı Merkez / Kütahya Adres : Alipaşa Mahallesi Fatih Sultan Mehmet Bulvarı No./22 2- Adaylar aynı ilan dönemi içerisinde özel şartlarını taşıdığı sadece bir ilana başvurabilecektir. Birden fazla ilana başvurusu bulunduğu tespit edilen adayların başvuruları iptal edilecektir. 3- Yurt dışından alınmış diplomaların Yükseköğretim Kurulu Başkanlığınca denkliğinin onaylandığını gösterir belgenin aslının veya onaylı suretinin istenen belgelere eklenmesi gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1- Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, meslek yüksekokullarının Yükseköğretim Kurulu tarafından belirlenen uzmanlık alanlarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz. Başvuru Şekli, Yerleri ve Eklenecek Belgeler:"
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "2- ALES’ten en az 70 puan almış olmak gerekir."
+      }
+     ],
+     "basvuru_notu": "1- Adaylar, son başvuru tarihi mesai saati bitimine kadar bu ilandaki ilgili birimlerin aşağıda belirtilen adreslerine şahsen veya posta ile başvuruda bulunacaklardır. İlgili birimlere yapılmayan veya süresi içinde yapılmayan ya da eksik belgeyle yapılan başvurular işleme alınmayacaktır. Birim Başvuru Adresi ve İletişim Bilgileri Rektörlük Kütahya Sağlık Bilimleri Üniversitesi Rektörlüğü Personel Daire Başkanlığı Merkez / Kütahya Adres : Alipaşa Mahallesi Fatih Sultan Mehmet Bulvarı No./22",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/9677a9fe2b7a0df7562081039c912673027a7f1a7b33ffb618d5b05681f4605d.pdf",
+     "belge_sha256": "9677a9fe2b7a0df7562081039c912673027a7f1a7b33ffb618d5b05681f4605d",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
      ]
     },
     {
@@ -2151,6 +2179,42 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-f3292f95dcfa5aa241094169",
+     "baslik": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ - 3 ÖĞRETİM ELEMANI ALACAK",
+     "kurum": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
+     "kadro": "3 ÖĞRETİM ELEMANI ALACAK",
+     "ilan_turu": "Öğretim Elemanı",
+     "son_tarih": "2026-12-10",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 26 Kasım - 10 Aralık)",
+     "baslangic_zaman": "2026-11-26T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-03T02:44:43+03:00",
+     "belge_ozeti": "00e98051a8d5fde50963f211d82f71be6f4f94f1e2456e0b2b2f6087a10d276e",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "3 ÖĞRETİM ELEMANI alımı. Son başvuru: 10.12.2026. ÖNEMLİ NOTLAR: Başvurular şahsen veya posta ile yapılabilir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "• ALES’in ilgili puan türünden en az 70 puan almış olmak, (Merkezi sınav muafiyetinden yararlanmayı talep edenlerin ön değerlendirme ve nihai değerlendirme aşamalarında ALES puanı 70 olarak kabul edilir.)"
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/00e98051a8d5fde50963f211d82f71be6f4f94f1e2456e0b2b2f6087a10d276e.pdf",
+     "belge_sha256": "00e98051a8d5fde50963f211d82f71be6f4f94f1e2456e0b2b2f6087a10d276e",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
      "id": "sbb-9b33421497a4939f94440240",
      "baslik": "TÜRKİYE SU ENSTİTÜSÜ - 1 ALACAK",
      "kurum": "TÜRKİYE SU ENSTİTÜSÜ",
@@ -2205,42 +2269,6 @@
      "puan_turleri": [
       "P3"
      ],
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
-     "id": "sbb-f3292f95dcfa5aa241094169",
-     "baslik": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ - 3 ÖĞRETİM ELEMANI ALACAK",
-     "kurum": "AFYONKARAHİSAR SAĞLIK BİLİMLERİ ÜNİVERSİTESİ",
-     "kadro": "3 ÖĞRETİM ELEMANI ALACAK",
-     "ilan_turu": "Öğretim Elemanı",
-     "son_tarih": "2026-12-10",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 26 Kasım - 10 Aralık)",
-     "baslangic_zaman": "2026-11-26T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-03T02:44:43+03:00",
-     "belge_ozeti": "00e98051a8d5fde50963f211d82f71be6f4f94f1e2456e0b2b2f6087a10d276e",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "3 ÖĞRETİM ELEMANI alımı. Son başvuru: 10.12.2026. ÖNEMLİ NOTLAR: Başvurular şahsen veya posta ile yapılabilir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "• ALES’in ilgili puan türünden en az 70 puan almış olmak, (Merkezi sınav muafiyetinden yararlanmayı talep edenlerin ön değerlendirme ve nihai değerlendirme aşamalarında ALES puanı 70 olarak kabul edilir.)"
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/00e98051a8d5fde50963f211d82f71be6f4f94f1e2456e0b2b2f6087a10d276e.pdf",
-     "belge_sha256": "00e98051a8d5fde50963f211d82f71be6f4f94f1e2456e0b2b2f6087a10d276e",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
      "belge_ogrenim": [
       "lisans"
      ]
@@ -5369,7 +5397,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-03T05:13:58.717161+00:00",
+   "kontrol": "2026-12-03T05:44:47.700756+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
