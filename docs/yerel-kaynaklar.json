@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-04T14:51:56.818156+00:00",
+ "guncelleme": "2026-12-04T15:54:28.997392+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-04T14:52:00.997274+00:00",
+   "kontrol": "2026-12-04T15:54:43.823111+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -183,6 +183,34 @@
       "onlisans",
       "ortaogretim"
      ]
+    },
+    {
+     "id": "sbb-570a8a27e697e4faf52f7654",
+     "baslik": "EMNİYET GENEL MÜDÜRLÜĞÜ - 1 SÖZLEŞMELİ PİLOT ALACAK",
+     "kurum": "EMNİYET GENEL MÜDÜRLÜĞÜ",
+     "kadro": "1 SÖZLEŞMELİ PİLOT ALACAK",
+     "ilan_turu": "Pilot",
+     "son_tarih": "2026-12-18",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 14 Aralık - 18 Aralık)",
+     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-04T18:54:38+03:00",
+     "belge_ozeti": "5d83c9627df002c72143ef58f451385e3768ab96e4d0857a0a0aff2577ab68d4",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 SÖZLEŞMELİ PİLOT alımı. Son başvuru: 18.12.2026. Adaylar, başvurularını E-Devlet üzerinden Emniyet Genel Müdürlüğü - Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) adresinden yapabilecek; şahsen, kargo ya da posta yoluyla yapılan başvurular kesinlikle kabul edilmeyecektir. c. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "Adayların, elektronik ortamda meydana gelebilecek veya oluşabilecek diğer aksaklıkları göz önüne alarak başvurularını son güne bırakmamaları uygun olacaktır. f. www.egm.gov.tr adresinden link olarak sunulan “Sözleşmeli Pilot Nitelikleri” başlıklı form doldurularak yüklemeleri gerekmektedir. (Sözlü ve/veya uygulamalı sınava katılmaya hak kazanan adaylar gelirken yanında getirecektir.) 1.4 Sözlü ve/veya Uygulamalı Sınavın Şekli, Tarihi, Yeri ve Konuları a.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/5d83c9627df002c72143ef58f451385e3768ab96e4d0857a0a0aff2577ab68d4.pdf",
+     "belge_sha256": "5d83c9627df002c72143ef58f451385e3768ab96e4d0857a0a0aff2577ab68d4",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-d41f4dc0c53308e9287c9bdf",
@@ -617,34 +645,6 @@
      ]
     },
     {
-     "id": "sbb-570bc8c4c8f253a0c782b11d",
-     "baslik": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - 14 SÖZLEŞMELİ PERSONEL ALACAK",
-     "kurum": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
-     "kadro": "14 SÖZLEŞMELİ PERSONEL ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2026-12-17",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 3 Aralık - 17 Aralık)",
-     "baslangic_zaman": "2026-12-03T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T13:32:39+03:00",
-     "belge_ozeti": "2bf74be8bfb74c13b2303e26c5f7a1ccd6ad02e65dcd23603de82923b474d8cc",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "14 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 17.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/2bf74be8bfb74c13b2303e26c5f7a1ccd6ad02e65dcd23603de82923b474d8cc.pdf",
-     "belge_sha256": "2bf74be8bfb74c13b2303e26c5f7a1ccd6ad02e65dcd23603de82923b474d8cc",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
-    },
-    {
      "id": "sbb-42e78796159a0471ba484f32",
      "baslik": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ - 16 ÖĞRETİM ÜYESİ ALACAK",
      "kurum": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ",
@@ -682,6 +682,34 @@
      "basvuru_notu": "7) Online olarak yapılan başvurular için istenen tüm bilgi ve belgeler ile atama için gerekli belgelerin onaylı örnekleri Üniversitemiz birimleri tarafından gerektiğinde adaylardan fiziksel olarak istenebilecektir.",
      "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f4f7bae9c99556bb244fba7b44003c7ab4adc927c91e4e8cef41f2f82acd7a03.pdf",
      "belge_sha256": "f4f7bae9c99556bb244fba7b44003c7ab4adc927c91e4e8cef41f2f82acd7a03",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-570bc8c4c8f253a0c782b11d",
+     "baslik": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - 14 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ",
+     "kadro": "14 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-17",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 3 Aralık - 17 Aralık)",
+     "baslangic_zaman": "2026-12-03T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-04T13:32:39+03:00",
+     "belge_ozeti": "2bf74be8bfb74c13b2303e26c5f7a1ccd6ad02e65dcd23603de82923b474d8cc",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "14 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 17.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/2bf74be8bfb74c13b2303e26c5f7a1ccd6ad02e65dcd23603de82923b474d8cc.pdf",
+     "belge_sha256": "2bf74be8bfb74c13b2303e26c5f7a1ccd6ad02e65dcd23603de82923b474d8cc",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
     },
@@ -5782,7 +5810,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-04T14:52:06.766856+00:00",
+   "kontrol": "2026-12-04T15:55:06.192778+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -6372,7 +6400,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-04",
-     "detay_guncelleme": "2026-12-04T06:45:03+03:00",
+     "detay_guncelleme": "2026-12-04T18:54:49+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Muğla ili Ula Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır. Son başvuru: 23.12.2026.",
      "belgeler": [
@@ -6445,7 +6473,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-02",
-     "detay_guncelleme": "2026-12-04T06:45:07+03:00",
+     "detay_guncelleme": "2026-12-04T18:54:53+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Ağrı ili Eleşkirt Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye İtfaiye Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla itfaiye eri alımı yapılacaktır. Son başvuru: 11.12.2026.",
      "belgeler": [
@@ -6489,7 +6517,7 @@
       }
      ],
      "yayim_tarihi": "2026-10-28",
-     "detay_guncelleme": "2026-12-04T06:45:10+03:00",
+     "detay_guncelleme": "2026-12-04T18:54:56+03:00",
      "csb_detay_surumu": 5,
      "ozet": "İstanbul ili Gaziosmanpaşa Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır. Son başvuru: 11.12.2026.",
      "belgeler": [
@@ -6589,7 +6617,7 @@
       }
      ],
      "yayim_tarihi": "2026-10-26",
-     "detay_guncelleme": "2026-12-04T06:45:39+03:00",
+     "detay_guncelleme": "2026-12-04T18:54:59+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Konya ili Karatay Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır. Son başvuru: 18.12.2026.",
      "belgeler": [
@@ -6662,7 +6690,7 @@
       }
      ],
      "yayim_tarihi": "2026-10-26",
-     "detay_guncelleme": "2026-12-04T06:45:43+03:00",
+     "detay_guncelleme": "2026-12-04T18:55:02+03:00",
      "csb_detay_surumu": 5,
      "ozet": "İzmir ili Bergama Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 11.12.2026.",
      "belgeler": [
@@ -6735,7 +6763,7 @@
       }
      ],
      "yayim_tarihi": "2026-10-21",
-     "detay_guncelleme": "2026-12-04T06:45:46+03:00",
+     "detay_guncelleme": "2026-12-04T18:55:05+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Manisa ili Akhisar Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadroya açıktan atama yoluyla memur alınacaktır Son başvuru: 11.12.2026.",
      "belgeler": [
@@ -29518,7 +29546,7 @@
    ],
    "sart_kadro_sayisi": 3,
    "basvuru_notu": "Sadece elektronik ortamda yapılan başvurular geçerli olup ilanda belirtilen şartlara uygun olmayan başvurular ile elden, e-posta veya posta yoluyla yapılacak başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-04T06:45:52+03:00",
+   "detay_guncelleme": "2026-12-04T18:55:08+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
