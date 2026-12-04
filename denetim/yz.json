@@ -14316,6 +14316,96 @@
    ]
   }
  },
+ "sbb-aa4555374e56fab785f71f56": {
+  "zaman": "2026-12-05T00:41:23+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "54dfe0a1489a8da8",
+  "baslik": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA - 59 ADET SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "lisans",
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "lisans",
+     "ortaogretim"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Destek Personeli (Hasta Bakımı ve Temizliği) — Erkek",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının hasta ve yaşlı hizmetleri alanı ve dallarının birinden mezun olmak.",
+      "Başvuru tarihinde önlisans/lisans öğrencisi ve yükseköğretim mezunu olmamak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Makine Bakım Onarım Teknisyeni) — Erkek",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": "İstanbul",
+     "kosullar": [
+      "Meslek liselerinin Makine Teknolojisi alanı Makine Bakım Onarım dalından mezun olmak.",
+      "Başvuru tarihinde önlisans/lisans öğrencisi ve yükseköğretim mezunu olmamak."
+     ]
+    },
+    {
+     "unvan": "Hemşire",
+     "adet": 56,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İstanbul",
+     "kosullar": [
+      "Hemşirelik bölümü lisans mezunu olmak."
+     ]
+    }
+   ],
+   "toplam": 59,
+   "son_basvuru_tarihi": "2026-12-22",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-05",
+   "kpss_gerekli": true,
+   "iller": [
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "Son başvuru tarihinde 35 yaşını doldurmamış olmak.",
+    "2026 KPSS (B) grubu puanı: ortaöğretim P94, önlisans P93, lisans P3.",
+    "Kariyer Kapısı'ndan başvurulur; çıkan \"Aday Başvuru Bilgileri\" belgesi en geç 25.12.2026 saat 17:00'ye kadar Personel Daire Başkanlığına (Avcılar) şahsen teslim edilir.",
+    "Sosyal güvenlik kurumundan emeklilik veya yaşlılık aylığı almıyor olmak.",
+    "Yalnız tek pozisyona başvurulabilir."
+   ],
+   "ozet": "İstanbul Üniversitesi-Cerrahpaşa 56 hemşire, 2 teknisyen ve 1 destek personeli olmak üzere 59 sözleşmeli personel alacak. Kariyer Kapısı'ndan 5–22 Aralık 2026 arasında başvurulur.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
+   ]
+  }
+ },
  "sbb-aaae2ed4a77586932d827f7d": {
   "zaman": "2026-11-02T20:20:39+03:00",
   "surum": 4,
@@ -15764,6 +15854,66 @@
     "ortaogretim"
    ],
    "puan_turleri": []
+  }
+ },
+ "sbb-dd0b15ee87f772629d9127e5": {
+  "zaman": "2026-12-05T00:41:23+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "a64c5c7b7ff4d9eb",
+  "baslik": "ANKARA KALKINMA AJANSI - 2 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Uzman",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 80,
+     "il": "Ankara",
+     "kosullar": [
+      "Şu lisans bölümlerinden mezun olmak: İstatistik, Ekonometri, İstatistik ve Bilgisayar Bilimleri, İşletme, İktisat, Ekonomi, Çalışma Ekonomisi ve Endüstri İlişkileri, Maliye, Sosyoloji.",
+      "YDS/e-YDS İngilizce'den son 5 yılda en az 70 puan almış olmak (YÖKDİL geçerli değil)."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Büro Görevlisi)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Şu lisans bölümlerinden mezun olmak: Görsel İletişim Tasarımı, Görsel Sanatlar, Görsel Sanatlar ve İletişim Tasarımı, Grafik, Grafik Tasarımı, İletişim, İletişim Bilimleri, İletişim Sanatları, İletişim Tasarımı ve Yönetimi, İletişim ve Tasarımı, Medya ve İletişim, Medya ve Görsel Sanatlar, Radyo, Televizyon ve Sinema, Reklam Tasarımı ve İletişimi, Reklamcılık, Sinema ve Dijital Medya, Sinema ve Televizyon, Yeni Medya, Yeni Medya ve İletişim, Fotoğraf, Fotoğraf ve Video."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2027-01-11",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2026-12-25",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "Yalnız Kariyer Kapısı'ndan elektronik başvuru kabul edilir; elden, e-posta ve posta ile başvuru yapılmaz.",
+    "KPSS puanı en yüksek adaylardan alınacak kişi sayısının 5 katı sözlü sınava çağrılır.",
+    "Sözlü sınav Ankara'da Güvenevler Mah. Gelibolu Sok. No:5 Çankaya'da yapılır; tarihi sonradan duyurulur."
+   ],
+   "ozet": "Ankara Kalkınma Ajansı 1 uzman ve 1 destek personeli (büro görevlisi) alacak. Kariyer Kapısı'ndan 25 Aralık 2026–11 Ocak 2027 arasında başvurulur.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
   }
  },
  "sbb-df22de83b55afe5d5d95edea": {
