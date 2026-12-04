@@ -1,11 +1,63 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-04T12:36:09.731971+00:00",
+ "guncelleme": "2026-12-04T13:20:50.333340+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-04T12:50:00.047844+00:00",
-   "hata_sayisi": 0,
+   "kontrol": "2026-12-04T13:38:56.983226+00:00",
+   "hata_sayisi": 7,
    "ilanlar": [
+    {
+     "id": "sbb-e718a5eb53602efec07aea86",
+     "baslik": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI - 30 ZABITA MEMURU ALACAK",
+     "kurum": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI",
+     "kadro": "30 ZABITA MEMURU ALACAK",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-01-13",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 11 Ocak - 13 Ocak)",
+     "baslangic_zaman": "2027-01-11T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-04T16:20:57+03:00",
+     "belge_ozeti": "e707665179315055752582331678cfa6677cad1558a99ace288ec0a1631281ca",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "30 ZABITA MEMURU alımı. Son başvuru: 13.01.2027. a) 11/01/2027 - 13/01/2027 tarihleri arasında, mesai saatleri içerisinde yukarıda sayılan belgeler ile birlikte, boy ve kilo ölçümünü yapmak üzere (mesai günlerinde saat 09.30–12.00 / 13.00–16.30 arasında) Beştelsiz Mahallesi Belediye Caddesi No:5 Zeytinburnu/İSTANBUL adresindeki Zeytinburnu Belediye Başkanlığı Yazı İşleri müdürlüğüne şahsen müracaat ederek başvuru sürecini tamamlayacaklardır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Sıra Kadro Hizmet Kadro Kadro KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı -Herhangi bir önlisans 1 Zabıta GİH 8 27 programından mezun olmak. Erkek P93 70 Memuru -En az (B) sınıfı sürücü belgesine sahip olmak. 2 Zabıta GİH 8 3 -Herhangi bir önlisans Kadın P93 70 Memuru programından mezun olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a) İlan edilen kadrolar için, mezun olunan okul itibarıyla öğrenim şartını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS (B) grubu) alım yapılacak kadroların karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "c) Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak,"
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "Sınavda başarılı sayılmak için her iki sınavın ortalamasının en az 60 puan olması şarttır. d) Adayların atamaya esas başarı puanı, Belediye tarafından yapılan sınav puanı ile KPSS puanının aritmetik ortalaması alınmak suretiyle belirlenir ve Belediyenin internet adresinde (www.zeytinburnu.istanbul) ilan edilir. e) Adayların atanmaya esas başarı puanlarının aynı olması halinde KPSS puanı yüksek olana öncelik tanınır."
+      }
+     ],
+     "basvuru_notu": "b) Başvurular şahsen yapılacaktır. Posta veya diğer şekillerde yapılan başvurular kabul edilmeyecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e707665179315055752582331678cfa6677cad1558a99ace288ec0a1631281ca.pdf",
+     "belge_sha256": "e707665179315055752582331678cfa6677cad1558a99ace288ec0a1631281ca",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "yer": "İstanbul",
+     "puan_turleri": [
+      "P93"
+     ],
+     "belge_ogrenim": [
+      "onlisans"
+     ]
+    },
     {
      "id": "sbb-0d752c4ea10bba8264ce7133",
      "baslik": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ - 406 SÖZLEŞMELİ PERSONEL ALACAK",
@@ -634,6 +686,36 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-5b783f71a4bdca22f4fabbb3",
+     "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI - DÜZELTME İLANI",
+     "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
+     "kadro": "DÜZELTME İLANI",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-11",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 9 Aralık - 11 Aralık)",
+     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-04T13:33:01+03:00",
+     "belge_ozeti": "37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "duyuru_turu": "Düzeltme / süre değişikliği",
+     "ozet": "Başvuru formunda belirtilmiş olan adres tebligat adresi olarak kabul edilecek olup, hatalı adres bildirimleri başvuranın sorumluluğundadır.” şeklinde düzeltilmiştir.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220.pdf",
+     "belge_sha256": "37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "duyuru_cumlesi": "Başvuru formunda belirtilmiş olan adres tebligat adresi olarak kabul edilecek olup, hatalı adres bildirimleri başvuranın sorumluluğundadır.” şeklinde düzeltilmiştir."
+    },
+    {
      "id": "sbb-d1eb32dc9bfe5de170778384",
      "baslik": "GEREDE BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
      "kurum": "GEREDE BELEDİYE BAŞKANLIĞI",
@@ -673,34 +755,48 @@
      ]
     },
     {
-     "id": "sbb-5b783f71a4bdca22f4fabbb3",
-     "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI - DÜZELTME İLANI",
-     "kurum": "BERGAMA BELEDİYE BAŞKANLIĞI",
-     "kadro": "DÜZELTME İLANI",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-11",
+     "id": "sbb-321120c3a40b2fc439961e8a",
+     "baslik": "MUCUR BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
+     "kurum": "MUCUR BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 Memur",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-01-20",
      "kaynak": "SBB Kamu İlan",
      "kaynak_turu": "sbb",
-     "donem": "( 9 Aralık - 11 Aralık)",
-     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
+     "donem": "( 18 Ocak - 20 Ocak)",
+     "baslangic_zaman": "2027-01-18T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T13:33:01+03:00",
-     "belge_ozeti": "37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220",
+     "detay_guncelleme": "2026-12-04T15:36:25+03:00",
+     "belge_ozeti": "13ae765e74131032e603b3ad61b1b81de6e65cc7f8938c7345a235d7992edcc7",
      "kaynaklar": [
       {
        "ad": "SBB Kamu İlan",
        "link": "https://kamuilan.sbb.gov.tr/"
       }
      ],
-     "duyuru_turu": "Düzeltme / süre değişikliği",
-     "ozet": "Başvuru formunda belirtilmiş olan adres tebligat adresi olarak kabul edilecek olup, hatalı adres bildirimleri başvuranın sorumluluğundadır.” şeklinde düzeltilmiştir.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220.pdf",
-     "belge_sha256": "37ee1497b72e7d57225fd1a8a4b83c6c8cc97fa587a29ea5d105113d1a7b6220",
+     "ozet": "1 Memur. Son başvuru: 20.01.2027. e) Son altı ay içerisinde çekilmiş 2 adet biyometrik fotoğraf (1 adedi forma yapıştırılacak), Belirtilen başvuru tarihlerinde elektronik ortamda veya posta yoluyla yapılan başvurularda fotokopisi gönderilen belgelerin aslının sınav tarihine kadar Kurumumuza ibraz edilmesi gerekmektedir. (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilecektir.) 4. BAŞVURU YERİ, TARİHİ, ŞEKLİ VE SÜRESİ: Adaylar, yazılı sınava katılabilmek için; Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a) İlan edilen kadrolar için, mezun olunan okul itibarıyla öğrenim şartını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,"
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "Sıra Kadro Hizmet Kadro Kadro KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı Lisans düzeyinde eğitim veren fakültelerin; 1 Memur GİH 10 1 İşletme, İstatistik, İktisat programlarının birinden Kadın/Erkek P3 55 mezun olmak-En az (B) sınıfı sürücü belgesine sahip olmak."
+      }
+     ],
+     "basvuru_notu": "a) Başvurular elektronik ortamda, 18/01/2027 - 20/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin mucurinsankaynaklari@mucur.bel.tr mail adresine yapılacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/13ae765e74131032e603b3ad61b1b81de6e65cc7f8938c7345a235d7992edcc7.pdf",
+     "belge_sha256": "13ae765e74131032e603b3ad61b1b81de6e65cc7f8938c7345a235d7992edcc7",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6,
-     "duyuru_cumlesi": "Başvuru formunda belirtilmiş olan adres tebligat adresi olarak kabul edilecek olup, hatalı adres bildirimleri başvuranın sorumluluğundadır.” şeklinde düzeltilmiştir."
+     "yer": "Kırşehir",
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
     },
     {
      "id": "sbb-b893ce235c28d900774a3065",
@@ -787,50 +883,6 @@
      "sbb_detay_surumu": 6,
      "belge_ogrenim": [
       "ortaogretim"
-     ]
-    },
-    {
-     "id": "sbb-321120c3a40b2fc439961e8a",
-     "baslik": "MUCUR BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
-     "kurum": "MUCUR BELEDİYE BAŞKANLIĞI",
-     "kadro": "1 Memur",
-     "ilan_turu": "Memur",
-     "son_tarih": "2027-01-20",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 18 Ocak - 20 Ocak)",
-     "baslangic_zaman": "2027-01-18T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T15:36:25+03:00",
-     "belge_ozeti": "13ae765e74131032e603b3ad61b1b81de6e65cc7f8938c7345a235d7992edcc7",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 Memur. Son başvuru: 20.01.2027. e) Son altı ay içerisinde çekilmiş 2 adet biyometrik fotoğraf (1 adedi forma yapıştırılacak), Belirtilen başvuru tarihlerinde elektronik ortamda veya posta yoluyla yapılan başvurularda fotokopisi gönderilen belgelerin aslının sınav tarihine kadar Kurumumuza ibraz edilmesi gerekmektedir. (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilecektir.) 4. BAŞVURU YERİ, TARİHİ, ŞEKLİ VE SÜRESİ: Adaylar, yazılı sınava katılabilmek için; Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "a) İlan edilen kadrolar için, mezun olunan okul itibarıyla öğrenim şartını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,"
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Sıra Kadro Hizmet Kadro Kadro KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı Lisans düzeyinde eğitim veren fakültelerin; 1 Memur GİH 10 1 İşletme, İstatistik, İktisat programlarının birinden Kadın/Erkek P3 55 mezun olmak-En az (B) sınıfı sürücü belgesine sahip olmak."
-      }
-     ],
-     "basvuru_notu": "a) Başvurular elektronik ortamda, 18/01/2027 - 20/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin mucurinsankaynaklari@mucur.bel.tr mail adresine yapılacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/13ae765e74131032e603b3ad61b1b81de6e65cc7f8938c7345a235d7992edcc7.pdf",
-     "belge_sha256": "13ae765e74131032e603b3ad61b1b81de6e65cc7f8938c7345a235d7992edcc7",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "yer": "Kırşehir",
-     "puan_turleri": [
-      "P3"
-     ],
-     "belge_ogrenim": [
-      "lisans"
      ]
     },
     {
@@ -1358,6 +1410,37 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-ba64f036d28f7cdc45b05960",
+     "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ - 7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
+     "kurum": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ",
+     "kadro": "7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
+     "ilan_turu": "İşçi",
+     "son_tarih": "2026-12-11",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 7 Aralık - 11 Aralık)",
+     "baslangic_zaman": "2026-12-07T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-04T15:40:10+03:00",
+     "belge_ozeti": "be250ebc8b2f775d7f2e8cd805f97104eee22cd4438930f72bc63f5059dd4f06",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ alımı. Son başvuru: 11.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/be250ebc8b2f775d7f2e8cd805f97104eee22cd4438930f72bc63f5059dd4f06.pdf",
+     "belge_sha256": "be250ebc8b2f775d7f2e8cd805f97104eee22cd4438930f72bc63f5059dd4f06",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "ortaogretim"
+     ]
+    },
+    {
      "id": "sbb-d622d450162725d7f9091f0f",
      "baslik": "BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 90 MEMUR ALACAK",
      "kurum": "BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
@@ -1416,37 +1499,6 @@
      "belge_ogrenim": [
       "lisans",
       "onlisans"
-     ]
-    },
-    {
-     "id": "sbb-ba64f036d28f7cdc45b05960",
-     "baslik": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ - 7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
-     "kurum": "ETİ MADEN İŞLETMELERİ GENEL MÜDÜRLÜĞÜ",
-     "kadro": "7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
-     "ilan_turu": "İşçi",
-     "son_tarih": "2026-12-11",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 7 Aralık - 11 Aralık)",
-     "baslangic_zaman": "2026-12-07T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T15:40:10+03:00",
-     "belge_ozeti": "be250ebc8b2f775d7f2e8cd805f97104eee22cd4438930f72bc63f5059dd4f06",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "7 ENGELLİ VE 6 ESKİ HÜKÜMLÜ İŞÇİ alımı. Son başvuru: 11.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/be250ebc8b2f775d7f2e8cd805f97104eee22cd4438930f72bc63f5059dd4f06.pdf",
-     "belge_sha256": "be250ebc8b2f775d7f2e8cd805f97104eee22cd4438930f72bc63f5059dd4f06",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "ortaogretim"
      ]
     },
     {
@@ -3441,7 +3493,7 @@
      "donem": "( 23 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T03:54:58+03:00",
+     "detay_guncelleme": "2026-12-04T16:23:26+03:00",
      "belge_ozeti": "38a9965a2cb7685daad458452e9cb8b7deb66838707565c0ea787175902d7ae3",
      "kaynaklar": [
       {
@@ -3609,7 +3661,7 @@
      "donem": "( 23 Kasım - 11 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:00:00+03:00",
+     "detay_guncelleme": "2026-12-04T16:28:40+03:00",
      "belge_ozeti": "c9482545452e237345814be195be703886b0b1d8460cdb92cd5296f73f817b34",
      "kaynaklar": [
       {
@@ -3654,7 +3706,7 @@
      "donem": "( 23 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:00:08+03:00",
+     "detay_guncelleme": "2026-12-04T16:28:46+03:00",
      "belge_ozeti": "ee35a1a8317b2af3b2a39a4ce8d538157cfa555f5d9363b4f13818e7920d496b",
      "kaynaklar": [
       {
@@ -3695,7 +3747,7 @@
      "donem": "( 23 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:00:16+03:00",
+     "detay_guncelleme": "2026-12-04T16:28:56+03:00",
      "belge_ozeti": "bb30c216836e8c699cab4d023908b7e755d9ba4746cc2761ad0e9e8994ad270d",
      "kaynaklar": [
       {
@@ -3728,7 +3780,7 @@
      "donem": "( 23 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:00:21+03:00",
+     "detay_guncelleme": "2026-12-04T16:29:01+03:00",
      "belge_ozeti": "7d96b2d190554b5f41e9ffc59c21ccf7f2f2739a1414173e2fd0bc8c036e7dea",
      "kaynaklar": [
       {
@@ -3773,7 +3825,7 @@
      "donem": "( 23 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:00:30+03:00",
+     "detay_guncelleme": "2026-12-04T16:29:08+03:00",
      "belge_ozeti": "d7e3f79343ec9f09ad82be4bafc82c95114b42eb51ff9fb4e109331f9340dea9",
      "kaynaklar": [
       {
@@ -3816,7 +3868,7 @@
      "donem": "( 23 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:00:41+03:00",
+     "detay_guncelleme": "2026-12-04T16:29:20+03:00",
      "belge_ozeti": "98f9393fe738392659a60bbcb7ff5a4a939a81a36ba53d5cf3bc77a18d5ae7fd",
      "kaynaklar": [
       {
@@ -3856,7 +3908,7 @@
      "donem": "( 21 Kasım - 7 Aralık)",
      "baslangic_zaman": "2026-11-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:00:49+03:00",
+     "detay_guncelleme": "2026-12-04T16:29:27+03:00",
      "belge_ozeti": "a9d6456d7e398b9cb6b002e363ae2bf4874d2f24834c43bbf3e7ed39af694e35",
      "kaynaklar": [
       {
@@ -3889,7 +3941,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:01:10+03:00",
+     "detay_guncelleme": "2026-12-04T16:29:49+03:00",
      "belge_ozeti": "77979487e242442dbe6616269c8a29d4619fbf0f1edfe69b8c512eb7fb7e0be1",
      "kaynaklar": [
       {
@@ -3934,7 +3986,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:01:36+03:00",
+     "detay_guncelleme": "2026-12-04T16:30:14+03:00",
      "belge_ozeti": "355c4e40d0ca883d49eee77c34417d5c5bc472f3604e475bbb040f80c83c32fb",
      "kaynaklar": [
       {
@@ -3965,7 +4017,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:01:41+03:00",
+     "detay_guncelleme": "2026-12-04T16:30:21+03:00",
      "belge_ozeti": "c92a1d68bb6db647c2c2dca47653a94260f17e9a635360d10e6558b4c588970e",
      "kaynaklar": [
       {
@@ -3998,7 +4050,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:01:50+03:00",
+     "detay_guncelleme": "2026-12-04T16:30:32+03:00",
      "belge_ozeti": "e9cb3b8f20d097feb2182e43cc6432b84530bcb980287d05f7ff4a84cb4376ce",
      "kaynaklar": [
       {
@@ -4039,7 +4091,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:02:05+03:00",
+     "detay_guncelleme": "2026-12-04T16:30:45+03:00",
      "belge_ozeti": "b7ed76244f1b7dbf4c7ab673d0e75409e9310ef412313547693a48467c9dc7c5",
      "kaynaklar": [
       {
@@ -4095,7 +4147,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:02:16+03:00",
+     "detay_guncelleme": "2026-12-04T16:30:56+03:00",
      "belge_ozeti": "a7e33b606f26462f97e9fa549b07ddfc6555116b949389455ea97596da15beeb",
      "kaynaklar": [
       {
@@ -4148,7 +4200,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:02:32+03:00",
+     "detay_guncelleme": "2026-12-04T16:31:11+03:00",
      "belge_ozeti": "ea6cd72e3522b10fc1e90dad9e3a78fa6e64402e59dd95e88c7e3f7836a0e4e6",
      "kaynaklar": [
       {
@@ -4176,7 +4228,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:02:38+03:00",
+     "detay_guncelleme": "2026-12-04T16:31:17+03:00",
      "belge_ozeti": "765b66b58288b03eedf6297606deb9d1a80867254847d5327b93bf4aae79c530",
      "kaynaklar": [
       {
@@ -4212,7 +4264,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:02:50+03:00",
+     "detay_guncelleme": "2026-12-04T16:31:30+03:00",
      "belge_ozeti": "692eda6c96c25674218252ff3c72c454f4ff5d93c775407a0ee4f7f4f8f4df3a",
      "kaynaklar": [
       {
@@ -4252,7 +4304,7 @@
      "donem": "( 20 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:02:58+03:00",
+     "detay_guncelleme": "2026-12-04T16:31:37+03:00",
      "belge_ozeti": "2a1c2940b49641e75ef7d83703548fbf82aa739c141943877701cf8246283628",
      "kaynaklar": [
       {
@@ -4308,7 +4360,7 @@
      "donem": "( 30 Kasım - 6 Aralık)",
      "baslangic_zaman": "2026-11-30T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:03:20+03:00",
+     "detay_guncelleme": "2026-12-04T16:31:59+03:00",
      "belge_ozeti": "8bacf33d7b08a28b1786ced6a27b7c171b1b6677bb1d6e2aa229d91cf9d4d949",
      "kaynaklar": [
       {
@@ -4371,7 +4423,7 @@
      "donem": "( 20 Kasım - 5 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:03:36+03:00",
+     "detay_guncelleme": "2026-12-04T16:32:15+03:00",
      "belge_ozeti": "7acf6a92a823c2cedfe51c2d110bd883253f654846758aea2cbfb30db83acd4c",
      "kaynaklar": [
       {
@@ -4426,7 +4478,7 @@
      "donem": "( 7 Aralık - 18 Aralık)",
      "baslangic_zaman": "2026-12-07T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:03:44+03:00",
+     "detay_guncelleme": "2026-12-04T16:32:23+03:00",
      "belge_ozeti": "c5e60c8a485eb54167289fcf2ddbc2c523de9732058269d9fd399d02ffbb8f6a",
      "kaynaklar": [
       {
@@ -4470,7 +4522,7 @@
      "donem": "( 1 Aralık - 7 Aralık)",
      "baslangic_zaman": "2026-12-01T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:03:52+03:00",
+     "detay_guncelleme": "2026-12-04T16:32:31+03:00",
      "belge_ozeti": "371f59ff6d2672bccdc3b1a980e980817bc9b9b531b9f93df83096821ee6d0f9",
      "kaynaklar": [
       {
@@ -4521,7 +4573,7 @@
      "donem": "( 23 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:04:03+03:00",
+     "detay_guncelleme": "2026-12-04T16:32:43+03:00",
      "belge_ozeti": "8c4a8ecf6da082443f0d97079c9729a45f014afc7462ae48772022c87bd6f531",
      "kaynaklar": [
       {
@@ -4551,7 +4603,7 @@
      "donem": "( 14 Aralık - 25 Aralık)",
      "baslangic_zaman": "2026-12-14T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:04:07+03:00",
+     "detay_guncelleme": "2026-12-04T16:32:47+03:00",
      "belge_ozeti": "cbfeaebae6fff50296bde3d539a0235c0ff9b3f828f93bdb2dd60679f96accbd",
      "kaynaklar": [
       {
@@ -4611,7 +4663,7 @@
      "donem": "( 4 Aralık - 18 Aralık)",
      "baslangic_zaman": "2026-12-04T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:04:14+03:00",
+     "detay_guncelleme": "2026-12-04T16:32:55+03:00",
      "belge_ozeti": "a7d520698bbfe497e0854b624c41590e5532a4859a55a4422a78a64ccedf985a",
      "kaynaklar": [
       {
@@ -4648,7 +4700,7 @@
      "donem": "( 23 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:04:25+03:00",
+     "detay_guncelleme": "2026-12-04T16:33:06+03:00",
      "belge_ozeti": "9f95b6e912f66def3a71a76b7d7904ae3d7dfa2d681e80764c4d7336c8d76915",
      "kaynaklar": [
       {
@@ -4694,7 +4746,7 @@
      "donem": "( 1 Aralık - 14 Aralık)",
      "baslangic_zaman": "2026-12-01T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:04:34+03:00",
+     "detay_guncelleme": "2026-12-04T16:33:15+03:00",
      "belge_ozeti": "ce1269acd94beb7dffe4fa3428882b611801474dab1d8d0c4c00ef381448317d",
      "kaynaklar": [
       {
@@ -4736,7 +4788,7 @@
      "donem": "( 20 Kasım - 21 Aralık)",
      "baslangic_zaman": "2026-11-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:04:40+03:00",
+     "detay_guncelleme": "2026-12-04T16:33:22+03:00",
      "belge_ozeti": "8cea2d09ef203a38bcd150d68a615c8561ae1657286b9b1e77779999f3705888",
      "kaynaklar": [
       {
@@ -4772,7 +4824,7 @@
      "donem": "( 21 Aralık - 23 Aralık)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:04:50+03:00",
+     "detay_guncelleme": "2026-12-04T16:33:56+03:00",
      "belge_ozeti": "fefaa215937ce32a335626f3cd47f953474ad2e6edf7e6c9a75d9cca3bdc84e8",
      "kaynaklar": [
       {
@@ -5108,7 +5160,7 @@
      "donem": "( 23 Kasım - 6 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:06:00+03:00",
+     "detay_guncelleme": "2026-12-04T16:36:05+03:00",
      "belge_ozeti": "24dc81139e54555b8224738ef384f2826bc6bf3660a1ed113b3817cf2e56aeac",
      "kaynaklar": [
       {
@@ -5152,7 +5204,7 @@
      "donem": "( 7 Aralık - 11 Aralık)",
      "baslangic_zaman": "2026-12-07T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:06:17+03:00",
+     "detay_guncelleme": "2026-12-04T16:36:27+03:00",
      "belge_ozeti": "49b25f64dc5752bf67b963c6bc4798f04dbafd897d818c2e330b7f8ae70026ef",
      "kaynaklar": [
       {
@@ -5210,7 +5262,7 @@
      "donem": "( 7 Aralık - 10 Aralık)",
      "baslangic_zaman": "2026-12-07T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:06:26+03:00",
+     "detay_guncelleme": "2026-12-04T16:36:42+03:00",
      "belge_ozeti": "4ab2a0aa9ef651c3f9e38604cb7f9d8718542e29faafb4b0e91e1cbe63f97192",
      "kaynaklar": [
       {
@@ -5270,7 +5322,7 @@
      "donem": "( 30 Kasım - 9 Aralık)",
      "baslangic_zaman": "2026-11-30T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:06:38+03:00",
+     "detay_guncelleme": "2026-12-04T16:36:58+03:00",
      "belge_ozeti": "d0a8ee940de0d6b02daf6e53d398f9e98b33c371d4e123a9d3e8f918b6261329",
      "kaynaklar": [
       {
@@ -5355,7 +5407,7 @@
      "donem": "( 9 Aralık - 11 Aralık)",
      "baslangic_zaman": "2026-12-09T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:06:53+03:00",
+     "detay_guncelleme": "2026-12-04T16:37:43+03:00",
      "belge_ozeti": "6f46bf565b83285040a96ddadebaa05653ae9655c945cd5ef7bcda9326086c53",
      "kaynaklar": [
       {
@@ -5407,7 +5459,7 @@
      "donem": "( 2 Aralık - 4 Aralık)",
      "baslangic_zaman": "2026-12-02T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:06:59+03:00",
+     "detay_guncelleme": "2026-12-04T16:37:50+03:00",
      "belge_ozeti": "7d8a1fc9e3ff3ee6a8a4f8aaec0ea7d4725df10ae2d3ecdb5cccecfb9f6b8abd",
      "kaynaklar": [
       {
@@ -5437,7 +5489,7 @@
      "donem": "( 30 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-30T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:07:03+03:00",
+     "detay_guncelleme": "2026-12-04T16:37:55+03:00",
      "belge_ozeti": "3d1ab1fa102a7e89fcd02e5cf73a3ea8277f4f91ecd7c286ef1aaf05c5761956",
      "kaynaklar": [
       {
@@ -5482,7 +5534,7 @@
      "donem": "( 30 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-30T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:07:13+03:00",
+     "detay_guncelleme": "2026-12-04T16:38:07+03:00",
      "belge_ozeti": "eaabfd30b57e0d2f48d9cf5508cdd4ed3c2a7f6884175c8943c6cba858adf194",
      "kaynaklar": [
       {
@@ -5542,7 +5594,7 @@
      "donem": "( 30 Kasım - 11 Aralık)",
      "baslangic_zaman": "2026-11-30T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:07:20+03:00",
+     "detay_guncelleme": "2026-12-04T16:38:17+03:00",
      "belge_ozeti": "10df3c665752e3e134e7bcb50a87e35fd7732d32d3c38b1b82e8d31a9356f6c3",
      "kaynaklar": [
       {
@@ -5598,7 +5650,7 @@
      "donem": "( 2 Aralık - 4 Aralık)",
      "baslangic_zaman": "2026-12-02T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:07:27+03:00",
+     "detay_guncelleme": "2026-12-04T16:38:28+03:00",
      "belge_ozeti": "42cb80a98c06be3e15e8ac1881c0a44ac888d374d3b6b8033cfe6f48018f5b04",
      "kaynaklar": [
       {
@@ -5650,7 +5702,7 @@
      "donem": "( 23 Kasım - 4 Aralık)",
      "baslangic_zaman": "2026-11-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:07:35+03:00",
+     "detay_guncelleme": "2026-12-04T16:38:38+03:00",
      "belge_ozeti": "d2e837f4faedb9b8f670812801ff48df5ee001aa772db8ad66b0ffc722994825",
      "kaynaklar": [
       {
@@ -5698,7 +5750,7 @@
      "donem": "( 25 Eylül - 8 Aralık)",
      "baslangic_zaman": "2026-09-25T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-04T04:07:43+03:00",
+     "detay_guncelleme": "2026-12-04T16:38:51+03:00",
      "belge_ozeti": "4cb52bd8749a06baefe7b84a9251282baa58ee91f869e2232054095bbbb7eac2",
      "kaynaklar": [
       {
@@ -5730,9 +5782,55 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-04T12:50:03.092614+00:00",
-   "hata_sayisi": 0,
+   "kontrol": "2026-12-04T13:41:12.467617+00:00",
+   "hata_sayisi": 2,
    "ilanlar": [
+    {
+     "id": "csb-479522",
+     "baslik": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
+     "kurum": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI",
+     "kadro": "30 Zabıta Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": null,
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/zeytinburnu-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-479522",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/zeytinburnu-belediye-baskanligina-ilk-defa-atanmak-uzere-zabita-memuru-alim-ilani-duyuru-479522"
+      }
+     ],
+     "yayim_tarihi": "2026-12-04",
+     "detay_guncelleme": "2026-12-04T16:39:03+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "İstanbul ili Zeytinburnu Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alımı yapılacaktır.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "ZEYT-NBURNU-BELED-YE-BA-KANLI-INA-LK-DEFA-ATANMAK-ZERE-ZABITA-MEMURU-ALIM-LANI-20261204160151.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/12/ZEYT-NBURNU-BELED-YE-BA-KANLI-INA-LK-DEFA-ATANMAK-ZERE-ZABITA-MEMURU-ALIM-LANI-20261204160151.docx"
+      }
+     ],
+     "sartlar": [
+      {
+       "kadro": "Zabıta Memuru · 27 kadro",
+       "metin": "KPSS P93 puan türünden en az 70 puan. Hizmet sınıfı GİH, 8. derece. Öğrenim: Önlisans mezunu. Herhangi bir önlisans programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak. Cinsiyet: Erkek."
+      },
+      {
+       "kadro": "Zabıta Memuru · 3 kadro",
+       "metin": "KPSS P93 puan türünden en az 70 puan. Hizmet sınıfı GİH, 8. derece. Öğrenim: Önlisans mezunu. Herhangi bir önlisans programından mezun olmak. Cinsiyet: Kadın."
+      },
+      {
+       "kadro": "Tüm kadrolar için",
+       "metin": "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak. Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boyun 1 metreden fazla kısmı ile kilo arasında en fazla 10 kg fark olmalı (ölçüm aç karnına, soyunuk ve çıplak ayakla)."
+      }
+     ],
+     "basvuru_notu": "Başvuru 11 Ocak 2027 – 13 Ocak 2027 arasında; şahsen. Sözlü ve uygulamalı sınav 1 Şubat 2027 saat 09.00."
+    },
     {
      "id": "csb-479460",
      "baslik": "BERGAMA BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIMI DÜZELTME İLANI",
@@ -5867,7 +5965,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-30",
-     "detay_guncelleme": "2026-12-04T04:07:55+03:00",
+     "detay_guncelleme": "2026-12-04T16:39:06+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Kırşehir ili Mucur Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alımı yapılacaktır. Son başvuru: 20.01.2027.",
      "belgeler": [
@@ -5907,7 +6005,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-30",
-     "detay_guncelleme": "2026-12-04T04:07:58+03:00",
+     "detay_guncelleme": "2026-12-04T16:39:09+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Karaman ili Başyayla Belediye Başkanlığı bünyesinde 5393 sayılı Belediye Kanununun 49 uncu maddesi ile Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS (P3) puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla, belirtilen boş pozisyona tam zamanlı sözleşmeli personel alınacaktır. Son başvuru: 08.01.2027.",
      "belgeler": [
@@ -5947,7 +6045,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-30",
-     "detay_guncelleme": "2026-12-04T04:08:02+03:00",
+     "detay_guncelleme": "2026-12-04T16:39:14+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Bursa Büyükşehir Belediye Başkanlığına, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye Zabıta Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla zabıta memuru alınacaktır. Son başvuru: 08.01.2027.",
      "belgeler": [
@@ -6045,7 +6143,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-09",
-     "detay_guncelleme": "2026-12-04T04:08:08+03:00",
+     "detay_guncelleme": "2026-12-04T16:39:41+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Samsun ili Asarcık Belediyesinin 06.11.2026 tarihli ve 9554 sayılı yazısına istinaden ilk defa memur alımı ilanı iptal edilmiştir.",
      "belgeler": [
@@ -6074,7 +6172,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-06",
-     "detay_guncelleme": "2026-12-04T04:08:10+03:00",
+     "detay_guncelleme": "2026-12-04T16:40:09+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Ağrı ili Eleşkirt Belediyesinin 05.11.2026 tarihli ve 9286 sayılı yazısına istinaden ilk defa memur alımı ilanı iptal edilmiştir.",
      "belgeler": [
@@ -6143,7 +6241,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-04",
-     "detay_guncelleme": "2026-12-04T04:08:39+03:00",
+     "detay_guncelleme": "2026-12-04T16:40:13+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Antalya ili Gündoğmuş Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 05.01.2027.",
      "belgeler": [
@@ -6195,7 +6293,7 @@
       }
      ],
      "yayim_tarihi": "2026-11-04",
-     "detay_guncelleme": "2026-12-04T04:08:42+03:00",
+     "detay_guncelleme": "2026-12-04T16:40:43+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Tokat ili Tanoba Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadroya açıktan atama yoluyla memur alınacaktır. Son başvuru: 18.12.2026.",
      "belgeler": [
@@ -6492,7 +6590,7 @@
      "kurum": "",
      "kadro": "",
      "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "",
+     "son_tarih": null,
      "kaynak": "ÇŞB Yerel Yönetimler",
      "kaynak_turu": "csb",
      "link": "https://yerelyonetimler.csb.gov.tr/malatya-ili-doganyol-belediyesinin-sozlesmeli-personel-alim-iptal-ilani-duyuru-478574",
@@ -6503,7 +6601,7 @@
       }
      ],
      "yayim_tarihi": "2026-10-26",
-     "detay_guncelleme": "2026-12-04T04:08:46+03:00",
+     "detay_guncelleme": "2026-12-04T16:41:10+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Doğanyol Belediyesinin 21/10/2026 tarihli ve 2676 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel alım ilanı iptal edilmiştir.",
      "belgeler": [
@@ -6513,15 +6611,7 @@
       }
      ],
      "yer": "Malatya",
-     "duyuru_turu": "İptal duyurusu",
-     "ilk_gorulme": "2026-10-26T15:38:26+03:00",
-     "kaynak_kimlikleri": [
-      "csb-478574"
-     ],
-     "kategori": "belediye",
-     "iller": [
-      "Malatya"
-     ]
+     "duyuru_turu": "İptal duyurusu"
     },
     {
      "id": "csb-478573",
@@ -6573,22 +6663,18 @@
      "kurum": "",
      "kadro": "",
      "ilan_turu": "Memur",
-     "son_tarih": "",
+     "son_tarih": null,
      "kaynak": "ÇŞB Yerel Yönetimler",
      "kaynak_turu": "csb",
      "link": "https://yerelyonetimler.csb.gov.tr/mus-ili-elmakaya-belediyesinin-memur-alimi-iptal-ilani-duyuru-478481",
      "kaynaklar": [
       {
        "ad": "ÇŞB Yerel Yönetimler",
-       "link": "https://yerelyonetimler.csb.gov.tr/mus-ili-elmakaya-belediyesininmemur-alimi-iptal-ilani-duyuru-478481"
-      },
-      {
-       "ad": "ÇŞB Yerel Yönetimler",
        "link": "https://yerelyonetimler.csb.gov.tr/mus-ili-elmakaya-belediyesinin-memur-alimi-iptal-ilani-duyuru-478481"
       }
      ],
      "yayim_tarihi": "2026-10-21",
-     "detay_guncelleme": "2026-12-04T04:08:48+03:00",
+     "detay_guncelleme": "2026-12-04T16:41:12+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Muş ili Elmakaya Belediyesinin 19.10.2026 tarihli ve 1085 sayılı yazısına istinaden ilk defa memur alımı iptal edilmiştir.",
      "belgeler": [
@@ -6598,15 +6684,7 @@
       }
      ],
      "yer": "Muş",
-     "duyuru_turu": "İptal duyurusu",
-     "ilk_gorulme": "2026-10-21T11:21:47+03:00",
-     "kaynak_kimlikleri": [
-      "csb-478481"
-     ],
-     "kategori": "belediye",
-     "iller": [
-      "Muş"
-     ]
+     "duyuru_turu": "İptal duyurusu"
     },
     {
      "id": "csb-478480",
@@ -6668,35 +6746,6 @@
      "detay_guncelleme": "2026-12-04T06:45:48+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Rize Belediyesinin 02/10/2026 tarihli ve 49030 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (Jeoloji Mühendisi) alım ilanı iptal edilmiştir.",
-     "belgeler": [
-      {
-       "ad": "pusula-rne-i-20261123102107.docx",
-       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
-      }
-     ],
-     "yer": "Rize",
-     "duyuru_turu": "İptal duyurusu"
-    },
-    {
-     "id": "csb-478081",
-     "baslik": "RİZE BELEDİYESİ - İLK DEFA SÖZLEŞMELİ PERSONEL ( ZİRAAT MÜHENDİSİ ) ALIM İPTAL İLANI",
-     "kurum": "RİZE BELEDİYESİ",
-     "kadro": "",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": null,
-     "kaynak": "ÇŞB Yerel Yönetimler",
-     "kaynak_turu": "csb",
-     "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-ziraat-muhendisi-alim-iptal-ilani-duyuru-478081",
-     "kaynaklar": [
-      {
-       "ad": "ÇŞB Yerel Yönetimler",
-       "link": "https://yerelyonetimler.csb.gov.tr/rize-belediyesi-ilk-defa-sozlesmeli-personel-ziraat-muhendisi-alim-iptal-ilani-duyuru-478081"
-      }
-     ],
-     "yayim_tarihi": "2026-10-06",
-     "detay_guncelleme": "2026-12-04T06:45:51+03:00",
-     "csb_detay_surumu": 5,
-     "ozet": "Rize Belediyesinin 02/10/2026 tarihli ve 49031 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel (Ziraat Mühendisi) alım ilanı iptal edilmiştir.",
      "belgeler": [
       {
        "ad": "pusula-rne-i-20261123102107.docx",
