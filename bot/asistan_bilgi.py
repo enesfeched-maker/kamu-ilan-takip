@@ -62,8 +62,8 @@ def _sss():
 
     for s, c in yz_gorunurluk.SSS:
         ekle(s, c, BASE + 'sss/')
-    for slug, ciftler in rehberler.KISA_CEVAPLAR.items():
-        for s, c in ciftler:
+    for slug in [*rehberler.KISA_CEVAPLAR, 'kpss-tercih']:
+        for s, c in rehberler.kisa_cevaplar(slug):
             ekle(s, c, f'{BASE}rehber/{slug}/')
     for slug, ciftler in ms.GENEL_SORULAR.items():
         for s, c in ciftler:

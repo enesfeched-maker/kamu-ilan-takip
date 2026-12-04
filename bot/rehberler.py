@@ -95,11 +95,11 @@ REHBERLER = [
      [('Puan türleri rehberi', 'rehber/kpss-puan-turleri/'),
       ('Merkezi yerleştirme ve kurum ilanları', 'rehber/merkezi-yerlestirme-ve-kurum-ilanlari/'),
       ('Nitelik kodlarını kontrol et', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
-      ('Tercih listesini sırala', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
+      ('KPSS tercih dönemi', 'rehber/kpss-tercih/'), ('Tercih listesini sırala', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
       ('KPSS taban puanları', 'kpss-taban-puanlari/'), ('Tercih robotu', 'puanlar/'), ('Açık ilanlar', '#ilanlar')]),
 
-    ('kpss-puan-turleri', 'KPSS puan türleri: P3, P93, P94 ve diğerleri ne anlama gelir?',
-     'KPSS puanı nasıl hesaplanır, P1, P2, P3, P93, P94 ve A grubu puan türleri ne ifade eder, hangi kurum hangisini kullanır?',
+    ('kpss-puan-turleri', 'KPSS puan türleri nedir? P3, P93, P94 ne demek?',
+     'KPSS puan türü nedir: P3 lisans, P93 önlisans, P94 ortaöğretim puanıdır. Hangi alımda hangi puan türü istenir, puan nasıl hesaplanır?',
      'İlanda “KPSSP3” ya da “KPSSP94” yazıyorsa kurum, başvuruları o puan türüne göre sıralayacak demektir. Türü yanlış okursan '
      'elindeki puan işe yaramaz. Bu rehber, puanın nasıl hesaplandığını ve hangi türün nerede kullanıldığını ÖSYM kılavuzlarına '
      'dayanarak anlatır.',
@@ -690,8 +690,8 @@ REHBERLER = [
      [('Kariyer Kapısı rehberi', 'rehber/kariyer-kapisi-basvuru/'), ('Nitelik kodları', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
       ('Açık ilanlar', '#ilanlar')]),
 
-    ('kariyer-kapisi-basvuru', 'Kariyer Kapısı giriş ve KPSS ile iş başvurusu nasıl yapılır?',
-     'Kariyer Kapısı’nda kamu ilanı arama, e-Devlet ile giriş, başvuru, sonuç takibi ve ÖSYM ile İŞKUR’dan farkı.',
+    ('kariyer-kapisi-basvuru', 'Kariyer Kapısı giriş ve başvuru: e-Devlet ile adım adım',
+     'Kariyer Kapısı’na e-Devlet ile giriş, kamu ilanına başvuru, başvuru sonuçlarını görme ve ÖSYM tercihi ile İŞKUR başvurusundan farkı.',
      'Kariyer Kapısı, kamu kurumlarının iş ilanlarını yayımladığı ve başvuruları e-Devlet şifresiyle aldığı Cumhurbaşkanlığı '
      'koordinasyonundaki bir platformdur. Birçok kurum ilanı burada yayımlar, ama memur yerleştirmesi ve işçi alımı farklı '
      'kanallardan yürür. Burada hangi işin nereden yürüdüğünü ve platformda nasıl ilerleyeceğini anlatıyoruz.',
@@ -765,7 +765,111 @@ REHBERLER = [
                     'Başka kanaldan yürüyen işleri (ÖSYM tercihi, İŞKUR işçi ilanı) Kariyer Kapısı’nda aramak.'])])],
      [('Başvuru belgeleri ve hatalar', 'rehber/basvuru-belgeleri-ve-hatalar/'), ('Kamu işçi alımları', 'rehber/kamu-isci-alimi/'),
       ('Açık ilanlar', '#ilanlar')]),
+    # 4 Aralık 2026: "kpss tercih" sorgusu (28 günde 16 bin gösterim) ana sayfaya düşüyordu; kalıcı adres. {yil} derlemede dolar.
+    ('kpss-tercih', 'KPSS tercih {yil}: tercihler ne zaman, nasıl yapılır?',
+     'KPSS tercihleri ne zaman, nereden ve nasıl yapılır? Tercih tarihleri, tercih kılavuzu, kaç tercih hakkı olduğu, sıralama ve puanın yetip yetmeyeceği.',
+     'KPSS tercihi, puanınla kamu kadrolarına yerleşmek için yaptığın başvurudur. Tercihleri ÖSYM alır ve yerleştirmeyi puan '
+     'sırasına göre yapar. Doğru tercih için üç şeyi bilmen yeter: tercih dönemi ne zaman, kılavuz nasıl okunur, puanın hangi '
+     'kadroya yeter.',
+     [('Tercih nereden ve nasıl yapılır?', [
+         ('madde', ['ÖSYM tercih kılavuzunu yayımlayınca kadro tablolarını ve nitelik kodlarını oku.',
+                    'ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir.',
+                    'Şartlarını taşıdığın kadroları kılavuzdaki kodlarıyla listene ekle, sırasını belirle.',
+                    'Tercih ücretini süresi içinde öde; ödenmeyen tercih işleme alınmaz.',
+                    'Tercih süresi bitmeden listeni yeniden kontrol et. Süre içinde değiştirebilirsin; süre bitince değiştiremezsin.']),
+         'Tercih için kuruma ayrıca dilekçe ya da belge göndermezsin. Belgeler yerleştikten sonra, atama aşamasında istenir.']),
+      ('Tercih kılavuzunda nelere bakılır?', [
+         'Kılavuzda her kadronun bir kodu, kurumu, ili, kontenjanı, puan türü ve nitelik kodları vardır. Nitelik kodları o kadronun '
+         'istediği bölümü, sertifikayı, cinsiyeti ya da yaş şartını gösterir. Kodun karşılığı kılavuzun nitelikler bölümünde yazar.',
+         'Bir kadroyu listene eklemeden önce nitelik kodlarının her birini tek tek kontrol et. Şartını taşımadığın bir kadroya '
+         'yerleşirsen ataman yapılmaz ve o tercih boşa gider.',
+         'Kılavuzda hangi yılın KPSS sonucunun geçerli olduğu, hangi düzeylerin (lisans, önlisans, ortaöğretim) yerleştirmeye '
+         'katıldığı ve tercih tarihleri de yazar. Önlisans ya da ortaöğretim mezunuysan önce kendi düzeyinin tablolarına bak.']),
+      ('Kaç tercih yapılır, sıralama nasıl olmalı?', [
+         'En fazla 30 tercih yapabilirsin. ÖSYM adayları puan sırasına göre dizer ve her adayı, puanının yettiği ilk tercihine '
+         'yerleştirir. Yani listenin başına en çok istediğin kadroyu yaz; sıralama puanı değil, isteğini göstermeli.',
+         'Listeyi yalnız taban puanı seninkinden çok yüksek kadrolarla doldurursan hiçbir yere yerleşmeyebilirsin. Güvenli seçenekleri '
+         'listenin sonuna koymak bu riski azaltır.',
+         ('madde', ['Üst sıralar: en çok istediğin, puanının sınırda kaldığı kadrolar.',
+                    'Orta sıralar: geçen dönem taban puanı puanına yakın kadrolar.',
+                    'Son sıralar: taban puanı puanının belirgin altında kalan, yine de gitmek isteyeceğin kadrolar.'])]),
+      ('Puanım yeter mi?', [
+         'Bunu tercihler bitmeden kimse kesin bilemez; taban puanı o dönem tercih yapan adaylara göre oluşur. En iyi tahmin, aynı '
+         'kadronun önceki dönemlerdeki taban puanıdır. Kontenjanı artan ya da yeni açılan kadrolarda taban düşebilir, çok tercih '
+         'edilen illerde yükselebilir.',
+         'Tercih robotuna puanını yazarak önceki dönemlerde bu puanla yerleşilen kadroları görebilirsin. Taban puanları sayfasında '
+         'kadroları kuruma, ile ve unvana göre karşılaştırabilirsin.']),
+      ('Tercihten sonra ne olur?', [
+         'Sonuçlar ÖSYM’nin sonuç sisteminde açıklanır. Yerleştiysen kurum, istediği belgeleri ve teslim süresini duyurur. Belgeleri '
+         'süresinde teslim etmezsen atama yapılmaz.',
+         'Yerleşemediysen puanın geçerli olduğu sürece sonraki yerleştirme dönemlerine ve kurumların kendi ilanlarına başvurabilirsin. '
+         'Puanın geçerlilik süresini ve yeni dönemleri takip etmek bu yüzden önemlidir.']),
+      ('Sık yapılan hatalar', [
+         ('madde', ['Nitelik kodunu okumadan kadro seçmek.',
+                    'Tercih ücretini son güne bırakıp ödemeyi kaçırmak.',
+                    'Listeyi yalnız yüksek taban puanlı kadrolarla doldurmak.',
+                    'Tercih süresi bitmeden son listeyi kontrol etmemek.',
+                    'Kurumların kendi ilanlarını ÖSYM tercihiyle karıştırmak: onlara Kariyer Kapısı ya da kurumun sitesinden başvurulur.'])])],
+     [('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
+      ('Nitelik kodu nasıl okunur?', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
+      ('Tercih listesi nasıl sıralanır?', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
+      ('KPSS puan türleri', 'rehber/kpss-puan-turleri/')]),
 ]
+
+# ÖSYM sınav takviminden (osym.gov.tr, 4 Aralık 2026): (sınav adı, yerleştirmenin adı, tercih başlangıcı, tercih bitişi).
+# Yeni dönem duyurulunca buraya satır eklenir; sayfadaki ilk kısa cevap ve başlıktaki yıl tarihe göre kendiliğinden değişir.
+TERCIH_DONEMLERI = [
+    ('KPSS-2026/2', 'Bazı kurum ve kuruluşların kadro ve pozisyonlarına 2. yerleştirme', '2026-12-17', '2026-12-24'),
+]
+_AYLAR = ('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık')
+
+
+def _tarih(iso):
+    y, a, g = (int(p) for p in iso.split('-'))
+    return f'{g} {_AYLAR[a - 1]} {y}'
+
+
+def tercih_donemi(simdi):
+    """('yaklasan' | 'suruyor' | 'bitti' | None, dönem): bugüne göre ilgili tercih dönemi."""
+    bugun = simdi.date().isoformat()
+    for d in sorted(TERCIH_DONEMLERI, key=lambda d: d[2]):
+        if bugun < d[2]:
+            return 'yaklasan', d
+        if bugun <= d[3]:
+            return 'suruyor', d
+    return ('bitti', max(TERCIH_DONEMLERI, key=lambda d: d[3])) if TERCIH_DONEMLERI else (None, None)
+
+
+def tercih_yili(simdi):
+    durum, d = tercih_donemi(simdi)
+    return int(d[2][:4]) if durum in ('yaklasan', 'suruyor') else simdi.year
+
+
+def tercih_cevaplari(simdi):
+    durum, d = tercih_donemi(simdi)
+    if durum == 'yaklasan':
+        ne_zaman = (f'{d[0]} {d[1][0].lower() + d[1][1:]} için tercihler {_tarih(d[2])} günü başlar, {_tarih(d[3])} günü biter. '
+                    'Tercihler ÖSYM’nin ais.osym.gov.tr adresinden yapılır.')
+    elif durum == 'suruyor':
+        ne_zaman = (f'{d[0]} {d[1][0].lower() + d[1][1:]} için tercihler sürüyor; son gün {_tarih(d[3])}. '
+                    'Tercihler ÖSYM’nin ais.osym.gov.tr adresinden yapılır.')
+    else:
+        ne_zaman = ((f'Son tercih dönemi ({d[0]}) {_tarih(d[3])} günü bitti. ' if d else '')
+                    + 'Yeni tercih dönemi ÖSYM’nin sınav takviminde ve duyurularında yayımlanır.')
+    return [
+        ('KPSS tercihleri ne zaman?', ne_zaman),
+        ('KPSS tercihi nasıl yapılır?',
+         'ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir, tercih kılavuzundaki kadroları koduyla seç, sırala ve '
+         'tercih ücretini süresi içinde öde. Süre bitene kadar tercihlerini değiştirebilirsin.'),
+        ('KPSS tercih hakkı kaç tane?',
+         'En fazla 30 tercih yapabilirsin. ÖSYM seni puanının yettiği ilk tercihine yerleştirir; bu yüzden en çok istediğin kadroyu başa yaz.'),
+        ('KPSS tercih kılavuzunda neye bakılır?',
+         'Kadronun puan türüne, kontenjanına ve nitelik kodlarına. Nitelik kodu bölüm, sertifika, cinsiyet ya da yaş şartını gösterir; '
+         'şartı taşımadan yerleşirsen ataman yapılmaz.'),
+        ('Puanım hangi kadroya yeter?',
+         'Kesin sonuç tercihler bitince belli olur. En iyi tahmin aynı kadronun önceki dönem taban puanıdır; tercih robotuna puanını yazarak '
+         'bu puanla yerleşilen kadroları görebilirsin.'),
+    ]
 
 # Sayfanın en üstünde duran kısa cevaplar + FAQPage. Sorular Search Console'da gösterimi yüksek, tıklaması düşük
 # uzun sorgulardan alındı (21 Kasım 2026). Kelime sayısı testine girmez.
@@ -853,17 +957,30 @@ def _paragraf(p, esc):
     return f'<p>{esc(p)}</p>'
 
 
-def sayfa(r, base, acik=None):
+def _baslik(r, simdi=None):
+    import statik_icerik as si
+    return r[1].replace('{yil}', str(tercih_yili(simdi or datetime.now(si.TR))))
+
+
+def kisa_cevaplar(slug, simdi=None):
+    import statik_icerik as si
+    if slug == 'kpss-tercih':
+        return tercih_cevaplari(simdi or datetime.now(si.TR))
+    return KISA_CEVAPLAR.get(slug) or []
+
+
+def sayfa(r, base, acik=None, simdi=None):
     """`acik`: acik_ilanlar() sonucu (liste ya da None). Boşsa 'Şu an açık ilanlar' bölümü eklenmez."""
     import site_uret as su
-    slug, baslik, aciklama, giris, bolumler, ilgili = r
+    slug, _, aciklama, giris, bolumler, ilgili = r
+    baslik = _baslik(r, simdi)
     canonical = f'{base}rehber/{slug}/'
     kok = '../../'
     ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': baslik, 'description': aciklama,
           'inLanguage': 'tr', 'datePublished': YAYIN, 'dateModified': GUNCELLEME, 'mainEntityOfPage': canonical,
           'author': {'@type': 'Organization', 'name': 'KPSS Tercihi', 'url': base},
           'publisher': {'@type': 'Organization', 'name': 'KPSS Tercihi', 'url': base}}
-    kisa = KISA_CEVAPLAR.get(slug) or []
+    kisa = kisa_cevaplar(slug, simdi)
     govde = ''
     if kisa:
         govde = ('<section class="bolum"><h2>Kısa cevaplar</h2>'
@@ -893,7 +1010,7 @@ def hub(base):
     import uygulamali_rehberler as ur
     canonical = f'{base}rehber/'
     kok = '../'
-    kartlar = ''.join(f'<li><a href="{su.esc(r[0])}/"><b>{su.esc(r[1])}</b></a><p class="muted">{su.esc(r[2])}</p></li>' for r in REHBERLER)
+    kartlar = ''.join(f'<li><a href="{su.esc(r[0])}/"><b>{su.esc(r[1])}</b></a><p class="muted">{su.esc(r[2])}</p></li>' for r in [(r[0], _baslik(r), r[2]) for r in REHBERLER])
     aciklama = 'KPSS ile memur olmak, puan türleri, belediye ve işçi alımları, 4/B, bilişim personeli ve başvuru belgeleri üzerine sade rehberler.'
     html = (su.sayfa_basi('KPSS ve kamu ilanları rehberleri | KPSS Tercihi', aciklama, su.esc(canonical), kok,
                           ek_head=f'<meta property="og:url" content="{su.esc(canonical)}"><link rel="stylesheet" href="../rehber.css?v=1">')
@@ -920,7 +1037,7 @@ def yaz(docs, base, ilanlar=None, sayfali=None, noindex=None, simdi=None):
     adresler.append(url)
     for r in REHBERLER:
         acik = acik_ilanlar(r[0], ilanlar, sayfali, noindex, simdi) if ilanlar else None
-        url, html = sayfa(r, base, acik)
+        url, html = sayfa(r, base, acik, simdi)
         (docs / 'rehber' / r[0]).mkdir(parents=True, exist_ok=True)
         (docs / 'rehber' / r[0] / 'index.html').write_text(html, encoding='utf-8')
         adresler.append(url)

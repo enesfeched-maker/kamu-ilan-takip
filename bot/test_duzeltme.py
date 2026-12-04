@@ -111,6 +111,11 @@ class Site(unittest.TestCase):
         self.assertTrue(k['duzeltildi'])
         self.assertNotIn('duzeltildi', liste_verisi.kayit(ilan('sbb-' + 'c' * 24), {}, {}, datetime(2026, 10, 15, 12, tzinfo=TR)))
 
+    def test_kurumsuz_kayit_kurum_baglantisi_vermez(self):
+        # 4 Aralık 2026: boş kurum adı 'kurum' yedek adına düşüp /kurum/kurum/ (404) bağlantısı üretiyordu
+        k = liste_verisi.kayit(dict(ilan('sbb-' + 'c' * 24), kurum=''), {}, {}, datetime(2026, 10, 15, 12, tzinfo=TR))
+        self.assertFalse(k.get('kurum_slug'))   # boş alanlar kayda hiç yazılmaz
+
     def test_duzeltme_sayfasi_orijinale_kanonik(self):
         d = duyuru('sbb-' + 'b' * 24)
         html = site_uret.detail_page(d, kopya={'rol': 'duzeltme', 'birincil': 'sbb-' + 'a' * 24})[1]

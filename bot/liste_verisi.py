@@ -371,7 +371,7 @@ def kayit(item, gorsel, tablolar, simdi, harita=None):
         'key': key, 'id': item.get('id') if item.get('id') != key else None,
         'manset': manset, 'ek': a.get('ek', 0), 'toplam': a.get('toplam'),
         'meslek': a.get('meslek') or [], 'logo': g.get('logo'),
-        'kurum': ks.kurum_adi(item.get('kurum')), 'kurum_slug': g.get('kurum_slug') or ks.kurum_slug(item.get('kurum')),
+        'kurum': ks.kurum_adi(item.get('kurum')), 'kurum_slug': (g.get('kurum_slug') or ks.kurum_slug(item.get('kurum'))) if (item.get('kurum') or '').strip() else '',   # kurumsuz kayıt /kurum/kurum/ bağlantısı üretmez
         'il': il, 'iller': iller,
         'unvanlar': unvanlar, 'ogrenim': ogr, 'ilan_turu': (item.get('ilan_turu') or '')[:60], 'kategori': item.get('kategori'), 'kpss': item.get('kpss'), 'puan_turleri': pt, 'taban_ref': ref or None,
         'ogrenim_cikarim': cikarim, 'kurum_ici': kurum_ici, 'bolum_kisiti': bolum_kisitli(item),
