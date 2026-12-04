@@ -136,7 +136,7 @@ async function duzeyAc(d){
   const v=await yukle(d);
   if(d!==duzey)return;
   kayitlar=[];
-  if(!v){durum('Bu öğrenim düzeyinin taban puanları henüz eklenmedi. Yakında burada olacak.');}
+  if(!v){durum('Bu mezuniyetin taban puanları henüz eklenmedi. Yakında burada olacak.');}
   else{
     durum('');
     for(const [donem,liste] of Object.entries(v.donemler))for(const k of liste){
@@ -222,7 +222,7 @@ async function robot(){
     const diger=[...gecmis.get(k.anahtar)].filter(([d])=>d!==k.donem).sort((a,b)=>b[0].localeCompare(a[0]));
     if(diger.length)orta.append(E('p',null,'Diğer dönemler: '+diger.map(([d,m])=>donemAdi(d)+' '+puanYaz(m)).join(' · ')));
     if(BOLUM_NOTLARI[bd])orta.append(E('p','bolum-not',BOLUM_NOTLARI[bd]));
-    const sag=E('div','robot-puan');sag.append(E('strong',null,puanYaz(k.min)),E('span',null,donemAdi(k.donem)+' en küçük'));
+    const sag=E('div','robot-puan');sag.append(E('strong',null,puanYaz(k.min)),E('span',null,donemAdi(k.donem)+' taban puanı'));
     const bag=acikBaglanti(k.unvan);if(bag){const p=E('p');p.append(bag);orta.append(p);}
     li.append(orta,sag);ol.append(li);
   }

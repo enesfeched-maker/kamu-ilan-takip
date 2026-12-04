@@ -9,7 +9,7 @@
   const GRUPLAR = [
     ['kesin', 'Bölümün şartta geçiyor', 'Şart metninde bölümünün adı yazıyor. Altındaki alıntıyı oku.', { acik: true }],
     ['muhtemel', 'Muhtemel eşleşme', 'Bölüm adın tam geçmiyor; ilgili bir ifade ya da bağlı fakülte/bölüm grubu yazıyor. Şartı mutlaka oku.', { acik: true }],
-    ['serbest', 'Bölüm şartı aranmıyor görünüyor', 'Şartta “herhangi bir bölüm/alan” yazıyor. Öğrenim düzeyini ve diğer şartları kontrol et.', { acik: true }],
+    ['serbest', 'Bölüm şartı aranmıyor görünüyor', 'Şartta “herhangi bir bölüm/alan” yazıyor. Mezuniyetini ve diğer şartları kontrol et.', { acik: true }],
     ['belirsiz', 'Kontrol et: bölüm şartı okunamadı', 'Şart metni siteye alınamadığı ya da düzgün okunamadığı için eşleştirilemedi. Bu ilanlar elenmedi; ilan belgesini açıp bölüm şartına bak.', { acik: true, kisa: true }],
     ['eslesmiyor', 'Şartta başka bölümler yazıyor', 'Şartta sayılan bölümler arasında seninkini bulamadık. Yine de listeyi aç; “denk bölümler” ya da fakülte ifadesi seni kapsıyor olabilir.', { acik: false, kisa: true }],
   ];
@@ -157,7 +157,7 @@
     const ilk = v.ilanlar.map((r) => (r.ilk_gorulme || '').slice(0, 10)).filter(Boolean).sort()[0];
     const ozet = h('p', 'b-ozet');
     ozet.append('“', h('b', '', bolumMetni.trim()), '” için ', h('b', '', String(toplam)), ' ilan tarandı');
-    if (ilk) ozet.append(' (sitede ' + tarihYaz(ilk) + ' tarihinden beri kayıtlı olanlar)');
+    if (ilk) ozet.append(' (sitede ' + tarihYaz(ilk) + ' tarihinden beri bulunanlar)');
     ozet.append(': ' + acik.length + ' açık, ' + gecmis.length + ' süresi dolmuş.');
     kap.append(ozet);
     const kontrol = h('p', 'b-kontrol' + (tamam ? '' : ' hata'),

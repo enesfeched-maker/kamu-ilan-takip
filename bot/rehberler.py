@@ -30,7 +30,7 @@ REHBERLER = [
          'A grubunda kurum ya doğrudan KPSS puanına göre atama yapar ya da KPSS’de belli bir puanı geçenleri kendi giriş sınavına '
          'çağırır. Çağrılacak aday sayısı, atama izni alınan kadro sayısının 20 katını geçemez. B grubunda yol, ÖSYM’nin merkezi '
          'yerleştirmesi ya da kurumun kendi ilanıdır. İkisini ayrı bir rehberde karşılaştırdık.']),
-      ('Geçerli puan ve doğru öğrenim düzeyi', [
+      ('Geçerli puan ve doğru mezuniyet', [
          'Kamuya ilk kez atanacak herkesin geçerli bir KPSS puanı olması gerekir. ÖSYM kılavuzlarına göre sonuçlar, açıklanmasından '
          'itibaren iki yıl geçerlidir. Hangi sınavın puanının kabul edildiğini her yerleştirme kılavuzu ve her ilan ayrıca yazar; '
          'tarihi kendi kafandan hesaplayıp güvenme.',
@@ -46,7 +46,7 @@ REHBERLER = [
          'A grubunda ise ilan, aranan puan türünü tek tek sayar. Ayrıntı için puan türleri rehberine bak.',
          'Puanın yetip yetmeyeceğini anlamak için geçmiş yerleştirmelerde aynı unvana hangi puanla yerleşildiğine bakabilirsin. '
          'Bu bir garanti değildir: kontenjan ve başvuran sayısı her dönem değişir. Karşılaştırma için taban puan sayfalarını ve '
-         'il il, kadro kadro analizleri kullan.']),
+         'il il, kadro kadro istatistikleri kullan.']),
       ('Merkezi yerleştirmede tercih nasıl yapılır?', [
          'ÖSYM, kurumların atama izni almış boş kadrolarını tercih kılavuzunda yayımlar. Kılavuzdaki kadro kodlarından en fazla 30 '
          'tanesini kendi istek sırana göre internetten bildirirsin. Tercih süresi bitene kadar listeni değiştirebilirsin. Süre '
@@ -161,7 +161,7 @@ REHBERLER = [
       ('Taban puanlarıyla karşılaştırırken', [
          'Taban puanları yalnızca aynı puan türü içinde karşılaştırılır. Lisans kadrosunun P3 ile oluşan taban puanını P93 ya da '
          'P94’ün tabanıyla yan yana koyman anlamsızdır; farklı sınavlardan çıkan farklı ölçeklerdir. Kadro puan sıralaması ve '
-         'il il analiz sayfalarında bu yüzden öğrenim düzeyi ayrı gösterilir. Kendi puanını her zaman kadronun öğrenim düzeyine '
+         'il il istatistik sayfalarında bu yüzden mezuniyet ayrı gösterilir. Kendi puanını her zaman kadronun istediği mezuniyete '
          'denk gelen türle karşılaştır.']),
       ('Öğretmenlik için not', [
          'Millî Eğitim Bakanlığında istihdam edilen öğretmenler, Genel Yönetmeliğin kapsamı dışında tutulmuştur. Öğretmenlik '
@@ -228,7 +228,7 @@ REHBERLER = [
                     'İkisini birlikte yürüt, ama merkezi yerleştirmede yerleşirsen o puanla sonraki alımlara başvuramayacağını '
                     'hesaba kat.'])]),
       ('Kurum ilanlarında duyuruyu nereden izlersin?', [
-         'Sözleşmeli personel alımlarında kurum, pozisyon sayısını, nitelikleri, yerleştirme usulünü ve sınavın yer, tarih ve '
+         'Sözleşmeli personel alımlarında kurum, pozisyon sayısını, nitelikleri, yerleştirmenin nasıl yapılacağını ve sınavın yer, tarih ve '
          'konularını en az on beş gün önce ilan eder. Belediyeler sınav ilanını Resmî Gazete’de, Cumhurbaşkanlığınca belirlenen '
          'kurumun internet sitesinde ve kendi sitelerinde duyurur. İşçi alımında sınav bilgisi kurumun sitesinde yayımlanır ve '
          'bu duyuru tebligat yerine geçer.',
@@ -236,7 +236,7 @@ REHBERLER = [
          'başvurduğun kurumun sitesini sınav tarihine kadar düzenli aralıklarla kontrol etmektir.']),
       ('Geçmiş taban puanlarını doğru kullan', [
          'KPSS Tercihi’ndeki taban puan sayfaları, ÖSYM’nin yerleştirme sonrasında yayımladığı sayısal bilgilerden derlenir. Bir '
-         'kadroya geçmişte hangi en küçük ve en büyük puanla yerleşildiğini gösterir. Bunlar yön gösterir ama söz vermez. '
+         'kadroya geçmişte hangi en düşük ve en yüksek puanla yerleşildiğini gösterir. Bunlar yön gösterir ama söz vermez. '
          'Kontenjan, başvuran sayısı ve puan dağılımı her dönem farklıdır.',
          'Kurum ilanlarında geçmiş taban puanı çoğu zaman yoktur; belirleyici olan ilanın kendi şartları, sınavı ve çağrılan aday '
          'sayısıdır. Yine de aynı unvanın merkezi yerleştirmedeki puanları, rekabetin seviyesi için fikir verir.'])],
@@ -261,7 +261,7 @@ REHBERLER = [
          'bildirebilir; bu durumda kadroyu ÖSYM tercih kılavuzunda görürsün. Ya da belediye kendi ilanını verir: KPSS (B) grubu '
          'puan sıralamasında en üstten başlayarak, açıktan atama yapılacak kadro sayısının beş katına kadar aday yazılı ve/veya '
          'sözlü sınava çağrılır. Atama bu sınavdaki başarı sırasına göre yapılır.',
-         'Sınav türü, konular, sınav kurulunun işleyişi, asıl ve yedek adayların belirlenmesi ve itiraz usulü, ilgili bakanlıkların '
+         'Sınav türü, konular, sınav kurulunun işleyişi, asıl ve yedek adayların belirlenmesi ve itirazın nasıl yapılacağı, ilgili bakanlıkların '
          'birlikte çıkardığı yönetmelikle düzenlenir. Senin için pratik kaynak, belediyenin ilan metnidir.',
          'İlan; kadro sayısını, sınıf ve unvanı, atama koşullarını, KPSS puan türünü ve asgari puanı, sınavın yerini, zamanını, '
          'içeriğini ve değerlendirme yöntemini içerir. Belediye bunu Resmî Gazete’de, Cumhurbaşkanlığınca belirlenen kurumun '
@@ -276,7 +276,7 @@ REHBERLER = [
                     'Askerlik durumu uygun olmak: askerlikle ilgisi olmamak, askerlik çağına gelmemiş olmak ya da askerliği '
                     'yapmış, ertelemiş veya yedek sınıfa geçirilmiş olmak.',
                     'Görevini sürekli yapmana engel bir akıl hastalığı bulunmamak.']),
-         'Bunlara ilanda istenen öğrenim düzeyi, bölüm ve KPSS puanı eklenir. Zabıta memuru ve itfaiye eri gibi bazı unvanlarda ilgili '
+         'Bunlara ilanda istenen mezuniyet, bölüm ve KPSS puanı eklenir. Zabıta memuru ve itfaiye eri gibi bazı unvanlarda ilgili '
          'yönetmeliklerden gelen ek şartlar da olur. Zabıta ilanlarında sürücü belgesi ve fiziksel ölçü şartları sık görülür. Bu '
          'şartların sayısal değerleri ilandan ilana ve yönetmelik değiştikçe farklılaşır; sayıyı her zaman ilan metninden doğrula.']),
       ('Norm kadro neden önemli?', [
@@ -337,7 +337,7 @@ REHBERLER = [
                     'aday arasından yapılan yazılı ve/veya sözlü sınav; yerleştirme sınav başarısına göre olur.',
                     'ÖSYM’nin Genel Yönetmelik hükümleriyle yaptığı merkezi yerleştirme.']),
          'Bazı unvanlarda hiç sınav aranmaz, bazılarında yalnız mesleki uygulamalı sınav yapılır. Kurum, pozisyon sayısını, '
-         'nitelikleri, yerleştirme usulünü ve sınavın yer, tarih ve konularını en az on beş gün önce ilan etmek zorundadır. '
+         'nitelikleri, yerleştirmenin nasıl yapılacağını ve sınavın yer, tarih ve konularını en az on beş gün önce ilan etmek zorundadır. '
          'Başvuruları kurumun kurduğu beş kişilik komisyon inceler.',
          'Kullanılacak puan türü B grubu kadro niteliğindeki sözleşmeli alımlarda lisans için KPSSP3, önlisans için KPSSP93, '
          'ortaöğretim için KPSSP94’tür.']),
@@ -483,7 +483,7 @@ REHBERLER = [
          'Gazetede yayımlanan Kamu Kurum ve Kuruluşlarının Büyük Ölçekli Bilgi İşlem Birimlerinde Sözleşmeli Bilişim Personeli '
          'İstihdamına İlişkin Esas ve Usuller Hakkında Yönetmeliğin 8. maddesine dayanır. Bazı kurumların kendi bilişim '
          'personeli yönetmelikleri de vardır.',
-         'Bu ilanlarda seçme usulü, ilanın dayandığı yönetmeliğin kendi maddesine göre yapılır; ilanlarda çoğunlukla 8. madde '
+         'Bu ilanlarda seçim şekli, ilanın dayandığı yönetmeliğin kendi maddesine göre yapılır; ilanlarda çoğunlukla 8. madde '
          'anılır. Bu yüzden genel sözleşmeli personel (4/B) alımlarındaki yöntemleri buraya aynen taşıma. Kurum ilanının '
          'dayanağı olarak hangi yönetmeliği saydığına bak.']),
       ('Kimler başvurabilir?', [

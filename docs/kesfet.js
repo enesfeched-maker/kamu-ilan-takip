@@ -364,7 +364,7 @@
   function motorAl() {
     if (!_motor) _motor = w.BolumEsles ? Promise.resolve(w.BolumEsles) : new Promise(function (ok, hata) {
       // kadroBazli için; sürüm bolum/index.html ile aynı
-      var s = E('script'); s.src = '/bolum/esles.js?v=3'; s.onload = function () { ok(w.BolumEsles); }; s.onerror = hata; d.head.append(s);
+      var s = E('script'); s.src = '/bolum/esles.js?v=4'; s.onload = function () { ok(w.BolumEsles); }; s.onerror = hata; d.head.append(s);
     });
     return _motor;
   }
@@ -587,7 +587,7 @@
           ul.append(li);
         }
         grup.uygun.forEach(function (x) { satirEkle(x, 'evet', cok && x.bolum ? x.bolum + ' listede' : 'Bölümün listede',x.kanit && katla(x.kanit) !== katla(x.bolum) ? x.kanit : ''); });
-        grup.serbest.forEach(function (x) { satirEkle(x, 'evet', 'Bölüm şartı yok; yalnız öğrenim düzeyi aranıyor', ''); });
+        grup.serbest.forEach(function (x) { satirEkle(x, 'evet', 'Bölüm şartı yok; yalnız mezuniyet aranıyor', ''); });
         grup.kontrol.forEach(function (x) { satirEkle(x, 'belki', 'Şartı kontrol et' + (cok && x.bolum ? ' (' + x.bolum + ')' : ''), x.kanit); });
         grup.bak.forEach(function (x) { satirEkle(x, 'belki', secili.length ? 'Şart metni tam okunamadı; ilan metnine bak' : 'Alan şartı var; alanını seç', ''); });
         grup.haric.forEach(function (x) { satirEkle(x, 'hayir', 'Bölümün hariç tutulmuş', x.kanit); });
@@ -601,7 +601,7 @@
           });
           det.append(ul2); parca.push(det);
         }
-        if (r.digerDuzey) parca.push(E('p', 'kf-not', 'İlanda başka öğrenim düzeyleri için ' + r.digerDuzey + ' kadro daha var.'));
+        if (r.digerDuzey) parca.push(E('p', 'kf-not', 'İlanda başka mezuniyetler için ' + r.digerDuzey + ' kadro daha var.'));
         if (r.eksik) parca.push(E('p', 'kf-not', 'Bazı kadroların şartları siteye alınamadı; ilan belgesine de bak.'));
         iz('kesfet', { k: 'uygun_bolum', h: bas[0] });
       }

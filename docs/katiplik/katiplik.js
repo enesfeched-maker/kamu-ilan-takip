@@ -40,7 +40,7 @@
   var METINLER = [], GUNLUK = [], ISINMA = [];
   var mod = 'sinav';
   var MODLAR = {
-    sinav: { ust: 'Sınav simülasyonu', baslik: 'Resmi sınav koşulları', dugme: 'Sınavı başlat · 3:00' },
+    sinav: { ust: 'Deneme sınavı', baslik: 'Resmi sınav koşulları', dugme: 'Sınavı başlat · 3:00' },
     antrenman: { ust: 'Serbest antrenman', baslik: 'Kendi koşullarını belirle', dugme: 'Antrenmanı başlat' },
     hatali: { ust: 'Hatalı kelimelerim', baslik: 'Zayıf kelimelerini güçlendir', dugme: 'Tekrarı başlat · 1:00' },
     isinma: { ust: 'Isınma', baslik: 'Türkçe karakter ısınması', dugme: 'Isınmayı başlat · 1:00' },
@@ -112,7 +112,7 @@
     $('basla').textContent = m === 'antrenman' || m === 'ozel' ? t.dugme + ' · ' + sureYaz(ayar.sure) : t.dugme;
     $('basla').setAttribute('data-a-x', 'basla-' + m);
     var not = '';   // yalnız Hatalı kelimelerim modunda durum bildirir
-    if (m === 'hatali') { var n = hataliHavuz().length; not = n < 5 ? 'Henüz yeterli hatalı kelimen yok (en az 5). Önce bir sınav simülasyonu yap.' : n + ' farklı hatalı kelimen var; en çok yanlış yazdıkların öncelikli.'; }
+    if (m === 'hatali') { var n = hataliHavuz().length; not = n < 5 ? 'Henüz yeterli hatalı kelimen yok (en az 5). Önce bir deneme sınavı yap.' : n + ' farklı hatalı kelimen var; en çok yanlış yazdıkların öncelikli.'; }
     $('ayar-not').textContent = not;
     if (kaydir) $('ayar').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -330,11 +330,11 @@
   }
   function grafikCiz() {
     var g = veri.gecmis.filter(sinavMi).slice(0, 20).reverse(), kap = $('grafik');
-    if (!g.length) { kap.innerHTML = '<p class="muted" style="margin:14px 0 4px">İlk sınav simülasyonunu yaptığında net kelime gelişimin burada görünecek.</p>'; return; }
+    if (!g.length) { kap.innerHTML = '<p class="muted" style="margin:14px 0 4px">İlk deneme sınavını yaptığında net kelime gelişimin burada görünecek.</p>'; return; }
     var W = 600, H = 190, sol = 30, alt = 22, ust = 12, en = Math.max(130, Math.max.apply(null, g.map(function (x) { return x.net; })) + 10);
     var X = function (i) { return sol + (g.length === 1 ? (W - sol) / 2 : i * (W - sol - 10) / (g.length - 1)); };
     var Y = function (v) { return ust + (H - ust - alt) * (1 - v / en); };
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Son sınav simülasyonlarında net kelime">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Son deneme sınavlarında net kelime">';
     [0, 50, 100, 150].forEach(function (v) { if (v <= en) svg += '<line class="eks" x1="' + sol + '" x2="' + W + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="0" y="' + (Y(v) + 4) + '">' + v + '</text>'; });
     svg += '<line class="baraj" x1="' + sol + '" x2="' + W + '" y1="' + Y(90) + '" y2="' + Y(90) + '"/><text x="' + (W - 60) + '" y="' + (Y(90) - 5) + '">baraj 90</text>';
     var noktalar = g.map(function (x, i) { return X(i) + ',' + Y(x.net); }).join(' ');
@@ -428,13 +428,13 @@
     var guvenli = hedef + 10, fark = guvenli - ort, plan = [];
     if (fark <= 0) {
       kap.append(E('p', null, 'Hedefinin güvenli payla (+10) üzerindesin. Formu korumak için:'));
-      plan = ['Her gün günün metnini yaz (3 dk).', 'Haftada üç gün 2 sınav simülasyonu; hatasız yazmaya odaklan.', 'Sınavdan önceki gün yalnız ısınma ve tek deneme yap.'];
+      plan = ['Her gün günün metnini yaz (3 dk).', 'Haftada üç gün 2 deneme sınavı; hatasız yazmaya odaklan.', 'Sınavdan önceki gün yalnız ısınma ve tek deneme yap.'];
     } else {
       var gunluk = kalan > 0 ? fark / kalan : null;
       var dk = Math.min(90, Math.max(20, Math.round(fark * 1.2)));
       kap.append(E('p', null, 'Güvenli hedef ' + guvenli + ' net (baraj + 10 pay). Aradaki fark ' + fark + ' net' + (gunluk ? '; günde ortalama ' + gunluk.toFixed(1) + ' net artış gerekiyor' : '') + '. Önerilen günlük program (yaklaşık ' + dk + ' dakika):'));
       plan = ['5 dk Türkçe karakter ısınması.', (ort < 60 ? '20 dk klavye dersi (temel sıra ve kelimeler), ' : '10 dk kelime antrenmanı (zayıf tuşlar), ') + 'ardından 5 dk hatalı kelimeler tekrarı.',
-        'Günün metni + ' + (fark > 30 ? '3' : '2') + ' sınav simülasyonu; her birinden sonra tutanaktaki hata türlerini incele.',
+        'Günün metni + ' + (fark > 30 ? '3' : '2') + ' deneme sınavı; her birinden sonra tutanaktaki hata türlerini incele.',
         ort < 60 ? 'Hız yerine doğruluk: %97 doğruluğa ulaşmadan tempoyu artırma.' : 'Uzun kelimeler ve mevzuat metinleriyle haftada iki ek oturum.'];
       if (kalan > 0 && gunluk > 2.5) plan.push('Kalan süre için fark büyük; günde iki ayrı oturuma bölmek (sabah/akşam) daha verimli olur.');
     }
@@ -655,7 +655,7 @@
   $('r-paylas').onclick = function () {
     if (!sonSonuc) return;
     if (sonSonuc.mod === 'gunluk' && veri.gunluk[O.bugunAnahtar()]) return paylas(this, gunlukPaylasimMetni() + '\n', 'https://kpsstercihi.com/katiplik/?utm_source=paylas&utm_medium=gunluk#gunun-metni', 'Günün duruşması');
-    var metin = 'Katiplik klavye simülasyonunda ' + sureYaz(sonSonuc.saniye) + ' sürede ' + sonSonuc.net + ' net kelime yazdım (' + sonSonuc.hatali + ' hata, ' + (sonSonuc.basarili ? 'BAŞARILI' : 'baraj altında') + '). Sen de dene:';
+    var metin = 'Katiplik klavye deneme sınavında ' + sureYaz(sonSonuc.saniye) + ' sürede ' + sonSonuc.net + ' net kelime yazdım (' + sonSonuc.hatali + ' hata, ' + (sonSonuc.basarili ? 'BAŞARILI' : 'baraj altında') + '). Sen de dene:';
     paylas(this, metin, 'https://kpsstercihi.com/katiplik/?utm_source=paylas&utm_medium=katiplik', 'Katiplik klavye sınavı');
   };
   $('r-kart').onclick = function () {

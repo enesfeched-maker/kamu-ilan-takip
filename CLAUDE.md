@@ -62,6 +62,14 @@ il/kurum/meslek/puan aralığı sayfaları, /nereye/ aracı, site asistanı, AdS
 
 Bakım takvimi: tarayıcı GitHub anahtarı ~30 Aralık 2026 yenilenir; zamanlayıcının GH_TOKEN'ı süresi dolmadan yenilenir.
 
+## Kullanıcıya görünen Türkçe metin (4 Aralık 2026, kullanıcı kararı)
+- Kapsam: kullanıcının gördüğü her metin, istisnasız.
+- Her kelimeyi kontrol et. Kaynağı işe göre seç (Google/YouTube otomatik tamamlama, Türkçe sıklık listesi vb.).
+  İnsanların kelimeyi bildiğini varsayma, emin ol. En çok bilinen ve aranan biçimi kullan; cümleler kısa ve sade.
+- Tasarruf kuralı bu kontrolde geçmez.
+- İstisna: ilandaki resmî adlar (kadro ünvanı, bölüm adı, şart) değişmez; gerekirse yanına sade açıklama eklenir.
+- Kanıt: PR açıklamasına 2–3 satır.
+
 ## Kararlar
 - Kanalı şimdilik BÖLME (az abone); etiketler + kişisel bot. Binlerce aboneden sonra düzeye göre kanallar.
 - GitHub Actions + Pages ile devam (ücretsiz). macOS runner Kariyer Kapısı erişimi için korunuyor.

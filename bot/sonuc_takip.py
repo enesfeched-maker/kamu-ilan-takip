@@ -294,11 +294,11 @@ def sayfa(veri, base):
         f'<br><small>{su.esc(k["kurum"])} · {_tarih_yaz(k["tarih"] or k["ilk_gorulme"])}</small></li>' for k in kayitlar)
     icerik = f'<ul>{satirlar}</ul>' if kayitlar else '<p>Henüz sonuç duyurusu bulunmadı.</p>'
     ek = f'<meta property="og:url" content="{su.esc(canonical)}">' + ('' if dizin else '<meta name="robots" content="noindex,follow">')
-    govde = (su.sayfa_basi('Kamu Personel Alımı Sonuç Duyuruları — KPSS Tercihi', 'Kamu kurumlarının personel alımı sınav ve yerleştirme sonuç duyuruları, resmî kurum bağlantılarıyla.',
+    govde = (su.sayfa_basi('Kamu Personel Alımı Sınav Sonuçları — KPSS Tercihi', 'Kamu kurumlarının personel alımı sınav ve yerleştirme sonuç duyuruları, resmî kurum bağlantılarıyla.',
                            su.esc(canonical), '../', ek_head=ek)
              + f'<body class="kurum-page"><a class="skip" href="#icerik">İçeriğe geç</a>{su.ust_html("../")}'
              + '<section class="kp-hero"><div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="../">Ana sayfa</a><span aria-hidden="true">/</span>'
-             + '<span>Sonuç duyuruları</span></nav><h1>Sonuç duyuruları</h1><p>Bağlantılar kurumun kendi sitesine gider.</p></div></section>'
+             + '<span>Sınav sonuçları</span></nav><h1>Sınav sonuçları</h1><p>Bağlantılar kurumun kendi sitesine gider.</p></div></section>'
              + f'<main id="icerik" class="wrap kp-main">{icerik}</main>{su.alt_html("../")}</body></html>')
     return canonical, govde, dizin
 

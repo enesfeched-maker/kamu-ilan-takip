@@ -53,12 +53,12 @@ class AdsenseDegerTest(unittest.TestCase):
 
     def test_hakkimizda_yeni_bolumler(self):
         _, html = bilgi_sayfalari.sayfa('hakkimizda', BASE)
-        for b in ('Neden kuruldu?', 'İlanları nasıl hazırlıyoruz?', 'Düzeltme ve iptaller', 'Puan verileri ve analizler'):
+        for b in ('Neden kuruldu?', 'İlanları nasıl hazırlıyoruz?', 'Düzeltme ve iptaller', 'Puan verileri ve istatistikler'):
             self.assertIn(b, html)
         self.assertIn('href="../iletisim/"', html)
         js = (DOCS / 'portal.js').read_text(encoding='utf-8')
         self.assertIn('Neden kuruldu?', js)
-        self.assertIn('Puan verileri ve analizler', js)
+        self.assertIn('Puan verileri ve istatistikler', js)
 
     def test_alt_bilgi_baglantilari(self):
         alt = site_uret.alt_html('../')

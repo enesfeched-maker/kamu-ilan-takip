@@ -30,7 +30,7 @@ async function bekleyenleriGoster() {
   const ilanlar = sonuc && Array.isArray(sonuc.ilanlar) ? sonuc.ilanlar : [];
   if (!ilanlar.length) {
     // Chrome her push için bildirim ister.
-    return bildir('KPSS Tercihi', 'Kayıtlı aramana uygun yeni ilan olabilir', GENEL_URL, 'genel');
+    return bildir('KPSS Tercihi', 'Kaydettiğin aramaya uygun yeni ilan olabilir', GENEL_URL, 'genel');
   }
   const toplam = Math.max(sonuc.toplam || 0, ilanlar.length);
   if (toplam > 3) {

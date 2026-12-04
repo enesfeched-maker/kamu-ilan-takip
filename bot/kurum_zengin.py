@@ -53,9 +53,9 @@ def yerlestirme_html(kan, docs):
     kontenjan = sum(s[2].get('kontenjan') or 0 for s in satirlar)
     ilk, sonuncu = ps.donem_yaz(donemler[0]), ps.donem_yaz(donemler[-1])
     ozet = (f'ÖSYM\'nin KPSS merkezi yerleştirme sonuçlarında bu kurumun {ilk}–{sonuncu} arasında {ps.tam(len(satirlar))} kadrosu '
-            f'(toplam {ps.tam(kontenjan)} kontenjan) yer aldı. Yerleşenlerin en küçük puanları '
+            f'(toplam {ps.tam(kontenjan)} kontenjan) yer aldı. Atananların taban puanları '
             f'{ps.sayi(min(mins))} ile {ps.sayi(max(mins))} arasında.')
-    tablo = ps._tablo(['Dönem', 'Düzey', 'Kadro', 'İl', 'Kontenjan', 'En düşük puan'],
+    tablo = ps._tablo(['Dönem', 'Mezuniyet', 'Kadro', 'İl', 'Kontenjan', 'En düşük puan'],
                       [[ps.esc(ps.donem_yaz(d)), DUZEY_ADI[du], ps.esc(ps._duzgun(r.get('unvan') or '')),
                         ps.esc(ps._duzgun(r.get('il'))), ps.tam(r.get('kontenjan') or 0), ps.sayi(r['min'])]
                        for du, d, r in secili[:EN_COK_SATIR]])
@@ -77,7 +77,7 @@ def donem_ozeti_html(satirlar, donemler):
         govde.append([ps.esc(ps.donem_yaz(d)), ps.esc(', '.join(duzeyler)), ps.tam(len(s)), ps.tam(sum(r.get('kontenjan') or 0 for r in s)),
                       ps.sayi(min(mins)), ps.sayi(max(mins))])
     return ('<h3>Dönem dönem özet</h3>'
-            + ps._tablo(['Dönem', 'Düzey', 'Kadro', 'Kontenjan', 'En düşük taban', 'En yüksek taban'], govde)
+            + ps._tablo(['Dönem', 'Mezuniyet', 'Kadro', 'Kontenjan', 'En düşük taban', 'En yüksek taban'], govde)
             + '<h3>Kadrolar</h3>')
 
 

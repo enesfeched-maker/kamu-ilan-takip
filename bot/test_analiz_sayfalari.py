@@ -20,7 +20,7 @@ def satir(unvan, min_, il='ANKARA', kont=1, yer=1, kurum='ABC Kurumu'):
 
 class HesapTest(unittest.TestCase):
     def test_medyan_null_atlar(self):
-        self.assertEqual(an.medyan([satir('A', 60.0), satir('A', None), satir('A', 70.0), satir('A', 90.0)]), 70.0)
+        self.assertEqual(an.medyan([satir('A', 60.0), satir('A', None), satir('A', 70.0), satir('A', 90.0)]), 73.33333333333333)   # ortalama (sitede 'ortalama' yazar)
         self.assertEqual(an.medyan([satir('A', 60.0), satir('A', 70.0)]), 65.0)
         self.assertIsNone(an.medyan([satir('A', None)]))
 
@@ -34,7 +34,7 @@ class HesapTest(unittest.TestCase):
         self.assertAlmostEqual(oz[0]['doluluk'], 80.0)
         self.assertEqual(oz[1]['med'], 80.0)
         c = an.degisim_cumlesi(oz, 'Lisans')
-        self.assertIn('2026/1 döneminde en küçük puanların medyanı 80,00', c)
+        self.assertIn('2026/1 döneminde ortalama taban puan 80,00', c)
         self.assertIn('15,00 puan yükseldi', c)
         self.assertIsNone(an.degisim_cumlesi(oz[:1], 'Lisans'))
         self.assertIsNone(an.degisim_cumlesi([dict(oz[0]), dict(oz[1], med=None)], 'Lisans'))
@@ -121,7 +121,7 @@ class YazTest(unittest.TestCase):
             self.assertTrue((a / alt / 'index.html').is_file(), alt)
         self.assertFalse((a / 'kamu-ilan-istatistikleri').exists())
         degisim = (a / 'taban-puan-degisimi' / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('2026/1 döneminde en küçük puanların medyanı 73,50', degisim)
+        self.assertIn('2026/1 döneminde ortalama taban puan 73,50', degisim)
         self.assertIn('2,00 puan yükseldi', degisim)
         self.assertIn('Güncelleme: 1 Kasım 2026', degisim)
         self.assertIn('<h1>', degisim)

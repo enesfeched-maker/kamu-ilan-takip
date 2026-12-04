@@ -148,7 +148,7 @@
     const sev = b && b.ogrenim ? [b.ogrenim] : seviyeler && seviyeler.length ? seviyeler : recSev.length ? recSev : E.seviyeBul(ilanMetin);
     if (sev.length && !sev.includes(duzey)) return { grup: 'degil', neden: 'İlan ' + duzeyAdi(sev) + ' mezunu arıyor' };
     // bölüm adıyla eşleşen kadroda düzey bölümden bellidir (bölüm listesi adayın düzeyinden gelir); serbest/genel şartta değil
-    if (!sev.length && grup === 'hemen' && (durum !== 'uygun' || !bolumAdi)) { grup = 'kontrol'; neden = 'İlanda öğrenim düzeyi okunamadı; ' + DUZEY[duzey].ad.toLocaleLowerCase('tr') + ' mezunu kabul ediliyor mu bak'; }
+    if (!sev.length && grup === 'hemen' && (durum !== 'uygun' || !bolumAdi)) { grup = 'kontrol'; neden = 'İlanda mezuniyet şartı okunamadı; ' + DUZEY[duzey].ad.toLocaleLowerCase('tr') + ' mezunu kabul ediliyor mu bak'; }
     if (kpsssiz) return { grup, neden, esik: null, turler: [] };
     // 3) puan türü KADRODAN gelir (kullanıcı 25 Kasım 2026): aday alan sınavına (P34, P48…) da girmiş olabilir; yazdığı
     //    puan, kadronun istediği türdeki puanı sayılır ve kartta "Hukuk mezunları bu kadroya P48 puanıyla başvurabilir"

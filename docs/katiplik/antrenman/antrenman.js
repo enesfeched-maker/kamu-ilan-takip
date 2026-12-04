@@ -56,7 +56,7 @@
     var rek = veri.rekor[mod + (mod === 'hedef' ? veri.ayar.adet : '')];
     $('a-baslik').textContent = MOD[mod].baslik + (rek ? ' · rekorun ' + rek + ' net/dk' : '');
     if (!h.length) {
-      $('a-satir').textContent = 'Zayıf tuşlarını belirlemek için önce hız testi, ders veya sınav simülasyonuyla en az birkaç yüz vuruş yapmalısın.';
+      $('a-satir').textContent = 'Zayıf tuşlarını belirlemek için önce hız testi, ders veya deneme sınavıyla en az birkaç yüz vuruş yapmalısın.';
       $('a-giris').disabled = true; s = null; return;
     }
     var k = [];

@@ -119,9 +119,9 @@
   var NOT = 'Geçmiş yerleştirmelerden referans; bu ilanın şartı değildir';
   function cumle(fark) {
     var x = virgul(Math.abs(fark), 1);
-    return fark > 0 ? 'Puanın, benzer kadroların taban medyanından ' + x + ' puan yüksek'
-      : fark < 0 ? 'Puanın, benzer kadroların taban medyanından ' + x + ' puan düşük'
-        : 'Puanın, benzer kadroların taban medyanıyla aynı';
+    return fark > 0 ? 'Puanın, benzer kadroların ortalama taban puanından ' + x + ' puan yüksek'
+      : fark < 0 ? 'Puanın, benzer kadroların ortalama taban puanından ' + x + ' puan düşük'
+        : 'Puanın, benzer kadroların ortalama taban puanıyla aynı';
   }
   var pr = profil();
   Array.prototype.forEach.call(document.querySelectorAll('article.ilan[data-ref]'), function (a) {
@@ -148,7 +148,7 @@
     var ul = el('ul'), ek = function (sinif, parca) { var li = el('li', sinif); parca.forEach(function (x) { li.append(x); }); ul.append(li); };
     var kalin = function (t) { return el('b', '', t); };
     if (!pr) {
-      var ek2 = el('p', 'senin-link'); ek2.append('Öğrenim düzeyini, KPSS puanını ve illerini ana sayfada 30 saniyede ekle; bu ilana uyup uymadığını burada göstereyim. ');
+      var ek2 = el('p', 'senin-link'); ek2.append('Mezuniyetini, KPSS puanını ve illerini ana sayfada 30 saniyede ekle; bu ilana uyup uymadığını burada göstereyim. ');
       var l = el('a', '', 'Profilini oluştur →'); l.href = hedef.getAttribute('data-ana') || '../../?profil=1'; ek2.append(l);
       hedef.replaceChildren(ek2);
     } else if (kurumIci) {
@@ -156,8 +156,8 @@
       hedef.replaceChildren(ul);
     } else {
       var en = ogr.length ? Math.min.apply(null, ogr.map(function (x) { return RANK[x]; })) : -1;
-      if (!ogr.length) ek('', ['İlanda öğrenim düzeyi belirtilmemiş; şartları resmî ilandan kontrol et.']);
-      else if (ogr.indexOf(pr.ogrenim) >= 0) ek('tamam', ['Öğrenim düzeyin: ', kalin(LV[pr.ogrenim]), ' — ilanın aradığı düzeylerden biri.']);
+      if (!ogr.length) ek('', ['İlanda mezuniyet şartı belirtilmemiş; şartları resmî ilandan kontrol et.']);
+      else if (ogr.indexOf(pr.ogrenim) >= 0) ek('tamam', ['Mezuniyetin: ', kalin(LV[pr.ogrenim]), ' — ilanın aradığı mezuniyetlerden biri.']);
       else if (RANK[pr.ogrenim] > en) ek('', ['İlan daha alt düzeyleri (' + ogr.map(function (x) { return LV[x]; }).join(' / ') + ') arıyor; şartlarını kontrol et.']);
       else ek('uyari', ['İlan ' + ogr.map(function (x) { return LV[x]; }).join(' / ') + ' düzeyi arıyor; senin düzeyin: ' + LV[pr.ogrenim] + '.']);
       if (s.dataset.bolum === '1') ek('', ['Belirli bölüm mezunları başvurabilir; şartlara bak.']);
@@ -174,7 +174,7 @@
       var r = ref2[pr.ogrenim], uygunTur = pr.puan_turu === varsayilanTur(pr.ogrenim) && (!pt2.length || pt2.indexOf(pr.puan_turu) >= 0);
       if (r && typeof r.medyan === 'number' && uygunTur) {
         if (typeof pr.puan === 'number') ek(pr.puan >= r.medyan ? 'tamam' : '', [cumle(pr.puan - r.medyan) + ' (' + virgul(r.medyan, 1) + ').']);
-        else ek('', ['Benzer kadroların taban medyanı ' + virgul(r.medyan, 1) + '. Puanını profiline eklersen farkı gösteririm.']);
+        else ek('', ['Benzer kadroların ortalama taban puanı ' + virgul(r.medyan, 1) + '. Puanını profiline eklersen farkı gösteririm.']);
       } else if (!Object.keys(ref2).length) ek('', ['Bu ünvan için yeterli geçmiş yerleştirme verisi yok; taban karşılaştırması yapılamadı.']);
       hedef.replaceChildren(ul);
     }

@@ -80,8 +80,8 @@ def sayfa(kayitlar, base, simdi):
               '<section class="bolum"><h2>Akademik ilanlara başvururken</h2><p>Akademik kadrolarda başvuru şartları (ALES, yabancı dil puanı, '
               'lisansüstü alan, ön değerlendirme ve giriş sınavı takvimi) üniversiteden üniversiteye değişir. Başvurmadan önce ilanın resmî '
               'metnini ve istenen belgeleri mutlaka kontrol et.</p><p>Kamu kurumlarının memur, sözleşmeli personel ve işçi alımları için '
-              '<a href="../#ilanlar">güncel kamu ilanlarına</a>, adliye kâtipliği hazırlığı için <a href="../katiplik/">katiplik klavye sınavı '
-              'simülasyonuna</a> bakabilirsin.</p></section></main>'
+              '<a href="../#ilanlar">güncel kamu ilanlarına</a>, adliye katipliği hazırlığı için <a href="../katiplik/">katiplik klavye deneme '
+              'sınavına</a> bakabilirsin.</p></section></main>'
             + f'{su.alt_html(kok)}</body></html>')
     return canonical, html
 

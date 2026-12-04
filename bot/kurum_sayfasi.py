@@ -668,7 +668,7 @@ def kurum_gecmis_sayfasi(kan, ad, slug, docs):
     mins = [s[2]['min'] for s in satirlar]
     canonical = su.BASE + 'kurum/' + slug + '/'
     baslik = f'{ad} ilanları'
-    aciklama = (f'{ad}: KPSS merkezi yerleştirmede {ps.tam(len(satirlar))} kadro, en küçük puanlar {ps.sayi(min(mins))}–{ps.sayi(max(mins))}. '
+    aciklama = (f'{ad}: KPSS merkezi yerleştirmede {ps.tam(len(satirlar))} kadro, taban puanlar {ps.sayi(min(mins))}–{ps.sayi(max(mins))}. '
                 'Şu an başvurusu açık ilan yok; yeni ilan gelince burada görünür.')
     tur = kurum_turu(ad)
     ozet = f'<div class="kp-ozet"><span>{esc(tur)}</span></div>' if tur else ''

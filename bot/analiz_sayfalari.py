@@ -49,7 +49,7 @@ def donem_araligi(donem_listesi):
 def medyan(satirlar, alan='min'):
     """Boş (null) puanlar atlanır; hiç puan yoksa None."""
     p = ps._puanlar(satirlar, alan)
-    return statistics.median(p) if p else None
+    return statistics.fmean(p) if p else None   # 4 Ara 2026: sitede 'ortalama' yazar (medyan bilinmiyor)
 
 
 def _p(x):
@@ -80,7 +80,7 @@ def degisim_cumlesi(ozetler, ad):
     son, onceki = puanli[-1], puanli[-2]
     fark = round(son['med'] - onceki['med'], 2)
     hareket = 'aynı kaldı' if fark == 0 else f'{sayi(abs(fark))} puan {"yükseldi" if fark > 0 else "düştü"}'
-    return (f'{ad}: {donem_yaz(son["donem"])} döneminde en küçük puanların medyanı {sayi(son["med"])}; '
+    return (f'{ad}: {donem_yaz(son["donem"])} döneminde ortalama taban puan {sayi(son["med"])}; '
             f'{donem_yaz(onceki["donem"])} dönemine göre {hareket} ({sayi(onceki["med"])}).')
 
 
@@ -162,7 +162,7 @@ def ilan_istatistikleri(kayitlar, top=ILAN_TOP_N):
             'ilk': min(tarihler) if tarihler else None, 'son': max(tarihler) if tarihler else None,
             'iller': sirala(iller), 'kurumlar': sirala(kurumlar), 'ogrenim': ogrenim,
             'kadro_toplam': sum(k.get('kadro') or 0 for k in kayitlar), 'kadro_bilinen': sum(1 for k in kayitlar if k.get('kadro')),
-            'sure_medyan': statistics.median(sureler) if sureler else None, 'sure_n': len(sureler)}
+            'sure_medyan': statistics.fmean(sureler) if sureler else None, 'sure_n': len(sureler)}
 
 
 def _tarih(v):
@@ -212,7 +212,7 @@ def _sayfa(base, yol, baslik, aciklama, kirinti, icerik):
 
 
 def _hero(kok, yol_adi, baslik, giris):
-    kirinti = [('Analizler', f'{kok}analiz/' if yol_adi else None)] + ([(yol_adi, None)] if yol_adi else [])
+    kirinti = [('İstatistikler', f'{kok}analiz/' if yol_adi else None)] + ([(yol_adi, None)] if yol_adi else [])
     return (f'<section class="kp-hero"><div class="wrap">{_crumbs(kok, kirinti)}<span class="eyebrow">Veri analizi</span>'
             f'<h1>{esc(baslik)}</h1><p>{esc(giris)}</p></div></section>')
 
@@ -241,11 +241,11 @@ def taban_degisimi(veriler):
         bulgular.append(c)
         satirlar = [[esc(donem_yaz(o['donem'])), tam(o['satir']), tam(o['kontenjan']), tam(o['yerlesen']),
                      ('%' + sayi(o['doluluk'], 1)) if o['doluluk'] is not None else '—', _p(o['med']), _p(o['en_dusuk'])] for o in reversed(oz)]
-        bolumler.append((f'{ad}: dönem dönem', _tablo(['Dönem', 'Kadro satırı', 'Kontenjan', 'Yerleşen', 'Doluluk', 'Medyan en küçük puan', 'En düşük puan'], satirlar)))
+        bolumler.append((f'{ad}: dönem dönem', _tablo(['Dönem', 'Kadro satırı', 'Kontenjan', 'Atanan', 'Doluluk', 'Ortalama taban puan', 'En düşük puan'], satirlar)))
     if not bolumler:
         return None
     return {'baslik': 'KPSS taban puanları dönemden döneme nasıl değişti?', 'yol': 'taban-puan-degisimi/', 'ad': 'Taban puan değişimi',
-            'aciklama': bulgular[0], 'giris': 'Her dönemin kadro satırları ÖSYM tablolarından toplanır; medyan, o dönemdeki kadroların en küçük puanlarının ortanca değeridir.',
+            'aciklama': bulgular[0], 'giris': 'Her dönemin kadro satırları ÖSYM tablolarından toplanır; ortalama taban puan, o dönemdeki kadroların taban puanlarının ortalamasıdır.',
             'bulgular': bulgular, 'bolumler': bolumler, 'kaynak': KAYNAK_OSYM, 'ozet': bulgular[0]}
 
 
@@ -265,14 +265,14 @@ def il_il(veriler):
         aralik = donem_araligi(secili)
         dusuk, yuksek = uc_uclar(oz, 5)
         if dusuk:
-            bulgular.append(f'{ad} ({aralik}): medyan en küçük puanı en düşük iller {adlar_cumlesi(dusuk, "il")}; en yüksek iller {adlar_cumlesi(yuksek, "il")}.')
-        tablo = _tablo(['İl', 'Kadro satırı', 'Kontenjan', 'Medyan en küçük puan'], [[_il_baglantisi(o['il']), tam(o['satir']), tam(o['kontenjan']), _p(o['med'])] for o in oz])
-        bolumler.append((f'{ad}: iller ({aralik})', tablo + f'<p class="kp-note">En az {IL_ESIK} kadro satırı olan {tam(len(oz))} il listelenir; puanı olmayan satırlar medyana girmez.</p>'))
+            bulgular.append(f'{ad} ({aralik}): ortalama taban puanı en düşük iller {adlar_cumlesi(dusuk, "il")}; en yüksek iller {adlar_cumlesi(yuksek, "il")}.')
+        tablo = _tablo(['İl', 'Kadro satırı', 'Kontenjan', 'Ortalama taban puan'], [[_il_baglantisi(o['il']), tam(o['satir']), tam(o['kontenjan']), _p(o['med'])] for o in oz])
+        bolumler.append((f'{ad}: iller ({aralik})', tablo + f'<p class="kp-note">En az {IL_ESIK} kadro satırı olan {tam(len(oz))} il listelenir; puanı olmayan satırlar ortalamaya girmez.</p>'))
     if not bolumler:
         return None
     return {'baslik': 'İl il KPSS taban puanları', 'yol': 'il-il-taban-puanlari/', 'ad': 'İl il taban puanları',
-            'aciklama': bulgular[0] if bulgular else 'İl bazında medyan KPSS taban puanları.',
-            'giris': f'Son {SON_DONEM_SAYISI} dönemin kadro satırları il bazında gruplanır; medyan, o ilin kadrolarına yerleşenlerin en küçük puanlarının ortanca değeridir.',
+            'aciklama': bulgular[0] if bulgular else 'İl il ortalama KPSS taban puanları.',
+            'giris': f'Son {SON_DONEM_SAYISI} dönemin kadro satırları il bazında gruplanır; ortalama taban puan, o ilin kadrolarına atananların taban puanlarının ortalamasıdır.',
             'bulgular': bulgular, 'bolumler': bolumler, 'kaynak': KAYNAK_OSYM, 'ozet': bulgular[0] if bulgular else ''}
 
 
@@ -292,14 +292,14 @@ def kadro_siralamasi(veriler, slug_haritasi=None, sayfa_var=None):
             ad_ = esc(ps.baslik_hali(o['unvan']))
             return f'<a href="../../kpss-taban-puanlari/{slug}/{s}/">{ad_}</a>' if s and sayfa_var and sayfa_var(slug, s) else ad_
         def tablo(liste):
-            return _tablo(['Kadro (unvan)', 'Kontenjan', 'Medyan en küçük puan'], [[ad_html(o), tam(o['kontenjan']), _p(o['med'])] for o in liste])
-        bulgular.append(f'{ad} ({aralik}): medyan puanı en düşük kadro {ps.baslik_hali(dusuk[0]["unvan"])} ({sayi(dusuk[0]["med"])}), en yüksek kadro {ps.baslik_hali(yuksek[0]["unvan"])} ({sayi(yuksek[0]["med"])}).')
-        bolumler.append((f'{ad}: en düşük medyanlı {len(dusuk)} kadro ({aralik})', tablo(dusuk)))
-        bolumler.append((f'{ad}: en yüksek medyanlı {len(yuksek)} kadro ({aralik})', tablo(yuksek)))
+            return _tablo(['Kadro (ünvan)', 'Kontenjan', 'Ortalama taban puan'], [[ad_html(o), tam(o['kontenjan']), _p(o['med'])] for o in liste])
+        bulgular.append(f'{ad} ({aralik}): ortalama taban puanı en düşük kadro {ps.baslik_hali(dusuk[0]["unvan"])} ({sayi(dusuk[0]["med"])}), en yüksek kadro {ps.baslik_hali(yuksek[0]["unvan"])} ({sayi(yuksek[0]["med"])}).')
+        bolumler.append((f'{ad}: ortalama taban puanı en düşük {len(dusuk)} kadro ({aralik})', tablo(dusuk)))
+        bolumler.append((f'{ad}: ortalama taban puanı en yüksek {len(yuksek)} kadro ({aralik})', tablo(yuksek)))
     if not bolumler:
         return None
     return {'baslik': 'KPSS kadro puan sıralaması', 'yol': 'kadro-puan-siralamasi/', 'ad': 'Kadro puan sıralaması',
-            'aciklama': bulgular[0], 'giris': f'Son {SON_DONEM_SAYISI} dönemde toplam en az {KADRO_ESIK} kontenjanı olan kadro unvanları, en küçük puanlarının medyanına göre sıralanır.',
+            'aciklama': bulgular[0], 'giris': f'Son {SON_DONEM_SAYISI} dönemde toplam en az {KADRO_ESIK} kontenjanı olan kadro ünvanları, ortalama taban puanlarına göre sıralanır.',
             'bulgular': bulgular, 'bolumler': bolumler, 'kaynak': KAYNAK_OSYM, 'ozet': bulgular[0]}
 
 
@@ -313,12 +313,12 @@ def kurum_kontenjanlari(veriler):
         aralik = donem_araligi(secili)
         bulgular.append(f'{ad} ({aralik}): en çok kontenjanı olan kurum {oz[0]["kurum"]} ({tam(oz[0]["kontenjan"])} kontenjan).')
         bolumler.append((f'{ad}: en çok kontenjanlı {len(oz)} kurum ({aralik})', _tablo(
-            ['Kurum', 'Kontenjan', 'Yerleşen', 'Kadro satırı', 'Medyan en küçük puan'],
+            ['Kurum', 'Kontenjan', 'Atanan', 'Kadro satırı', 'Ortalama taban puan'],
             [[esc(o['kurum']), tam(o['kontenjan']), tam(o['yerlesen']), tam(o['satir']), _p(o['med'])] for o in oz])))
     if not bolumler:
         return None
     return {'baslik': 'Hangi kurumların kontenjanı çok?', 'yol': 'kurum-kontenjanlari/', 'ad': 'Kurum kontenjanları',
-            'aciklama': bulgular[0], 'giris': f'Son {SON_DONEM_SAYISI} dönemde en çok kontenjan açan {KURUM_N} kurum, öğrenim düzeyine göre.',
+            'aciklama': bulgular[0], 'giris': f'Son {SON_DONEM_SAYISI} dönemde en çok kontenjan açan {KURUM_N} kurum, mezuniyete göre.',
             'bulgular': bulgular, 'bolumler': bolumler, 'kaynak': KAYNAK_OSYM, 'ozet': bulgular[0]}
 
 
@@ -334,7 +334,7 @@ def ilan_sayfasi(ist):
     else:
         bulgular.append(f'{tam(ist["toplam"])} ilan incelendi.')
     if ist['sure_medyan'] is not None:
-        bulgular.append(f'Başlangıç ve son tarihi belli {tam(ist["sure_n"])} ilanda başvuru süresinin medyanı {sayi(ist["sure_medyan"], 0)} gündür.')
+        bulgular.append(f'Başlangıç ve son tarihi belli {tam(ist["sure_n"])} ilanda başvuru süresi ortalama {sayi(ist["sure_medyan"], 0)} gündür.')
     if ist['iller']:
         bulgular.append(f'En çok ilanı olan il {ist["iller"][0][0]} ({tam(ist["iller"][0][1])} ilan).')
     if ist['kurumlar']:
@@ -349,9 +349,9 @@ def ilan_sayfasi(ist):
         bolumler.append((f'En çok ilan veren {len(ist["kurumlar"])} kurum', _tablo(['Kurum', 'İlan sayısı'], [[esc(k), tam(n)] for k, n in ist['kurumlar']])))
     og = ist['ogrenim']
     if og:
-        ad_ = {**ps_duzey_adlari(), 'belirtilmemis': 'Öğrenim düzeyi belirtilmemiş'}
+        ad_ = {**ps_duzey_adlari(), 'belirtilmemis': 'Mezuniyet belirtilmemiş'}
         sirali = sorted(og.items(), key=lambda kv: (-kv[1], kv[0]))
-        bolumler.append(('Öğrenim düzeyine göre ilanlar', _tablo(['Öğrenim düzeyi', 'İlan sayısı'], [[esc(ad_.get(k, k)), tam(n)] for k, n in sirali])
+        bolumler.append(('Mezuniyete göre ilanlar', _tablo(['Mezuniyet', 'İlan sayısı'], [[esc(ad_.get(k, k)), tam(n)] for k, n in sirali])
                          + '<p class="kp-note">Birden çok düzeye açık ilan her düzeyde ayrı sayılır.</p>'))
     return {'baslik': 'Kamu ilanı istatistikleri', 'yol': 'kamu-ilan-istatistikleri/', 'ad': 'Kamu ilanı istatistikleri',
             'aciklama': bulgular[0], 'giris': f'KPSS Tercihi\'nin derlediği {tam(ist["toplam"])} kamu ilanının aylık, il ve kurum dağılımı. Kapsanan tarih aralığı: {aralik or "belirsiz"}.',
@@ -422,7 +422,7 @@ def yaz(docs, base, ilanlar, simdi=None):
     adresler = []
     for s in sayfalar:
         kok = '../../'
-        kirinti = [('Ana sayfa', base), ('Analizler', base + KLASOR + '/'), (s['ad'], base + KLASOR + '/' + s['yol'])]
+        kirinti = [('Ana sayfa', base), ('İstatistikler', base + KLASOR + '/'), (s['ad'], base + KLASOR + '/' + s['yol'])]
         icerik = _hero(kok, s['ad'], s['baslik'], s['giris']) + _govde(s['bulgular'], s['bolumler'], s['kaynak'], guncelleme)
         aciklama = s['aciklama']
         for ek in s['bulgular'][1:]:   # kısa açıklama (Bing: "too short") sıradaki bulguyla tamamlanır; _kes 160'ta keser
@@ -441,11 +441,11 @@ def yaz(docs, base, ilanlar, simdi=None):
     liste = ''.join(f'<li><a href="{esc(s["yol"])}">{esc(s["ad"])}</a> — {esc(s["ozet"])}{_ek_bulgular(s)}</li>'
                     for s in sayfalar if s.get('ozet'))
     giris = f'ÖSYM yerleştirme verilerinden ve sitenin derlediği ilanlardan hesaplanan {len(sayfalar)} analiz. Tüm sayılar veriden hesaplanır.'
-    icerik = (_hero('../', '', 'Analizler', giris)
-              + f'<main id="icerik" class="wrap kp-main"><section class="bolum"><div class="bolum-bas"><h2>Analizler</h2></div><ul>{liste}</ul>'
+    icerik = (_hero('../', '', 'İstatistikler', giris)
+              + f'<main id="icerik" class="wrap kp-main"><section class="bolum"><div class="bolum-bas"><h2>İstatistikler</h2></div><ul>{liste}</ul>'
               f'<p class="kp-note">Güncelleme: {esc(guncelleme)}</p></section></main>')
-    canonical, html = _sayfa(base, '', 'KPSS ve kamu ilanı veri analizleri', 'KPSS ve kamu ilanı veri analizleri: taban puanlarının dönemden döneme değişimi, il il puanlar, kadro sıralaması, en çok alım yapan kurumlar ve ilan istatistikleri.',
-                             [('Ana sayfa', base), ('Analizler', base + KLASOR + '/')], icerik)
+    canonical, html = _sayfa(base, '', 'KPSS ve kamu ilanı istatistikleri', 'KPSS ve kamu ilanı istatistikleri: taban puanlarının dönemden döneme değişimi, il il puanlar, kadro sıralaması, en çok alım yapan kurumlar ve ilan istatistikleri.',
+                             [('Ana sayfa', base), ('İstatistikler', base + KLASOR + '/')], icerik)
     (docs / KLASOR).mkdir(parents=True, exist_ok=True)
     (docs / KLASOR / 'index.html').write_text(html, encoding='utf-8')
     return [canonical] + adresler

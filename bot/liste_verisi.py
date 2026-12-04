@@ -310,7 +310,7 @@ def taban_tablolari(docs):
             for r in d['donemler'][dn]:
                 if r.get('min') and r.get('unvan'):
                     toplam.setdefault(kucuk(r['unvan']), []).append(r['min'])
-        sonuc[duzey] = ({u: (round(statistics.median(v), 1), len(v)) for u, v in toplam.items() if len(v) >= EN_AZ_KAYIT}, '/'.join(donemler))
+        sonuc[duzey] = ({u: (round(statistics.fmean(v), 1), len(v)) for u, v in toplam.items() if len(v) >= EN_AZ_KAYIT}, '/'.join(donemler))
     return sonuc
 
 
