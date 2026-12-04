@@ -811,7 +811,7 @@ REHBERLER = [
                     'Tercih süresi bitmeden son listeyi kontrol etmemek.',
                     'Kurumların kendi ilanlarını ÖSYM tercihiyle karıştırmak: onlara Kariyer Kapısı ya da kurumun sitesinden başvurulur.'])])],
      [('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
-      ('Nitelik kodu nasıl okunur?', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
+      ('Nitelik kodu nasıl okunur?', 'rehber/kpss-nitelik-kodu-nasil-okunur/'), ('Nitelik kodu listesi', 'nitelik-kodu/'),
       ('Tercih listesi nasıl sıralanır?', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
       ('KPSS puan türleri', 'rehber/kpss-puan-turleri/')]),
 ]
