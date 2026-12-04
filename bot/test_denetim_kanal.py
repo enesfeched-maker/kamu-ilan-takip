@@ -93,6 +93,22 @@ class PaylasilmisBaglantiTests(unittest.TestCase):
             self.assertNotIn(a['id'], (docs / 'liste.json').read_text(encoding='utf-8'))
             self.assertNotIn(a['id'], (docs / 'bot-ilanlar.json').read_text(encoding='utf-8'))
 
+    def test_elle_gizlenen_kopyanin_adresi_derlemede_esine_yonlenir(self):
+        # 4 Aralık 2026 (#373 sonrası): derleme gizlenenleri listeden erkenden attığı için yönlendirme hiç yazılmıyordu
+        n = dict(NORMAL, id='sbb-' + 'c' * 24, link='https://kamuilan.sbb.gov.tr/', kaynak_turu='sbb')
+        g = dict(NORMAL, id='sbb-' + 'd' * 24, link='https://kamuilan.sbb.gov.tr/', kaynak_turu='sbb')
+        with tempfile.TemporaryDirectory() as kok:
+            docs = Path(kok) / 'docs'
+            docs.mkdir()
+            (docs / 'ilanlar.json').write_text(json.dumps({'ilanlar': [n, g]}), encoding='utf-8')
+            (Path(kok) / 'config.json').write_text(json.dumps({'elle': {'gizle': [g['id']]}}), encoding='utf-8')
+            with patch.object(site_uret, 'ROOT', Path(kok)), contextlib.redirect_stdout(io.StringIO()):
+                site_uret.main()
+            sayfa = (docs / 'ilan' / g['id'] / 'index.html').read_text(encoding='utf-8')
+            self.assertIn(f'url={site_uret.BASE}ilan/{n["id"]}/', sayfa)
+            self.assertIn('noindex', sayfa)
+            self.assertNotIn(g['id'], (docs / 'sitemap.xml').read_text(encoding='utf-8'))
+
 
 class TekrarPaylasimTests(unittest.TestCase):
     def calistir(self, mevcut, gonderilen, bekleyen):

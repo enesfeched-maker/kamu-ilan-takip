@@ -1461,7 +1461,8 @@ def main():
         data['ilanlar'] = [liste_verisi.tamamla(i) for i in data.get('ilanlar', [])]
     except Exception as hata:
         print(f'Uyarı: kayıtlar derleme zamanında tamamlanamadı: {hata}')
-    data['ilanlar'] = elle_uygula(data.get('ilanlar', []))
+    ham_ilanlar = data.get('ilanlar', [])   # elle gizlenenler dahil: adresleri yönlendirilir (sayfasiz_yonlendir)
+    data['ilanlar'] = elle_uygula(ham_ilanlar)
     urls = [BASE]
     count = 0
     from siniflandir import akademik_ilan
@@ -1548,7 +1549,7 @@ def main():
         count += 1
     gizli_takma = {}
     try:
-        gizli_takma = yonlendirmeleri_yaz(docs, data.get('ilanlar', []), sayfa_anahtarlari, elle_kurallar()[0], haritada_olmayan)
+        gizli_takma = yonlendirmeleri_yaz(docs, ham_ilanlar, sayfa_anahtarlari, elle_kurallar()[0], haritada_olmayan)
     except Exception as hata:
         print(f'Uyarı: eski ilan bağlantıları yönlendirilemedi: {hata}')
     try:   # sosyal medya profillerindeki kısa adresler (kpsstercihi.com/ig/ ...): hangi platformdan gelindiği ölçülür
@@ -1558,7 +1559,7 @@ def main():
         print(f'Uyarı: profil yönlendirmeleri yazılamadı: {hata}')
     try:
         import eski_belgeler   # eski SBB belge adresleri: docs/404.html ilan sayfasına yönlendirir
-        eski_belgeler.yaz(docs, data.get('ilanlar', []), _sayfa_anahtari, sayfa_anahtarlari, takma=gizli_takma)
+        eski_belgeler.yaz(docs, ham_ilanlar, _sayfa_anahtari, sayfa_anahtarlari, takma=gizli_takma)
     except Exception as hata:
         print(f'Uyarı: eski belge adresleri yönlendirilemedi: {hata}')
     if (docs / 'kurum' / 'index.html').is_file():
