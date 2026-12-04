@@ -3293,6 +3293,427 @@
    "puan_turleri": []
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=5f3773b0-4c3d-403d-9194-f5878d185959": {
+  "zaman": "2026-12-04T12:10:56+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "8f1258c0a6c1dcac",
+  "baslik": "TARIM VE ORMAN BAKANLIĞI - DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ- SÖZLEŞMELİ PERSONEL ALIMI İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Avukat",
+     "adet": 10,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Hukuk lisans programından ya da buna denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak.",
+      "Başvuru tarihi itibarıyla avukatlık ruhsatına sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Biolog",
+     "adet": 12,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Biyoloji, Tıbbi Biyolojik Bilimler, Biyoloji Bilimleri ve Biyomühendislik, Moleküler Biyoloji, Moleküler Biyoloji ve Genetik, Biyoteknoloji ve Moleküler Biyoloji lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Veteriner Hekim",
+     "adet": 25,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Veteriner lisans programından ya da buna denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Orman Muhafaza Memuru",
+     "adet": 86,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Yükseköğrenim kurumlarına bağlı ön lisans programlarından; Ormancılık ve Orman Ürünleri, Orman İşletmeciliği, Ormancılık, Orman Ürünleri, Odun Dışı Orman Ürünleri, Fidan Yetiştiriciliği, Fidan Yetiştirme, Fidan ve Fidecilik, Budama ve Aşılama, Avcılık ve Yaban Hayatı, Av ve Yaban Hayatı programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak.",
+      "Cinsiyeti erkek olmak.",
+      "Atanacaklar \"Yurdun her yerinde görev yapabilir ve silah kullanabilir.\" ibareli sağlık kurulu raporu getirmelidir."
+     ]
+    },
+    {
+     "unvan": "Koruma Ve Güvenlik Görevlisi",
+     "adet": 36,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise) kurumlarının herhangi bir alanından mezun olmak.",
+      "Cinsiyeti erkek olmak.",
+      "Geçerlilik süresinin dolmasına en az 6 ay kalmış özel güvenlik görevlisi kimlik kartına sahip olmak.",
+      "160 cm'den kısa boylu olmamak.",
+      "Vardiyalı sistemde (7/24, gece-gündüz) çalışmaya engel durumu bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Şoför) — B sınıfı ehliyet",
+     "adet": 93,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise) kurumlarının herhangi bir alanından mezun olmak.",
+      "İlandan önce şoförlük işlerinde en az 1 yıl çalışmış olmak.",
+      "En az B sınıfı sürücü belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Şoför) — D sınıfı ehliyet",
+     "adet": 5,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise) kurumlarının herhangi bir alanından mezun olmak.",
+      "İlandan önce şoförlük işlerinde en az 1 yıl çalışmış olmak.",
+      "En az D sınıfı sürücü belgesi ve SRC belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik)",
+     "adet": 66,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise) kurumlarının herhangi bir alanından mezun olmak.",
+      "İlandan önce belirtilen SGK meslek kodlarındaki temizlik işlerinde en az 140 gün çalışmış olmak.",
+      "Vardiyalı çalışmaya ve temizlik, taşıma, servis işlerini yapmaya engeli bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Aşçı)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise) kurumlarının herhangi bir alanından mezun olmak.",
+      "İlandan önce aşçılık işlerinde en az 1 yıl çalışmış olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Bilgisayar)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "KARS",
+     "kosullar": [
+      "Bilgisayar Mühendisliği, Bilgisayar Bilimleri Mühendisliği, Bilgisayar Bilimi ve Mühendisliği, Bilişim Sistemleri Mühendisliği, Bilgisayar ve Enformatik Mühendisliği, Kontrol ve Bilgisayar Mühendisliği, Yazılım Mühendisliği, Bilgisayar ve Yazılım Mühendisliği lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Harita)",
+     "adet": 6,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Jeodezi ve Fotogrametri Mühendisliği, Jeodezi ve Haritacılık Mühendisliği, Harita Mühendisliği, Geomatik Mühendisliği lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (İnşaat)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "İnşaat Mühendisliği lisans programından ya da buna denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Elektrik-elektronik)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "ERZURUM",
+     "kosullar": [
+      "Elektrik Mühendisliği, Elektrik ve Elektronik Mühendisliği, Elektrik-Elektronik Mühendisliği lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Makine)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "ŞANLIURFA",
+     "kosullar": [
+      "Makine Mühendisliği, Makine ve İmalat Mühendisliği, Makine ve Üretim Mühendisliği, Makine ve Malzeme Mühendisliği lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Su Ürünleri)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "MUŞ",
+     "kosullar": [
+      "Su Ürünleri veya Su Ürünleri Mühendisliği lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Orman)",
+     "adet": 42,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Orman Mühendisliği lisans programından ya da buna denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Orman Endüstri)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Ağaç İşleri Endüstri Mühendisliği, Ağaç İşleri Endüstrisi Mühendisliği veya Orman Endüstrisi Mühendisliği lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Gıda)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Gıda Mühendisliği veya Gıda İşleme Mühendisliği lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Av Ve Yaban Hayatı)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "ANKARA",
+     "kosullar": [
+      "Av ve Yaban Hayatı, Avcılık ve Yaban Hayatı ön lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Makine)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "KARS",
+     "kosullar": [
+      "Makine, İş Makineleri, Makine Yağları ve Yağlama Teknolojisi, Bilgisayar Destekli Makine, Termik Santral Makineleri ön lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Elektrik)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "BURSA",
+     "kosullar": [
+      "Elektrik veya Elektrik Teknolojisi, Elektronik, Elektrik-Elektronik, Endüstriyel Elektronik, Elektronik Teknolojisi, Elektrik ve Elektronik Teknolojisi, Elektrik-Elektronik Teknikerliği, Deniz Elektroniği, Dijital Dönüşüm Elektroniği ön lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Harita)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "ANTALYA",
+     "kosullar": [
+      "Harita, Harita Kadastro, Harita ve Maden Ölçme, Harita Teknikerliği, Harita ve Kadastro ön lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Bilgisayar)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Bilgisayar ve Enformasyon Sistemleri, Bilişim Sistemleri ve Teknolojileri, Bilgisayar Teknolojileri ve Yönetimi, Bilgisayar Teknolojisi, Bilgisayar Donanımı, Bilgisayar Teknolojileri ve Bilişim Sistemleri, Muhabere ve Elektronik Bilgi Sistemleri, Bulut Bilişim Operatörlüğü, Bilgisayar Programcılığı, Bilgisayar Programcılığı (İnternet), Bilgisayar Programlama, Bilgisayar Teknolojisi ve Programlama, Web Teknolojileri ve Programlama, Bilgisayar Bilimleri, Arka-Yüz Yazılım Geliştirme, Ön-Yüz Yazılım Geliştirme ön lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Gıda)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Gıda Teknolojisi, Gıda Teknikerliği, Fermantasyon, Fermantasyon Teknikerliği, Fermente Ürünler ön lisans programlarının birinden ya da bunlara denkliği Yükseköğretim Kurulu tarafından onaylanmış yurt içi veya yurt dışı programlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Tesisat Teknolojisi Ve İklimlendirme)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının Tesisat Teknolojisi Alanı ve Dalları ile Tesisat Teknolojisi ve İklimlendirme Alanı ve Dallarından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Elektrik-elektronik)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının Elektrik-Elektronik Teknolojisi Alani ve Dallarından mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 406,
+   "son_basvuru_tarihi": "2026-12-13",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-04",
+   "kpss_gerekli": true,
+   "iller": [
+    "ADANA",
+    "ADIYAMAN",
+    "AFYONKARAHİSAR",
+    "AKSARAY",
+    "AMASYA",
+    "ANKARA",
+    "ANTALYA",
+    "ARDAHAN",
+    "ARTVİN",
+    "AYDIN",
+    "AĞRI",
+    "BALIKESİR",
+    "BARTIN",
+    "BATMAN",
+    "BAYBURT",
+    "BOLU",
+    "BURDUR",
+    "BURSA",
+    "BİLECİK",
+    "BİNGÖL",
+    "BİTLİS",
+    "DENİZLİ",
+    "DİYARBAKIR",
+    "EDİRNE",
+    "ELAZIĞ",
+    "ERZURUM",
+    "ERZİNCAN",
+    "ESKİŞEHİR",
+    "GAZİANTEP",
+    "GÜMÜŞHANE",
+    "GİRESUN",
+    "HAKKARİ",
+    "HATAY",
+    "ISPARTA",
+    "IĞDIR",
+    "KAHRAMANMARAŞ",
+    "KARABÜK",
+    "KARAMAN",
+    "KARS",
+    "KASTAMONU",
+    "KAYSERİ",
+    "KIRKLARELİ",
+    "KIRŞEHİR",
+    "KOCAELİ",
+    "KONYA",
+    "KÜTAHYA",
+    "KİLİS",
+    "MALATYA",
+    "MANİSA",
+    "MARDİN",
+    "MERSİN",
+    "MUĞLA",
+    "MUŞ",
+    "NEVŞEHİR",
+    "NİĞDE",
+    "ORDU",
+    "OSMANİYE",
+    "RİZE",
+    "SAKARYA",
+    "SAMSUN",
+    "SİNOP",
+    "SİVAS",
+    "SİİRT",
+    "TEKİRDAĞ",
+    "TOKAT",
+    "TRABZON",
+    "TUNCELİ",
+    "UŞAK",
+    "VAN",
+    "YALOVA",
+    "YOZGAT",
+    "ZONGULDAK",
+    "ÇANAKKALE",
+    "ÇANKIRI",
+    "ÇORUM",
+    "İSTANBUL",
+    "İZMİR",
+    "ŞANLIURFA",
+    "ŞIRNAK"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Kariyer Kapısı üzerinden yapılır; adaylar yalnızca bir pozisyon/hizmet birimini tercih edebilir, birden fazla başvuru yapanın tüm başvuruları geçersiz sayılır.",
+    "2026 yılı KPSS (B) grubu puanı esas alınır: lisans P3 (en az 70), önlisans P93 (en az 70), ortaöğretim P94 (en az 50).",
+    "Herhangi bir sosyal güvenlik kurumundan emeklilik veya yaşlılık aylığı almıyor olmak.",
+    "Güvenlik soruşturması ve/veya arşiv araştırması olumlu sonuçlanmak.",
+    "İlanda istenen sertifika ve belgelere (sağlık belgeleri hariç) ilan tarihinden önce sahip olmak."
+   ],
+   "ozet": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü 406 sözleşmeli personel alacak: avukat, biyolog, veteriner hekim, mühendis, tekniker, teknisyen, orman muhafaza memuru, koruma ve güvenlik görevlisi ile destek personeli. Başvurular 4–13 Aralık 2026 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=5fb0c697-781e-4ea8-befb-3f041d6b9385": {
   "zaman": "2026-11-24T17:10:45+03:00",
   "surum": 4,
@@ -4410,6 +4831,77 @@
     "P3",
     "P93"
    ]
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=8dbcb0dd-73ab-4367-9f0c-52780d781b6d": {
+  "zaman": "2026-12-04T12:10:56+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "a9360db05b3ded81",
+  "baslik": "TÜRKİYE BİLİMLER AKADEMİSİ BAŞKANLIĞI (TÜBA) - 2026 YILI TÜBA UZMANI ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "TÜBA Uzmanı (TU1A)",
+     "adet": 2,
+     "ogrenim": "yuksek_lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Sosyal ve beşerî bilimlerle ilgili alanların herhangi birinde doktora derecesine sahip olmak ya da tezli yüksek lisans derecesine sahip olup en az 5 yıl tecrübeli olmak.",
+      "Başvuru tarihi itibarıyla 40 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "TÜBA Uzmanı (TU2A)",
+     "adet": 1,
+     "ogrenim": "yuksek_lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "İktisat, işletme, maliye, kamu maliyesi, finans, bankacılık ve finans, muhasebe ve finansal yönetim, muhasebe ve denetim, ekonometri, aktüerya bilimleri, sigortacılık, uluslararası ticaret ve finansman, çalışma ekonomisi ve endüstri ilişkileri, mali hukuk/vergi hukuku, kamu yönetimi (maliye ağırlıklı), işletme mühendisliği, endüstri mühendisliği (finans/yöneylem ağırlıklı), yönetim bilişim sistemleri ile bu alanlarla doğrudan ilgili diğer iktisadi ve idarî bilimler alanlarının herhangi birinde doktora derecesine sahip olmak ya da tezli yüksek lisans derecesine sahip olup en az 5 yıl tecrübeli olmak.",
+      "Başvuru tarihi itibarıyla 40 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "TÜBA Uzmanı (TU3A)",
+     "adet": 2,
+     "ogrenim": "yuksek_lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "İstanbul",
+     "kosullar": [
+      "Sosyal ve beşerî bilimler, fen ve mühendislik bilimleri, sağlık ve yaşam bilimleri ile ilgili alanların herhangi birinde doktora derecesine sahip olmak ya da tezli yüksek lisans derecesine sahip olup en az 5 yıl tecrübeli olmak.",
+      "Başvuru tarihi itibarıyla 40 yaşını doldurmamış olmak.",
+      "TÜBA'nın İstanbul ofislerinde (İTÜ-Maçka yerleşkesi veya Süleymaniye Rabii Medrese) görev yapmayı kabul etmek."
+     ]
+    }
+   ],
+   "toplam": 5,
+   "son_basvuru_tarihi": "2026-12-14",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-04",
+   "kpss_gerekli": false,
+   "iller": [
+    "Ankara",
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "Ankara kadrolarında son 5 yılda YDS'den en az (C) seviyesinde İngilizce puanı (veya ÖSYM'nin denk kabul ettiği belge) aranır; YÖKDİL kabul edilmez.",
+    "Şahsen, elden, posta, kargo veya e-posta ile yapılan başvurular kabul edilmez.",
+    "TÜBA, gerekli gördüğünde personelin görev ofisini (Ankara/İstanbul) değiştirebilir."
+   ],
+   "ozet": "TÜBA 5 sözleşmeli uzman alacak: Ankara'da 3, İstanbul'da 2. Doktora ya da 5 yıl tecrübeli tezli yüksek lisans aranır; başvurular 4–14 Aralık 2026 arasında.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [],
+   "puan_turleri": []
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=9ff8772a-9434-42fb-84ad-f8080f79640d": {
@@ -5980,6 +6472,100 @@
    "akademik": false,
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=f175acc7-8a3a-4916-8ecf-d26c5189ebe1": {
+  "zaman": "2026-12-04T12:10:56+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "e9a0b3dc184643ad",
+  "baslik": "SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SELÇUK ÜNİVERSİTESİ REKTÖRLÜĞÜ SÖZLEŞMELİ (4/B) PERSONEL ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Hemşire",
+     "adet": 12,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Konya",
+     "kosullar": [
+      "Yükseköğretim kurumlarının lisans düzeyinde eğitim veren ilgili bölümlerinden mezun olmak.",
+      "Tıp Fakültesi Hastanesinde görev yapacaktır."
+     ]
+    },
+    {
+     "unvan": "Diyetisyen",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Konya",
+     "kosullar": [
+      "Yükseköğretim kurumlarının Beslenme ve Diyetetik bölümünden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Sağlık Teknikeri (Diş Protez Teknikeri)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Konya",
+     "kosullar": [
+      "Önlisans düzeyinde Diş Protez, Diş Protez Teknikerliği veya Diş Protez Teknolojisi programlarının birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Hizmetli)",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Konya",
+     "kosullar": [
+      "Ortaöğretim mezunu olmak.",
+      "Vardiyalı çalışmaya engel durumu bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik Görevlisi)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Konya",
+     "kosullar": [
+      "Ortaöğretim mezunu olmak.",
+      "Vardiyalı çalışmaya engel durumu bulunmamak."
+     ]
+    }
+   ],
+   "toplam": 18,
+   "son_basvuru_tarihi": "2026-12-21",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-04",
+   "kpss_gerekli": true,
+   "iller": [
+    "Konya"
+   ],
+   "ortak_kosullar": [
+    "2026 yılı KPSS (B) grubu puan sıralaması esas alınır.",
+    "Başvurular e-Devlet üzerinden \"Selçuk Üniversitesi-Kariyer Kapısı İşe Alım\" ya da kariyerkapisi.gov.tr/isealim adresinden yapılır; şahsen veya posta ile başvuru kabul edilmez."
+   ],
+   "ozet": "Selçuk Üniversitesi 18 sözleşmeli personel alacak: 12 hemşire, 1 diyetisyen, 1 diş protez teknikeri ve 4 destek personeli. Başvurular 4–21 Aralık 2026 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": []
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=f657a20b-5132-4e3a-8b1e-131e031f065b": {
