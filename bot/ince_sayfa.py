@@ -14,7 +14,7 @@ MIN_KELIME = 250
 MIN_ILANLI_KELIME = 120   # ilan bağlantısı olsa da bundan kısa sayfa (yalnız 1–2 eski ilan) ince sayılır
 ILANLI_ESIGI = {'kurum': 0}   # kurum sayfasındaki ilan bağlantısı o kurumun açık ilanıdır: kısa da olsa canlı içerik
 KLASOR_ESIGI = {'meslek': 180}   # meslek sayfası aramadan trafik alıyor (zabıta): açık ilan tablosu kısa da olsa değerli
-SABLON_KLASORLERI = ('kurum', 'meslek', 'il', 'kpss-taban-puanlari')
+SABLON_KLASORLERI = ('kurum', 'meslek', 'il', 'kpss-taban-puanlari', 'kamu-personel-alimi', 'kpss-puanla', 'nitelik-kodu')
 REKLAMSIZ_SAYFALAR = ('iletisim', 'gizlilik', 'kullanim-kosullari')
 NOINDEX = '<meta name="robots" content="noindex,follow">'
 _REKLAM = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*" crossorigin="anonymous"></script>')
