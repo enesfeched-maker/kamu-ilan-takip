@@ -788,7 +788,7 @@
     }
     // ----- hesabı sil -----
     html += '<details class="fr-g-bolum fr-g-sil"><summary>Hesabı sil</summary><form class="fr-g-form" data-form="sil" novalidate>'
-      + '<p class="fr-not">Hesabın, giriş bilgilerin, e-posta adresin ve kayıtlı ilanların silinir. Forumdaki yazıların “Silinmiş üye” adıyla kalır. Bu işlem geri alınamaz.</p>'
+      + '<p class="fr-not">Hesabın, giriş bilgilerin, e-posta adresin ve kaydettiğin ilanlar silinir. Forumdaki yazıların “Silinmiş üye” adıyla kalır. Bu işlem geri alınamaz.</p>'
       + girisAlani('onay', 'Onaylamak için SİL yaz', 'type="text" name="onay" maxlength="10" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required')
       + hata('') + '<button class="fr-g-btn fr-g-tehlike" type="submit">Hesabı sil</button></form></details>';
     k.ciz('Hesap ayarları', '', html);
@@ -1182,7 +1182,7 @@
         var p = b.puan, en = p.en_dusuk, ek = p.en_yuksek, ara = Math.max(ek - en, 0.01);
         var yz = function (x) { return ((x - en) / ara * 100).toFixed(1) + '%'; };
         h += '<details class="fr-ac"><summary>Başvuranların puanları (' + sayi(p.adet) + ')</summary>'
-          + '<p class="fr-not fr-ara-bilgi">' + parcalar([p.puan_turu, 'en düşük ' + en, 'ortanca ' + p.medyan, 'en yüksek ' + ek, p.sira ? 'sen ' + sayi(p.sira) + '. sıradasın' : '']) + '</p>'
+          + '<p class="fr-not fr-ara-bilgi">' + parcalar([p.puan_turu, 'en düşük ' + en, 'ortadaki ' + p.medyan, 'en yüksek ' + ek, p.sira ? 'sen ' + sayi(p.sira) + '. sıradasın' : '']) + '</p>'
           + '<div class="fr-cubuk" aria-hidden="true"><span class="fr-kutu-c" style="left:' + yz(p.ceyrek1) + ';width:calc(' + yz(p.ceyrek3) + ' - ' + yz(p.ceyrek1) + ')"></span><span class="fr-medyan" style="left:' + yz(p.medyan) + '"></span>'
           + (benim && benim.puan && benim.puan_turu === p.puan_turu ? '<span class="fr-sen" style="left:' + yz(Math.min(Math.max(benim.puan, en), ek)) + '"></span>' : '') + '</div>'
           + '<p class="fr-not">Gönüllü paylaşılan puanlar; resmî değildir.</p></details>';
@@ -1566,7 +1566,7 @@
         + '<input id="fr-b" maxlength="120" required placeholder="Başlık: ör. Önlisans 72 puanla nereye başvurabilirim?" value="' + esc(t.baslik || '') + '" aria-label="Başlık">'
         + '<textarea id="fr-g" rows="5" maxlength="4000" required placeholder="Ayrıntı: bölümün, puanın, aklına takılan…" aria-label="Ayrıntı">' + esc(t.govde || '') + '</textarea>'
         + '<div class="fr-yeni-satir"><select id="fr-k" aria-label="Konu">' + secenek.map(function (c) { return '<option value="' + c.kod + '"' + ((t.kategori || kategori || 'puan') === c.kod ? ' selected' : '') + '>' + esc(c.ad) + '</option>'; }).join('') + '</select>'
-        + '<select id="fr-d" aria-label="Öğrenim düzeyi"><option value="">Düzey</option>' + DUZEYLER.map(function (d) { return '<option value="' + d.kod + '"' + (dz === d.kod ? ' selected' : '') + '>' + d.ad + '</option>'; }).join('') + '</select></div>'
+        + '<select id="fr-d" aria-label="Mezuniyet"><option value="">Mezuniyet</option>' + DUZEYLER.map(function (d) { return '<option value="' + d.kod + '"' + (dz === d.kod ? ' selected' : '') + '>' + d.ad + '</option>'; }).join('') + '</select></div>'
         + '<details class="fr-ac"' + (ekAcik ? ' open' : '') + '><summary>Puan veya anket ekle</summary><div class="fr-ek">'
         + '<span class="fr-puan"><select id="fr-pt" aria-label="Puan türü">' + PUAN_TURLERI.map(function (x) { return '<option' + (t.puan_turu === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'
         + '<input id="fr-p" inputmode="decimal" placeholder="Puanın" value="' + esc(t.puan || '') + '" aria-label="Puan"></span>'

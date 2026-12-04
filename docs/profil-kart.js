@@ -184,7 +184,7 @@
       document.title = u.rumuz + ' — Profil — KPSS Tercihi';
       var h = kartHtml(u, { tum: true, sayfa: true });
       var ben = K().uye(), kendi = !!(ben && ben.rumuz && ben.rumuz.toLocaleLowerCase('tr-TR') === String(u.rumuz).toLocaleLowerCase('tr-TR'));
-      if (kendi) h += '<section class="pk-liste pk-kayitli" data-kayitli><h3>Kayıtlı ilanlarım <small>yalnız sen görürsün</small></h3><p class="fr-yukleniyor">Yükleniyor…</p></section>';
+      if (kendi) h += '<section class="pk-liste pk-kayitli" data-kayitli><h3>Kaydettiğim ilanlar <small>yalnız sen görürsün</small></h3><p class="fr-yukleniyor">Yükleniyor…</p></section>';
       if (!u.kisitli) {
         if (u.sorular && u.sorular.length) {
           h += '<section class="pk-liste"><h3>Son soruları</h3><ul>' + u.sorular.map(function (b) {
@@ -214,9 +214,9 @@
     try { l = JSON.parse(localStorage.getItem('kit-saved') || '[]'); } catch (e) { l = []; }
     l = (Array.isArray(l) ? l : []).filter(function (x) { return typeof x === 'string' && x.length <= 80; }).reverse();   // en son kaydedilen üstte
     var kok = K().kok(), KK = window.kitKayitli;
-    var bas = '<h3>Kayıtlı ilanlarım <small>yalnız sen görürsün</small></h3>';
+    var bas = '<h3>Kaydettiğim ilanlar <small>yalnız sen görürsün</small></h3>';
     if (!l.length) {
-      kap.innerHTML = bas + '<p class="pk-bos">Henüz kayıtlı ilanın yok. İlanlardaki kaydet düğmesiyle buraya eklenir. <a class="yazi-link" href="' + esc(kok) + '#ilanlar">İlanlara göz at</a></p>';
+      kap.innerHTML = bas + '<p class="pk-bos">Henüz kaydettiğin ilan yok. İlanlardaki kaydet düğmesiyle buraya eklenir. <a class="yazi-link" href="' + esc(kok) + '#ilanlar">İlanlara göz at</a></p>';
       return;
     }
     function ciz(kayit) {
@@ -449,7 +449,7 @@
         + [['puan_goster', 'KPSS puanım'], ['il_goster', 'Çalışmak istediğim iller'], ['katiplik_goster', 'Katiplik sonuçlarım']].map(function (x) {
           return '<label class="pk-anahtar"><span>' + x[1] + '</span><input type="checkbox" data-g="' + x[0] + '"' + (d.gizlilik[x[0]] ? ' checked' : '') + '></label>';
         }).join('')
-        + '<p class="pk-not">Hepsi varsayılan olarak gizlidir. Katiplik sonuçların açıksa avatarın katiplik liderlik tablosunda da görünür. Öğrenim düzeyin her zaman görünür.</p></fieldset>'
+        + '<p class="pk-not">Hepsi varsayılan olarak gizlidir. Katiplik sonuçların açıksa avatarın katiplik liderlik tablosunda da görünür. Mezuniyetin her zaman görünür.</p></fieldset>'
         + '</section>'
         + (gomulu ? '' : '<div class="pk-alt-cubuk"><p class="pk-kayit-durum" data-kayit-durum aria-live="polite"></p><button type="submit" class="btn btn-ana" data-kaydet disabled>Kaydet</button></div>')
         + '</form></div>';

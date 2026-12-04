@@ -59,7 +59,7 @@ GENEL_SORULAR = {
          'Belediye Zabıta Yönetmeliği’ne göre boy erkeklerde 1,67 metre, kadınlarda 1,60 metreden kısa olmamalı; vücut kitle indeksi 25’ten '
          'fazla, 18’den az olmamalıdır. İlanda farklı bir şart yazıyorsa ilan geçerlidir.'),
         ('Zabıta alımında KPSS puanı kaç olmalı?',
-         'Puan türü öğrenim düzeyine göre değişir: lisans P3, önlisans P93, ortaöğretim P94. Asgari puanı belediye belirler; son ilanlarda '
+         'Puan türü mezuniyete göre değişir: lisans P3, önlisans P93, ortaöğretim P94. Asgari puanı belediye belirler; son ilanlarda '
          'en az 60 ile 70 arasında puan istendi. Başvuranlar genellikle puan sırasıyla sınava çağrılır.'),
         ('Önlisans KPSS ile zabıta olunur mu?',
          'Evet. Önlisans kadrolarına P93 puanıyla başvurulur; ilanda hangi önlisans bölümlerinin kabul edildiği tek tek yazar.'),
@@ -237,7 +237,7 @@ def meslek_sayfasi(base, slug, ad, acik, gecmis, puanlar, simdi, sayfali=None, d
             satir.append([ad_h, esc(donem_yaz(son)), tam(len(rows)), tam(sum(r.get('kontenjan') or 0 for r in rows)),
                           sayi(min(r['min'] for r in rows)), sayi(max(r['min'] for r in rows))])
         govde += _bolum(f'KPSS {adk} taban puanları',
-                        _tablo(['Öğrenim düzeyi', 'Dönem', 'Kadro sayısı', 'Kontenjan', 'En düşük taban puanı', 'En yüksek taban puanı'], satir)
+                        _tablo(['Mezuniyet', 'Dönem', 'Kadro sayısı', 'Kontenjan', 'En düşük taban puanı', 'En yüksek taban puanı'], satir)
                         + f'<p class="kp-note">{esc(ps.NOT)}</p>')
     if gecmis:
         satir = []

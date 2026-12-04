@@ -47,7 +47,7 @@ def tur_bilgisi(item):
                 'EKPSS puanı kullanılır, işçi kadrolarına başvuru İŞKUR üzerinden yapılır.', 'ekpss-engelli-memur-alimi')
     if kat == 'isci' or 'işçi' in metin:
         return ('Kamu işçi alımlarında başvuru genellikle İŞKUR üzerinden yapılır. Önlisans ve lisans düzeyinde KPSS puanı, '
-                'ortaöğretim ve altında noter kurası kullanılır; kesin usul ilan metnindedir.',
+                'ortaöğretim ve altında noter kurası kullanılır; kesin yöntem ilan metnindedir.',
                 'kamu-isci-alimi')
     if kat == 'belediye':
         ek = ''
@@ -87,7 +87,7 @@ def maddeler(item):
         sonuc.append(f'İstenen KPSS puan türü: {", ".join(item["puan_turleri"])}.')
     duzeyler = [DUZEY[d] for d in item.get('ogrenim') or [] if d in DUZEY]
     if duzeyler:
-        sonuc.append(f'Başvurabilecek öğrenim düzeyi: {", ".join(duzeyler)}.')
+        sonuc.append(f'Kabul edilen mezuniyet: {", ".join(duzeyler)}.')
     kanal = basvuru_kanali(item)
     if kanal == 'iskur':
         sonuc.append('Başvuru İŞKUR üzerinden yapılır (İŞKUR hesabı ya da hizmet merkezleri).')
@@ -195,10 +195,10 @@ def bolum_html(item, kok='../../', ad=None, toplam=None, simdi=None):
         return ('<section class="ilan-rehber ilan-sss"><h2>Sık sorulan sorular</h2>'
                 + ''.join(f'<h3>{esc(s)}</h3><p>{esc(c)}</p>' for s, c in qa)
                 + (f'<p>{esc(aciklama)}</p>' if aciklama else '')
-                + '<p class="muted">Kesin şartlar ve değerlendirme usulü resmî ilan metnindedir.</p>'
+                + '<p class="muted">Kesin şartlar ve değerlendirmenin nasıl yapılacağı resmî ilan metnindedir.</p>'
                 + f'<p>İlgili rehber: {baglantilar}</p></section>')
     return ('<section class="ilan-rehber"><h2>Başvuru hakkında ayrıntılar</h2>'
             + (f'<ul>{"".join(f"<li>{esc(m)}</li>" for m in satirlar)}</ul>' if satirlar else '')
             + (f'<p>{esc(aciklama)}</p>' if aciklama else '')
-            + '<p class="muted">Kesin şartlar ve değerlendirme usulü resmî ilan metnindedir.</p>'
+            + '<p class="muted">Kesin şartlar ve değerlendirmenin nasıl yapılacağı resmî ilan metnindedir.</p>'
             + f'<p>İlgili rehber: {baglantilar}</p></section>')

@@ -100,6 +100,6 @@ def bolum_html(item, docs, kok='../../'):
                         + ps._tablo(['Dönem', 'Kadro sayısı', 'En düşük puan', 'Ortanca', 'En yüksek taban'], satirlar)
                         + kurum_html + (f'<p>{bag}</p>' if bag else ''))
     return ('<section class="taban-gecmis"><h2>Bu kadroya geçmişte kaç puanla atanıldı?</h2>'
-            '<p class="muted">KPSS merkezi yerleştirmelerinde (ÖSYM) aynı unvanlı kadrolara yerleşenlerin en küçük puanları. '
+            '<p class="muted">KPSS merkezi yerleştirmelerinde (ÖSYM) aynı ünvanlı kadrolara atananların taban puanları. '
             'Bu ilanın kendi puan şartı değildir; başvuru koşulları için yukarıdaki bilgileri ve resmî ilanı esas al.</p>'
             + ''.join(parcalar) + '</section>')

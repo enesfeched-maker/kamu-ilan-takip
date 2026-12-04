@@ -286,7 +286,7 @@
     const seviyeler = (Array.isArray(rec.ogrenim) && rec.ogrenim.length ? rec.ogrenim : Array.isArray(rec.belge_ogrenim) ? rec.belge_ogrenim : [])
       .filter((x) => x in RUTBE);
     if (duzey && duzey in RUTBE && seviyeler.length && seviyeler.every((x) => RUTBE[x] > RUTBE[duzey])) {
-      duzeyUyari = 'İlan daha yüksek öğrenim düzeyi arıyor görünüyor; şartları kontrol et';
+      duzeyUyari = 'İlan daha yüksek mezuniyet arıyor görünüyor; şartları kontrol et';
     }
     if (kademe === 'serbest' && duzey && !duzeyUyari) {
       const cf = fold(serbestVar.cum);

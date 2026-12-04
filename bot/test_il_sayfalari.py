@@ -75,8 +75,8 @@ class HesapTest(unittest.TestCase):
         iller = ils.il_verisi(veriler)
         self.assertEqual(sorted(iller), ['Ankara', 'Van'])   # ili tanınmayan satır atlanır
         cumleler = ils.bulgular('Ankara', iller['Ankara'], veriler, ils.son_donemler(veriler))
-        self.assertIn('Lisans: 2026/1 döneminde en küçük puanların medyanı 85,50; 2025/2 dönemine göre 10,00 puan yükseldi (75,50).', cumleler[0])
-        self.assertIn('Aynı dönemde Türkiye geneli medyanı 84,50.', cumleler[0])   # 14 satır: Ankara 80–91, Van 60, tanınmayan 61
+        self.assertIn('Lisans: 2026/1 döneminde ortalama taban puan 85,50; 2025/2 dönemine göre 10,00 puan yükseldi (75,50).', cumleler[0])
+        self.assertIn('Aynı dönemde Türkiye ortalaması 81,93.', cumleler[0])   # 14 satır: Ankara 80–91, Van 60, tanınmayan 61 → 1147/14
         self.assertEqual(cumleler[1], '2025/2–2026/1 dönemlerinde Ankara için en çok kontenjan açan kurum Abc Kurumu (36 kontenjan).')
 
 

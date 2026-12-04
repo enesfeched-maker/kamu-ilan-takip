@@ -37,7 +37,7 @@ SSS = [
      'Evet. Belediye, üniversite ve İŞKUR üzerinden yapılan bazı alımlarda KPSS şartı aranmaz; bu ilanlar da listede yer alır ve ilan '
      'kartında KPSS şartı olmadığı belirtilir.'),
     ('Zabıt katipliği klavye sınavına nasıl çalışabilirim?',
-     'kpsstercihi.com/katiplik/ sayfasında Adalet Bakanlığı değerlendirme kriterleriyle puanlanan 3 dakikalık klavye sınavı simülasyonu, '
+     'kpsstercihi.com/katiplik/ sayfasında Adalet Bakanlığı değerlendirme kriterleriyle puanlanan 3 dakikalık klavye deneme sınavı, '
      'Bakanlığın yayımladığı 2025 resmî sınav metinleri, klavye dersleri, hız testi ve klavye oyunları ücretsiz olarak yer alır.'),
 ]
 
@@ -80,11 +80,11 @@ def llms_metni(kayitlar, base, simdi, sayfasi_olan=None, en_cok=LLMS_EN_COK, pua
         f'- [Güncel kamu ilanları]({base}): açık ilanlar, son başvuru tarihine göre',
         f'- [KPSS tercih robotu]({base}puanlar/): puanını gir, geçmiş yerleştirmelerde yettiği kadroları gör',
         f'- [KPSS taban puanları]({base}kpss-taban-puanlari/): lisans, önlisans, ortaöğretim kadro kadro en düşük/en yüksek puanlar',
-        f'- [Katiplik klavye sınavı simülasyonu]({base}katiplik/): zabıt, icra ve CTE katipliği uygulama sınavı; Adalet Bakanlığı değerlendirme kriterleriyle 3 dakikalık deneme, 2025 resmî sınav metinleri',
+        f'- [Katiplik klavye deneme sınavı]({base}katiplik/): zabıt, icra ve CTE katipliği uygulama sınavı; Adalet Bakanlığı değerlendirme kriterleriyle 3 dakikalık deneme, 2025 resmî sınav metinleri',
         f'- [Zabıt katipliği 2025 sınav metinleri]({base}katiplik/sinav-metinleri/): Bakanlığın yayımladığı 30 uygulamalı sınav metni',
         f'- [Klavye hız testi]({base}katiplik/antrenman/) ve [on parmak klavye dersleri]({base}katiplik/dersler/)',
         f'- [Akademik ilanlar]({base}akademik/): öğretim üyesi, öğretim görevlisi, araştırma görevlisi alımları',
-        f'- [Sonuç duyuruları]({base}sonuclar/): kamu personel alımı sınav sonuçları, resmî kurum bağlantılarıyla',
+        f'- [Sınav sonuçları]({base}sonuclar/): kamu personel alımı sınav sonuçları, resmî kurum bağlantılarıyla',
         f'- [Başvuru rehberleri]({base}rehber/): KPSS ve kamu personel alımı konularında kaynaklı rehberler',
         f'- [Kamu ilanı analizleri]({base}analiz/): ilan verisinden hesaplanan özgün istatistikler',
         f'- [Kurum dizini]({base}kurum/): kurumlara göre ilanlar ve yerleştirme geçmişi',
@@ -96,7 +96,7 @@ def llms_metni(kayitlar, base, simdi, sayfasi_olan=None, en_cok=LLMS_EN_COK, pua
         f'## Açık ilanlar ({len(acik)})',
     ]
     if puan_bilgileri:   # puan_sayfalari.kisa_bilgiler: asistanın doğrudan alıntılayabileceği, veriden hesaplanmış cevaplar
-        ek = ['## KPSS taban puanları: kısa bilgiler', 'Kaynak: ÖSYM yerleştirme sonuçları sayısal bilgileri (en küçük ve en büyük puanlar).', '']
+        ek = ['## KPSS taban puanları: kısa bilgiler', 'Kaynak: ÖSYM yerleştirme sonuçları sayısal bilgileri (en düşük ve en yüksek puanlar).', '']
         for slug, ad, son, sorular, altlar in puan_bilgileri:
             adres = f'{base}kpss-taban-puanlari/{slug}/'
             ek.append(f'### {ad} ({son.replace("-", "/")}): {adres}')

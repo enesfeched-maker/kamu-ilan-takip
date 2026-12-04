@@ -9,8 +9,8 @@ SEMA_TURU = {'hakkimizda': 'AboutPage', 'iletisim': 'ContactPage'}
 
 SAYFALAR = {
     'gizlilik': ('Gizlilik politikası', 'KPSS Tercihi gizlilik politikası: tarayıcıda saklanan bilgiler, çerezsiz ziyaret istatistikleri ve Google AdSense reklamları.',
-                 'Bu site üyelik zorunlu tutmaz; üyelik yalnızca foruma katılmak ve kayıtlı ilanlarını hesabına bağlamak içindir. Özgeçmiş, kimlik bilgisi veya başvuru belgesi toplamak için bir form içermez.', [
-        ('Bu cihazda saklanan bilgiler', 'Kaydettiğin ilanların kimlikleri, profilin (öğrenim düzeyi, puan, iller), son ziyaret zamanın ve renk teması '
+                 'Bu site üyelik zorunlu tutmaz; üyelik yalnızca foruma katılmak ve kaydettiğin ilanları hesabına bağlamak içindir. Özgeçmiş, kimlik bilgisi veya başvuru belgesi toplamak için bir form içermez.', [
+        ('Bu cihazda saklanan bilgiler', 'Kaydettiğin ilanların kimlikleri, profilin (mezuniyet, puan, iller), son ziyaret zamanın ve renk teması '
          'tercihin tarayıcının yerel depolamasında tutulur. Katiplik klavye sınavı, ders, antrenman ve oyunlarındaki sonuçların, hatalı kelimelerin ve tuş istatistiklerin de yalnızca bu tarayıcıda tutulur; yazdığın metin sunucuya gönderilmez. Giriş yapmadıysan bunlar başka cihazlara taşınmaz ve sunucumuza gönderilmez. Tarayıcı verilerini silerek '
          'ya da ana sayfadaki Gizlilik bölümündeki düğmeyle temizleyebilirsin.'),
         ('Dış bağlantılar ve barındırma', 'Resmî başvuru sayfası ve Telegram bağlantıları kendi hizmetlerine yönlendirir. Bu hizmetlerin veri '
@@ -32,7 +32,7 @@ SAYFALAR = {
          'kimlik numaran ve e-posta adresin; Telegram ile girersen Telegram kimliğin; forumdaki yazıların ve özel mesajların. Profil kartını doldurursan avatarın, yüklediğin fotoğraf, hakkında yazın, hedefin ve durumun; giriş yapmışken katiplik sonuçların (yazdığın metin ve tuş istatistikleri hariç) ve “başvurdum” işaretlerin de hesabında saklanır. Puanının, illerinin ve katiplik sonuçlarının kartında kime görüneceğini Profilim, Kartım bölümünden seçersin. '
          'Giriş kodu e-postaları Brevo üzerinden gönderilir; Brevo bu işte adresini bizim adımıza işleyen taraftır. '
          'Hiçbir veri satılmaz ya da reklam için paylaşılmaz. Hesabını Hesabım menüsündeki Hesap ayarları, Hesabı sil bölümünden istediğin zaman silebilirsin: '
-         'giriş bilgilerin, e-posta adresin, profilin, profil kartın, fotoğrafın, katiplik verin ve kayıtlı ilanların silinir; forumdaki yazıların ve gönderdiğin özel mesajlar karşı tarafta “Silinmiş üye” adıyla kalır; başkası taklit edemesin diye eski rumuzun 180 gün kimseye verilmez. '
+         'giriş bilgilerin, e-posta adresin, profilin, profil kartın, fotoğrafın, katiplik verin ve kaydettiğin ilanlar silinir; forumdaki yazıların ve gönderdiğin özel mesajlar karşı tarafta “Silinmiş üye” adıyla kalır; başkası taklit edemesin diye eski rumuzun 180 gün kimseye verilmez. '
          f'Sorular için {ILETISIM_EPOSTA} adresine yazabilirsin.'),
         ('İletişim', f'Gizlilikle ilgili soruların için {ILETISIM_EPOSTA} adresine yazabilirsin. Bize yazarsan e-posta adresin ve iletin yalnızca yanıt vermek için kullanılır.'),
     ]),
@@ -60,7 +60,7 @@ SAYFALAR = {
         ('Neden kuruldu?', "Kamu ilanları Kariyer Kapısı, İŞKUR, Kamu İlan ve Yerel Yönetimler gibi ayrı kaynaklarda, çoğu zaman uzun PDF belgeleri içinde yayımlanıyor. KPSS Tercihi bu ilanları tek listede toplar; kadroları ve koşulları okunur hâle getirir, ÖSYM'nin geçmiş yerleştirme verileriyle birlikte sunar."),
         ('İlanları nasıl hazırlıyoruz?', 'Kaynaklar gün içinde düzenli olarak taranır. İlan belgeleri otomatik araçlarla ve yapay zekâ desteğiyle okunur; kadro, koşul ve tarih bilgileri belgeyle karşılaştırılır. Aynı ilanın farklı kaynaklardaki kopyaları birleştirilir. Okunamayan ya da belirsiz bilgi tahmin edilmez, resmî belgeye yönlendirilir.'),
         ('Düzeltme ve iptaller', 'Bir ilan için iptal ya da düzeltme duyurusu yayımlandığında bu bilgi ilan sayfasına işlenir. Hatalı bir bilgi fark edersen iletişim sayfasından bildirebilirsin; kontrol edip düzeltiriz.'),
-        ('Puan verileri ve analizler', "Taban puanları, tercih robotu ve analiz sayfaları ÖSYM'nin yayımladığı 2022–2026 KPSS yerleştirme sayısal bilgilerinden hesaplanır. Geçmiş sonuçları gösterir, gelecek için garanti değildir."),
+        ('Puan verileri ve istatistikler', "Taban puanları, tercih robotu ve istatistik sayfaları ÖSYM'nin yayımladığı 2022–2026 KPSS yerleştirme sayısal bilgilerinden hesaplanır. Geçmiş sonuçları gösterir, gelecek için garanti değildir."),
         ('Resmî bir hizmet mi?', 'Hayır. Herhangi bir kamu kurumuna bağlı değiliz. Başvuru kabul etmeyiz, aday uygunluğu değerlendirmeyiz. Güncel ve '
          'bağlayıcı bilgi için resmî ilanı esas al.'),
         ('İletişim', 'Hatalı bir ilan, öneri ya da iş birliği için iletişim sayfamızdan bize ulaşabilirsin.', '<a class="yazi-link" href="../iletisim/">İletişim sayfası →</a>'),

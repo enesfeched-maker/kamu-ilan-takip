@@ -18,10 +18,10 @@ TR = timezone(timedelta(hours=3))
 KART_GENISLIK = 720
 LOGO_BOYUT = 128
 EN_COK_LOGO_INDIRME = 150
-CSS_SURUM = 25
+CSS_SURUM = 26
 LOGO_SURUM = 2
 ACIK_ZEMIN, KOYU_ZEMIN = '#F6F6F1', '#0D0E0C'
-FORUM_SURUM = 19   # docs/forum.js + docs/forum.css önbellek sürümü
+FORUM_SURUM = 20   # docs/forum.js + docs/forum.css önbellek sürümü
 HESAP_SURUM = 6   # docs/hesap.js (üst çubuktaki hesap girişi) önbellek sürümü
 ASISTAN_SURUM = 2   # docs/asistan.js + docs/asistan.css (sağ alttaki 'Soru sor' asistanı) önbellek sürümü
 ANALIZ_SURUM = 3  # docs/a.js (çerezsiz ziyaret istatistiği) önbellek sürümü
@@ -72,17 +72,18 @@ def ust_html(kok, aktif=''):
             ('Bana Uygun İlanlar', f'{kok}nereye/', 'nereye'),
             ('Katiplik', f'{kok}katiplik/', 'katiplik'),
             ('Forum', f'{kok}forum/', 'forum'),
-            ('Kayıtlı', f'{kok}#kayitli', '')]
+            ('Kaydedilenler', f'{kok}#kayitli', '')]
 
     def sinif(ad, a):
         s = (['aktif'] if a and a == aktif else []) + (['tb-yeni'] if ad == 'Forum' else []) + (['tb-cta'] if a == 'nereye' else [])
         return (f' class="{" ".join(s)}"' if s else '') + (' aria-current="page"' if a and a == aktif else '')
 
     def ek(ad):
-        if ad == 'Kayıtlı':
+        if ad == 'Kaydedilenler':
             return '<b class="tb-sayi" id="saved-count-m" hidden>0</b>'
         return '<b class="tb-rozet">Yeni</b>' if ad == 'Forum' else ''
-    bagla = ''.join(f'<a href="{h}" data-a="menu" data-a-x="{ad}"{sinif(ad, a)}>{ad}{ek(ad)}</a>' for ad, h, a in menu)
+    # ölçüm anahtarı eski adla kalır (4 Ara 2026 'Kayıtlı' → 'Kaydedilenler'): trafik karşılaştırması bozulmasın
+    bagla = ''.join(f'<a href="{h}" data-a="menu" data-a-x="{"Kayıtlı" if ad == "Kaydedilenler" else ad}"{sinif(ad, a)}>{ad}{ek(ad)}</a>' for ad, h, a in menu)
     return (f'<header class="tb" id="tb"><div class="tb-ic"><a class="tb-marka" href="{kok}" aria-label="KPSS Tercihi ana sayfa">'
             f'<img src="{kok}assets/logo-96.webp?v={LOGO_SURUM}" alt="" width="34" height="34"><span>KPSS Tercihi</span></a>'
             f'<a class="tb-tg" href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="ust">{TG_DOLU}<span class="tam">Telegram\'a katıl</span><span class="kisa">Katıl</span></a>'
@@ -127,7 +128,7 @@ def alt_html(kok, yil=None):
     yil = yil or datetime.now(TR).year
     return (f'<footer class="ab"><div class="ab-ic"><div class="ab-marka"><img src="{kok}assets/logo-96.webp?v={LOGO_SURUM}" alt="" width="36" height="36">'
             f'<div><strong>KPSS Tercihi</strong><span>Kamu ilanları, sade ve tek yerde</span></div></div>'
-            f'<nav class="ab-linkler" aria-label="Alt bilgi"><a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="alt">Telegram</a>{_sosyal_linkler()}<a href="{kok}katiplik/">Katiplik sınavı</a><a href="{kok}akademik/">Akademik ilanlar</a><a href="{kok}kpss-taban-puanlari/">KPSS taban puanları</a><a href="{kok}sonuclar/">Sonuç duyuruları</a><a href="{kok}rehber/">Rehberler</a><a href="{kok}analiz/">Analizler</a><a href="{kok}kurum/">Kurumlar</a><a href="{kok}il/">İller</a><a href="{kok}meslek/">Meslekler</a><a href="{kok}sss/">Sık sorulanlar</a><a href="{kok}hakkimizda/">Hakkımızda</a><a href="{kok}iletisim/">İletişim</a><a href="{kok}gizlilik/">Gizlilik</a><a href="{kok}kullanim-kosullari/">Kullanım koşulları</a></nav>'
+            f'<nav class="ab-linkler" aria-label="Alt bilgi"><a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="alt">Telegram</a>{_sosyal_linkler()}<a href="{kok}katiplik/">Katiplik sınavı</a><a href="{kok}akademik/">Akademik ilanlar</a><a href="{kok}kpss-taban-puanlari/">KPSS taban puanları</a><a href="{kok}sonuclar/">Sınav sonuçları</a><a href="{kok}rehber/">Rehberler</a><a href="{kok}analiz/">İstatistikler</a><a href="{kok}kurum/">Kurumlar</a><a href="{kok}il/">İller</a><a href="{kok}meslek/">Meslekler</a><a href="{kok}sss/">Sık sorulan sorular</a><a href="{kok}hakkimizda/">Hakkımızda</a><a href="{kok}iletisim/">İletişim</a><a href="{kok}gizlilik/">Gizlilik</a><a href="{kok}kullanim-kosullari/">Kullanım koşulları</a></nav>'
             f'<p class="ab-not">© <span id="yil">{yil}</span> KPSS Tercihi</p></div></footer>')
 
 
@@ -220,7 +221,7 @@ def sayfa_basi(baslik, aciklama, canonical, kok, og_tur='website', ek_head='', o
 # ve ilan bağlantılarının üzerine gelince önceden yüklenmesi (Speculation Rules; yalnız prefetch, reklam sayfası önceden çalışmaz).
 # Kasım 2026 yeni tasarım: "okuma masası" katmanı (docs/tasarim.css) ve keşif betiği (docs/kesfet.js; benzer ilanlar,
 # sıradaki ilan, topluluk şeridi). Kök göreli: site alan adının kökünde yayımlanır; her sayfada en son yüklenir.
-TASARIM_SURUM = 9
+TASARIM_SURUM = 10
 TASARIM_HEAD = (f'<link rel="stylesheet" href="/tasarim.css?v={TASARIM_SURUM}">'
                 f'<script src="/kesfet.js?v={TASARIM_SURUM}" defer></script>')
 ORTAK_HEAD = ('<meta name="referrer" content="strict-origin-when-cross-origin">'
@@ -398,7 +399,7 @@ def _yz_kadro_kartlari(item, belge):
         if kpss:
             alt.append(f'<span><em>KPSS</em> {esc(kpss)}</span>')
         if KK_OGRENIM.get(k.get('ogrenim')):
-            alt.append(f'<span><em>Öğrenim</em> {esc(KK_OGRENIM[k["ogrenim"]])}</span>')
+            alt.append(f'<span><em>Mezuniyet</em> {esc(KK_OGRENIM[k["ogrenim"]])}</span>')
         if k.get('il'):
             alt.append(f'<span><em>İl</em> {esc(k["il"])}</span>')
         maddeler = ''.join(f'<li>{esc(m)}</li>' for m in k.get('kosullar') or [])
@@ -492,7 +493,7 @@ def _kk_kadro_kartlari(kadrolar, kaynak, ortak=None):
     for g in sorted(gruplar.values(), key=lambda g: -g['adet']):
         alt = []
         if g['ogrenim'] in KK_OGRENIM:
-            alt.append(f'<span><em>Öğrenim</em> {KK_OGRENIM[g["ogrenim"]]}</span>')
+            alt.append(f'<span><em>Mezuniyet</em> {KK_OGRENIM[g["ogrenim"]]}</span>')
         if g['iller']:
             yer = ' · '.join(f'{_unvan_duzgun(il)} {n}' if len(g['iller']) > 1 and n else _unvan_duzgun(il) for il, n in g['iller'].items())
             alt.append(f'<span><em>Görev yeri</em> {esc(yer)}</span>')
@@ -697,7 +698,7 @@ def hero_html(item, gorsel, kayit, simdi, kok='../../'):
     def hucre(dt, dd):
         return f'<div><dt>{dt}</dt><dd{"" if dd else " class=" + chr(34) + "bos" + chr(34)}>{esc(dd) if dd else "İlanda"}</dd></div>'
     bilgi = (f'<dl class="dh-bilgi">{son_html}{hucre("Yer", yer)}'
-             f'{hucre("Öğrenim", " / ".join(ks.LEVELS[o] for o in ogr))}{hucre("KPSS", kpss)}</dl>')
+             f'{hucre("Mezuniyet", " / ".join(ks.LEVELS[o] for o in ogr))}{hucre("KPSS", kpss)}</dl>')
     ust = f'<div class="dh-ust">{pill_html}</div>' if pill_html else ''
     # H1 tek başına 'Uzman' / 'Memur' kalıyordu (SEO denetimi, 15 Kasım 2026): kurum adı başlığın parçası, görünüm aynı (hemen üstünde yazıyor)
     h1_kurum = f'<span class="sr-only"> — {esc(ks.kurum_adi(item.get("kurum")))}</span>' if (item.get('kurum') or '').strip() else ''

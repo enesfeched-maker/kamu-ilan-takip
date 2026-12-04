@@ -109,10 +109,10 @@ def bulgular(il, il_duzeyleri, veriler, secili):
         if not oz:
             continue
         son = oz[-1]
-        cumle = an.degisim_cumlesi(oz, ad) or f'{ad}: {donem_yaz(son["donem"])} döneminde en küçük puanların medyanı {sayi(son["med"])}.'
+        cumle = an.degisim_cumlesi(oz, ad) or f'{ad}: {donem_yaz(son["donem"])} döneminde ortalama taban puan {sayi(son["med"])}.'
         genel = an.medyan(veri['donemler'].get(son['donem']) or [])
         if genel is not None:
-            cumle += f' Aynı dönemde Türkiye geneli medyanı {sayi(genel)}.'
+            cumle += f' Aynı dönemde Türkiye ortalaması {sayi(genel)}.'
         sonuc.append(cumle)
     kurumlar = kurum_ozetleri(_secili_satirlar(il_duzeyleri, secili), 1)
     if kurumlar and secili:
@@ -170,7 +170,7 @@ def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_
             continue
         oz = an.donem_ozetleri(dz)
         bolumler += _bolum(f'{ad}: dönem dönem', _tablo(
-            ['Dönem', 'Kadro satırı', 'Kontenjan', 'Yerleşen', 'Medyan en küçük puan', 'En düşük puan'],
+            ['Dönem', 'Kadro satırı', 'Kontenjan', 'Atanan', 'Ortalama taban puan', 'En düşük puan'],
             [[esc(donem_yaz(o['donem'])), tam(o['satir']), tam(o['kontenjan']), tam(o['yerlesen']), ps._p(o['med']), ps._p(o['en_dusuk'])] for o in reversed(oz)]))
         son = oz[-1]['donem']
         puanli = sorted((r for r in dz[son] if isinstance(r.get('min'), (int, float))), key=lambda r: (r['min'], str(r.get('kurum')), str(r.get('unvan'))))
@@ -180,7 +180,7 @@ def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_
                 ad_ = esc(ps.baslik_hali(u)) if u else '—'
                 s = kadro_slug(duzey, u) if kadro_slug and u else None
                 return f'<a href="{kok}{ps.KLASOR}/{duzey}/{esc(s)}/">{ad_}</a>' if s else ad_
-            tablo = _tablo(['Kadro (unvan)', 'Kurum', 'Teşkilat', 'Kontenjan', 'En küçük puan'],
+            tablo = _tablo(['Kadro (ünvan)', 'Kurum', 'Teşkilat', 'Kontenjan', 'Taban puan'],
                            [[unvan_html(r), esc(ps._kurum(r.get('kurum'))), esc(ps._duzgun(r.get('teskilat'))), tam(r.get('kontenjan') or 0), ps._p(r['min'])]
                             for r in puanli[:KADRO_N]])
             notu = (f'<p class="kp-note">{esc(donem_yaz(son))} döneminde puanı belli {tam(len(puanli))} kadrodan en düşük puanlı {KADRO_N} tanesi gösteriliyor.</p>'
@@ -192,7 +192,7 @@ def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_
             s = ks.kurum_slug(o['ham'])
             return f'<a href="{kok}kurum/{esc(s)}/">{esc(o["kurum"])}</a>' if kurum_var and kurum_var(s) else esc(o['kurum'])
         bolumler += _bolum(f'En çok kontenjan açan kurumlar ({an.donem_araligi(secili)})', _tablo(
-            ['Kurum', 'Kontenjan', 'Kadro satırı', 'Medyan en küçük puan'],
+            ['Kurum', 'Kontenjan', 'Kadro satırı', 'Ortalama taban puan'],
             [[kurum_html(o), tam(o['kontenjan']), tam(o['satir']), ps._p(o['med'])] for o in kurumlar]))
     bolumler += (f'<section class="bolum"><p><a href="../">← Tüm iller</a> · <a href="{kok}analiz/il-il-taban-puanlari/">İl il taban puanı karşılaştırması</a>'
                  f' · <a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p></section>')
@@ -202,7 +202,7 @@ def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_
     aciklama += f'{donem_yaz(donemler[0])}–{donem_yaz(donemler[-1])} KPSS yerleştirmelerinde {tam(kontenjan)} kontenjan'
     lisans = [o for o in an.donem_ozetleri(il_duzeyleri.get('lisans') or {}) if o['med'] is not None]
     if lisans:
-        aciklama += f'; {donem_yaz(lisans[-1]["donem"])} lisans medyan en küçük puanı {sayi(lisans[-1]["med"])}'
+        aciklama += f'; {donem_yaz(lisans[-1]["donem"])} lisans ortalama taban puanı {sayi(lisans[-1]["med"])}'
     aciklama += '.'
     slug = il_slug(il)
     icerik = (_hero(_crumbs(kok, [('İller', '../'), (il, None)]), baslik, giris)
@@ -222,13 +222,13 @@ def hub_sayfasi(base, iller, veriler, secili, acik_sayilari, guncelleme):
         satirlar.append([f'<a href="{esc(il_slug(il))}/">{esc(il)}</a>', tam(acik_sayilari.get(il, 0)), tam(len(secili_satir)),
                          tam(sum(r.get('kontenjan') or 0 for r in secili_satir)), ps._p(an.medyan(lisans))])
     baslik = 'İllere Göre Kamu İlanları ve KPSS Taban Puanları'
-    giris = (f'{tam(len(iller))} il için başvurusu açık kamu ilanları ile ÖSYM KPSS merkezi yerleştirme sonuçlarındaki kadro, kontenjan ve en küçük puanlar. '
+    giris = (f'{tam(len(iller))} il için başvurusu açık kamu ilanları ile ÖSYM KPSS merkezi yerleştirme sonuçlarındaki kadro, kontenjan ve taban puanlar. '
              f'Tablodaki sayılar {aralik} dönemlerini kapsar.')
-    aciklama = f'{tam(len(iller))} ilin kamu personel alımları: açık ilanlar, KPSS ile açılan kontenjanlar ve lisans medyan en küçük puanları ({aralik}).'
-    tablo = _tablo(['İl', 'Açık ilan', 'Kadro satırı', 'Kontenjan', 'Lisans medyan en küçük puan'], satirlar)
+    aciklama = f'{tam(len(iller))} ilin kamu personel alımları: açık ilanlar, KPSS ile açılan kontenjanlar ve lisans ortalama taban puanları ({aralik}).'
+    tablo = _tablo(['İl', 'Açık ilan', 'Kadro satırı', 'Kontenjan', 'Lisans ortalama taban puan'], satirlar)
     icerik = (_hero(_crumbs(kok, [('İller', None)]), baslik, giris)
               + f'<main id="icerik" class="wrap kp-main">{_bolum("İller", tablo, len(iller))}'
-              f'<p class="kp-note">Açık ilan sütunu yalnız ili belirtilmiş ilanları sayar; ülke geneli alımlar ana sayfadadır. Medyan, o ildeki lisans kadrolarına yerleşenlerin en küçük puanlarının ortanca değeridir.</p>'
+              f'<p class="kp-note">Açık ilan sütunu yalnız ili belirtilmiş ilanları sayar; ülke geneli alımlar ana sayfadadır. Ortalama, o ildeki lisans kadrolarına atananların taban puanlarının ortalamasıdır.</p>'
               f'<p class="kp-note">{esc(KAYNAK)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p></main>')
     return _sayfa(base, '', baslik, aciklama, [('Ana sayfa', base), ('İller', base + KLASOR + '/')], icerik)
 

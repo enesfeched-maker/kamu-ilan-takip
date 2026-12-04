@@ -84,7 +84,7 @@ class PuanSayfalariTest(unittest.TestCase):
 
     def test_kadro_cumleleri(self):
         h = (self.k / 'lisans' / 'hemsire' / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('2026/1 döneminde en küçük puanların medyanı 73,12', h)   # (71,2346 + 75) / 2
+        self.assertIn('2026/1 döneminde ortalama taban puan 73,12', h)   # (71,2346 + 75) / 2
         self.assertIn('2022/1 dönemine göre 1,74 puan yükseldi', h)
         self.assertNotIn('yerleşildi', h)   # tek il: karşılaştırma cümlesi yok
         d = {'2025-2': [satir('X', 70.0)], '2026-1': [dict(satir('X', 60.0), il='VAN'), dict(satir('X', 90.0), il='İZMİR'), satir('X', 75.0)]}
@@ -126,7 +126,7 @@ class PuanSayfalariTest(unittest.TestCase):
         self.assertIn('<h3>2026/1 KPSS lisans en düşük taban puanı kaç?</h3>', h)
         self.assertIn('kadrosu Hemşire (', h)
         self.assertIn('oldu: 71,23.', h)
-        self.assertIn('3 lisans kadrosunun 1 tanesinde en küçük puan 75 puanın altındaydı.', h)
+        self.assertIn('3 lisans kadrosunun 1 tanesinde taban puan 75 puanın altındaydı.', h)
         self.assertNotIn('70 puanla atanılır mı', h)     # 70'in altında kadro yok: soru üretilmez
         self.assertNotIn('85 puanla atanılır mı', h)     # hepsi 85'in altında: bilgi taşımayan soru üretilmez
         b = ps.kisa_bilgiler(self.docs)
@@ -142,7 +142,7 @@ class PuanSayfalariTest(unittest.TestCase):
         h = (self.k / 'lisans' / '70-75-puan' / 'index.html').read_text(encoding='utf-8')
         self.assertIn('KPSS Lisans 70–75 Puanla Nereye Atanılır? (2026/1)', h)
         self.assertIn('arasında olan 1 kadro vardı', h)
-        self.assertIn('Puanı açıklanan 3 kadronun 1 tanesinde en küçük puan 75 puanın altındaydı.', h)
+        self.assertIn('Puanı açıklanan 3 kadronun 1 tanesinde taban puan 75 puanın altındaydı.', h)
         self.assertIn('2022/1 döneminde aynı aralıkta 2 kadro vardı.', h)
         self.assertIn('<a href="../hemsire/">Hemşire</a>', h)
         self.assertIn('71,235', h)

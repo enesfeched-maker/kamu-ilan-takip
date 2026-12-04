@@ -439,7 +439,7 @@
       dg.setAttribute('aria-pressed', String(kayitli));
       sil.hidden = !kayitli;
       aciklama.textContent = kayitli
-        ? (oku(BILDIRIM) ? 'Bu arama kayıtlı. Yeni ilan çıkınca bildirim gelecek.' : 'Bu arama kayıtlı. Siteye her girdiğinde yeni ilanlar en üstte.')
+        ? (oku(BILDIRIM) ? 'Bu arama kaydedildi. Yeni ilan çıkınca bildirim gelecek.' : 'Bu arama kaydedildi. Siteye her girdiğinde yeni ilanlar en üstte.')
         : 'Bu aramayı kaydet; bölümüne uygun yeni ilan gelince sana bildirelim.';
     };
     dg.onclick = async () => {

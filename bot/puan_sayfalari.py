@@ -211,13 +211,13 @@ def kadro_cumleleri(donemler):
     cumleler = []
     if len(puanli) >= 2:
         son, onceki = puanli[-1], puanli[-2]
-        a, b = statistics.median(_puanlar(donemler[son], 'min')), statistics.median(_puanlar(donemler[onceki], 'min'))
+        a, b = statistics.fmean(_puanlar(donemler[son], 'min')), statistics.fmean(_puanlar(donemler[onceki], 'min'))
         fark = round(a - b, 2)
         if fark == 0:
             hareket = 'aynı kaldı'
         else:
             hareket = f'{sayi(abs(fark))} puan {"yükseldi" if fark > 0 else "düştü"}'
-        cumleler.append(f'{donem_yaz(son)} döneminde en küçük puanların medyanı {sayi(a)}; {donem_yaz(onceki)} dönemine göre {hareket} ({sayi(b)}).')
+        cumleler.append(f'{donem_yaz(son)} döneminde ortalama taban puan {sayi(a)}; {donem_yaz(onceki)} dönemine göre {hareket} ({sayi(b)}).')
     if puanli:
         satirlar = [r for r in donemler[puanli[-1]] if isinstance(r.get('min'), (int, float)) and _duzgun(r.get('il'))]
         if len(satirlar) >= 3:
@@ -241,7 +241,7 @@ def kadro_sorulari(ad, duzey_ad, donemler):
         yer = ', '.join(p for p in (_kurum(en.get('kurum')), _duzgun(en.get('il'))) if p)
         cevap = f'{d} döneminde {ad} ({dz}) kadrolarında en düşük yerleşme puanı {sayi(en["min"])} oldu' + (f' ({yer})' if yer else '') + '.'
         if len(rows) >= 2:
-            cevap += f' Puanı açıklanan {tam(len(rows))} kadronun yarısında en küçük puan {sayi(statistics.median(r["min"] for r in rows))} ya da altındaydı.'
+            cevap += f' Puanı açıklanan {tam(len(rows))} kadronun yarısında taban puan {sayi(statistics.median(r["min"] for r in rows))} ya da altındaydı.'
         sc.append((f'KPSS {ad} ({dz}) kaç puanla atanılır?', cevap + ' Her kadronun nitelik koşulları ayrıca aranır.'))
     oz = _ozet(donemler[son])
     if oz['kontenjan'] and oz['yerlesen']:
@@ -302,7 +302,7 @@ def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, so
     cumle += '.'
     toplam_kadro = sum(len(v) for v in donemler.values())
     ozet_p = (f'KPSS {duzey_ad.lower()} {ad} kadrosu için {len(sirali)} dönemde toplam {tam(toplam_kadro)} kadro yer aldı. '
-              + cumle + ' Puanlar ÖSYM\'nin yayımladığı yerleştirme sayısal bilgilerindeki en küçük ve en büyük puanlardır; aşağıda dönem dönem özet ve son iki dönemin kadro kadro dökümü var.')
+              + cumle + ' Puanlar ÖSYM\'nin yayımladığı yerleştirme sayısal bilgilerindeki en düşük ve en yüksek puanlardır; aşağıda dönem dönem özet ve son iki dönemin kadro kadro dökümü var.')
     aciklama = f'{ad} ({duzey_ad}) KPSS taban puanları: {cumle}'
     if len(aciklama) + 30 <= 160:
         aciklama += f' {len(sirali)} dönem karşılaştırması.'
@@ -312,12 +312,12 @@ def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, so
     for d in reversed(sirali):
         o = _ozet(donemler[d])
         ozet_satir.append([esc(donem_yaz(d)), tam(o['kadro']), tam(o['kontenjan']), _p(o['min']), _p(o['ort']), _p(o['max'])])
-    ozet_tablo = _tablo(['Dönem', 'Kadro sayısı', 'Kontenjan', 'En düşük puan', 'Ortalama (en küçük puan)', 'En yüksek puan'], ozet_satir)
+    ozet_tablo = _tablo(['Dönem', 'Kadro sayısı', 'Kontenjan', 'En düşük puan', 'Ortalama taban puan', 'En yüksek puan'], ozet_satir)
     detay = ''
     for d in reversed(sirali[-2:]):
         rows = sorted(donemler[d], key=lambda r: (r.get('min') if isinstance(r.get('min'), (int, float)) else 1e9, str(r.get('kurum'))))
         detay += (f'<section class="bolum"><div class="bolum-bas"><h2>{esc(donem_yaz(d))} dönemi kadro kadro puanlar <span class="sayi">{len(rows)}</span></h2></div>'
-                  + _tablo(['Kurum', 'İl', 'Teşkilat', 'Kontenjan', 'Yerleşen', 'En küçük puan', 'En büyük puan'],
+                  + _tablo(['Kurum', 'İl', 'Teşkilat', 'Kontenjan', 'Atanan', 'Taban puan', 'En yüksek puan'],
                            [[esc(_kurum(r.get('kurum'))), esc(_duzgun(r.get('il'))), esc(_duzgun(r.get('teskilat'))), tam(r.get('kontenjan') or 0),
                              tam(r.get('yerlesen') or 0), _p(r.get('min'), 3), _p(r.get('max'), 3)] for r in rows]) + '</section>')
     tespit = ''.join(f'<p>{esc(c)}</p>' for c in kadro_cumleleri(donemler))
@@ -348,17 +348,17 @@ def duzey_sayfasi(base, duzey_slug, duzey_ad, grup, sluglar, son_donem, ilk_yil,
         ad_h = f'<a href="{esc(sluglar[unvan])}/">{esc(ad)}</a>' if unvan in sluglar else esc(ad)
         toplam_kadro += oz['kontenjan'] if son == son_donem else 0
         satirlar.append([ad_h, esc(donem_yaz(son)), tam(oz['kontenjan']), _p(oz['min']),
-                         _p(statistics.median(tum_min) if tum_min else None)])
-    tablo = _tablo(['Kadro (unvan)', 'Son dönem', 'Son dönem kontenjan', 'Son dönem en düşük puan', 'Tüm dönemler medyan (en küçük puan)'], satirlar)
+                         _p(statistics.fmean(tum_min) if tum_min else None)])
+    tablo = _tablo(['Kadro (ünvan)', 'Son dönem', 'Son dönem kontenjan', 'Son dönem en düşük puan', 'Tüm dönemler ortalama taban puan'], satirlar)
     baslik = f'KPSS {duzey_ad} Taban Puanları {donem_yaz(son_donem)} — Kadro Kadro En Düşük Puanlar'
-    aciklama = (f'KPSS {duzey_ad.lower()} taban puanları: {tam(len(grup))} kadro unvanı için {ilk_yil}–{son_yil} dönemlerinde yerleşen adayların '
+    aciklama = (f'KPSS {duzey_ad.lower()} taban puanları: {tam(len(grup))} kadro ünvanı için {ilk_yil}–{son_yil} dönemlerinde atanan adayların '
                 f'en düşük ve en yüksek puanları. Son dönem: {donem_yaz(son_donem)}.')
-    giris = (f'{ilk_yil}–{son_yil} arasındaki KPSS merkezi yerleştirme sonuçlarında {tam(len(grup))} farklı {duzey_ad.lower()} kadro unvanı yer aldı. '
-             f'Her unvanın son göründüğü dönemdeki kontenjanı ve en düşük puanı ile tüm dönemlerin medyanı aşağıda; ayrıntı için unvana tıklayın.')
+    giris = (f'{ilk_yil}–{son_yil} arasındaki KPSS merkezi yerleştirme sonuçlarında {tam(len(grup))} farklı {duzey_ad.lower()} kadro ünvanı yer aldı. '
+             f'Her ünvanın son göründüğü dönemdeki kontenjanı ve en düşük puanı ile tüm dönemlerin ortalaması aşağıda; ayrıntı için ünvana tıklayın.')
     kir = [('KPSS Taban Puanları', '../'), (duzey_ad, None)]
     icerik = (_hero(_crumbs(kok, kir), f'KPSS {duzey_ad} Taban Puanları ({donem_yaz(son_donem)})', giris)
               + f'<main id="icerik" class="wrap kp-main">{_acik_bolum(f"Başvurusu açık {duzey_ad.lower()} ilanları", acik, kok)}{aralik_h}{bolum_h}<section class="bolum"><div class="bolum-bas"><h2>{esc(duzey_ad)} kadroları <span class="sayi">{len(grup)}</span></h2></div>{tablo}'
-              f'<p class="kp-note">Ayrıntı sayfası, en az {MIN_SATIR} kayıt bulunan unvanlar için vardır. Puanlar kadro bazında en küçük puanların özetidir.</p>'
+              f'<p class="kp-note">Ayrıntı sayfası, en az {MIN_SATIR} kayıt bulunan unvanlar için vardır. Puanlar kadro bazında taban puanların özetidir.</p>'
               f'<p><a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p></section>{_soru_bolumu(sorular)}</main>')
     kirinti = [('Ana sayfa', base), ('KPSS Taban Puanları', base + KLASOR + '/'), (duzey_ad, f'{base}{KLASOR}/{duzey_slug}/')]
     return _sayfa(base, f'{duzey_slug}/', 2, baslik, aciklama, kirinti, icerik)
@@ -392,12 +392,12 @@ def aralik_sayfasi(base, duzey_slug, duzey_ad, alt, son, araliklar, sluglar, onc
     yeten = sum(len(v) for a, v in araliklar.items() if a <= alt)
     yerlesen = sum(r.get('yerlesen') or 0 for r in rows)
     d_yaz = donem_yaz(son)
-    giris = (f'{d_yaz} KPSS {duzey_ad.lower()} yerleştirmesinde en küçük puanı {alt}–{ust} arasında olan {tam(len(rows))} kadro vardı; '
-             f'bu kadrolara {tam(yerlesen)} kişi yerleşti. Puanı açıklanan {tam(toplam)} kadronun {tam(yeten)} tanesinde en küçük puan {ust} puanın altındaydı.')
+    giris = (f'{d_yaz} KPSS {duzey_ad.lower()} yerleştirmesinde taban puanı {alt}–{ust} arasında olan {tam(len(rows))} kadro vardı; '
+             f'bu kadrolara {tam(yerlesen)} kişi yerleşti. Puanı açıklanan {tam(toplam)} kadronun {tam(yeten)} tanesinde taban puan {ust} puanın altındaydı.')
     if onceki and onceki[1].get(alt):
         giris += f' {donem_yaz(onceki[0])} döneminde aynı aralıkta {tam(len(onceki[1][alt]))} kadro vardı.'
     baslik = f'KPSS {duzey_ad} {alt}–{ust} Puanla Nereye Atanılır? ({d_yaz})'
-    aciklama = (f'KPSS {duzey_ad.lower()} {alt}–{ust} puanla nereye atanılır? {d_yaz} döneminde en küçük puanı bu aralıkta olan '
+    aciklama = (f'KPSS {duzey_ad.lower()} {alt}–{ust} puanla nereye atanılır? {d_yaz} döneminde taban puanı bu aralıkta olan '
                 f'{tam(len(rows))} kadroya {tam(yerlesen)} kişi yerleşti. Unvan, il ve kurum dökümü.')
     kok = '../../../'
     unvanlar = {}
@@ -417,7 +417,7 @@ def aralik_sayfasi(base, duzey_slug, duzey_ad, alt, son, araliklar, sluglar, onc
                 for il in sorted(iller, key=lambda i: (-len(iller[i]), _kucuk(i)))[:ARALIK_IL_N]]
     il_bolum = (f'<section class="bolum"><div class="bolum-bas"><h2>İllere göre</h2></div>{_tablo(["İl", "Kadro sayısı", "En düşük puan"], il_satir)}</section>'
                 if len(il_satir) >= 3 else '')
-    dokum = _tablo(['Kadro (unvan)', 'Kurum', 'İl', 'Kontenjan', 'En küçük puan'],
+    dokum = _tablo(['Kadro (ünvan)', 'Kurum', 'İl', 'Kontenjan', 'Taban puan'],
                    [[esc(baslik_hali(' '.join(str(r.get('unvan') or '').split()))), esc(_kurum(r.get('kurum'))), esc(_duzgun(r.get('il'))),
                      tam(r.get('kontenjan') or 0), _p(r['min'], 3)] for r in rows[:ARALIK_N]])
     kisik = f'<p class="kp-note">En düşük puanlı ilk {ARALIK_N} kadro gösteriliyor.</p>' if len(rows) > ARALIK_N else ''
@@ -426,7 +426,7 @@ def aralik_sayfasi(base, duzey_slug, duzey_ad, alt, son, araliklar, sluglar, onc
     kir = [('KPSS Taban Puanları', '../../'), (duzey_ad, '../'), (f'{alt}–{ust} puan', None)]
     icerik = (_hero(_crumbs(kok, kir), f'KPSS {duzey_ad} {alt}–{ust} Puanla Nereye Atanılır?', giris)
               + f'<main id="icerik" class="wrap kp-main"><section class="bolum"><div class="bolum-bas"><h2>Unvana göre <span class="sayi">{len(unvan_satir)}</span></h2></div>'
-              + _tablo(['Kadro (unvan)', 'Kadro sayısı', 'Kontenjan', 'En düşük puan'], unvan_satir) + f'</section>{il_bolum}'
+              + _tablo(['Kadro (ünvan)', 'Kadro sayısı', 'Kontenjan', 'En düşük puan'], unvan_satir) + f'</section>{il_bolum}'
               f'<section class="bolum"><div class="bolum-bas"><h2>{esc(d_yaz)} dönemi kadro kadro puanlar <span class="sayi">{len(rows)}</span></h2></div>{dokum}{kisik}</section>'
               f'<section class="bolum">{diger_h}<p><a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p>'
               f'<p><a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="aralik">Tercih kılavuzu çıkınca Telegram kanalında duyuruyoruz →</a></p></section></main>')
@@ -455,7 +455,7 @@ def duzey_sorulari(duzey_ad, son_donem, araliklar):
         k = sum(1 for r in rows if r['min'] < esik)
         if 0 < k < n:
             sc.append((f'KPSS {dz} {esik} puanla atanılır mı?',
-                       f'{d} döneminde puanı açıklanan {tam(n)} {dz} kadrosunun {tam(k)} tanesinde en küçük puan {esik} puanın altındaydı. '
+                       f'{d} döneminde puanı açıklanan {tam(n)} {dz} kadrosunun {tam(k)} tanesinde taban puan {esik} puanın altındaydı. '
                        'Her kadronun nitelik koşulları ayrıca aranır.'))
     dolu = max(araliklar, key=lambda a: (len(araliklar[a]), -a))
     if len(araliklar) > 1:
@@ -501,12 +501,12 @@ def hub_sayfasi(base, ozetler, ilk_yil, son_yil):
     baslik = f'KPSS Taban Puanları ({ilk_yil}–{son_yil})'
     aciklama = (f'KPSS lisans, önlisans ve ortaöğretim taban puanları ({ilk_yil}–{son_yil}): kadro kadro en düşük ve en yüksek yerleşme puanları, '
                 f'dönem dönem karşılaştırma.')
-    giris = (f'KPSS merkezi yerleştirmede kadrolara yerleşen adayların en küçük ve en büyük puanlarını {ilk_yil}–{son_yil} dönemleri için '
-             f'kadro (unvan) bazında inceleyin. Tercih döneminde hangi puanın hangi kadroya yettiğini geçmiş yıllarla karşılaştırmak için kullanışlıdır.')
+    giris = (f'KPSS merkezi yerleştirmede kadrolara atanan adayların en düşük ve en yüksek puanlarını {ilk_yil}–{son_yil} dönemleri için '
+             f'kadro (ünvan) bazında inceleyin. Tercih döneminde hangi puanın hangi kadroya yettiğini geçmiş yıllarla karşılaştırmak için kullanışlıdır.')
     icerik = (_hero(_crumbs(kok, [('KPSS Taban Puanları', None)]), baslik, giris)
-              + f'<main id="icerik" class="wrap kp-main"><section class="bolum"><div class="bolum-bas"><h2>Öğrenim düzeyine göre taban puanları</h2></div><ul>{kartlar}</ul>'
+              + f'<main id="icerik" class="wrap kp-main"><section class="bolum"><div class="bolum-bas"><h2>Mezuniyete göre taban puanları</h2></div><ul>{kartlar}</ul>'
               f'<p><a href="{kok}puanlar/">Puanını gir, hangi kadrolara yettiğini gör: tercih robotu →</a></p>'
-              f'<p><a href="{kok}analiz/">Puan verilerinden analizler: değişim, il il karşılaştırma, kadro sıralaması →</a></p>'
+              f'<p><a href="{kok}analiz/">Puan istatistikleri: değişim, il il karşılaştırma, kadro sıralaması →</a></p>'
               f'<p><a href="{kok}il/">İllere göre açık ilanlar ve taban puanları →</a></p></section>'
               + (f'<section class="bolum"><div class="bolum-bas"><h2>En çok yerleştirme yapılan kadrolar</h2></div>{one_cikan}</section>' if one_cikan else '')
               + '</main>')
@@ -639,7 +639,7 @@ def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_say
         m = [r['min'] for r in rs if isinstance(r.get('min'), (int, float))]
         unvan_satir.append([esc(baslik_hali(u) if u != '—' else u), tam(len(rs)), tam(sum(r.get('kontenjan') or 0 for r in rs)),
                             _p(min(m)) if m else '—', _p(max(m)) if m else '—'])
-    unvan_tablo = _tablo(['Kadro (unvan)', 'Kadro sayısı', 'Kontenjan', 'En düşük puan', 'En yüksek puan'], unvan_satir)
+    unvan_tablo = _tablo(['Kadro (ünvan)', 'Kadro sayısı', 'Kontenjan', 'En düşük puan', 'En yüksek puan'], unvan_satir)
     # hesaplanmış kısa tespitler
     kurumlar, iller, donem_n = {}, {}, {}
     for d, r in satirlar:
@@ -673,7 +673,7 @@ def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_say
     kir = [('KPSS Taban Puanları', '../../../'), (duzey_ad, '../../'), ('Bölümler', '../'), (ad, None)]
     icerik = (_hero(_crumbs(kok, kir), baslik_h1, kisa)
               + f'<main id="icerik" class="wrap kp-main">{tespit_h}'
-              f'<section class="bolum"><div class="bolum-bas"><h2>Kadro (unvan) özeti <span class="sayi">{len(unvan_satir)}</span></h2></div>{unvan_tablo}</section>'
+              f'<section class="bolum"><div class="bolum-bas"><h2>Kadro (ünvan) özeti <span class="sayi">{len(unvan_satir)}</span></h2></div>{unvan_tablo}</section>'
               f'<section class="bolum"><div class="bolum-bas"><h2>Kadro kadro taban puanlar <span class="sayi">{len(rows)}</span></h2></div>{dokum}{kisik}</section>'
               f'<section class="bolum">{_bolum_cta(kok, duzey_slug, ad)}'
               f'<p><a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p>'

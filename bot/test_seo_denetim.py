@@ -36,7 +36,7 @@ class KadroSorulariTest(unittest.TestCase):
         sc = dict(ps.kadro_sorulari('Memur', 'Lisans', donemler))
         cevap = sc['KPSS Memur (lisans) kaç puanla atanılır?']
         self.assertIn('en düşük yerleşme puanı 71,50', cevap)
-        self.assertIn('3 kadronun yarısında en küçük puan 75,25', cevap)
+        self.assertIn('3 kadronun yarısında taban puan 75,25', cevap)
         self.assertIn('7 kontenjan vardı; 4 kişi yerleşti, 3 kontenjan boş kaldı', sc['2026/1 döneminde kaç Memur kontenjanı vardı?'])
         self.assertTrue(sc['Memur kadrosu en çok hangi kurumlarda açıldı?'].startswith('2025/2–2026/1 arasındaki 2 dönemde'))
         self.assertIn('2025/2: 4, 2026/1: 7', sc['Memur kontenjanı dönemden döneme nasıl değişti?'])
