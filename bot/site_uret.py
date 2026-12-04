@@ -128,7 +128,7 @@ def alt_html(kok, yil=None):
     yil = yil or datetime.now(TR).year
     return (f'<footer class="ab"><div class="ab-ic"><div class="ab-marka"><img src="{kok}assets/logo-96.webp?v={LOGO_SURUM}" alt="" width="36" height="36">'
             f'<div><strong>KPSS Tercihi</strong><span>Kamu ilanları, sade ve tek yerde</span></div></div>'
-            f'<nav class="ab-linkler" aria-label="Alt bilgi"><a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="alt">Telegram</a>{_sosyal_linkler()}<a href="{kok}katiplik/">Katiplik sınavı</a><a href="{kok}akademik/">Akademik ilanlar</a><a href="{kok}kpss-taban-puanlari/">KPSS taban puanları</a><a href="{kok}sonuclar/">Sınav sonuçları</a><a href="{kok}rehber/">Rehberler</a><a href="{kok}analiz/">İstatistikler</a><a href="{kok}kurum/">Kurumlar</a><a href="{kok}il/">İller</a><a href="{kok}meslek/">Meslekler</a><a href="{kok}sss/">Sık sorulan sorular</a><a href="{kok}hakkimizda/">Hakkımızda</a><a href="{kok}iletisim/">İletişim</a><a href="{kok}gizlilik/">Gizlilik</a><a href="{kok}kullanim-kosullari/">Kullanım koşulları</a></nav>'
+            f'<nav class="ab-linkler" aria-label="Alt bilgi"><a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="alt">Telegram</a>{_sosyal_linkler()}<a href="{kok}katiplik/">Katiplik sınavı</a><a href="{kok}akademik/">Akademik ilanlar</a><a href="{kok}kpss-taban-puanlari/">KPSS taban puanları</a><a href="{kok}rehber/kpss-tercih/">KPSS tercih</a><a href="{kok}sonuclar/">Sınav sonuçları</a><a href="{kok}rehber/">Rehberler</a><a href="{kok}analiz/">İstatistikler</a><a href="{kok}kurum/">Kurumlar</a><a href="{kok}il/">İller</a><a href="{kok}meslek/">Meslekler</a><a href="{kok}sss/">Sık sorulan sorular</a><a href="{kok}hakkimizda/">Hakkımızda</a><a href="{kok}iletisim/">İletişim</a><a href="{kok}gizlilik/">Gizlilik</a><a href="{kok}kullanim-kosullari/">Kullanım koşulları</a></nav>'
             f'<p class="ab-not">© <span id="yil">{yil}</span> KPSS Tercihi</p></div></footer>')
 
 
@@ -227,7 +227,7 @@ TASARIM_HEAD = (f'<link rel="stylesheet" href="/tasarim.css?v={TASARIM_SURUM}">'
 ORTAK_HEAD = ('<meta name="referrer" content="strict-origin-when-cross-origin">'
               '<meta name="p:domain_verify" content="9d3e3e64658ae8d07868c092d85eb947">'   # Pinterest alan adı doğrulaması (25 Kasım 2026)
               '<link rel="alternate" type="application/rss+xml" title="KPSS Tercihi: yeni kamu ilanları" href="https://kpsstercihi.com/rss.xml">'
-              '<script type="speculationrules">{"prefetch":[{"source":"document","where":{"href_matches":"/ilan/*"},"eagerness":"moderate"}]}</script>'
+              '<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":"a[href*=\u0027ilan/\u0027]"},"eagerness":"moderate"}]}</script>'
               f'{TASARIM_HEAD}')
 
 
@@ -1204,13 +1204,13 @@ def yonlendirme_sayfasi(hedef):
             f'<body><p>Bu ilan yeni adresine taşındı: <a href="{esc(hedef)}">{esc(hedef)}</a></p></body></html>')
 
 
-def yonlendirmeleri_yaz(docs, ilanlar, sayfali):
+def yonlendirmeleri_yaz(docs, ilanlar, sayfali, gizle=(), dizin_disi=()):
     """Kaynaklar birleşince kalıcı kimlik değişebilir (ÇŞB -> İŞKUR); eski kimliğin adresi Telegram'da paylaşılmış olabilir.
     Sayfası olan her ilanın takma adlarına, yeni sayfaya yönlendiren küçük bir sayfa yazılır (asıl sayfaların üzerine yazılmaz)."""
-    n = 0
+    n, yazilan = 0, set()
     for item in ilanlar:
         asil = _sayfa_anahtari(item.get('id'))
-        if asil not in sayfali:
+        if asil not in sayfali or item.get('id') in gizle:
             continue
         for kimlik in item.get('kaynak_kimlikleri') or []:
             eski = _sayfa_anahtari(kimlik)
@@ -1218,8 +1218,52 @@ def yonlendirmeleri_yaz(docs, ilanlar, sayfali):
                 continue
             (docs / 'ilan' / eski).mkdir(parents=True, exist_ok=True)
             (docs / 'ilan' / eski / 'index.html').write_text(yonlendirme_sayfasi(BASE + 'ilan/' + asil + '/'), encoding='utf-8')
+            yazilan.add(eski)
             n += 1
     print(f'{n} eski ilan bağlantısı yönlendirildi.')
+    return sayfasiz_yonlendir(docs, ilanlar, sayfali, yazilan, set(gizle), set(dizin_disi))
+
+
+def sayfasiz_yonlendir(docs, ilanlar, sayfali, yazilan, gizle, dizin_disi):
+    """4 Aralık 2026: sayfası kalkan ilan adresleri (Search Console'da 404) boşa düşmez.
+    Elle gizlenen kopya aynı kurumun aynı son tarihli ilanına; eşi yoksa ya da kayıt başka nedenle sayfasızsa
+    (kurum içi duyuru, bilgisi eksik) kurum sayfasına yönlenir. Dönen {kimlik: anahtar}: ilana yönlenen gizli kimlikler."""
+    import kurum_sayfasi as ks
+
+    def es(item):
+        return ks.kurum_kanonik(item.get('kurum') or ''), str(item.get('son_tarih') or '')[:10]
+
+    adaylar = {}
+    for item in ilanlar:
+        anahtar = _sayfa_anahtari(item.get('id'))
+        if anahtar in sayfali and item.get('id') not in gizle:
+            kurum, tarih = es(item)
+            if kurum and tarih:
+                adaylar.setdefault((kurum, tarih), []).append(anahtar)
+    takma, n = {}, 0
+    for item in ilanlar:
+        eski = _sayfa_anahtari(item.get('id'))
+        kurum, tarih = es(item)
+        if not eski or eski in sayfali or eski in yazilan or not kurum:
+            continue
+        hedef = None
+        if item.get('id') in gizle and tarih:
+            # kurum adı kaynakta kısaltılmış ya da ilan başlığıyla uzatılmış olabilir ("Türkiye İş Kurumu" / "... Genel Müdürlüğü")
+            secenek = sorted({a for (k, t), liste in adaylar.items() if t == tarih and (k.startswith(kurum) or kurum.startswith(k))
+                              for a in liste}, key=lambda a: (a in dizin_disi, a))
+            if secenek:
+                hedef, takma[item['id']] = 'ilan/' + secenek[0] + '/', secenek[0]
+        if not hedef:
+            slug = ks.kurum_slug(item.get('kurum') or '')
+            if slug and (docs / 'kurum' / slug / 'index.html').is_file():
+                hedef = 'kurum/' + slug + '/'
+        if hedef:
+            (docs / 'ilan' / eski).mkdir(parents=True, exist_ok=True)
+            (docs / 'ilan' / eski / 'index.html').write_text(yonlendirme_sayfasi(BASE + hedef), encoding='utf-8')
+            yazilan.add(eski)
+            n += 1
+    print(f'{n} sayfası kalkan ilan adresi yönlendirildi.')
+    return takma
 
 
 def _sayfayi_kaldir(docs, item):
@@ -1502,8 +1546,9 @@ def main():
         else:
             haritada_olmayan.add(key)   # ana sayfadaki statik ilan satırlarına da girmez
         count += 1
+    gizli_takma = {}
     try:
-        yonlendirmeleri_yaz(docs, data.get('ilanlar', []), sayfa_anahtarlari)
+        gizli_takma = yonlendirmeleri_yaz(docs, data.get('ilanlar', []), sayfa_anahtarlari, elle_kurallar()[0], haritada_olmayan)
     except Exception as hata:
         print(f'Uyarı: eski ilan bağlantıları yönlendirilemedi: {hata}')
     try:   # sosyal medya profillerindeki kısa adresler (kpsstercihi.com/ig/ ...): hangi platformdan gelindiği ölçülür
@@ -1513,7 +1558,7 @@ def main():
         print(f'Uyarı: profil yönlendirmeleri yazılamadı: {hata}')
     try:
         import eski_belgeler   # eski SBB belge adresleri: docs/404.html ilan sayfasına yönlendirir
-        eski_belgeler.yaz(docs, data.get('ilanlar', []), _sayfa_anahtari, sayfa_anahtarlari)
+        eski_belgeler.yaz(docs, data.get('ilanlar', []), _sayfa_anahtari, sayfa_anahtarlari, takma=gizli_takma)
     except Exception as hata:
         print(f'Uyarı: eski belge adresleri yönlendirilemedi: {hata}')
     if (docs / 'kurum' / 'index.html').is_file():

@@ -155,8 +155,8 @@ def metin_sayfasi(su, base, metinler, i):
 def dizin_sayfasi(su, base, metinler):
     kok = '../../'
     canonical = f'{base}katiplik/sinav-metinleri/'
-    baslik = 'Zabıt Katipliği Sınav Metinleri 2025: 30 Resmî Uygulamalı Sınav Metni | KPSS Tercihi'
-    aciklama = ('Adalet Bakanlığının 2025 zabıt katibi uygulamalı (klavye) sınavı için yayımladığı 30 resmî metin. Her metni oku, '
+    baslik = 'Katiplik Metinleri: 30 Resmî Zabıt Katipliği Sınav Metni | KPSS Tercihi'
+    aciklama = ('Zabıt katipliği sınav metinleri: Adalet Bakanlığının 2025 uygulamalı (klavye) sınavında kullandığı 30 resmî metin. Her metni oku, '
                 'aynı metinle 3 dakikalık deneme sınavını çöz ve net kelimeni gör.')
     satirlar = ''.join(
         f'<li><div><a href="metin-{i + 1}/"><b>Metin {i + 1}</b></a><small>{su.esc(_ozet(m[1], 12))} · {len(m[1].split())} kelime</small></div>'
@@ -262,7 +262,7 @@ def kriter_sayfasi(su, base):
 def rehber_sayfasi(su, base):
     kok = '../../'
     canonical = f'{base}katiplik/klavye-sinavi-rehberi/'
-    baslik = 'Zabıt Katipliği Klavye Sınavı: 3 Dakika, 90 Net, Şartlar | KPSS Tercihi'
+    baslik = 'Zabıt Katipliği Klavye Sınavı: Kaç Kelime, F mi Q mu? | KPSS Tercihi'
     aciklama = ('Zabıt katipliği klavye sınavı 3 dakika sürer, ilanlarda en az 90 net kelime aranır. Şartlar, sınavın işleyişi, '
                 'F mi Q klavye mi, 4 haftalık çalışma planı ve ücretsiz deneme sınavı.')
     # Search Console'daki uzun sorgulara (21 Kasım 2026) birebir cevap: sayfanın en üstünde durur.

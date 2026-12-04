@@ -254,6 +254,37 @@ class KalicilikTest(unittest.TestCase):
             self.assertFalse((docs / 'ilan' / asil).exists())   # asıl sayfanın üzerine yazılmaz
             self.assertFalse((docs / 'kotu').exists())
 
+    def test_sayfasi_kalkan_ilan_esine_ya_da_kurumuna_yonlenir(self):
+        import tempfile
+        from pathlib import Path
+        import kurum_sayfasi as ks
+        with tempfile.TemporaryDirectory() as d:
+            docs = Path(d)
+            asil, gizli, yalniz, duyuru, yabanci = ('iskur-' + 'a' * 24, 'sbb-' + 'b' * 24, 'sbb-' + 'c' * 24,
+                                                    'sbb-' + 'd' * 24, 'sbb-' + 'e' * 24)
+            kurum = 'Zafer Kalkınma Ajansı'
+            slug = ks.kurum_slug(kurum)
+            (docs / 'kurum' / slug).mkdir(parents=True)
+            (docs / 'kurum' / slug / 'index.html').write_text('x', encoding='utf-8')
+            ilanlar = [{'id': asil, 'kurum': kurum, 'son_tarih': '2099-12-14'},
+                       {'id': gizli, 'kurum': kurum, 'son_tarih': '2099-12-14'},
+                       {'id': yalniz, 'kurum': kurum, 'son_tarih': '2099-12-20'},
+                       {'id': duyuru, 'kurum': kurum, 'son_tarih': '2099-12-14'},
+                       {'id': yabanci, 'kurum': 'Bilinmeyen Kurum', 'son_tarih': '2099-12-14'}]
+            takma = site_uret.yonlendirmeleri_yaz(docs, ilanlar, {asil}, {gizli, yalniz})
+            oku = lambda k: (docs / 'ilan' / k / 'index.html').read_text(encoding='utf-8')
+            self.assertIn(f'url={site_uret.BASE}ilan/{asil}/', oku(gizli))           # gizlenen kopya eşine
+            self.assertIn(f'url={site_uret.BASE}kurum/{slug}/', oku(yalniz))         # eşi yok: kurum sayfası
+            self.assertIn(f'url={site_uret.BASE}kurum/{slug}/', oku(duyuru))         # gizli değil: kuruma
+            self.assertFalse((docs / 'ilan' / yabanci).exists())                     # kurum sayfası yoksa yazılmaz
+            self.assertFalse((docs / 'ilan' / asil).exists())
+            self.assertEqual(takma, {gizli: asil})
+
+    def test_onyukleme_kurali_adres_gibi_gorunmez(self):
+        # 4 Aralık 2026: "/ilan/*" deseni Search Console'da 404 adres olarak görünüyordu
+        self.assertNotIn('/ilan/*', site_uret.ORTAK_HEAD)
+        self.assertIn('speculationrules', site_uret.ORTAK_HEAD)
+
 
 class DetayBekletmeTest(unittest.TestCase):
     def test_kk_disi_kaynaklar_resmi_ayrintiyi_beklemez(self):

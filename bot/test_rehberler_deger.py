@@ -186,12 +186,36 @@ class Sayfalar(unittest.TestCase):
         self.assertIn('KPSS ile iş başvurusu nasıl yapılır?', h)
         self.assertIn('"@type": "FAQPage"', h)
         self.assertIn('"@type": "Article"', h)
-        self.assertIn('<title>Kariyer Kapısı giriş ve KPSS ile iş başvurusu nasıl yapılır?', h)   # 62 sınırında kesilmez
+        self.assertIn('<title>Kariyer Kapısı giriş ve başvuru: e-Devlet ile adım adım', h)   # 62 sınırında kesilmez
         self.assertNotIn('Kısa cevaplar', oku('kpss-puan-turleri'))   # tanımsız yazıda bölüm yok
         for sorular in rehberler.KISA_CEVAPLAR.values():
             for s, c in sorular:
                 self.assertTrue(s.endswith('?'), s)
                 self.assertNotIn(' vb', c)
+
+    def test_tercih_sayfasi_tarihe_gore_cevap_verir(self):
+        # Dönem tarihleri tablodan okunur; test sabit yakın tarih kullanmaz (tarih bombası olmasın)
+        eski = rehberler.TERCIH_DONEMLERI
+        self.addCleanup(setattr, rehberler, 'TERCIH_DONEMLERI', eski)
+        rehberler.TERCIH_DONEMLERI = [('KPSS-2098/1', 'Örnek yerleştirme', '2099-03-10', '2099-03-17')]
+        once, sirada, sonra = (datetime(2099, 3, g, 12, tzinfo=TR) for g in (1, 17, 18))
+        self.assertIn('10 Mart 2099 günü başlar, 17 Mart 2099 günü biter', rehberler.tercih_cevaplari(once)[0][1])
+        self.assertIn('sürüyor; son gün 17 Mart 2099', rehberler.tercih_cevaplari(sirada)[0][1])
+        self.assertIn('17 Mart 2099 günü bitti', rehberler.tercih_cevaplari(sonra)[0][1])
+        self.assertEqual(rehberler.tercih_yili(datetime(2098, 12, 20, tzinfo=TR)), 2099)   # yaklaşan dönemin yılı
+        rehberler.TERCIH_DONEMLERI = []
+        self.assertIn('ÖSYM’nin sınav takviminde', rehberler.tercih_cevaplari(once)[0][1])
+        rehberler.TERCIH_DONEMLERI = [('KPSS-2098/1', 'Örnek yerleştirme', '2099-03-10', '2099-03-17')]
+        adresler, oku = self.yaz(None, None, None, once)
+        self.assertIn('https://kpsstercihi.com/rehber/kpss-tercih/', adresler)
+        h = oku('kpss-tercih')
+        self.assertIn('<title>KPSS tercih 2099: tercihler ne zaman, nasıl yapılır?</title>', h)
+        self.assertEqual(re.search(r'<h2>([^<]+)</h2>', h).group(1), 'Kısa cevaplar')
+        self.assertIn('"@type": "FAQPage"', h)
+        self.assertNotIn('{yil}', h)
+        self.assertNotIn('{yil}', rehberler.hub('https://kpsstercihi.com/')[1])
+        for s, c in rehberler.tercih_cevaplari(once):
+            self.assertTrue(s.endswith('?'), s)
 
     def test_baslik_ve_ilgili_bolumu(self):
         _, oku = self.yaz()

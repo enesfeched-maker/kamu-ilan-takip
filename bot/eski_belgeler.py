@@ -60,8 +60,9 @@ def _tohum(yol):
         return {}
 
 
-def yonlendirmeler(ilanlar, sayfa_anahtari, sayfali, tohum_yolu=TOHUM):
-    """{sha256: 'ilan/<anahtar>/'}: sayfası olan ilanların eski belgeleri. Bugün yayımlanan belge hiç yönlendirilmez."""
+def yonlendirmeler(ilanlar, sayfa_anahtari, sayfali, tohum_yolu=TOHUM, takma=None):
+    """{sha256: 'ilan/<anahtar>/'}: sayfası olan ilanların eski belgeleri. Bugün yayımlanan belge hiç yönlendirilmez.
+    takma: elle gizlenen kopyanın kimliği -> yerine geçen ilanın anahtarı (site_uret.sayfasiz_yonlendir)."""
     asil, yayinda = {}, set()
     for item in ilanlar or []:
         yayinda |= guncel_ozetler(item)
@@ -69,6 +70,9 @@ def yonlendirmeler(ilanlar, sayfa_anahtari, sayfali, tohum_yolu=TOHUM):
         if anahtar in sayfali:
             for kimlik in [item.get('id'), *(item.get('kaynak_kimlikleri') or [])]:
                 asil.setdefault(kimlik, anahtar)
+    for kimlik, anahtar in (takma or {}).items():
+        if anahtar in sayfali:
+            asil.setdefault(kimlik, anahtar)
     sonuc = {}
     for item in ilanlar or []:
         anahtar = asil.get(item.get('id'))
@@ -81,8 +85,8 @@ def yonlendirmeler(ilanlar, sayfa_anahtari, sayfali, tohum_yolu=TOHUM):
     return {s: f'ilan/{a}/' for s, a in sorted(sonuc.items()) if s not in yayinda}
 
 
-def yaz(docs, ilanlar, sayfa_anahtari, sayfali, tohum_yolu=TOHUM):
-    harita = yonlendirmeler(ilanlar, sayfa_anahtari, sayfali, tohum_yolu)
+def yaz(docs, ilanlar, sayfa_anahtari, sayfali, tohum_yolu=TOHUM, takma=None):
+    harita = yonlendirmeler(ilanlar, sayfa_anahtari, sayfali, tohum_yolu, takma)
     (Path(docs) / CIKTI).write_text(json.dumps(harita, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'{len(harita)} eski belge adresi ilan sayfasına yönlendirildi.')
     return harita
