@@ -2415,6 +2415,87 @@
    ]
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4": {
+  "zaman": "2026-12-05T09:41:32+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "5616602bb6de791a",
+  "baslik": "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (5 ARALIK 2026)",
+  "farklar": [
+   [
+    "son_tarih",
+    "2026-12-22",
+    "2026-12-25",
+    true
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Hemşire",
+     "adet": 56,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İstanbul",
+     "kosullar": [
+      "Hemşirelik Bölümü lisans mezunu olmak.",
+      "2026 KPSS P3 puan türünden en az 70 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Hasta Bakımı ve Temizliği — Erkek)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim (lise ve dengi) kurumlarının hasta ve yaşlı hizmetleri alanı ve dallarının birinden mezun olmak.",
+      "2026 KPSS P94 puan türünden en az 50 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Makine Bakım Onarım Teknisyeni)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 50,
+     "il": "İstanbul",
+     "kosullar": [
+      "Meslek Liselerinin Makine Teknolojisi alanı Makine Bakım Onarım dalından mezun olmak.",
+      "2026 KPSS P94 puan türünden en az 50 puan almış olmak."
+     ]
+    }
+   ],
+   "toplam": 59,
+   "son_basvuru_tarihi": "2026-12-25",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": null,
+   "kpss_gerekli": true,
+   "iller": [
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu puan sıralaması esas alınır.",
+    "Aday başvuru bilgileri elden teslim edilir."
+   ],
+   "ozet": "İstanbul Üniversitesi-Cerrahpaşa 56 hemşire, 1 hasta bakım ve temizlik destek personeli ve 2 makine bakım onarım teknisyeni olmak üzere 59 sözleşmeli personel alacak. Başvuru bilgileri en geç 25 Aralık 2026 saat 17.00'ye kadar elden teslim edilir.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=31b4b404-05cb-4298-9460-1ab3b13b33e8": {
   "zaman": "2026-11-16T13:11:14+03:00",
   "surum": 4,
