@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-04T23:43:48.828541+00:00",
+ "guncelleme": "2026-12-05T00:15:22.919079+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-04T23:43:56.232452+00:00",
+   "kontrol": "2026-12-05T00:15:26.839926+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -5120,8 +5120,8 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-04T23:44:49.027423+00:00",
-   "hata_sayisi": 1,
+   "kontrol": "2026-12-05T00:15:32.453673+00:00",
+   "hata_sayisi": 0,
    "ilanlar": [
     {
      "id": "csb-479527",
@@ -5599,6 +5599,58 @@
       }
      ],
      "basvuru_notu": "Başvuru 21 Aralık 2026 – 25 Aralık 2026 arasında; e-postayla (insankaynaklari@akseki.bel.tr) ya da şahsen/postayla. Sözlü sınav 25 Ocak 2027 saat 10.00.",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00"
+    },
+    {
+     "id": "csb-478729",
+     "baslik": "GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+     "kurum": "GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI",
+     "kadro": "Toplam 4 kişi — 1 Mühendis • 1 Mimar • 1 Muhasebeci • 1 Memur",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-01-05",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/antalya-ili-gundogmus-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478729",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/antalya-ili-gundogmus-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478729"
+      }
+     ],
+     "yayim_tarihi": "2026-11-04",
+     "detay_guncelleme": "2026-12-05T03:15:32+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Antalya ili Gündoğmuş Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 05.01.2027.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "04-11-2026-G-ndo-mu-Belediyesi-lk-Defa-Atanmak-zere-Memur-Al-m-lan-20261104115157.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/04-11-2026-G-ndo-mu-Belediyesi-lk-Defa-Atanmak-zere-Memur-Al-m-lan-20261104115157.docx"
+      }
+     ],
+     "yer": "Antalya",
+     "sartlar": [
+      {
+       "kadro": "Mühendis · 1 kadro",
+       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı TH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin inşaat mühendisliği programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Mimar · 1 kadro",
+       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı TH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin mimarlık programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Muhasebeci · 1 kadro",
+       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı GİH, 7. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin maliye, işletme, muhasebe ve finansal yönetim, ekonomi ve finans, muhasebe ve finans yönetimi programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Memur · 1 kadro",
+       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı GİH, 7. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin kamu yönetimi, siyaset bilimi ve kamu yönetimi, yerel yönetimler, uluslararası ilişkiler, çalışma ekonomisi ve endüstri ilişkileri programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      }
+     ],
+     "basvuru_notu": "Başvuru 21 Aralık 2026 – 5 Ocak 2027 arasında; e-postayla (belediye@gundogmus.bel.tr) ya da şahsen/postayla. Sözlü sınav 21 Ocak 2027 saat 10.00.",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00"
     },
     {
