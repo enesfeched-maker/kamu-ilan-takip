@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-05T05:49:55.280127+00:00",
+ "guncelleme": "2026-12-05T06:20:31.396826+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-05T05:49:59.244899+00:00",
+   "kontrol": "2026-12-05T06:20:35.405351+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -5120,7 +5120,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-05T05:50:02.338609+00:00",
+   "kontrol": "2026-12-05T06:20:38.534003+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -30562,6 +30562,116 @@
       ]
      ]
     }
+   ]
+  },
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4": {
+   "kurum_logo": "https://kariyerkapisi.gov.tr/UPS/a1d16d30-788e-4fef-92bf-7269d7b9160c.png",
+   "son_tarih": "2026-12-22",
+   "son_zaman": "2026-12-22T13:00:00+03:00",
+   "baslangic_zaman": "2026-12-05T09:00:00+03:00",
+   "yer": "İSTANBUL",
+   "kadro": "Toplam 59 kişi — 56 HEMŞİRE • 1 DESTEK PERSONELİ • 2 MAKİNA TEKNİSYENİ",
+   "ilan_turu": "Sözleşmeli Personel İlanları",
+   "ozet": "Üniversitemiz Birimlerinde giderleri Özel Bütçe gelirinden karşılanmak üzere 657 sayılı Devlet Memurları Kanunun 4. maddesinin (B) fıkrası uyarınca istihdam edilmek üzere 28.06.2007 tarih ve 26566 sayılı Resmi Gazete’de yayımlanan “Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslarda Değişiklik Yapılmasına Dair Esaslar” da yer alan Ek 2. maddesinin (b) fıkrasına göre 2026 KPSS (B) grubu puan sıralaması esas alınmak suretiyle aşağıda belirtilen ünvanlarda sözleşmeli personel alınacaktır.",
+   "sartlar": [
+    {
+     "kadro": "HM HEMŞİRE ",
+     "metin": "• 2026 KPSS P3 puan türünden 70 ve üzeri puan almış olmak.\n• Hemşirelik Bölümü Lisans mezunu olmak."
+    },
+    {
+     "kadro": "D.P.HB.H. Destek Personeli (Hasta Bakımı ve Temizliği-Erkek) ",
+     "metin": "• 2026 KPSS P94 puan türünden 50 ve üzeri puan almış olmak.\n• Ortaöğretim (lise ve dengi) kurumlarının hasta ve yaşlı hizmetleri alanı ve dallarının birinden mezun olmak."
+    },
+    {
+     "kadro": "TN.R. Teknisyen (Makine Bakım Onarım Teknisyeni) ",
+     "metin": "• 2026 KPSS P94 puan türünden en az 50 ve üzeri puan almış olmak.\n• Meslek Liselerinin Makine Teknolojisi alanı Makine Bakım Onarım dalından mezun olmak."
+    }
+   ],
+   "sart_kadro_sayisi": 3,
+   "basvuru_notu": "Aday Başvuru Bilgileri\"ni Son Elden Teslim Tarihi : 25.12.2026 -Saat 17.00",
+   "detay_guncelleme": "2026-12-05T09:20:39+03:00",
+   "kk_detay_surumu": 3,
+   "kadro_detay": [
+    {
+     "unvan": "HM HEMŞİRE",
+     "adet": 56,
+     "iller": [
+      "İSTANBUL"
+     ],
+     "ogrenim": "",
+     "sinav": "",
+     "maddeler": [
+      "Hemşirelik Bölümü Lisans mezunu olmak.",
+      "2026 KPSS P3 puan türünden 70 ve üzeri puan almış olmak.",
+      "Üniversitemiz Hastaneleri bünyesinde görev yapacaktır."
+     ],
+     "bolumler": [
+      [
+       "",
+       [
+        "Hemşirelik Bölümü Lisans mezunu olmak.",
+        "2026 KPSS P3 puan türünden 70 ve üzeri puan almış olmak.",
+        "Üniversitemiz Hastaneleri bünyesinde görev yapacaktır."
+       ]
+      ]
+     ]
+    },
+    {
+     "unvan": "D.P.HB.H. Destek Personeli (Hasta Bakımı ve Temizliği-Erkek)",
+     "adet": 1,
+     "iller": [
+      "İSTANBUL"
+     ],
+     "ogrenim": "",
+     "sinav": "",
+     "maddeler": [
+      "Ortaöğretim (lise ve dengi) kurumlarının hasta ve yaşlı hizmetleri alanı ve dallarının birinden mezun olmak.",
+      "2026 KPSS P94 puan türünden 50 ve üzeri puan almış olmak.",
+      "Üniversitemiz Hastaneleri bünyesinde görev yapacaktır."
+     ],
+     "bolumler": [
+      [
+       "",
+       [
+        "Ortaöğretim (lise ve dengi) kurumlarının hasta ve yaşlı hizmetleri alanı ve dallarının birinden mezun olmak.",
+        "2026 KPSS P94 puan türünden 50 ve üzeri puan almış olmak.",
+        "Üniversitemiz Hastaneleri bünyesinde görev yapacaktır."
+       ]
+      ]
+     ]
+    },
+    {
+     "unvan": "TN.R. Teknisyen (Makine Bakım Onarım Teknisyeni)",
+     "adet": 2,
+     "iller": [
+      "İSTANBUL"
+     ],
+     "ogrenim": "",
+     "sinav": "",
+     "maddeler": [
+      "Meslek Liselerinin Makine Teknolojisi alanı Makine Bakım Onarım dalından mezun olmak.",
+      "2026 KPSS P94 puan türünden en az 50 ve üzeri puan almış olmak.",
+      "Üniversitemiz Avcılar Yerleşkesi bünyesinde görev yapacaktır."
+     ],
+     "bolumler": [
+      [
+       "",
+       [
+        "Meslek Liselerinin Makine Teknolojisi alanı Makine Bakım Onarım dalından mezun olmak.",
+        "2026 KPSS P94 puan türünden en az 50 ve üzeri puan almış olmak.",
+        "Üniversitemiz Avcılar Yerleşkesi bünyesinde görev yapacaktır."
+       ]
+      ]
+     ]
+    }
+   ],
+   "belge_ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
    ]
   }
  },
