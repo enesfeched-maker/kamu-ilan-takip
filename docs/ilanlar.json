@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-06T23:23:46+03:00",
+ "guncelleme": "2026-12-07T00:06:47+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -47812,7 +47812,6 @@
   "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=26bdd65d-ebb3-4070-b9d4-2b8e46fa4fa4",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=30316ddf-e3f1-47a3-8bed-5b994ccd26f4",
-  "https://kariyerkapisi.gov.tr/IlanDetay?i=35749108-46fb-4b62-bc89-3700f1525802",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=3d77e559-3036-4ce5-8131-0d7adae39f48",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=41353f9d-7dda-4b65-b2ba-de6bf8e72f54",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=501d5938-7861-4c13-85d7-08c4109e5ed3",
@@ -47841,30 +47840,20 @@
   "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
   "iskur-00ad41516ded7769e694101d",
   "iskur-090fb7d39012e2f5024f6e1a",
-  "iskur-0af3b92f3bc53332b21344ec",
-  "iskur-1297f2230bae0ab64bde59fd",
   "iskur-1447040f913261353bf46dd0",
   "iskur-19c82fb7005fa2f62fc3646b",
-  "iskur-1ca8da1f856af5c4ebc75c5b",
   "iskur-1e2acfa8ac4efdbef5d7ce28",
   "iskur-21dfba2eebd5c383d4996f2c",
   "iskur-25cc21500fa3b202c65ad41a",
-  "iskur-2d7269c85e40db10def8b1a7",
   "iskur-2f9f8af77c3f0f5f7eba9633",
   "iskur-3852728033cfa299390a619f",
   "iskur-3a3f594e08d8a90ad16a8008",
   "iskur-3b3b365f913bb1ad6108c912",
-  "iskur-61c6334ab87620adf8a2b1ed",
-  "iskur-6b9b7003fbe53135144a7e2e",
   "iskur-8bdad6390d230c804ff68aec",
-  "iskur-8e0689129dbc99dd99f13697",
   "iskur-a0350c6aaee8a0f62a97ca3d",
   "iskur-bc6a2f1c69094431350d6242",
   "iskur-bcab8840c8ff5def180da4d0",
   "iskur-bdec3041224a377dc350424f",
-  "iskur-c73eadc3d3c573acc183bc22",
-  "iskur-e51f92a5e529a34a35001120",
-  "iskur-eff2c498c4b816ac6944fc4e",
   "sbb-0996a6b012584af8116e902d",
   "sbb-0a0b1d327a7c5924b935242e",
   "sbb-0a41bc140972c6d218fae6c7",
@@ -47944,22 +47933,23 @@
  ],
  "kaynak_durumlari": {
   "sbb": {
-   "kontrol": "2026-12-06T23:20:50+03:00",
+   "kontrol": "2026-12-07T00:05:19+03:00",
    "ilan_sayisi": 115,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-06T20:07:45.271466+00:00",
+   "yerel_kontrol": "2026-12-06T20:38:28.195242+00:00",
    "calisma_yeri": "yerel"
   },
   "iskur": {
    "kontrol": "2026-12-06T23:22:12+03:00",
    "ilan_sayisi": 35,
-   "hata_sayisi": 0
+   "hata_sayisi": 1,
+   "son_deneme": "2026-12-07T00:05:45+03:00"
   },
   "csb": {
-   "kontrol": "2026-12-06T23:22:12+03:00",
+   "kontrol": "2026-12-07T00:05:45+03:00",
    "ilan_sayisi": 24,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-06T20:07:50.740858+00:00",
+   "yerel_kontrol": "2026-12-06T20:38:31.349436+00:00",
    "calisma_yeri": "yerel"
   }
  }
