@@ -10328,6 +10328,70 @@
    "duyuru_tipi": "yeni_ilan"
   }
  },
+ "sbb-17cd76f62288e715c7cc73e7": {
+  "zaman": "2026-12-07T00:39:14+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "5349c6189cb05eff",
+  "baslik": "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - 2 MÜFETTİŞ YARDIMCISI ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Müfettiş Yardımcısı (İnşaat Mühendisliği)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P2",
+     "en_dusuk_puan": 80,
+     "il": null,
+     "kosullar": [
+      "Üniversitelerin ilgili fakültelerinin inşaat mühendisliği bölümünden mezun olmak.",
+      "KPSS A Grubu P2 puan türünden en az 80 puan almış olmak.",
+      "Son beş yıl içinde YDS/e-YDS İngilizce en az 60 puan ya da ÖSYM'ce denk kabul edilen belgeye sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Müfettiş Yardımcısı (Hukuk, İktisat, Siyasal Bilgiler, İşletme, İktisadi ve İdari Bilimler)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P48",
+     "en_dusuk_puan": 80,
+     "il": null,
+     "kosullar": [
+      "Hukuk, iktisat, siyasal bilgiler, işletme, iktisadi ve idari bilimler fakültelerinden mezun olmak.",
+      "KPSS A Grubu P48 puan türünden en az 80 puan almış olmak.",
+      "Son beş yıl içinde YDS/e-YDS İngilizce en az 60 puan ya da ÖSYM'ce denk kabul edilen belgeye sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2026-12-18",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-07",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "Sınavın yapıldığı yılın ocak ayının birinci günü itibarıyla 35 yaşını doldurmamış olmak.",
+    "KPSS A Grubu sonucu 2025 veya 2026 yılına ait olmalı.",
+    "Başvuru e-Devlet üzerinden Kariyer Kapısı'ndan yapılır; şahsen ya da postayla başvuru alınmaz.",
+    "KPSS puanı en yüksek adaylardan kadro sayısının 5 katı sözlü sınava çağrılır; sözlü sınav 19.01.2027'de Ankara'da yapılır.",
+    "Sözlü sınav başarı notu en az 65 puandır."
+   ],
+   "ozet": "Karayolları Genel Müdürlüğü Teftiş Kurulu 2 müfettiş yardımcısı alacak: 1 inşaat mühendisi, 1 hukuk/iktisat/siyasal bilgiler/işletme/iktisadi ve idari bilimler mezunu. Başvuru 7–18 Aralık 2026'da Kariyer Kapısı'ndan.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P2",
+    "P48"
+   ]
+  }
+ },
  "sbb-1b5d1f3068575a269a3a23ad": {
   "zaman": "2026-10-30T13:14:13+03:00",
   "surum": 4,
