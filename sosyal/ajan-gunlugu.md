@@ -14,3 +14,8 @@ Ayar: `{"ilan_gunluk": 2, "son_gun_ufuk": 3, "ozet_en_az": 2}`
 Bu hafta 27 paylaşımın 18'i, önceki hafta 31'in 31'i ölçülmüş (toplam 49 ölçülü video). Önceki hafta tek ilan medyanı 428 (10 video), son gün 490 (9), özet 461 (3): ilan diğer biçimlerden belirgin düşük değil. Bu hafta ölçülen videolar arasında tek ilan yok; toplam izlenme 70.682 ama ölçümler henüz tamamlanmadı, bu yüzden önceki haftayla (353.965) kıyaslamak güvenilir değil. ilan_gunluk zaten alt sınırda (1); hiçbir sayısal ayar değiştirilmedi. Soru karnesinde değiştir işaretli cümle yok, listelere dokunulmadı.
 
 Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
+
+## 2026-12-07
+Bu hafta 23 paylaşımın 0'ı ölçülmüş; önceki hafta 27'nin 22'si ölçülmüş (toplam 22, eşik olan 6'nın üstünde) ama bu haftadan karşılaştırma verisi yok. Önceki hafta medyanlar: özel 2150 (6 video), meslek 1093 (2), kanca 956 (3), düzey 610 (4), kimler 408 (6), özet 386 (1); tek ilan ve son gün o haftanın ölçülen videoları arasında yok. ilan_gunluk zaten alt sınırda (1); tek ilan türünün etkisi okunamadığı için hiçbir sayısal ayar değiştirilmedi. Soru karnesinde değiştir işaretli cümle yok, listelere dokunulmadı.
+
+Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
