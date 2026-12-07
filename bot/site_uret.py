@@ -1651,6 +1651,11 @@ def main():
     except Exception as hata:
         print(f'Uyarı: meslek sayfaları üretilemedi: {hata}')
     try:
+        import puan_sarti   # puan şartı metni kısa kayıtta yok: ham ilanlardan okunur
+        puan_sarti.ham_kaydet(data.get('ilanlar', []))
+    except Exception as hata:
+        print(f'Uyarı: puan şartı verisi hazırlanamadı: {hata}')
+    try:
         import alim_sayfalari   # kamu personel alımı liste sayfaları (/kamu-personel-alimi/): düzey, KPSS şartı ve ilan türüne göre açık ilanlar
         urls += alim_sayfalari.yaz(docs, BASE, gorunen, sayfa_anahtarlari, haritada_olmayan, datetime.now(TR))
     except Exception as hata:
