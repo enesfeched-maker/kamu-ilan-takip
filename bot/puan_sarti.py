@@ -21,9 +21,31 @@ def _kod(rakam):
     return 'P' + str(int(rakam))
 
 
+# site_uret sayfaları liste.json'daki kısa kayıtlarla üretir; şart metni yalnız ham ilanda (docs/ilanlar.json) var.
+_HAM = {}
+
+
+def ham_kaydet(ilanlar):
+    """Ham ilanları kimliğe göre saklar: kısa kayıt (key, id, ...) verilince metin ham ilandan okunur."""
+    _HAM.clear()
+    for k in ilanlar or []:
+        if isinstance(k, dict):
+            for kimlik in [k.get('id'), *(k.get('kaynak_kimlikleri') or [])]:
+                if kimlik:
+                    _HAM.setdefault(kimlik, k)
+
+
+def _ham(item):
+    """Kısa kayıtsa ham ilan, değilse kendisi."""
+    if isinstance(item, dict) and item.get('id') in _HAM and not any(item.get(a) for a in ('ozet', 'sartlar', 'kadro_detay', 'belge_ozeti')):
+        return _HAM[item['id']]
+    return item
+
+
 def _metinler(item):
     """[[metin, ...], ...] — her iç liste ardışık cümlelerin geçtiği bir kaynak."""
     kaynaklar = []
+    item = _ham(item)
 
     def ekle(l):
         l = [s for s in l if isinstance(s, str) and s.strip()]

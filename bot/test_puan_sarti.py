@@ -85,6 +85,26 @@ class PuanSartiTest(unittest.TestCase):
         self.assertIsNone(pst.en_az(it, ('P94',)))
         self.assertIsNone(pst.en_az(m('KPSS P48 puan türünden en az 80 puan')))   # varsayılan kodlarda yok
 
+class HamKayitTest(unittest.TestCase):
+    def tearDown(self):
+        pst.ham_kaydet([])
+
+    def test_kisa_kayit_ham_ilandan_okunur(self):
+        ham = {'id': 'x1', 'sartlar': [{'metin': 'KPSS P3 puan türünden en az 65 puan almış olmak'}]}
+        kisa = {'key': 'k1', 'id': 'x1', 'puan_turleri': ['P3']}
+        self.assertEqual(pst.sartlar(kisa), {})
+        pst.ham_kaydet([ham])
+        self.assertEqual(pst.sartlar(kisa), {'P3': 65})
+        self.assertEqual(pst.en_az(kisa), 65)
+
+    def test_kaynak_kimligiyle_de_bulunur(self):
+        pst.ham_kaydet([{'id': 'a', 'kaynak_kimlikleri': ['b'], 'ozet': 'KPSS P94 puan türünden en az 60 puan'}])
+        self.assertEqual(pst.sartlar({'key': 'k', 'id': 'b'}), {'P94': 60})
+
+    def test_metni_olan_kayit_kendi_metnini_kullanir(self):
+        pst.ham_kaydet([{'id': 'a', 'ozet': 'KPSS P3 puan türünden en az 80 puan'}])
+        self.assertEqual(pst.sartlar({'id': 'a', 'ozet': 'KPSS P3 puan türünden en az 70 puan'}), {'P3': 70})
+
 
 if __name__ == '__main__':
     unittest.main()
