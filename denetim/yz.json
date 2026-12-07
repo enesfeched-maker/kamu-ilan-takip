@@ -9906,6 +9906,31 @@
    ]
   }
  },
+ "iskur-da0cb53d44e24e5475a1ac08": {
+  "zaman": "2026-12-07T11:11:06+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "5fdbc1e836768272",
+  "baslik": "Ankara Kalkınma Ajansı Personel Alım İlanı",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [],
+   "toplam": null,
+   "son_basvuru_tarihi": "2027-01-11",
+   "baslangic_tarihi": "2026-12-25",
+   "kpss_gerekli": null,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [],
+   "ozet": "Ankara Kalkınma Ajansı personel alacak. Başvurular 25 Aralık 2026 – 11 Ocak 2027 arasında e-Devlet veya Kariyer Kapısı üzerinden yapılır.",
+   "okunabilirlik": "kotu",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan"
+  }
+ },
  "iskur-e51f92a5e529a34a35001120": {
   "zaman": "2026-12-01T11:10:27+03:00",
   "surum": 4,
@@ -10272,6 +10297,81 @@
    ],
    "puan_turleri": [
     "P12, P14, P24, P29, P34"
+   ]
+  }
+ },
+ "sbb-0c97e86d715497ad0c726e56": {
+  "zaman": "2026-12-07T11:11:06+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "185abbc2a2e7cce6",
+  "baslik": "KUZEY ANADOLU KALKINMA AJANSI - 4 ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Uzman Personel (İşletme, İktisat, Maliye vb.)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P12,P14,P19,P24,P29,P34,P39",
+     "en_dusuk_puan": 80,
+     "il": "Kastamonu",
+     "kosullar": [
+      "İşletme, İktisat, Maliye, Kamu Yönetimi, Uluslararası Ticaret ve İşletmecilik, Uluslararası İşletme Yönetimi, Uluslararası Ticaret ve Finans, İstatistik, İstatistik ve Bilgisayar Bilimleri, Ekonometri, Ekonomi, Ekonomi ve Finans, Siyaset Bilimi, Siyaset Bilimi ve Kamu Yönetimi, Siyaset Bilimi ve Uluslararası İlişkiler, Çalışma Ekonomisi ve Endüstri İlişkileri bölümlerinden birinden mezun olmak.",
+      "YDS/e-YDS'den İngilizce en az C düzeyinde (en az 70 puan) almış olmak."
+     ]
+    },
+    {
+     "unvan": "Uzman Personel (Mühendis)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 80,
+     "il": "Kastamonu",
+     "kosullar": [
+      "Endüstri Mühendisliği, İşletme Mühendisliği, Bilgisayar Mühendisliği, Yazılım Mühendisliği, Makine Mühendisliği, Çevre Mühendisliği, İnşaat Mühendisliği, Su Ürünleri Mühendisliği, Orman Endüstrisi Mühendisliği, Orman Mühendisliği, Ziraat Mühendisliği, Jeoloji Mühendisliği bölümlerinden birinden mezun olmak.",
+      "YDS/e-YDS'den İngilizce en az C düzeyinde (en az 70 puan) almış olmak."
+     ]
+    },
+    {
+     "unvan": "Uzman Personel (Şehir ve Bölge Planlama)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": 80,
+     "il": "Kastamonu",
+     "kosullar": [
+      "Şehir ve Bölge Planlama bölümünden mezun olmak.",
+      "YDS/e-YDS'den İngilizce en az C düzeyinde (en az 70 puan) almış olmak."
+     ]
+    }
+   ],
+   "toplam": 4,
+   "son_basvuru_tarihi": "2027-01-14",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2026-12-24",
+   "kpss_gerekli": true,
+   "iller": [
+    "Kastamonu"
+   ],
+   "ortak_kosullar": [
+    "2025-2026 KPSS'den ilgili puan türünden en az 80 puan almış olmak.",
+    "Son 5 yılda YDS/e-YDS'den İngilizce en az C düzeyi (en az 70 puan) ya da denk belgeye sahip olmak.",
+    "Başvuru e-Devlet'teki Kariyer Kapısı hizmeti veya kariyerkapisi.gov.tr üzerinden yapılır.",
+    "Sözlü sınav tarihi www.kuzka.gov.tr'de duyurulacak; çalışma yeri Kastamonu, Çankırı veya Sinop."
+   ],
+   "ozet": "Kuzey Anadolu Kalkınma Ajansı 4 uzman personel alacak. Başvurular 24 Aralık 2026 – 14 Ocak 2027 arasında e-Devlet veya Kariyer Kapısı üzerinden yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P1,P2,P3",
+    "P12,P14,P19,P24,P29,P34,P39"
    ]
   }
  },
