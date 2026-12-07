@@ -11418,6 +11418,30 @@
    ]
   }
  },
+ "sbb-38ba6d0fc492ba2afd12a03e": {
+  "zaman": "2026-12-08T00:39:13+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "acd3a180bce2e5eb",
+  "baslik": "BURSA TEKNİK ÜNİVERSİTESİ - 3 ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [],
+   "toplam": null,
+   "son_basvuru_tarihi": "2026-12-22",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-08",
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [],
+   "ozet": "Araştırma görevlisi (akademik) ilanı.",
+   "okunabilirlik": "kotu",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan"
+  }
+ },
  "sbb-390fd0065a5a1473b643ad5b": {
   "zaman": "2026-11-02T20:20:39+03:00",
   "surum": 4,
@@ -14310,6 +14334,84 @@
    ]
   }
  },
+ "sbb-92a8bdfb7304ef5b56b3f32a": {
+  "zaman": "2026-12-08T00:39:13+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "5a528ee3b08e41ac",
+  "baslik": "SİVAS BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ - 2 (İKİ) ADET SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "ortaogretim"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Teknisyen (TS1)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının “Makine Teknolojisi” veya “Makine ve Tasarım Teknolojisi” alanlarının birinden mezun olmak.",
+      "Erkek olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+      "Yükseköğretimde ön lisans/lisans örgün eğitiminde aktif-pasif öğrenci kaydı olmamak (açık ve uzaktan öğretim hariç).",
+      "Vardiyalı çalışmaya uygun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (TS2)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının “Makine Teknolojisi” veya “Makine ve Tasarım Teknolojisi” alanlarının birinden mezun olmak.",
+      "Erkek olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+      "Freze Tezgâhı Ayarcı-Operatörü, CNC Freze Tezgâhı Operatörü, CNC Teknisyeni veya CNC Operatörü mesleklerinde toplam en az 2 yıl çalışmış olmak.",
+      "Yükseköğretimde ön lisans/lisans örgün eğitiminde aktif-pasif öğrenci kaydı olmamak (açık ve uzaktan öğretim hariç)."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2026-12-22",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-08",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu (P94) puanı esas alınır; yazılı ve sözlü sınav yapılmaz.",
+    "Başvurular e-Devlet Kariyer Kapısı üzerinden online yapılır; şahsen ve posta ile başvuru alınmaz.",
+    "Her aday yalnızca bir pozisyona başvurabilir.",
+    "Vardiyalı çalışmaya ve gece nöbetine engel sağlık sorunu bulunmamak."
+   ],
+   "ozet": "Sivas Bilim ve Teknoloji Üniversitesi 2 erkek teknisyen (sözleşmeli, ortaöğretim) alacak. Başvurular 8–22 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P94"
+   ]
+  }
+ },
  "sbb-95069478a487e902808af609": {
   "zaman": "2026-11-16T19:13:41+03:00",
   "surum": 4,
@@ -17113,6 +17215,161 @@
    ],
    "puan_turleri": [
     "P3"
+   ]
+  }
+ },
+ "sbb-ef3291503e3027d4cf3d6061": {
+  "zaman": "2026-12-08T00:39:13+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "bcb5ce17504d38c7",
+  "baslik": "ALANYA ALAADDİN KEYKUBAT ÜNİVERSİTESİ - 23 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Psikolog (PSO1)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Psikoloji lisans programından mezun olmak.",
+      "Belgelendirmek şartıyla Sağlık Bakanlığı'nca klinik psikolog olarak tescilli olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Makine)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Makine Mühendisliği, Makine ve İmalat Mühendisliği veya Makine ve Malzeme Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Biyomedikal)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Biyomedikal Cihaz Teknolojisi veya Biyomedikal Bilimler ön lisans programından mezun olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+      "Yükseköğretimde örgün öğretim öğrencisi kaydı bulunmamak (açık öğretim hariç)."
+     ]
+    },
+    {
+     "unvan": "Sağlık Teknikeri (Ağız ve Diş Sağlığı)",
+     "adet": 6,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ağız ve Diş Sağlığı ön lisans programından mezun olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+      "Yükseköğretimde örgün öğretim öğrencisi kaydı bulunmamak (açık öğretim hariç)."
+     ]
+    },
+    {
+     "unvan": "Sağlık Teknikeri (Tıbbi Laboratuvar)",
+     "adet": 2,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Tıbbi Laboratuvar Teknikleri, Sağlık Laboratuvarı, Tıbbi Laboratuvar, Tıbbi Laboratuvar Teknikerliği veya Tıbbi Laboratuvar Teknolojisi ön lisans programından mezun olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+      "Yükseköğretimde örgün öğretim öğrencisi kaydı bulunmamak (açık öğretim hariç)."
+     ]
+    },
+    {
+     "unvan": "Sağlık Teknikeri (İlk ve Acil Yardım)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "İlk ve Acil Yardım, Acil Bakım Teknikerliği, Acil Tıp Teknikerliği, Acil Yardım, Acil Yardım Teknikerliği, Ambulans ve Acil Bakım Teknikerliği, Ambulans ve Acil Yardım veya Paramedik ön lisans programından mezun olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+      "Yükseköğretimde örgün öğretim öğrencisi kaydı bulunmamak (açık öğretim hariç)."
+     ]
+    },
+    {
+     "unvan": "Büro Personeli (BR01)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Kamu Yönetimi, Uluslararası İlişkiler, İktisat, İşletme, Maliye, Çalışma Ekonomisi ve Endüstri İlişkileri, Siyaset Bilimi ve Kamu Yönetimi bölümlerinin herhangi birinden lisans mezunu olmak.",
+      "Yükseköğretimde örgün öğretim öğrencisi kaydı bulunmamak (açık öğretim hariç)."
+     ]
+    },
+    {
+     "unvan": "Büro Personeli (BR02 — Akseki MYO)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Kamu Yönetimi, Uluslararası İlişkiler, İktisat, İşletme, Maliye, Çalışma Ekonomisi ve Endüstri İlişkileri, Siyaset Bilimi ve Kamu Yönetimi bölümlerinin herhangi birinden lisans mezunu olmak.",
+      "Yükseköğretimde örgün öğretim öğrencisi kaydı bulunmamak (açık öğretim hariç).",
+      "Akseki Meslek Yüksekokulunda görevlendirilecektir."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik) — Kadın",
+     "adet": 5,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Herhangi bir ortaöğretim kurumundan mezun olmak.",
+      "Kadın olmak.",
+      "Üst öğrenim mezunu olmamak veya yükseköğretimde aktif/pasif örgün öğrenci kaydı bulunmamak.",
+      "Gece-gündüz, hafta sonu vardiyalı çalışmaya engel durumu bulunmamak."
+     ]
+    }
+   ],
+   "toplam": 23,
+   "son_basvuru_tarihi": "2026-12-22",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-08",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu puanı esas alınır: lisans P3, ön lisans P93, ortaöğretim P94; yazılı/sözlü sınav yapılmaz.",
+    "Başvurular e-Devlet Kariyer Kapısı üzerinden online yapılır; şahsen ve posta ile başvuru alınmaz.",
+    "Her aday yalnızca bir pozisyona başvurabilir.",
+    "Herhangi bir sosyal güvenlik kurumundan emeklilik veya yaşlılık aylığı almıyor olmak."
+   ],
+   "ozet": "Alanya Alaaddin Keykubat Üniversitesi 23 sözleşmeli personel alacak: psikolog, mühendis, tekniker, sağlık teknikeri, büro ve temizlik personeli. Başvurular 8–22 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
    ]
   }
  },
