@@ -25,20 +25,24 @@ def _kod(rakam):
 _HAM = {}
 
 
-def ham_kaydet(ilanlar):
-    """Ham ilanları kimliğe göre saklar: kısa kayıt (key, id, ...) verilince metin ham ilandan okunur."""
+def ham_kaydet(ilanlar, anahtar=None):
+    """Ham ilanları kimliğe ve sayfa anahtarına (anahtar(ilan): ilan/<key>/) göre saklar: kısa kayıt (key, id, ...) verilince metin ham ilandan okunur.
+    liste.json'daki kayıtların bir kısmında id yok, yalnız key var."""
     _HAM.clear()
     for k in ilanlar or []:
         if isinstance(k, dict):
-            for kimlik in [k.get('id'), *(k.get('kaynak_kimlikleri') or [])]:
+            for kimlik in [k.get('id'), *(k.get('kaynak_kimlikleri') or []), anahtar(k) if anahtar else None]:
                 if kimlik:
                     _HAM.setdefault(kimlik, k)
 
 
 def _ham(item):
-    """Kısa kayıtsa ham ilan, değilse kendisi."""
-    if isinstance(item, dict) and item.get('id') in _HAM and not any(item.get(a) for a in ('ozet', 'sartlar', 'kadro_detay', 'belge_ozeti')):
-        return _HAM[item['id']]
+    """Kısa kayıtsa (şart metni yok) ham ilan, değilse kendisi; önce id, sonra sayfa anahtarı (key) ile aranır."""
+    if not isinstance(item, dict) or any(item.get(a) for a in ('ozet', 'sartlar', 'kadro_detay', 'belge_ozeti')):
+        return item
+    for kimlik in (item.get('id'), item.get('key')):
+        if kimlik and kimlik in _HAM:
+            return _HAM[kimlik]
     return item
 
 
