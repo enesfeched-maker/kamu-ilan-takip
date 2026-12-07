@@ -101,6 +101,10 @@ class HamKayitTest(unittest.TestCase):
         pst.ham_kaydet([{'id': 'a', 'kaynak_kimlikleri': ['b'], 'ozet': 'KPSS P94 puan türünden en az 60 puan'}])
         self.assertEqual(pst.sartlar({'key': 'k', 'id': 'b'}), {'P94': 60})
 
+    def test_id_olmayan_kisa_kayit_sayfa_anahtariyla_bulunur(self):
+        pst.ham_kaydet([{'id': 'sbb-x', 'link': 'https://ornek/?i=abc', 'ozet': 'KPSS P3 puan türünden en az 75 puan'}], lambda i: 'abc')
+        self.assertEqual(pst.sartlar({'key': 'abc'}), {'P3': 75})
+
     def test_metni_olan_kayit_kendi_metnini_kullanir(self):
         pst.ham_kaydet([{'id': 'a', 'ozet': 'KPSS P3 puan türünden en az 80 puan'}])
         self.assertEqual(pst.sartlar({'id': 'a', 'ozet': 'KPSS P3 puan türünden en az 70 puan'}), {'P3': 70})

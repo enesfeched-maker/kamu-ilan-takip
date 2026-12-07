@@ -1652,7 +1652,7 @@ def main():
         print(f'Uyarı: meslek sayfaları üretilemedi: {hata}')
     try:
         import puan_sarti   # puan şartı metni kısa kayıtta yok: ham ilanlardan okunur
-        puan_sarti.ham_kaydet(data.get('ilanlar', []))
+        puan_sarti.ham_kaydet(data.get('ilanlar', []), lambda i: _sayfa_anahtari(i.get('link')) or _sayfa_anahtari(i.get('id')))
     except Exception as hata:
         print(f'Uyarı: puan şartı verisi hazırlanamadı: {hata}')
     try:
