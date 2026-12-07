@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-07T06:58:56.306368+00:00",
+ "guncelleme": "2026-12-07T07:30:04.310595+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-07T06:59:13.579938+00:00",
+   "kontrol": "2026-12-07T07:30:28.333837+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -610,6 +610,42 @@
      ],
      "belge_ogrenim": [
       "onlisans"
+     ]
+    },
+    {
+     "id": "sbb-0c97e86d715497ad0c726e56",
+     "baslik": "KUZEY ANADOLU KALKINMA AJANSI - 4 ALACAK",
+     "kurum": "KUZEY ANADOLU KALKINMA AJANSI",
+     "kadro": "4 ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2027-01-14",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 24 Aralık - 14 Ocak)",
+     "baslangic_zaman": "2026-12-24T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-07T10:30:16+03:00",
+     "belge_ozeti": "f6c4a2a00fdecbb58ed3323a268e0031ea6e9897a1e87b5dcd9ceb50f1e92e8f",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "4 alımı. Son başvuru: 14.01.2027. Belge Uzman Personel 5 Son 1 (bir) ay içerisinde alınmış adli sicil kaydı belgesi (E-devlet üzerinden sistem ✓ tarafından doğrulanacaktır.) 6 Erkek adaylar için askerlik durumunu (tecil, terhis veya muaf) gösteren belge (E-devlet ✓ üzerinden sistem tarafından doğrulanacaktır.) 7 Varsa tercih sebeplerini taşıdığını gösterir belgeler ✓ İş başvurusunda bulunan adaylar, bu ilanda belirtilen şartları kabul etmiş sayılırlar. Başvuru Formunda belirtilen bilgilerin ve teslim edilen belgelerin doğru ve gerçek olduğu başvuru sahibi tarafından kabul ve beyan edilmiş sayılır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "*Tablo-2’de belirtilen bölümlerin herhangi birindeki yüksek lisans/doktora programlarından mezun olmuş adaylar tam puan alacaktır. ** İkinci yabancı dile ilişkin değerlendirmede adayların puan alabilmesi için sınav ilanında ön koşul olan YDS şartında olduğu gibi asgari ( C ) seviyesinde bir puan almış olmaları gerekir. İkinci yabancı dil belgesinin geçerliliğinde ve eşdeğerliğinde ÖSYM tarafından belirlenen kriterler sağlanmak zorundadır."
+      }
+     ],
+     "basvuru_notu": "Başvurular, “Başvuru Formu” eksiksiz ve doğru bir şekilde doldurulmak suretiyle elektronik ortamda yapılacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f6c4a2a00fdecbb58ed3323a268e0031ea6e9897a1e87b5dcd9ceb50f1e92e8f.pdf",
+     "belge_sha256": "f6c4a2a00fdecbb58ed3323a268e0031ea6e9897a1e87b5dcd9ceb50f1e92e8f",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
      ]
     },
     {
@@ -5245,7 +5281,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-07T06:59:17.370781+00:00",
+   "kontrol": "2026-12-07T07:30:31.889905+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
