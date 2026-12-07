@@ -2,13 +2,15 @@
 
 Açık ilanlarda asgari puan çoğu zaman yazmadığı için bu sayfalar ÖSYM merkezi yerleştirme geçmişine dayanır: her düzeyin son SON_DONEM_SAYISI
 dönemindeki kadro satırlarından taban puanı (min) verilen puana eşit ya da düşük olanlar sayılır ve listelenir. Tahmin ya da şablon cümle yok.
-Kadro satırı olan puan sayfası dizine girer; satırı olmayan açık kalır ama noindex olur. Hub her zaman dizindedir."""
+Asgari puanı ilan metninde yazan açık ilanlar (puan_sarti) ayrıca 'bu puanla başvurulabilecek açık ilanlar' bölümünde listelenir.
+Kadro satırı olan ya da en az ALIM_MIN_ILAN açık ilanı olan puan sayfası dizine girer; ikisi de yoksa açık kalır ama noindex olur. Hub her zaman dizindedir."""
 import shutil
 from datetime import datetime
 from pathlib import Path
 
 import analiz_sayfalari as an
 import il_sayfalari
+import puan_sarti
 import puan_sayfalari as ps
 import alim_sayfalari as al
 from puan_sayfalari import esc, tam, donem_yaz, _crumbs, _tablo, _donem_anahtar
@@ -18,6 +20,7 @@ PUANLAR = (50, 55, 60, 65, 70, 75, 80)
 SON_DONEM_SAYISI = 4      # her düzeyde bakılan son dönem sayısı
 KADRO_N = 30              # düzey başına tabloda en çok satır
 KAYNAK = 'Kaynak: ÖSYM KPSS merkezi yerleştirme sayısal bilgileri.'
+ACIK_N = 50               # puana göre açık ilan bölümünde en çok satır
 SARTSIZ_N = 5             # puan şartı olmayan açık ilanlardan sayfada gösterilen
 DUZEYLER = (('lisans', 'Lisans'), ('onlisans', 'Önlisans'), ('ortaogretim', 'Ortaöğretim'))
 
@@ -98,14 +101,28 @@ def _aralik_baglantilari(docs, duzey, p, kok):
             for alt in range(0, p, ps.ARALIK) if al.dosya_var(docs, ps.KLASOR, duzey, ps.aralik_slug(alt))]
 
 
-def puan_sayfasi(base, p, son, sluglar, docs, sartsiz, guncelleme, yil, dizinli):
-    """(canonical, html). son: son_donem_satirlari; sluglar: an._slug_haritasi; sartsiz: puan şartı olmayan açık ilanlar."""
+def puana_uygun(puanli, p):
+    """puanli: [(ilan, asgari puan)] (en yakın son tarih önce) -> asgari puanı p'ye eşit ya da düşük ilanlar."""
+    return [k for k, m in puanli if m <= p]
+
+
+def puan_sayfasi(base, p, son, sluglar, docs, sartsiz, guncelleme, yil, dizinli, puanli=(), alim_dizinli=()):
+    """(canonical, html). son: son_donem_satirlari; sluglar: an._slug_haritasi; sartsiz: puan şartı olmayan açık ilanlar;
+    puanli: [(açık ilan, okunan asgari puan)]; alim_dizinli: dizine giren /kamu-personel-alimi/ grup slugları."""
     kok = '../../'
     h1 = f'KPSS {p} Puanla Nereye Girilir? ({yil})'
     n = toplam_kadro(son, p)
     ortak = len({_aralik(dn) for dn, _ in son.values()}) == 1   # dönem aralığı kısa cevapta yazar; düzeylerde farklıysa girişte
-    giris = f'{p} ve altı taban puanla yerleşilen kadrolar: ÖSYM merkezi yerleştirme' + ('.' if ortak else f', {_donem_metni(son)}.')
+    uygun = puana_uygun(puanli, p)
+    yerlesme = 'ÖSYM merkezi yerleştirme' + ('' if ortak else f', {_donem_metni(son)}')
+    giris = (f'Şu an {tam(len(uygun))} açık ilana {p} puanla başvurulabiliyor; aşağıda ayrıca {p} ve altı taban puanla yerleşilen kadrolar ({yerlesme}).'
+             if uygun else f'{p} ve altı taban puanla yerleşilen kadrolar: {yerlesme}.')
     bolumler = ''
+    if uygun:
+        govde = al.sartli_satirlari(uygun[:ACIK_N], kok)
+        if len(uygun) > ACIK_N:
+            govde += f'<p class="kp-note">En yakın son başvurulu ilk {ACIK_N} ilan gösteriliyor.</p>'
+        bolumler += al.bolum(f'KPSS {p} puanla başvurulabilecek açık ilanlar', govde)
     sy = sayim(son, p)
     for duzey, ad in DUZEYLER if n else ():
         if duzey not in son:
@@ -140,30 +157,33 @@ def puan_sayfasi(base, p, son, sluglar, docs, sartsiz, guncelleme, yil, dizinli)
         bolumler += al.bolum('Puan şartı olmayan açık ilanlar', govde)
     bolumler += ps._soru_bolumu(sorular(son, p))
     diger = ' · '.join(f'<a href="../{puan_slug(q)}/">{q} puan</a>' for q in PUANLAR if q != p and q in dizinli)
-    bolumler += al.bolum('Başka puanlar', (f'<p>{diger}</p>' if diger else '')
+    grup = ' · '.join(f'<a href="{kok}{al.KLASOR}/{slug}/">KPSS {kod} ile alım yapan kurumlar</a>'
+                      for slug, kod in al.PUAN_GRUPLARI.items() if slug in alim_dizinli and al.dosya_var(docs, al.KLASOR, slug))
+    bolumler += al.bolum('Başka puanlar', (f'<p>{diger}</p>' if diger else '') + (f'<p>{grup}</p>' if grup else '')
                          + f'<p><a href="../">KPSS puanla nereye girilir: tüm puanlar</a> · <a href="{kok}nereye/">Puanına ve bölümüne uygun ilanları gör →</a></p>')
     alt = f'<p class="kp-note">{esc(KAYNAK)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p>'
-    aciklama = (f'KPSS {p} puanla nereye girilir? {_donem_metni(son)} yerleştirmelerinde {p} ve altı puanla {tam(n)} kadroya yerleşildi: kadro, kurum, il ve taban puanlar.'
-                if n else f'KPSS {p} puanla nereye girilir? {_donem_metni(son)} yerleştirmelerinde {p} ve altı puanla yerleşen olmadı.')
+    acik_on = f'KPSS {p} puanla {tam(len(uygun))} açık ilana başvurulabiliyor. ' if uygun else ''
+    aciklama = (acik_on + (f'KPSS {p} puanla nereye girilir? {_donem_metni(son)} yerleştirmelerinde {p} ve altı puanla {tam(n)} kadroya yerleşildi: kadro, kurum, il ve taban puanlar.'
+                           if n else f'KPSS {p} puanla nereye girilir? {_donem_metni(son)} yerleştirmelerinde {p} ve altı puanla yerleşen olmadı.'))
     kirinti = [('Ana sayfa', base), ('KPSS puanla nereye girilir', base + KLASOR + '/'), (f'{p} puan', f'{base}{KLASOR}/{puan_slug(p)}/')]
     icerik = (al.hero(_crumbs(kok, [('KPSS puanla nereye girilir', '../'), (f'{p} puan', None)]), 'KPSS puanla nereye girilir', h1, giris)
               + f'<main id="icerik" class="wrap kp-main">{bolumler}{alt}</main>')
     return al.sayfa(base, KLASOR, puan_slug(p) + '/', h1, aciklama, kirinti, icerik, dizin=p in dizinli)
 
 
-def hub_sayfasi(base, son, dizinli, guncelleme):
+def hub_sayfasi(base, son, dizinli, guncelleme, puanli=()):
     kok = '../'
     baslik = 'KPSS Puanla Nereye Girilir? 50–80 Puan Tablosu'
-    giris = f'Puanına göre ÖSYM merkezi yerleştirmede girilebilen kadro sayısı ({_donem_metni(son)}).'
-    basliklar = ['Puan'] + [f'{ad} ({al.PUAN_TURU[d]})' for d, ad in DUZEYLER if d in son]
+    giris = f'Puanına göre ÖSYM merkezi yerleştirmede girilebilen kadro sayısı ({_donem_metni(son)}) ve şu an başvurulabilen açık ilan sayısı.'
+    basliklar = ['Puan'] + [f'{ad} ({al.PUAN_TURU[d]})' for d, ad in DUZEYLER if d in son] + ['Açık ilan']
     satirlar = []
     for p in PUANLAR:
         sy = sayim(son, p)
         ad = f'<a href="{puan_slug(p)}/">{p} puan</a>' if p in dizinli else f'{p} puan'
-        satirlar.append([ad] + [tam(sy[d][0]) for d, _ in DUZEYLER if d in son])
+        satirlar.append([ad] + [tam(sy[d][0]) for d, _ in DUZEYLER if d in son] + [tam(len(puana_uygun(puanli, p)))])
     icerik = (al.hero(_crumbs(kok, [('KPSS puanla nereye girilir', None)]), 'KPSS puanla nereye girilir', baslik, giris)
               + f'<main id="icerik" class="wrap kp-main">{al.bolum("Puana göre kadro sayısı", _tablo(basliklar, satirlar))}'
-              f'<section class="bolum"><p>Tablodaki sayılar, taban puanı o puana ya da altına eşit kadro satırlarıdır. '
+              f'<section class="bolum"><p>Kadro sayıları, taban puanı o puana ya da altına eşit kadro satırlarıdır; açık ilan sayısı, en az puan şartı o puana eşit ya da düşük olan ilanlardır. '
               f'<a href="{kok}nereye/">Puanına ve bölümüne uygun ilanları gör →</a></p></section>'
               f'<p class="kp-note">{esc(KAYNAK)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p></main>')
     aciklama = f'KPSS 50, 55, 60, 65, 70, 75 ve 80 puanla hangi kadrolara girildi? {_donem_metni(son)} merkezi yerleştirmelerine göre kadro sayıları.'
@@ -182,17 +202,20 @@ def yaz(docs, base, ilanlar=None, sayfali=None, noindex=None, simdi=None):
     if not son:
         return []
     sluglar = an._slug_haritasi(veriler)
-    sartsiz = al.kpssiz_ilanlar(al.acik_hepsi(ilanlar, sayfali, noindex, simdi))
+    acik = al.acik_hepsi(ilanlar, sayfali, noindex, simdi)
+    sartsiz = al.kpssiz_ilanlar(acik)
+    puanli = [(k, m) for k in acik for m in [puan_sarti.en_az(k)] if m is not None]
+    alim_dizinli = al.dizinli_gruplar(al.gruplara_ayir(acik))   # alim_sayfalari bu sayfalardan önce yazılır: aynı girdiyle aynı dizin kararı
     guncelleme = an._tarih_yazi(simdi.date())
-    dizinli = {p for p in PUANLAR if toplam_kadro(son, p) >= 1}
+    dizinli = {p for p in PUANLAR if toplam_kadro(son, p) >= 1 or len(puana_uygun(puanli, p)) >= al.ALIM_MIN_ILAN}
     adresler = []
     for p in PUANLAR:
-        url, html = puan_sayfasi(base, p, son, sluglar, docs, sartsiz, guncelleme, simdi.year, dizinli)
+        url, html = puan_sayfasi(base, p, son, sluglar, docs, sartsiz, guncelleme, simdi.year, dizinli, puanli, alim_dizinli)
         hedef = docs / KLASOR / puan_slug(p) / 'index.html'
         hedef.parent.mkdir(parents=True, exist_ok=True)
         hedef.write_text(html, encoding='utf-8')
         if p in dizinli:
             adresler.append(url)
-    url, html = hub_sayfasi(base, son, dizinli, guncelleme)
+    url, html = hub_sayfasi(base, son, dizinli, guncelleme, puanli)
     (docs / KLASOR / 'index.html').write_text(html, encoding='utf-8')
     return [url] + adresler

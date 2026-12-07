@@ -11,6 +11,7 @@ from pathlib import Path
 
 import analiz_sayfalari as an
 import il_sayfalari
+import puan_sarti
 import puan_sayfalari as ps
 from puan_sayfalari import esc, tam, donem_yaz, _crumbs, _kirinti_json
 
@@ -65,10 +66,42 @@ GRUPLAR = (
     ('onlisans-mezunu', 'Önlisans mezunu', 'Önlisans Mezunu Kamu Personel Alımı {yil}', lambda k: 'onlisans' in (k.get('ogrenim') or []), 'onlisans'),
     ('lisans-mezunu', 'Lisans mezunu', 'Lisans Mezunu Kamu Personel Alımı {yil}', lambda k: 'lisans' in (k.get('ogrenim') or []), 'lisans'),
     ('kpss-sartsiz', 'KPSS şartsız', 'KPSS Şartsız Kamu Personel Alımı {yil}', lambda k: k.get('kpss') == 'kpsssiz', None),
+    ('kpss-p3', 'KPSS P3', 'KPSS P3 ile Alım Yapan Kurumlar {yil}', lambda k: 'P3' in puan_sarti.turler(k), 'lisans'),
+    ('kpss-p93', 'KPSS P93', 'KPSS P93 ile Alım Yapan Kurumlar {yil}', lambda k: 'P93' in puan_sarti.turler(k), 'onlisans'),
+    ('kpss-p94', 'KPSS P94', 'KPSS P94 ile Alım Yapan Kurumlar {yil}', lambda k: 'P94' in puan_sarti.turler(k), 'ortaogretim'),
     ('sozlesmeli-personel', 'Sözleşmeli personel', 'Sözleşmeli Personel Alımı {yil}', _sozlesmeli, None),
     ('belediye', 'Belediye', 'Belediye Personel Alımı {yil}', lambda k: k.get('kategori') == 'belediye', None),
     ('isci', 'Kamu işçi', 'Kamu İşçi Alımı {yil}', _isci, None),
 )
+
+
+# puan türü grubunun sluğu -> puan türü kodu
+PUAN_GRUPLARI = {'kpss-p3': 'P3', 'kpss-p93': 'P93', 'kpss-p94': 'P94'}
+
+
+def puan_yaz(v):
+    """60 -> '60', 70.5 -> '70,5'."""
+    return tam(v) if float(v).is_integer() else ps.sayi(v).rstrip('0').rstrip(',')
+
+
+def sart_metni(k, kodlar=puan_sarti.VARSAYILAN_KODLAR):
+    """'En az 60 (P3), 60 (P93)' — kodlardan metinde okunanlar; hiçbiri yoksa boş."""
+    s = puan_sarti.sartlar(k)
+    parcalar = [f'{puan_yaz(s[c])} ({c})' for c in kodlar if c in s]
+    return 'En az ' + ', '.join(parcalar) if parcalar else ''
+
+
+def sartli_satirlari(liste, kok, kodlar=puan_sarti.VARSAYILAN_KODLAR):
+    """il_sayfalari.acik_satirlari ile aynı satırlar; her satırın sonuna okunan asgari puan eklenir."""
+    govde = ''
+    for k in liste:
+        li = il_sayfalari.acik_satirlari([k], kok)[len('<ul>'):-len('</ul>')]
+        ek = sart_metni(k, kodlar)
+        if ek:
+            ilk, _, son = li.rpartition('</span></li>')
+            li = f'{ilk} · {esc(ek)}</span></li>{son}'
+        govde += li
+    return f'<ul>{govde}</ul>' if govde else ''
 
 
 def acik_hepsi(ilanlar, sayfali=None, noindex=None, simdi=None):
@@ -135,6 +168,15 @@ def sorular(slug, liste, veriler, duzey):
     if not liste:
         return []
     sc = []
+    kod = PUAN_GRUPLARI.get(slug)
+    if kod:
+        dagilim = Counter(puan_sarti.sartlar(k).get(kod) for k in liste)
+        yok = dagilim.pop(None, 0)
+        if dagilim:
+            cevap = ', '.join(f'{puan_yaz(v)} puan: {tam(c)} ilan' for v, c in sorted(dagilim.items())) + '.'
+            if yok:
+                cevap += f' {tam(yok)} ilan için en az puanı ilan metninde kontrol edin.'
+            sc.append((f'KPSS {kod} ile başvuruda en az kaç puan isteniyor?', cevap))
     if slug == 'kpss-sartsiz':
         turler = tur_sayilari(liste)
         if turler:
@@ -175,7 +217,8 @@ def alim_sayfasi(base, grup, liste, veriler, dizinli, guncelleme, yil):
         sartsiz = sum(1 for k in liste if k.get('kpss') == 'kpsssiz')
         kpss = f', {tam(sartsiz)} tanesi KPSS şartsız' if sartsiz and slug != 'kpss-sartsiz' else ''
         giris = f'Şu an başvurusu açık {tam(len(liste))} ilan var{kpss}; en yakın son başvuru {si._tarih_yazi(liste[0]["son_tarih"])}.'
-        govde = il_sayfalari.acik_satirlari(liste[:ACIK_N], kok)
+        kod = PUAN_GRUPLARI.get(slug)
+        govde = sartli_satirlari(liste[:ACIK_N], kok, (kod,)) if kod else il_sayfalari.acik_satirlari(liste[:ACIK_N], kok)
         if len(liste) > ACIK_N:
             govde += f'<p class="kp-note">En yakın son başvurulu ilk {ACIK_N} ilan gösteriliyor.</p>'
     else:

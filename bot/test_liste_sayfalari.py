@@ -336,7 +336,7 @@ class PuanlaTest(unittest.TestCase):
         self.assertIn('<a href="65-puan/">65 puan</a>', hub)
         self.assertNotIn('<a href="50-puan/">', hub)
         satir_ = re.search(r'<tr><td><a href="65-puan/">65 puan</a></td>(.*?)</tr>', hub).group(1)
-        self.assertEqual(re.findall(r'>([^<>]+)</td>', satir_), ['5', '1', '0'])
+        self.assertEqual(re.findall(r'>([^<>]+)</td>', satir_), ['5', '1', '0', '0'])   # son sütun: Açık ilan
         for p in (50, 65, 80):
             faq = [v for v in jsonlar(oku(self.docs, pl.KLASOR, f'{p}-puan')) if v['@type'] == 'FAQPage']
             self.assertEqual(len(faq), 1)
@@ -514,6 +514,136 @@ class NitelikTest(unittest.TestCase):
             b = baslik(p.read_text(encoding='utf-8'))
             self.assertLessEqual(len(b), site_uret.TITLE_SINIRI, b)
             self.assertTrue(b.endswith(' | KPSS Tercihi'), b)
+
+
+class PuanSartiSayfaTest(unittest.TestCase):
+    """Açık ilanlarda yazan asgari KPSS puanı: /kpss-puanla/ açık ilan bölümü ve /kamu-personel-alimi/kpss-p* sayfaları."""
+    P3 = 'KPSS P3 puan türünden en az {} puan almış olmak'
+    LISTE = [
+        ilan('a1', son='2099-03-01', ogrenim=['lisans'], ozet=P3.format(70)),
+        ilan('a2', son='2099-03-02', ogrenim=['lisans'], ozet=P3.format(60)),
+        ilan('a3', son='2099-03-03', ogrenim=['lisans'], sartlar=[{'metin': P3.format(60)}]),
+        ilan('a4', son='2099-03-04', ogrenim=['onlisans'], ozet='KPSSP93 puan türünden en az 65 puan'),
+        ilan('a5', son='2099-03-05', ogrenim=['lisans'], puan_turleri=['P3']),          # tür belli, asgari puan yazmıyor
+        ilan('a6', son='2099-03-06', ogrenim=['lisans'], ozet='KPSS P48 puan türünden en az 50 puan'),   # P3/P93/P94 dışı: puana göre listede yok
+    ]
+    SAYFALI = {k['key'] for k in LISTE}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gecici = tempfile.TemporaryDirectory()
+        cls.docs = docs_kur(cls.gecici.name)
+        eski = dict(ks.SON_DEGISIM)
+        cls.alim_urls = al.yaz(cls.docs, BASE, cls.LISTE, cls.SAYFALI, set(), SIMDI)   # site_uret sırası: önce alım, sonra puanla
+        cls.urls = pl.yaz(cls.docs, BASE, cls.LISTE, cls.SAYFALI, set(), SIMDI)
+        ks.SON_DEGISIM.clear()
+        ks.SON_DEGISIM.update(eski)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.gecici.cleanup()
+
+    def test_puan_sarti_alanlari(self):
+        self.assertEqual(pl.puan_sarti.sartlar(self.LISTE[0]), {'P3': 70})
+        self.assertEqual(al.sart_metni(self.LISTE[3]), 'En az 65 (P93)')
+        self.assertEqual(al.sart_metni(self.LISTE[4]), '')
+
+    def test_puan_sayfasi_filtre_ve_sira(self):
+        s = oku(self.docs, pl.KLASOR, '65-puan')
+        bolum = re.search(r'(?s)KPSS 65 puanla başvurulabilecek açık ilanlar</h2>.*?</section>', s).group(0)
+        anahtarlar = re.findall(r'ilan/(\w+)/', bolum)
+        self.assertEqual(anahtarlar, ['a2', 'a3', 'a4'])   # asgari puanı 65 ya da altı, en yakın son tarih önce; a1 (70), a5 (puansız), a6 (P48) yok
+        self.assertIn('En az 60 (P3)', bolum)
+        self.assertIn('En az 65 (P93)', bolum)
+        self.assertLess(s.index('başvurulabilecek açık ilanlar'), s.index('Lisans (P3)'))   # tarihsel bölümlerden önce
+        s70 = oku(self.docs, pl.KLASOR, '70-puan')
+        self.assertIn('ilan/a1/', s70)
+        self.assertIn('En az 70 (P3)', s70)
+        for p in (50, 55):
+            self.assertNotIn('başvurulabilecek açık ilanlar', oku(self.docs, pl.KLASOR, f'{p}-puan'))
+
+    def test_giris_ve_aciklama_sayiyi_bir_kez_yazar(self):
+        s = oku(self.docs, pl.KLASOR, '65-puan')
+        ana = ana_metin(s)
+        self.assertIn('Şu an 3 açık ilana 65 puanla başvurulabiliyor; aşağıda ayrıca 65 ve altı taban puanla yerleşilen kadrolar (ÖSYM merkezi yerleştirme).', ana)
+        self.assertEqual(ana.count('3 açık ilan'), 1)
+        self.assertIn('content="KPSS 65 puanla 3 açık ilana başvurulabiliyor.', s)
+        # açık ilan yoksa eski giriş
+        self.assertIn('55 ve altı taban puanla yerleşilen kadrolar: ÖSYM merkezi yerleştirme.', ana_metin(oku(self.docs, pl.KLASOR, '55-puan')))
+
+    def test_dizin_kurali(self):
+        self.assertNotIn('noindex', oku(self.docs, pl.KLASOR, '65-puan'))
+        liste = [ilan(f'b{i}', ozet='KPSS P3 puan türünden en az 50 puan') for i in range(3)]
+        for kac, dizinde in ((3, True), (2, False)):
+            with tempfile.TemporaryDirectory() as g:
+                docs = docs_kur(g)
+                urls = pl.yaz(docs, BASE, liste[:kac], {k['key'] for k in liste}, set(), SIMDI)
+                s = oku(docs, pl.KLASOR, '50-puan')
+            self.assertEqual(BASE + 'kpss-puanla/50-puan/' in urls, dizinde, kac)   # 50 puanda yerleşilen kadro yok: yalnız açık ilan sayısı belirler
+            self.assertEqual('noindex' in s, not dizinde, kac)
+
+    def test_hub_sutunu(self):
+        hub = oku(self.docs, pl.KLASOR)
+        self.assertIn('<th scope="col">Açık ilan</th>', hub)
+        for p, beklenen in ((60, '2'), (65, '3'), (70, '4'), (80, '4')):
+            satir_ = re.search(rf'<tr><td>(?:<a href="{p}-puan/">)?{p} puan(?:</a>)?</td>(.*?)</tr>', hub).group(1)
+            self.assertEqual(re.findall(r'>([^<>]+)</td>', satir_)[-1], beklenen, p)
+        self.assertIn('şu an başvurulabilen açık ilan sayısı', hub)
+
+    def test_ilanlar_bos_veya_none(self):
+        for ilanlar in (None, []):
+            with tempfile.TemporaryDirectory() as g:
+                docs = docs_kur(g)
+                urls = pl.yaz(docs, BASE, ilanlar, None, None, SIMDI)
+                s = oku(docs, pl.KLASOR, '65-puan')
+                hub = oku(docs, pl.KLASOR)
+            self.assertEqual(urls[0], BASE + 'kpss-puanla/')
+            self.assertNotIn('başvurulabilecek açık ilanlar', s)
+            self.assertIn('65 ve altı taban puanla yerleşilen kadrolar: ÖSYM merkezi yerleştirme.', ana_metin(s))
+            self.assertIn('Açık ilan', hub)
+
+    def test_kirpma_notu(self):
+        cok = [ilan(f'c{i:03d}', ozet='KPSS P3 puan türünden en az 60 puan') for i in range(pl.ACIK_N + 5)]
+        with tempfile.TemporaryDirectory() as g:
+            docs = docs_kur(g)
+            pl.yaz(docs, BASE, cok, {k['key'] for k in cok}, set(), SIMDI)
+            s = oku(docs, pl.KLASOR, '60-puan')
+        self.assertEqual(s.count('/ilan/c'), pl.ACIK_N)
+        self.assertIn(f'En yakın son başvurulu ilk {pl.ACIK_N} ilan gösteriliyor.', s)
+
+    def test_p3_grup_sayfasi(self):
+        self.assertIn(BASE + 'kamu-personel-alimi/kpss-p3/', self.alim_urls)   # 4 ilan: dizinde
+        self.assertNotIn(BASE + 'kamu-personel-alimi/kpss-p93/', self.alim_urls)   # tek ilan: noindex
+        s = oku(self.docs, al.KLASOR, 'kpss-p3')
+        self.assertEqual(baslik(s), f'KPSS P3 ile Alım Yapan Kurumlar {SIMDI.year} | KPSS Tercihi')
+        self.assertEqual(sorted(set(re.findall(r'ilan/(\w+)/', s))), ['a1', 'a2', 'a3', 'a5'])   # yalnız P3 anılan ilanlar
+        self.assertIn('En az 70 (P3)', s)
+        self.assertNotIn('(P93)', re.search(r'(?s)Başvurusu açık ilanlar</h2>.*?</section>', s).group(0))
+        self.assertIn('KPSS P3 ile başvuruda en az kaç puan isteniyor? 60 puan: 2 ilan, 70 puan: 1 ilan. 1 ilan için en az puanı ilan metninde kontrol edin.',
+                      gorunen(s))
+        faq = [v for v in jsonlar(s) if v['@type'] == 'FAQPage'][0]
+        self.assertEqual(faq['mainEntity'][0]['name'], 'KPSS P3 ile başvuruda en az kaç puan isteniyor?')
+        self.assertLessEqual(len(faq['mainEntity']), 3)
+        self.assertNotIn('noindex', s)
+        p93 = oku(self.docs, al.KLASOR, 'kpss-p93')
+        self.assertIn('noindex', p93)
+        self.assertIn('KPSS P93 ile başvuruda en az kaç puan isteniyor? 65 puan: 1 ilan.', gorunen(p93))
+        self.assertNotIn('ilan metninde kontrol edin', p93)
+
+    def test_p94_puansiz_ilan_icin_soru_yok(self):
+        liste = [ilan('x', ogrenim=['ortaogretim'], puan_turleri=['P94'])]
+        self.assertEqual([q for q, _ in al.sorular('kpss-p94', liste, {}, None) if 'en az kaç puan' in q], [])   # okunan değer yok: soru yazılmaz
+        self.assertEqual(al.puan_yaz(70.5), '70,5')
+        self.assertEqual(al.puan_yaz(60.0), '60')
+
+    def test_capraz_baglanti(self):
+        s = oku(self.docs, pl.KLASOR, '65-puan')
+        self.assertIn('<a href="../../kamu-personel-alimi/kpss-p3/">KPSS P3 ile alım yapan kurumlar</a>', s)
+        self.assertNotIn('kpss-p93/', s)   # noindex grup sayfasına bağlanmaz
+        with tempfile.TemporaryDirectory() as g:
+            docs = docs_kur(g)
+            pl.yaz(docs, BASE, self.LISTE, self.SAYFALI, set(), SIMDI)   # alım sayfaları yazılmadı: dosya yok
+            self.assertNotIn('kpss-p3/', oku(docs, pl.KLASOR, '65-puan'))
 
 
 class EntegrasyonTest(unittest.TestCase):
