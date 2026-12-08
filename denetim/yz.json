@@ -2234,6 +2234,30 @@
    ]
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=1db8aa27-5562-4aba-9392-d02382e84c8f": {
+  "zaman": "2026-12-08T15:09:54+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "c51fd2ebf5f232dd",
+  "baslik": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 3 KİŞİLİK MÜFETTİŞ YARDIMCISI ALIMI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [],
+   "toplam": null,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": null,
+   "iller": [],
+   "ortak_kosullar": [],
+   "ozet": "",
+   "okunabilirlik": "kotu",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan"
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=202535e6-f485-414e-a477-7bd164896437": {
   "zaman": "2026-12-08T11:11:28+03:00",
   "surum": 4,
@@ -16271,6 +16295,56 @@
     "ortaogretim"
    ],
    "puan_turleri": []
+  }
+ },
+ "sbb-bff217f2e0411166d3d06195": {
+  "zaman": "2026-12-08T15:09:54+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "790d15520bba92be",
+  "baslik": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 3 MÜFETTİŞ YARDIMCISI ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Müfettiş Yardımcısı",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P48",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Hukuk, Siyasal, İktisat, İşletme, İktisadi ve İdari Bilimler Fakülteleri ile en az 4 yıl eğitim veren ve bunlara denkliği yetkili makamlarca kabul edilen yurt içi ya da yurt dışındaki öğrenim kurumlarından birini bitirmiş olmak.",
+      "01.01.2027 itibarıyla 35 yaşını doldurmamış olmak (01.01.1992 ve sonrası doğumlular).",
+      "2025 veya 2026 KPSS A Grubu KPSSP48 puan türünden en az 70 puan almış olmak.",
+      "Başvuranlar arasında en yüksek puana göre ilk 60 aday içinde olmak.",
+      "Giriş sınavına ilk veya ikinci defa giriyor olmak."
+     ]
+    }
+   ],
+   "toplam": 3,
+   "son_basvuru_tarihi": "2027-01-08",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "Başvuru: TCDD Genel Müdürlüğü Teftiş Kurulu Başkanlığı, Hipodrom Caddesi No: 3, Altındağ/Ankara adresine şahsen veya posta yoluyla; 8 Ocak 2027 Cuma mesai bitimine kadar.",
+    "Yazılı sınav 24 Ocak 2027 Pazar 10.00-12.15, TCDD Genel Müdürlüğü Kafeterya Salonu, Ankara; ardından sözlü sınav yapılır.",
+    "Yazılı sınava girecek adayların kesin listesi 12 Ocak 2027'de tcdd.gov.tr/duyurular sayfasında ilan edilir."
+   ],
+   "ozet": "TCDD Teftiş Kurulu Başkanlığı 3 müfettiş yardımcısı alacak. Başvurular 8 Ocak 2027 mesai bitimine kadar Ankara'da şahsen veya postayla yapılır; yazılı sınav 24 Ocak 2027'de.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P48"
+   ]
   }
  },
  "sbb-c20609c13e2d420b82d9c8f8": {
