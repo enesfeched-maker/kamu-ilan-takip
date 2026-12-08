@@ -5131,11 +5131,11 @@
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=7ea1c008-810a-4f76-bd26-a673d1d7ed4c": {
-  "zaman": "2026-12-08T10:10:01+03:00",
+  "zaman": "2026-12-08T22:13:07+03:00",
   "surum": 4,
   "model": "claude",
   "kaynak": "metin",
-  "imza": "61573462cb73c9da",
+  "imza": "0a52956f814ef8a8",
   "baslik": "SİVAS BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ REKTÖRLÜĞÜ - SİVAS BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ REKTÖRLÜĞÜ - 08.12.2026 Tarihli Sözleşmeli Personel Alım İlanı",
   "farklar": [
    [
@@ -5153,26 +5153,29 @@
   "yz": {
    "kadrolar": [
     {
-     "unvan": "Teknisyen (Erkek)",
+     "unvan": "Teknisyen (TS1) — Erkek",
      "adet": 1,
      "ogrenim": "ortaogretim",
      "puan_turu": "P94",
      "en_dusuk_puan": 60,
      "il": "Sivas",
      "kosullar": [
-      "Ortaöğretim kurumlarının Makine Teknolojisi veya Makine ve Tasarım Teknolojisi alanlarının birinden mezun olmak."
+      "Ortaöğretim kurumlarının “Makine Teknolojisi” veya “Makine ve Tasarım Teknolojisi” alanlarının birinden mezun olmak.",
+      "2026 KPSS (P94) puanı en az 60 olmak."
      ]
     },
     {
-     "unvan": "Teknisyen (Erkek) — CNC deneyimli",
+     "unvan": "Teknisyen (TS2) — Erkek",
      "adet": 1,
      "ogrenim": "ortaogretim",
      "puan_turu": "P94",
      "en_dusuk_puan": 60,
      "il": "Sivas",
      "kosullar": [
-      "Ortaöğretim kurumlarının Makine Teknolojisi veya Makine ve Tasarım Teknolojisi alanlarının birinden mezun olmak.",
-      "Lise mezuniyetinden sonra Freze Tezgâhı Ayarcı-Operatörü, CNC Freze Tezgâhı Operatörü, CNC Teknisyeni veya CNC Operatörü mesleklerinden birinde veya birkaçında toplam en az 2 yıl çalışmış olmak."
+      "Ortaöğretim kurumlarının “Makine Teknolojisi” veya “Makine ve Tasarım Teknolojisi” alanlarının birinden mezun olmak.",
+      "Freze Tezgâhı Ayarcı-Operatörü, CNC Freze Tezgâhı Operatörü, CNC Teknisyeni veya CNC Operatörü işlerinden birinde ya da birkaçında toplam en az 2 yıl çalışmış olmak.",
+      "Deneyimi e-Devlet'ten alınan barkodlu SGK Tescil ve Hizmet Dökümü ile belgelemek.",
+      "2026 KPSS (P94) puanı en az 60 olmak."
      ]
     }
    ],
@@ -5186,12 +5189,12 @@
    ],
    "ortak_kosullar": [
     "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
-    "2026 KPSS (B) grubu (P94) puanı esas alınır.",
-    "Yükseköğretimde ön lisans/lisans örgün öğrencisi olmamak (açık ve uzaktan öğretim hariç).",
+    "Ortaöğretim mezunları için 2026 KPSS (B grubu) P94 puanı esas alınır.",
+    "Ön lisans veya lisans örgün eğitiminde aktif-pasif öğrenci kaydı olmamak (açık ve uzaktan öğretim öğrencileri başvurabilir).",
     "Vardiyalı çalışmaya uygun olmak.",
-    "Şahsen ve posta ile başvuru alınmaz."
+    "Şahsen, posta veya diğer yollarla yapılan başvurular kabul edilmez."
    ],
-   "ozet": "Sivas Bilim ve Teknoloji Üniversitesi 2 erkek teknisyen alacak. Başvurular 8–22 Aralık 2026 arasında yapılır; şahsen ve posta ile başvuru alınmaz.",
+   "ozet": "Sivas Bilim ve Teknoloji Üniversitesi 2 erkek teknisyen (sözleşmeli) alacak. Başvurular 8–22 Aralık 2026 arasında yapılır; şahsen ve posta ile başvuru alınmaz.",
    "okunabilirlik": "iyi",
    "akademik": false,
    "iptal_veya_duzeltme": false,
