@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-08T22:27:20.216923+00:00",
+ "guncelleme": "2026-12-08T22:58:22.356979+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-08T22:27:44.221403+00:00",
+   "kontrol": "2026-12-08T22:58:25.111423+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -4938,7 +4938,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-08T22:27:46.407185+00:00",
+   "kontrol": "2026-12-08T22:58:27.502584+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -31314,6 +31314,167 @@
     "P28",
     "P29",
     "P34"
+   ]
+  },
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=7022fcd3-a485-44ee-ab68-bb56896925a1": {
+   "kurum_logo": "https://kariyerkapisi.gov.tr/UPS/62ecfe4c-9b45-4ed2-9f6f-a6f1e773bc47.png",
+   "son_tarih": "2027-01-11",
+   "son_zaman": "2027-01-11T23:59:00+03:00",
+   "baslangic_zaman": "2026-12-25T08:00:00+03:00",
+   "yer": "ANKARA",
+   "kadro": "Toplam 2 kişi — 1 UZMAN • 1 DESTEK PERSONEL",
+   "ilan_turu": "Sözleşmeli Personel İlanları",
+   "ozet": "Uzman ve destek personeli olarak görev almak isteyen adaylar, KPSS puanı ile belirlenen pozisyona başvurabileceklerdir. Sınava başvuracak adaylar için Tablo-4 ve 5’de yer alan kriterler doğrultusunda değerlendirme komisyonunca değerlendirme yapılacak ve puan sıralamasına göre istihdam edilecek personel sayısının 5 katı oranında en yüksek puanlı adaylar sözlü yarışma sınavına çağırılacaktır. Son sıradaki adayla eşit puandaki diğer adaylar da sınava katılmaya hak kazanacaktır.",
+   "sartlar": [
+    {
+     "kadro": "Uzman Personel (İstatistik, Ekonometri, İstatistik ve Bilgisayar Bilimleri, İşletme, İktisat, Ekonomi,…",
+     "metin": "Türkiye’de yerleşik yükseköğretim kurumlarının veya bunlara denkliği Yüksek Öğretim Kurulunca (YÖK) kabul edilen yurt dışındaki yükseköğretim kurumlarının Tablo-2’de belirtilen lisans düzeyindeki bölümlerinden mezun olmak ve son başvuru tarihi itibarıyla geçerliliği bulunan 80 puandan az olmamak üzere Tablo-2’de türü belirtilen KPSS puanına sahip olmak,"
+    },
+    {
+     "kadro": "Destek Personeli (Büro Görevlisi)",
+     "metin": "Türkiye’de yerleşik yükseköğretim kurumlarının veya bunlara denkliği Yüksek Öğretim Kurulunca (YÖK) kabul edilen yurt dışındaki yükseköğretim kurumlarının Tablo-3’de belirtilen lisans düzeyindeki bölümlerinden mezun olmak ve son başvuru tarihi itibarıyla geçerliliği bulunan 70 puandan az olmamak üzere Tablo-3’de türü belirtilen KPSS puanına sahip olmak."
+    }
+   ],
+   "sart_kadro_sayisi": 2,
+   "basvuru_notu": "Sadece elektronik ortamda yapılan başvurular geçerli olup ilanda belirtilen şartlara uygun olmayan başvurular ile elden, e-posta veya posta yoluyla yapılacak başvurular kabul edilmeyecektir. Sınav başvurularına ilişkin olarak yapılan itirazlar, aday listesinin Ajans internet sitesinde yayımlanmasını müteakip 5 iş gün içinde yapılabilecektir. Yapılan itirazlar, en geç 5 iş günü içerisinde sonuçlandırılır.",
+   "detay_guncelleme": "2026-12-09T01:58:28+03:00",
+   "kk_detay_surumu": 3,
+   "kadro_ortak": [
+    [
+     "Aşağıda sayılan alanlarda fiilen çalışmış ve bunu belgelendirebiliyor olmak",
+     [
+      "Yapay zekâ araçlarını kullanabilme."
+     ]
+    ],
+    [
+     "TÜM ADAYLAR İÇİN GENEL ŞARTLAR",
+     [
+      "Türk vatandaşı olmak,",
+      "Kamu haklarından mahrum bulunmamak,",
+      "Affa uğramış olsalar bile Devletin şahsiyetine karşı işlenen suçlarla, zimmet, ihtilas, irtikâp, rüşvet, hırsızlık, dolandırıcılık, sahtecilik, inancı kötüye kullanma, dolanlı iflas gibi yüz kızartıcı veya şeref ve haysiyeti kırıcı suçtan veya istimal ve istihlak kaçakçılığı hariç kaçakçılık, resmî ihale ve alım satımlara fesat karıştırma, Devlet sırlarını açığa vurma suçlarından dolayı hükümlü bulunmamak,",
+      "Güvenlik soruşturması ve/veya arşiv araştırması yapılmış olmak,",
+      "Görevini devamlı yapmasına engel olabilecek akıl hastalığı bulunmamak, az tehlikeli işyerlerinde (bürolar, ofisler ve restoranlar) çalışanlar için gerekli işe giriş sağlık raporuna sahip olmak,",
+      "Askerlikle ilgisi bulunmamak, askerlik çağına gelmişse muvazzaf askerlik hizmetini yapmış yahut ertelenmiş veya yedek sınıfa geçirilmiş olmak."
+     ]
+    ]
+   ],
+   "kadro_detay": [
+    {
+     "unvan": "Uzman Personel (İstatistik, Ekonometri, İstatistik ve Bilgisayar Bilimleri, İşletme, İktisat, Ekonomi, Çalışma Ekonomisi ve Endüstri İlişkileri, Maliye, Sosyoloji)",
+     "adet": 1,
+     "iller": [
+      "ANKARA"
+     ],
+     "ogrenim": "",
+     "sinav": "",
+     "maddeler": [
+      "Türkiye’de yerleşik yükseköğretim kurumlarının veya bunlara denkliği Yüksek Öğretim Kurulunca (YÖK) kabul edilen yurt dışındaki yükseköğretim kurumlarının Tablo-2’de belirtilen lisans düzeyindeki bölümlerinden mezun olmak ve son başvuru tarihi itibarıyla geçerliliği bulunan 80 puandan az olmamak üzere Tablo-2’de türü belirtilen KPSS puanına sahip olmak,",
+      "Uzman personel için başvuruda bulunacaklar için YDS veya e-YDS- İngilizce dilinden son başvuru tarihi itibarıyla son 5 (beş) yıl içerisinde en az 70 (yetmiş) puan almış veya buna denk kabul edilen geçerlilik süresi dolmamış, uluslararası geçerliliği bulunan belgeye sahip olmak. (Denklikte ÖSYM’nin dil eşdeğerliğine ilişkin resmi denklik çizelgesi temel alınmaktadır. YÖKDİL Belgesi geçerli kabul edilmemektedir.) Bakınız: https://www.osym.gov.tr/uluslararasi-yabanci-dil-sinavlari-esdegerlikleri (Uluslararası geçerliliği bulunan bu belgelerde, sadece mevcutta ÖSYM tarafından denk kabul edilen belgeler değerlendirmeye alınır. Denklik hesaplamasında, sadece ÖSYM tarafından yayımlanan son denklik değerleri esas alınır, sınavların yapıldığı tarihlerdeki denklik değerleri esas alınmaz. Daha önceden denk kabul edilip son listede yer almayan sınavlar geçersizdir. Denkliği kabul edilen sınav belgelerinin geçerlilik süreleri, sınavın yapılış yeri, şekli vb. hususlarda ÖSYM’nin belirlediği kriterler geçerlidir.) Tablo 2 Uzman Personel Alımı Yapılacak Bölümler tıklayınız.",
+      "Aşağıdaki niteliklerden bir veya birkaçını haiz olmak ve bunu belgelemek Sınav Kurulu tarafından yapılacak değerlendirmelerde dikkate alınacaktır. (Adayların bu konuda sahip oldukları belgeleri başvuruyla birlikte sunması gerekmektedir.)",
+      "Kalkınma kuramları, bölgesel ve yerel kalkınma, sosyal kalkınma, kırsal kalkınma,",
+      "Bölgesel ekonometrik ve mekânsal analizler, sosyal ve ekonomik analizler, kümelenme, rekabetçilik, girdi-çıktı ve etki analizleri, yenilik stratejileri, fizibilite çalışmaları,",
+      "Avrupa Birliği destek mekanizmaları, program/proje hazırlama ve yönetimi, izleme ve değerlendirme,",
+      "Bölgesel yatırım fırsatları, teşvik politikaları ve teşvik uygulamaları,",
+      "Enerji politikaları ve yenilenebilir enerji kaynakları, çevre yönetimi,",
+      "Yeşil dönüşüm ve dijital dönüşüm uygulamaları,",
+      "Bütçe, çalışma programı, harcama programı, muhasebe, finans, mali analiz ve bankacılık,",
+      "Sosyal politika, kent ve çevre sosyolojisi, göç, kooperatifçilik",
+      "SPSS, Minitab ve ilgili diğer istatistiksel paket programları,",
+      "Yazılım geliştirme, veri tabanı mimarisi, tasarımı ve optimizasyonu, sistem yönetimi,",
+      "Veri tabanı tasarımı ve yönetimi, yazılım geliştirme, siber güvenlik, ağ güvenliği kurulumu ve yönetimi, veri yedekleme ve kurtarma, web programlama ve tasarımı, coğrafi bilgi sistemleri, mekânsal gelişim analizi ve uygulamaları,"
+     ],
+     "bolumler": [
+      [
+       "Uzman Personel Adayları İçin Aranan Nitelikler",
+       [
+        "Türkiye’de yerleşik yükseköğretim kurumlarının veya bunlara denkliği Yüksek Öğretim Kurulunca (YÖK) kabul edilen yurt dışındaki yükseköğretim kurumlarının Tablo-2’de belirtilen lisans düzeyindeki bölümlerinden mezun olmak ve son başvuru tarihi itibarıyla geçerliliği bulunan 80 puandan az olmamak üzere Tablo-2’de türü belirtilen KPSS puanına sahip olmak,",
+        "Uzman personel için başvuruda bulunacaklar için YDS veya e-YDS- İngilizce dilinden son başvuru tarihi itibarıyla son 5 (beş) yıl içerisinde en az 70 (yetmiş) puan almış veya buna denk kabul edilen geçerlilik süresi dolmamış, uluslararası geçerliliği bulunan belgeye sahip olmak. (Denklikte ÖSYM’nin dil eşdeğerliğine ilişkin resmi denklik çizelgesi temel alınmaktadır. YÖKDİL Belgesi geçerli kabul edilmemektedir.) Bakınız: https://www.osym.gov.tr/uluslararasi-yabanci-dil-sinavlari-esdegerlikleri (Uluslararası geçerliliği bulunan bu belgelerde, sadece mevcutta ÖSYM tarafından denk kabul edilen belgeler değerlendirmeye alınır. Denklik hesaplamasında, sadece ÖSYM tarafından yayımlanan son denklik değerleri esas alınır, sınavların yapıldığı tarihlerdeki denklik değerleri esas alınmaz. Daha önceden denk kabul edilip son listede yer almayan sınavlar geçersizdir. Denkliği kabul edilen sınav belgelerinin geçerlilik süreleri, sınavın yapılış yeri, şekli vb. hususlarda ÖSYM’nin belirlediği kriterler geçerlidir.) Tablo 2 Uzman Personel Alımı Yapılacak Bölümler tıklayınız."
+       ]
+      ],
+      [
+       "Uzman Personel İçin Tercih Nedenleri",
+       [
+        "Aşağıdaki niteliklerden bir veya birkaçını haiz olmak ve bunu belgelemek Sınav Kurulu tarafından yapılacak değerlendirmelerde dikkate alınacaktır. (Adayların bu konuda sahip oldukları belgeleri başvuruyla birlikte sunması gerekmektedir.)"
+       ]
+      ],
+      [
+       "Aşağıda sayılan alanlarda fiilen çalışmış ve bunu belgelendirebiliyor olmak",
+       [
+        "Kalkınma kuramları, bölgesel ve yerel kalkınma, sosyal kalkınma, kırsal kalkınma,",
+        "Bölgesel ekonometrik ve mekânsal analizler, sosyal ve ekonomik analizler, kümelenme, rekabetçilik, girdi-çıktı ve etki analizleri, yenilik stratejileri, fizibilite çalışmaları,",
+        "Avrupa Birliği destek mekanizmaları, program/proje hazırlama ve yönetimi, izleme ve değerlendirme,",
+        "Bölgesel yatırım fırsatları, teşvik politikaları ve teşvik uygulamaları,",
+        "Enerji politikaları ve yenilenebilir enerji kaynakları, çevre yönetimi,",
+        "Yeşil dönüşüm ve dijital dönüşüm uygulamaları,",
+        "Bütçe, çalışma programı, harcama programı, muhasebe, finans, mali analiz ve bankacılık,",
+        "Sosyal politika, kent ve çevre sosyolojisi, göç, kooperatifçilik",
+        "SPSS, Minitab ve ilgili diğer istatistiksel paket programları,",
+        "Yazılım geliştirme, veri tabanı mimarisi, tasarımı ve optimizasyonu, sistem yönetimi,",
+        "Veri tabanı tasarımı ve yönetimi, yazılım geliştirme, siber güvenlik, ağ güvenliği kurulumu ve yönetimi, veri yedekleme ve kurtarma, web programlama ve tasarımı, coğrafi bilgi sistemleri, mekânsal gelişim analizi ve uygulamaları,"
+       ]
+      ]
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Büro Görevlisi)",
+     "adet": 1,
+     "iller": [
+      "ANKARA"
+     ],
+     "ogrenim": "",
+     "sinav": "",
+     "maddeler": [
+      "Türkiye’de yerleşik yükseköğretim kurumlarının veya bunlara denkliği Yüksek Öğretim Kurulunca (YÖK) kabul edilen yurt dışındaki yükseköğretim kurumlarının Tablo-3’de belirtilen lisans düzeyindeki bölümlerinden mezun olmak ve son başvuru tarihi itibarıyla geçerliliği bulunan 70 puandan az olmamak üzere Tablo-3’de türü belirtilen KPSS puanına sahip olmak.",
+      "Tablo 3 Destek Personeli Alımı Yapılacak Bölümler Tıklayınız.",
+      "Destek Personeli kadrosuna başvuru yapacak adaylar için aşağıdaki niteliklerden bir veya birkaçını haiz olmak ve bunu belgelemek Sınav Kurulu tarafından yapılacak değerlendirmelerde dikkate alınacaktır. (Adayların bu konuda sahip oldukları belgeleri başvuruyla birlikte sunması gerekmektedir.)",
+      "Halkla ilişkiler ve tanıtım,",
+      "Grafik tasarımı uygulamaları,",
+      "Sosyal medya metin yazarlığı,",
+      "Sosyal medya tasarım ve yönetimi,",
+      "Fotoğraf ve video çekimi,",
+      "Fotoğraf ve video düzenleme uygulamaları,",
+      "Haber ve basın bülteni ile sosyal medya için içerik hazırlama,",
+      "Fotoğrafçılık,",
+      "PHP, MYSQL, HTML, CSS, JS kullanımı,",
+      "Bilgisayar donanımı ve server kurulumu,",
+      "Sistem/network bilgisi, antivirüs programlarının kurulum ve yönetilmesi, bilgi güvenliği,",
+      "Microsoft Windows ve Linux işletim sistemleri konularında tecrübeli olmak,",
+      "PYTHON, Java, .Net tabanlı yazılım dillerinden (Oracle, Asp.net, HTML5, CSS3, JQUERY, JAVASCRIPT) en az birini bilmek,",
+      "Güncel frontend teknolojilerine hâkim olmak,"
+     ],
+     "bolumler": [
+      [
+       "Destek Personeli (Büro Görevlisi) Adayı İçin Aranan Nitelikler",
+       [
+        "Türkiye’de yerleşik yükseköğretim kurumlarının veya bunlara denkliği Yüksek Öğretim Kurulunca (YÖK) kabul edilen yurt dışındaki yükseköğretim kurumlarının Tablo-3’de belirtilen lisans düzeyindeki bölümlerinden mezun olmak ve son başvuru tarihi itibarıyla geçerliliği bulunan 70 puandan az olmamak üzere Tablo-3’de türü belirtilen KPSS puanına sahip olmak.",
+        "Tablo 3 Destek Personeli Alımı Yapılacak Bölümler Tıklayınız."
+       ]
+      ],
+      [
+       "Destek Personeli (Büro Görevlisi) İçin Tercih Nedenleri",
+       [
+        "Destek Personeli kadrosuna başvuru yapacak adaylar için aşağıdaki niteliklerden bir veya birkaçını haiz olmak ve bunu belgelemek Sınav Kurulu tarafından yapılacak değerlendirmelerde dikkate alınacaktır. (Adayların bu konuda sahip oldukları belgeleri başvuruyla birlikte sunması gerekmektedir.)",
+        "Halkla ilişkiler ve tanıtım,",
+        "Grafik tasarımı uygulamaları,",
+        "Sosyal medya metin yazarlığı,",
+        "Sosyal medya tasarım ve yönetimi,",
+        "Fotoğraf ve video çekimi,",
+        "Fotoğraf ve video düzenleme uygulamaları,",
+        "Haber ve basın bülteni ile sosyal medya için içerik hazırlama,",
+        "Fotoğrafçılık,",
+        "PHP, MYSQL, HTML, CSS, JS kullanımı,",
+        "Bilgisayar donanımı ve server kurulumu,",
+        "Sistem/network bilgisi, antivirüs programlarının kurulum ve yönetilmesi, bilgi güvenliği,",
+        "Microsoft Windows ve Linux işletim sistemleri konularında tecrübeli olmak,",
+        "PYTHON, Java, .Net tabanlı yazılım dillerinden (Oracle, Asp.net, HTML5, CSS3, JQUERY, JAVASCRIPT) en az birini bilmek,",
+        "Güncel frontend teknolojilerine hâkim olmak,"
+       ]
+      ]
+     ]
+    }
+   ],
+   "belge_ogrenim": [
+    "lisans"
    ]
   }
  },
