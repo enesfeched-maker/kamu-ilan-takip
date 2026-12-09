@@ -690,8 +690,10 @@ REHBERLER = [
      [('Kariyer Kapısı rehberi', 'rehber/kariyer-kapisi-basvuru/'), ('Nitelik kodları', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
       ('Açık ilanlar', '#ilanlar')]),
 
-    ('kariyer-kapisi-basvuru', 'Kariyer Kapısı giriş ve başvuru: e-Devlet ile adım adım',
-     'Kariyer Kapısı’na e-Devlet ile giriş, kamu ilanına başvuru, başvuru sonuçlarını görme ve ÖSYM tercihi ile İŞKUR başvurusundan farkı.',
+    # Başlık ve açıklama Search Console sorgularından (9 Aralık 2026): sayfa 14,6 bin gösterimde %1 tıklanıyordu; gösterimlerin
+    # büyük kısmı 'KPSS / ÖSYM / e-Devlet ile iş başvurusu nasıl yapılır' sorularından geliyor, eski başlıkta 'KPSS' ve 'iş başvurusu' yoktu.
+    ('kariyer-kapisi-basvuru', 'KPSS ile iş başvurusu ve Kariyer Kapısı girişi',
+     'KPSS ile iş başvurusu nasıl yapılır? Kariyer Kapısı’na e-Devlet ile giriş, ilana başvuru ve ÖSYM, İŞKUR başvurusundan farkı adım adım.',
      'Kariyer Kapısı, kamu kurumlarının iş ilanlarını yayımladığı ve başvuruları e-Devlet şifresiyle aldığı Cumhurbaşkanlığı '
      'koordinasyonundaki bir platformdur. Birçok kurum ilanı burada yayımlar, ama memur yerleştirmesi ve işçi alımı farklı '
      'kanallardan yürür. Burada hangi işin nereden yürüdüğünü ve platformda nasıl ilerleyeceğini anlatıyoruz.',
