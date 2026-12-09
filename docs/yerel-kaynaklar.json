@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-09T09:29:51.135317+00:00",
+ "guncelleme": "2026-12-09T10:00:42.590565+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-09T09:30:02.711003+00:00",
+   "kontrol": "2026-12-09T10:01:39.208827+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -117,6 +117,34 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-1dd1ca7b5fb3f33eec72b68c",
+     "baslik": "MUNZUR ÜNİVERSİTESİ - 10 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "MUNZUR ÜNİVERSİTESİ",
+     "kadro": "10 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-23",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 9 Aralık - 23 Aralık)",
+     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-09T13:00:55+03:00",
+     "belge_ozeti": "0553fe69e4663e3f3bdb37bc82b40e11a613be0a7928da6aef7d81a8acb45b4c",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "10 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 23.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/0553fe69e4663e3f3bdb37bc82b40e11a613be0a7928da6aef7d81a8acb45b4c.pdf",
+     "belge_sha256": "0553fe69e4663e3f3bdb37bc82b40e11a613be0a7928da6aef7d81a8acb45b4c",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
      "id": "sbb-f5bfbaf5dce4afb62529072c",
      "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - 20 ÖĞRETİM ÜYESİ ALACAK",
      "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
@@ -156,7 +184,7 @@
      "donem": "( 8 Aralık - 22 Aralık)",
      "baslangic_zaman": "2026-12-08T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-09T00:56:40+03:00",
+     "detay_guncelleme": "2026-12-09T13:00:59+03:00",
      "belge_ozeti": "edddae08da675e09ec97b6d006a39220feb0f1ee311aa3621a9da38d4027ef61",
      "kaynaklar": [
       {
@@ -286,7 +314,7 @@
      "donem": "( 8 Aralık - 22 Aralık)",
      "baslangic_zaman": "2026-12-08T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-09T00:56:32+03:00",
+     "detay_guncelleme": "2026-12-09T13:01:11+03:00",
      "belge_ozeti": "950f68a35c8189bba657047d3932d8bcdd4e4871a7f013f398368aea6cc8bdd5",
      "kaynaklar": [
       {
@@ -338,112 +366,6 @@
      ]
     },
     {
-     "id": "sbb-1fa56f22f25269bc5aa25a40",
-     "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - 6 SÖZLEŞMELİ RESTORATÖR ALACAK",
-     "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI",
-     "kadro": "6 SÖZLEŞMELİ RESTORATÖR ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2026-12-30",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 16 Aralık - 30 Aralık)",
-     "baslangic_zaman": "2026-12-16T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-09T10:24:49+03:00",
-     "belge_ozeti": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "6 SÖZLEŞMELİ RESTORATÖR alımı. Son başvuru: 30.12.2026. 1. Başvurular elektronik ortamda 16.12.2026-30.12.2026 tarihleri arasında alınacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans ve lisans programların ın Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım , Sanat Eserleri Konservasyonu ve Restorasyonu , Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
-      },
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans, lisans veya yüksek lisans programlarının Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım, Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2.pdf",
-     "belge_sha256": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans",
-      "onlisans"
-     ]
-    },
-    {
-     "id": "sbb-248c58c2955fd393a29263b8",
-     "baslik": "MERSİN ÜNİVERSİTESİ - DÜZELTME İLANI",
-     "kurum": "MERSİN ÜNİVERSİTESİ",
-     "kadro": "DÜZELTME İLANI",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-17",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 8 Aralık - 17 Aralık)",
-     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-09T00:56:20+03:00",
-     "belge_ozeti": "ed1b0fa8572d06b50f2b4e5fd89475d59747c264b7556b3cbca56bdfbbc3b546",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "duyuru_turu": "Düzeltme / süre değişikliği",
-     "ozet": "DÜZELTME İLANI. Son başvuru: 17.12.2026. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "İLAN BİRİM BÖLÜM ANABİLİM DALI UNVAN DERECE ADET NİTELİK ALES YABANCI DİL BAŞVURU YERİ NO Halkla İlişkiler ve Tanıtım alanında veya Anamur Pazarlama ve Halkla İlişkiler ve Uluslararası Ticaret ve Lojistik alanında en Anamur Meslek 26-080 Meslek Reklamcılık Tanıtım Öğr. Gör. 5 1 az tezli yüksek lisans yapmış olmak. Tezli 70 MUAF Yüksekokulu Yüksekokulu yüksek lisanstan sonra alanında deneyimi bulunmak."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/ed1b0fa8572d06b50f2b4e5fd89475d59747c264b7556b3cbca56bdfbbc3b546.pdf",
-     "belge_sha256": "ed1b0fa8572d06b50f2b4e5fd89475d59747c264b7556b3cbca56bdfbbc3b546",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "duyuru_cumlesi": ""
-    },
-    {
-     "id": "sbb-cbc1c1e703cfc540f7dec5e5",
-     "baslik": "GİRESUN ÜNİVERSİTESİ - İPTAL İLANI",
-     "kurum": "GİRESUN ÜNİVERSİTESİ",
-     "kadro": "İPTAL İLANI",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-18",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 8 Aralık - 18 Aralık)",
-     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-09T10:25:04+03:00",
-     "belge_ozeti": "bcad95dea11b8115f48c49b536bb941d93267379b7b4fc8f427b17b0e3826d7a",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "duyuru_turu": "İptal duyurusu",
-     "ozet": "Giresun Üniversitesi Rektörlüğünden: İPTAL İLANI 04.12.2026 tarihli ve 33450 sayılı Resmi Gazete’de yayımlanan ve son başvuru tarihi 18.12.2026 Cuma günü olan Öğretim Üyesi ilanımız Rektörlüğümüzce iptal edilmiştir.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/bcad95dea11b8115f48c49b536bb941d93267379b7b4fc8f427b17b0e3826d7a.pdf",
-     "belge_sha256": "bcad95dea11b8115f48c49b536bb941d93267379b7b4fc8f427b17b0e3826d7a",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "duyuru_cumlesi": "Giresun Üniversitesi Rektörlüğünden: İPTAL İLANI 04.12.2026 tarihli ve 33450 sayılı Resmi Gazete’de yayımlanan ve son başvuru tarihi 18.12.2026 Cuma günü olan Öğretim Üyesi ilanımız Rektörlüğümüzce iptal edilmiştir."
-    },
-    {
      "id": "sbb-b589f420f9f5b9295b4bc623",
      "baslik": "BURSA TEKNİK ÜNİVERSİTESİ - 11 ÖĞRETİM ÜYESİ ALACAK",
      "kurum": "BURSA TEKNİK ÜNİVERSİTESİ",
@@ -455,7 +377,7 @@
      "donem": "( 8 Aralık - 22 Aralık)",
      "baslangic_zaman": "2026-12-08T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-09T00:56:22+03:00",
+     "detay_guncelleme": "2026-12-09T13:01:24+03:00",
      "belge_ozeti": "67e25101bc130e023b0322e58a74c6316df59ef995c63ff67128a96e2b585534",
      "kaynaklar": [
       {
@@ -488,7 +410,7 @@
      "donem": "( 8 Aralık - 22 Aralık)",
      "baslangic_zaman": "2026-12-08T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-09T00:56:27+03:00",
+     "detay_guncelleme": "2026-12-09T13:01:32+03:00",
      "belge_ozeti": "8038c0d295374c5aad8384a6c1881ffbcd8c50771b8d2e08a98c9cc395251426",
      "kaynaklar": [
       {
@@ -567,6 +489,112 @@
      "puan_turleri": [
       "P48"
      ]
+    },
+    {
+     "id": "sbb-1fa56f22f25269bc5aa25a40",
+     "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - 6 SÖZLEŞMELİ RESTORATÖR ALACAK",
+     "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI",
+     "kadro": "6 SÖZLEŞMELİ RESTORATÖR ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-30",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 16 Aralık - 30 Aralık)",
+     "baslangic_zaman": "2026-12-16T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-09T10:24:49+03:00",
+     "belge_ozeti": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "6 SÖZLEŞMELİ RESTORATÖR alımı. Son başvuru: 30.12.2026. 1. Başvurular elektronik ortamda 16.12.2026-30.12.2026 tarihleri arasında alınacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans ve lisans programların ın Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım , Sanat Eserleri Konservasyonu ve Restorasyonu , Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
+      },
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans, lisans veya yüksek lisans programlarının Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım, Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2.pdf",
+     "belge_sha256": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans",
+      "onlisans"
+     ]
+    },
+    {
+     "id": "sbb-248c58c2955fd393a29263b8",
+     "baslik": "MERSİN ÜNİVERSİTESİ - DÜZELTME İLANI",
+     "kurum": "MERSİN ÜNİVERSİTESİ",
+     "kadro": "DÜZELTME İLANI",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-17",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 8 Aralık - 17 Aralık)",
+     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-09T13:01:38+03:00",
+     "belge_ozeti": "ed1b0fa8572d06b50f2b4e5fd89475d59747c264b7556b3cbca56bdfbbc3b546",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "duyuru_turu": "Düzeltme / süre değişikliği",
+     "ozet": "DÜZELTME İLANI. Son başvuru: 17.12.2026. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "İLAN BİRİM BÖLÜM ANABİLİM DALI UNVAN DERECE ADET NİTELİK ALES YABANCI DİL BAŞVURU YERİ NO Halkla İlişkiler ve Tanıtım alanında veya Anamur Pazarlama ve Halkla İlişkiler ve Uluslararası Ticaret ve Lojistik alanında en Anamur Meslek 26-080 Meslek Reklamcılık Tanıtım Öğr. Gör. 5 1 az tezli yüksek lisans yapmış olmak. Tezli 70 MUAF Yüksekokulu Yüksekokulu yüksek lisanstan sonra alanında deneyimi bulunmak."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/ed1b0fa8572d06b50f2b4e5fd89475d59747c264b7556b3cbca56bdfbbc3b546.pdf",
+     "belge_sha256": "ed1b0fa8572d06b50f2b4e5fd89475d59747c264b7556b3cbca56bdfbbc3b546",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "duyuru_cumlesi": ""
+    },
+    {
+     "id": "sbb-cbc1c1e703cfc540f7dec5e5",
+     "baslik": "GİRESUN ÜNİVERSİTESİ - İPTAL İLANI",
+     "kurum": "GİRESUN ÜNİVERSİTESİ",
+     "kadro": "İPTAL İLANI",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-18",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 8 Aralık - 18 Aralık)",
+     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-09T10:25:04+03:00",
+     "belge_ozeti": "bcad95dea11b8115f48c49b536bb941d93267379b7b4fc8f427b17b0e3826d7a",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "duyuru_turu": "İptal duyurusu",
+     "ozet": "Giresun Üniversitesi Rektörlüğünden: İPTAL İLANI 04.12.2026 tarihli ve 33450 sayılı Resmi Gazete’de yayımlanan ve son başvuru tarihi 18.12.2026 Cuma günü olan Öğretim Üyesi ilanımız Rektörlüğümüzce iptal edilmiştir.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/bcad95dea11b8115f48c49b536bb941d93267379b7b4fc8f427b17b0e3826d7a.pdf",
+     "belge_sha256": "bcad95dea11b8115f48c49b536bb941d93267379b7b4fc8f427b17b0e3826d7a",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "duyuru_cumlesi": "Giresun Üniversitesi Rektörlüğünden: İPTAL İLANI 04.12.2026 tarihli ve 33450 sayılı Resmi Gazete’de yayımlanan ve son başvuru tarihi 18.12.2026 Cuma günü olan Öğretim Üyesi ilanımız Rektörlüğümüzce iptal edilmiştir."
     },
     {
      "id": "sbb-da689e5704769f9d789b4245",
@@ -5076,7 +5104,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-09T09:30:05.074575+00:00",
+   "kontrol": "2026-12-09T10:01:41.837050+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -6160,224 +6188,6 @@
     "P13",
     "P33",
     "P48"
-   ]
-  },
-  "https://kariyerkapisi.gov.tr/IlanDetay?i=6d916fc5-05d8-4480-b0ba-fde8bce2c571": {
-   "kurum_logo": "https://kariyerkapisi.gov.tr/UPS/b3648e8c-54c8-4622-a40d-66cc220f15c3.png",
-   "son_tarih": "2026-12-23",
-   "son_zaman": "2026-12-23T23:59:00+03:00",
-   "baslangic_zaman": "2026-12-09T00:00:00+03:00",
-   "yer": "BAKANLIK MERKEZ TEŞKİLATI",
-   "kadro": "20 KÜLTÜR VE TURİZM UZMAN YARDIMCISI",
-   "ilan_turu": "A Grubu Memur (Kariyer Meslek)",
-   "ozet": "Kültür ve Turizm Bakanlığı merkez teşkilatında çalıştırılmak üzere, Genel İdare Hizmetleri Sınıfında 9 uncu dereceden boş bulunan, 20 Kültür ve Turizm Uzman Yardımcısı kadrosuna atama yapmak amacıyla, Kültür ve Turizm Uzmanlığı Yönetmeliği hükümlerine göre, Kültür ve Turizm Uzman Yardımcısı alınacaktır.",
-   "sartlar": [
-    {
-     "kadro": "KTU.YRD.1- Mimarlık bölümü mezunları",
-     "metin": "KPSS P3 puan türünden en az 80 (seksen) puan almak"
-    }
-   ],
-   "sart_kadro_sayisi": 8,
-   "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-09T00:56:48+03:00",
-   "kk_detay_surumu": 3,
-   "kadro_ortak": [
-    [
-     "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-     [
-      "657 sayılı Devlet Memurları Kanunu’nun 48 inci maddesinin birinci fıkrasının (A) bendinde belirtilen genel şartları taşımak,",
-      "Sınavın yapılacağı yılın Ocak ayının ilk günü itibariyle 35 (otuz beş) yaşını doldurmamış olmak, (01/01/1992 ve daha sonra doğanlar başvurabilecektir.)",
-      "İlanda yer alan kadrolar çerçevesinde ilgisine göre en az 4 (dört) yıllık lisans eğitimi veren veya bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilen yurt içindeki veya yurt dışındaki yüksek öğretim kurumlarının;",
-      "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından 2025 ve 2026 yılında yapılmış olan Kamu Personeli Seçme Sınavında;"
-     ]
-    ]
-   ],
-   "kadro_detay": [
-    {
-     "unvan": "KTU.YRD.1- Mimarlık bölümü mezunları",
-     "adet": 3,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.1- Mimarlık bölümü mezunları için,",
-      "KPSS P3 puan türünden en az 80 (seksen) puan almak Alınacak personel sayısı; 3 (üç)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.1- Mimarlık bölümü mezunları için,",
-        "KPSS P3 puan türünden en az 80 (seksen) puan almak Alınacak personel sayısı; 3 (üç)"
-       ]
-      ]
-     ]
-    },
-    {
-     "unvan": "KTU.YRD.2- Şehir ve Bölge Planlama bölümü mezunları",
-     "adet": 3,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.2- Şehir ve Bölge Planlama bölümü mezunları için,",
-      "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.2- Şehir ve Bölge Planlama bölümü mezunları için,",
-        "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-       ]
-      ]
-     ]
-    },
-    {
-     "unvan": "KTU.YRD.3- Makine Mühendisliği bölümü mezunları",
-     "adet": 3,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.3- Makine Mühendisliği bölümü mezunları için,",
-      "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.3- Makine Mühendisliği bölümü mezunları için,",
-        "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-       ]
-      ]
-     ]
-    },
-    {
-     "unvan": "KTU.YRD.4- Çevre Mühendisliği bölümü mezunları",
-     "adet": 2,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.4- Çevre Mühendisliği bölümü mezunları için,",
-      "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 2 (iki)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.4- Çevre Mühendisliği bölümü mezunları için,",
-        "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 2 (iki)"
-       ]
-      ]
-     ]
-    },
-    {
-     "unvan": "KTU.YRD.5- İktisat, İşletme bölümü mezunları",
-     "adet": 3,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.5- İktisat, İşletme bölümü mezunları için,",
-      "KPSS P28 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.5- İktisat, İşletme bölümü mezunları için,",
-        "KPSS P28 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-       ]
-      ]
-     ]
-    },
-    {
-     "unvan": "KTU.YRD.6- Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi bölümleri mezunları",
-     "adet": 2,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.6- Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi bölümleri mezunları için,",
-      "KPSS P29 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 2 (iki)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.6- Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi bölümleri mezunları için,",
-        "KPSS P29 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 2 (iki)"
-       ]
-      ]
-     ]
-    },
-    {
-     "unvan": "KTU.YRD.7- Uluslararası İlişkiler bölümü mezunları",
-     "adet": 3,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.7- Uluslararası İlişkiler bölümü mezunları için,",
-      "KPSS P34 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.7- Uluslararası İlişkiler bölümü mezunları için,",
-        "KPSS P34 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-       ]
-      ]
-     ]
-    },
-    {
-     "unvan": "KTU.YRD.8- Sanat Tarihi bölümü mezunları",
-     "adet": 1,
-     "iller": [
-      "BAKANLIK MERKEZ TEŞKİLATI"
-     ],
-     "ogrenim": "",
-     "sinav": "",
-     "maddeler": [
-      "KTU.YRD.8- Sanat Tarihi bölümü mezunları için,",
-      "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 1 (bir)"
-     ],
-     "bolumler": [
-      [
-       "I– SÖZLÜ SINAVA KATILMA ŞARTLARI",
-       [
-        "KTU.YRD.8- Sanat Tarihi bölümü mezunları için,",
-        "KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 1 (bir)"
-       ]
-      ]
-     ]
-    }
-   ],
-   "belge_ogrenim": [
-    "lisans"
-   ],
-   "puan_turleri": [
-    "P3",
-    "P28",
-    "P29",
-    "P34"
    ]
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=7022fcd3-a485-44ee-ab68-bb56896925a1": {
