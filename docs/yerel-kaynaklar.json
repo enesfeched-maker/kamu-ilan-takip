@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-09T00:00:04.313646+00:00",
+ "guncelleme": "2026-12-09T00:30:42.484198+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-09T00:00:11.525353+00:00",
+   "kontrol": "2026-12-09T00:30:44.460899+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -4938,7 +4938,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-09T00:00:13.785848+00:00",
+   "kontrol": "2026-12-09T00:30:46.288011+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -31461,6 +31461,21 @@
    "belge_ogrenim": [
     "lisans"
    ]
+  },
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=1db8aa27-5562-4aba-9392-d02382e84c8f": {
+   "kurum_logo": "https://kariyerkapisi.gov.tr/UPS/e89f94d0-a649-43a6-86dd-68453e214ee7.png",
+   "son_tarih": "2027-01-08",
+   "son_zaman": "2027-01-08T17:30:00+03:00",
+   "baslangic_zaman": "2026-12-08T00:01:00+03:00",
+   "yer": "",
+   "kadro": "",
+   "ilan_turu": "Sözleşmeli Personel İlanları",
+   "ozet": "",
+   "sartlar": [],
+   "sart_kadro_sayisi": 0,
+   "basvuru_notu": "",
+   "detay_guncelleme": "2026-12-09T03:30:47+03:00",
+   "kk_detay_surumu": 3
   }
  },
  "logolar": {
