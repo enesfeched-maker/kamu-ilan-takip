@@ -49,7 +49,9 @@
   ],
   "posof.bel.tr": [],
   "tga.gov.tr": [],
-  "sile.bel.tr": [],
+  "sile.bel.tr": [
+   "https://sile.bel.tr/tr/duyuru/ilk-defa-atanmak-uzere-zabita-ve-tekniker-memur-alim-sinav-sonuclarina-iliskin-duyuru/"
+  ],
   "cukurkuyu.bel.tr": [],
   "ytb.gov.tr": [
    "https://ytb.gov.tr/haberler/uzman-yardımcısı-alimi-basvuru-inceleme-sonuclari-aciklandi-2026",
@@ -60,9 +62,20 @@
   "oran.org.tr": [],
   "asarcik.bel.tr": [],
   "izmir.bel.tr": [],
-  "doka.org.tr": []
+  "doka.org.tr": [],
+  "elazig.gov.tr": []
  },
  "sonuclar": [
+  {
+   "id": "sbb-ce3aeb16575b73442a9f8944",
+   "key": "sbb-ce3aeb16575b73442a9f8944",
+   "kurum": "ŞİLE BELEDİYE BAŞKANLIĞI",
+   "baslik": "İLK DEFA ATANMAK ÜZERE ZABITA VE TEKNİKER MEMUR ALIM SINAV SONUÇLARINA İLİŞKİN DUYURU",
+   "adres": "https://sile.bel.tr/tr/duyuru/ilk-defa-atanmak-uzere-zabita-ve-tekniker-memur-alim-sinav-sonuclarina-iliskin-duyuru/",
+   "tarih": null,
+   "ilk_gorulme": "2026-12-10T01:30:33+03:00",
+   "kanal": true
+  },
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=d419889e-c536-4404-b91f-b319b84f1fa9",
    "key": "d419889e-c536-4404-b91f-b319b84f1fa9",
