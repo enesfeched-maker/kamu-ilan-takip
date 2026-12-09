@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-09T12:08:54+03:00",
+ "guncelleme": "2026-12-09T13:06:51+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -50052,30 +50052,20 @@
   "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
   "iskur-00ad41516ded7769e694101d",
   "iskur-090fb7d39012e2f5024f6e1a",
-  "iskur-0af3b92f3bc53332b21344ec",
-  "iskur-1297f2230bae0ab64bde59fd",
   "iskur-1447040f913261353bf46dd0",
   "iskur-19c82fb7005fa2f62fc3646b",
-  "iskur-1ca8da1f856af5c4ebc75c5b",
   "iskur-1e2acfa8ac4efdbef5d7ce28",
   "iskur-21dfba2eebd5c383d4996f2c",
-  "iskur-26a99415af5dc2074036f1b9",
   "iskur-2f9f8af77c3f0f5f7eba9633",
   "iskur-3852728033cfa299390a619f",
   "iskur-3a3f594e08d8a90ad16a8008",
   "iskur-3b3b365f913bb1ad6108c912",
-  "iskur-61c6334ab87620adf8a2b1ed",
-  "iskur-6b9b7003fbe53135144a7e2e",
   "iskur-8bdad6390d230c804ff68aec",
-  "iskur-8e0689129dbc99dd99f13697",
   "iskur-a0350c6aaee8a0f62a97ca3d",
   "iskur-a3f1f8401775629dfef694c5",
   "iskur-bc6a2f1c69094431350d6242",
   "iskur-bcab8840c8ff5def180da4d0",
   "iskur-bdec3041224a377dc350424f",
-  "iskur-c73eadc3d3c573acc183bc22",
-  "iskur-da0cb53d44e24e5475a1ac08",
-  "iskur-e51f92a5e529a34a35001120",
   "sbb-0a41bc140972c6d218fae6c7",
   "sbb-0c36ce536044d9bd364dcf48",
   "sbb-0c97e86d715497ad0c726e56",
@@ -50149,22 +50139,23 @@
  ],
  "kaynak_durumlari": {
   "sbb": {
-   "kontrol": "2026-12-09T12:05:03+03:00",
+   "kontrol": "2026-12-09T13:04:55+03:00",
    "ilan_sayisi": 111,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-09T08:58:26.162302+00:00",
+   "yerel_kontrol": "2026-12-09T09:30:02.711003+00:00",
    "calisma_yeri": "yerel"
   },
   "iskur": {
    "kontrol": "2026-12-09T12:06:36+03:00",
    "ilan_sayisi": 40,
-   "hata_sayisi": 0
+   "hata_sayisi": 1,
+   "son_deneme": "2026-12-09T13:04:56+03:00"
   },
   "csb": {
-   "kontrol": "2026-12-09T12:06:36+03:00",
+   "kontrol": "2026-12-09T13:04:56+03:00",
    "ilan_sayisi": 24,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-09T08:58:57.495883+00:00",
+   "yerel_kontrol": "2026-12-09T09:30:05.074575+00:00",
    "calisma_yeri": "yerel"
   }
  }
