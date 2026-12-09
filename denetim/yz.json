@@ -11322,6 +11322,128 @@
    ]
   }
  },
+ "sbb-1dd1ca7b5fb3f33eec72b68c": {
+  "zaman": "2026-12-09T13:40:02+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "0afcb5508f023777",
+  "baslik": "MUNZUR ÜNİVERSİTESİ - 10 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis (Bilgisayar Mühendisliği) — Erkek/Kadın",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Bilgisayar Mühendisliği, Yazılım Mühendisliği, Bilgisayar ve Yazılım Mühendisliği, Bilgisayar Bilimleri Mühendisliği, Bilgisayar Bilimi ve Mühendisliği, Bilişim Sistemleri Mühendisliği, Bilgisayar ve Enformatik Mühendisliği, Kontrol ve Bilgisayar Mühendisliği lisans programlarının birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Şoför) — Erkek",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Herhangi bir ortaöğretim kurumundan mezun olmak.",
+      "E ve G sınıfı sürücü belgelerine sahip olmak.",
+      "Kepçe operatörü belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik) — Kadın",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Herhangi bir ortaöğretim kurumundan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik) — Erkek (MÜ-4)",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Herhangi bir ortaöğretim kurumundan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik) — Erkek (MÜ-5)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Herhangi bir ortaöğretim kurumundan mezun olmak.",
+      "Milli Eğitim Bakanlığı onaylı katı, sıvı ve doğalgaz yakıtlı kalorifer ateşçisi belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Aşçı) — Erkek",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Herhangi bir ortaöğretim kurumundan mezun olmak.",
+      "Milli Eğitim Bakanlığı onaylı aşçılık belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Makine Teknikeri) — Erkek",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Makine, Makine Teknikerliği, Makine Teknolojisi, Makine Resim ve Konstrüksiyon, Mekatronik veya ilgili ön lisans programlarının birinden mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 10,
+   "son_basvuru_tarihi": "2026-12-23",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-09",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu puanıyla alım; her kadro için en az 60 puan.",
+    "Başvuru tarihi itibarıyla 18 yaşını tamamlamış olmak.",
+    "Yükseköğretim kurumlarında (açık ve uzaktan öğretim dışında) aktif öğrenci olmamak.",
+    "Başvuru Kariyer Kapısı'ndan yapılır; 'Aday Başvuru Bilgileri' belgesi en geç 25.12.2026 saat 17:00'ye kadar Personel Daire Başkanlığına şahsen teslim edilir.",
+    "Yazılı ya da sözlü sınav yok; 2026 KPSS (B) puan sırasıyla yerleştirme yapılır."
+   ],
+   "ozet": "Munzur Üniversitesi 10 sözleşmeli personel alacak: 1 mühendis, 1 tekniker ve 8 destek personeli. Başvurular 9–23 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
+  }
+ },
  "sbb-267a000ae26570448d5e5174": {
   "zaman": "2026-11-06T17:18:06+03:00",
   "surum": 4,
