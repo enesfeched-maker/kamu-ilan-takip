@@ -25,6 +25,21 @@ BASE = 'https://kpsstercihi.com/'
 SIMDI = datetime.now(TR)
 
 
+_SON_DEGISIM_YEDEK = {}
+
+
+def setUpModule():
+    _SON_DEGISIM_YEDEK.clear()
+    _SON_DEGISIM_YEDEK.update(ks.SON_DEGISIM)
+
+
+def tearDownModule():
+    """yaz() çağrıları ortak site haritası tarihlerini (ks.SON_DEGISIM) doldurur; modül bitince eski hâline dön.
+    Yoksa aynı süreçte ikinci koşu (zaman_kontrol +7 sonra +30) kirli başlar ve AlimTest farkı göremez (5 Aralık 2026)."""
+    ks.SON_DEGISIM.clear()
+    ks.SON_DEGISIM.update(_SON_DEGISIM_YEDEK)
+
+
 def gorunen(html):
     """Görünür metin (script ve etiketler atılır)."""
     s = re.sub(r'(?s)<(script|style)\b.*?</\1>', ' ', html)
@@ -113,8 +128,9 @@ class AlimTest(unittest.TestCase):
         cls.gecici = tempfile.TemporaryDirectory()
         cls.docs = docs_kur(cls.gecici.name)
         eski = dict(ks.SON_DEGISIM)
+        ks.SON_DEGISIM.clear()   # boş başla: önceki testlerin bıraktığı aynı değer farkı gizlemesin
         cls.urls = al.yaz(cls.docs, BASE, ILANLAR, SAYFALI, NOINDEX, SIMDI)
-        cls.degisim = {u: g for u, g in ks.SON_DEGISIM.items() if eski.get(u) != g}
+        cls.degisim = dict(ks.SON_DEGISIM)
         ks.SON_DEGISIM.clear()
         ks.SON_DEGISIM.update(eski)
 
