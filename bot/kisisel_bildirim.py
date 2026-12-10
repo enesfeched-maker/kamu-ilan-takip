@@ -23,6 +23,8 @@ ILANLAR = ROOT / 'docs' / 'ilanlar.json'
 SITE = 'https://kpsstercihi.com/'
 KARARLAR = {'uygun', 'belki'}
 NEDEN_MAX = 400
+KISI_MAX = 20
+ALANLAR = ('karar', 'neden', 'kadrolar', 'id', 'kisi')
 
 
 def _oku(yol, varsayilan):
@@ -46,7 +48,12 @@ def temiz_kayit(k):
         return None
     neden = k.get('neden') if isinstance(k.get('neden'), str) else ''
     kadrolar = [str(x).strip() for x in (k.get('kadrolar') or []) if str(x).strip()][:8]
-    return kimlik.strip(), {'karar': karar, 'neden': neden.strip()[:NEDEN_MAX], 'kadrolar': kadrolar}
+    kisi = k.get('kisi').strip()[:KISI_MAX] if isinstance(k.get('kisi'), str) else ''
+    kayit = {'karar': karar, 'neden': neden.strip()[:NEDEN_MAX], 'kadrolar': kadrolar}
+    if not kisi:   # asıl kişi: anahtar ilan kimliğinin kendisi (eski kayıtlarla uyumlu)
+        return kimlik.strip(), kayit
+    kayit.update(id=kimlik.strip(), kisi=kisi)
+    return f'{kisi}|{kimlik.strip()}', kayit
 
 
 def isle(yeni_liste, mevcut):
@@ -64,7 +71,7 @@ def birlestir(ana, dal):
     sonuc = dict(ana)
     for kimlik, kayit in (dal or {}).items():
         if kimlik not in sonuc and isinstance(kayit, dict) and kayit.get('karar') in KARARLAR:
-            sonuc[kimlik] = {a: kayit[a] for a in ('karar', 'neden', 'kadrolar') if a in kayit}
+            sonuc[kimlik] = {a: kayit[a] for a in ALANLAR if a in kayit}
     return sonuc
 
 
@@ -93,6 +100,8 @@ def mesaj(kayit, ilan):
     if son:
         govde.append('Son başvuru: ' + son)
     metin = '\n\n'.join(p for p in ('\n'.join(govde), kayit.get('neden') or '') if p)
+    if kayit.get('kisi'):
+        bas = f"{kayit['kisi']} için · {bas}"
     return {'title': bas, 'message': metin, 'click': sayfa(ilan)}
 
 
@@ -112,7 +121,7 @@ def gonder(kayitlar, ilanlar, yolla, simdi=None):
     for kimlik, kayit in sorted(kayitlar.items()):
         if kayit.get('gonderildi'):
             continue
-        ilan = harita.get(kimlik)
+        ilan = harita.get(kayit.get('id') or kimlik)
         if ilan is None:
             continue
         try:
