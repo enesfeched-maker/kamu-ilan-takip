@@ -4,16 +4,15 @@ Claude okuma rutini (bot/yz_claude_talimat.md, adım 3a) yeni okuduğu ilanları
 göre değerlendirir ve uygun/belki kararlarını `isle` ile denetim/kisisel.json'a ekler. Profil depoda DURMAZ (depo
 herkese açık); dosyada yalnız ilan kimliği, karar ve ilanın şartını anlatan kısa gerekçe bulunur.
 .github/workflows/yz-okuma-al.yml dalları birleştirirken `birlestir`, ardından `gonder` çalıştırır: gönderilmemiş
-kayıtlar TELEGRAM_BOT_TOKEN ile TELEGRAM_YONETICI_ID sohbetine yazılır ve `gonderildi` işaretlenir.
+kayıtlar ntfy.sh'ta NTFY_KONU (gizli kanal adı, GitHub sırrı) kanalına telefon bildirimi olarak gider ve `gonderildi` işaretlenir.
 
   python bot/kisisel_bildirim.py isle yz-is/kisisel.json     # rutin: yeni kararları ekler (var olana dokunmaz)
   python bot/kisisel_bildirim.py birlestir <dal-kopyası.json> # iş akışı: daldaki kayıtları main'e katar
-  python bot/kisisel_bildirim.py gonder                       # iş akışı: bekleyenleri Telegram'a yollar
+  python bot/kisisel_bildirim.py gonder                       # iş akışı: bekleyenleri ntfy'ye yollar
 """
 import json
 import os
 import sys
-import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -85,6 +84,7 @@ def sayfa(ilan):
 
 
 def mesaj(kayit, ilan):
+    """ntfy bildirimi: başlık, gövde ve dokununca açılacak ilan sayfası."""
     bas = '✅ Başvurabileceğin yeni ilan' if kayit['karar'] == 'uygun' else '⚠️ Başvurabilirsin, şartı kontrol et'
     govde = [s for s in (ilan.get('kurum'), ilan.get('baslik')) if s]
     if kayit.get('kadrolar'):
@@ -92,16 +92,17 @@ def mesaj(kayit, ilan):
     son = _tarih(ilan.get('son_zaman') or ilan.get('son_tarih'))
     if son:
         govde.append('Son başvuru: ' + son)
-    parcalar = [bas, '\n'.join(govde), kayit.get('neden') or '', sayfa(ilan)]
-    return '\n\n'.join(p for p in parcalar if p)
+    metin = '\n\n'.join(p for p in ('\n'.join(govde), kayit.get('neden') or '') if p)
+    return {'title': bas, 'message': metin, 'click': sayfa(ilan)}
 
 
-def telegram(token, sohbet, metin):
-    veri = urllib.parse.urlencode({'chat_id': sohbet, 'text': metin, 'disable_web_page_preview': 'true'}).encode()
-    with urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage', data=veri),
-                                timeout=30) as r:
-        return json.loads(r.read()).get('ok') is True
-
+def ntfy(konu, m, sunucu='https://ntfy.sh/'):
+    """JSON ile yayın: Türkçe başlık HTTP başlığında bozulmasın diye başlık gövdede gider."""
+    veri = json.dumps({'topic': konu, 'title': m['title'], 'message': m['message'], 'click': m['click'],
+                       'actions': [{'action': 'view', 'label': 'İlanı aç', 'url': m['click']}]}).encode()
+    istek = urllib.request.Request(sunucu, data=veri, headers={'Content-Type': 'application/json'})
+    with urllib.request.urlopen(istek, timeout=30) as r:
+        return 200 <= r.status < 300
 
 def gonder(kayitlar, ilanlar, yolla, simdi=None):
     """Gönderilmemiş kayıtları yollar; gönderileni işaretler. Açık ilanlarda olmayan (kapanmış) kayıt gönderilmez."""
@@ -137,12 +138,12 @@ def main(arg):
     elif arg[0] == 'birlestir' and len(arg) == 2:
         _yaz(DOSYA, birlestir(mevcut, _oku(arg[1], {})))
     elif arg[0] == 'gonder':
-        token, sohbet = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip(), os.environ.get('TELEGRAM_YONETICI_ID', '').strip()
-        if not token or not sohbet:
-            print('Telegram bilgisi yok; kişisel bildirim gönderilmedi.')
+        konu = os.environ.get('NTFY_KONU', '').strip()
+        if not konu:
+            print('NTFY_KONU yok; kişisel bildirim gönderilmedi.')
             return 0
         ilanlar = _oku(ILANLAR, {}).get('ilanlar', [])
-        sayi = gonder(mevcut, ilanlar, lambda m: telegram(token, sohbet, m))
+        sayi = gonder(mevcut, ilanlar, lambda m: ntfy(konu, m))
         print(f'{sayi} kişisel bildirim gönderildi.')
         _yaz(DOSYA, mevcut)
     else:

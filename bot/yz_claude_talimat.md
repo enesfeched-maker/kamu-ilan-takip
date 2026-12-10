@@ -31,7 +31,7 @@ doğru** yazmak. Hız değil doğruluk önemli. Belgede açıkça yazmayan hiçb
    `neden` en çok 2 kısa cümle ve yalnız İLANIN şartını anlatır; profildeki kişisel bilgileri (puan, yaş, bölüm adı,
    doğum tarihi) YAZMA, çünkü depo herkese açık. `belki` ise neyin kontrol edilmesi gerektiğini yaz (ör. "Bölüm
    listesinde İşletme var, senin bölümün ayrıca yazmıyor; kuruma sor."). Dosya `denetim/kisisel.json`'a eklenir,
-   Telegram'a iş akışı gönderir.
+   telefona (ntfy) iş akışı gönderir.
 4. Değişiklik varsa yalnız `denetim/yz.json` (ve 3a çalıştıysa `denetim/kisisel.json`) dosyasını bu çalışmaya özel YENİ bir dala gönder. Komutları ayrı ayrı
    çalıştır, dal adındaki zamanı bir kez belirleyip hepsinde aynısını kullan (ör. `yz-okuma-20261030-1405`):
    ```

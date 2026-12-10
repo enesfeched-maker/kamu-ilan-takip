@@ -69,8 +69,7 @@ jobs:
           exit 1
       - name: Kişisel bildirimleri gönder
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_YONETICI_ID: ${{ secrets.TELEGRAM_YONETICI_ID }}
+          NTFY_KONU: ${{ secrets.NTFY_KONU }}
         run: |
           [ -f denetim/kisisel.json ] || { echo "Kişisel karar yok."; exit 0; }
           python bot/kisisel_bildirim.py gonder
