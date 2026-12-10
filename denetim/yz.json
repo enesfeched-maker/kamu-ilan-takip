@@ -11677,6 +11677,58 @@
    "puan_turleri": []
   }
  },
+ "sbb-26be5ee1ebbdfa689974853f": {
+  "zaman": "2026-12-10T10:09:32+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "b39bf1e3805d8837",
+  "baslik": "MİLLİ SAVUNMA BAKANLIĞI - KARA KUVVETLERİ KOMUTANLIĞI 2026 YILI (2026/3 DÖNEM) SÖZLEŞMELİ ER TEMİNİ",
+  "farklar": [
+   [
+    "son_tarih",
+    "2026-12-29",
+    "2026-12-28",
+    true
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Sözleşmeli Er",
+     "adet": null,
+     "ogrenim": "ilkogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az ilköğretim veya yurt dışındaki dengi okul mezunu olmak.",
+      "Erkek olmak.",
+      "Daha önce TSK'da subay, astsubay, uzman erbaş veya sözleşmeli erbaş/er olarak çalışmamış olmak."
+     ]
+    }
+   ],
+   "toplam": null,
+   "son_basvuru_tarihi": "2026-12-28",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [
+    "Ön başvuru 28 Aralık 2026 saat 23.59'a kadar personeltemin.msb.gov.tr'den e-Devlet ile yapılır; sınav ücreti (250 TL) 29 Aralık 2026 saat 23.30'a kadar yatırılır.",
+    "Askerliğini tamamlamışlar 01 Ocak 2001'den sonra doğmuş olmalı; askerliğe başlamamış/tamamlamamışlar 01 Ocak 2001–31 Aralık 2006 arası doğmuş olmalı.",
+    "Boy ve kilo standartlarına (Ek-2) uygun olmak (kilo üst sınırı tablodan 10 kg fazla olabilir).",
+    "Yazılı sınav yoktur: evrak kontrol, fiziki değerlendirme, FYT, mülakat, sağlık raporu, arşiv araştırması ve güvenlik soruşturması."
+   ],
+   "ozet": "Kara Kuvvetleri 2026/3 dönem sözleşmeli er alacak; kadro sayısı belgede yok. Ön başvuru 28 Aralık 2026'ya kadar personeltemin.msb.gov.tr'den; sınav ücreti 29 Aralık'a kadar.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [],
+   "puan_turleri": []
+  }
+ },
  "sbb-2a7662aed2b08030660a2828": {
   "zaman": "2026-11-12T05:10:38+03:00",
   "surum": 4,
@@ -11957,6 +12009,82 @@
    "puan_turleri": [
     "P3"
    ]
+  }
+ },
+ "sbb-34def88102fad8898a860936": {
+  "zaman": "2026-12-10T10:09:32+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "7215180921845188",
+  "baslik": "MİLLİ SAVUNMA BAKANLIĞI - KARA KUVVETLERİ KOMUTANLIĞI 2026 YILI (2026/5 DÖNEM) UZMAN ERBAŞ TEMİNİ",
+  "farklar": [
+   [
+    "son_tarih",
+    "2026-12-29",
+    "2026-12-28",
+    true
+   ],
+   [
+    "ogrenim",
+    [
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "ortaogretim"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Uzman Erbaş — Piyade/Komando Branşı",
+     "adet": null,
+     "ogrenim": "ilkogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az ilköğretim okulu veya yurt dışındaki dengi okul mezunu olmak.",
+      "Erkek olmak."
+     ]
+    },
+    {
+     "unvan": "Uzman Erbaş — Genel Sınıflar",
+     "adet": null,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul veya yurt dışındaki dengi okul mezunu olmak.",
+      "Erkek olmak."
+     ]
+    }
+   ],
+   "toplam": null,
+   "son_basvuru_tarihi": "2026-12-28",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [
+    "Ön başvuru 28 Aralık 2026 saat 23.59'a kadar personeltemin.msb.gov.tr'den e-Devlet ile yapılır; sınav ücreti (250 TL) 29 Aralık 2026 saat 23.30'a kadar yatırılır.",
+    "01 Ocak 2026 itibarıyla 27 yaşını bitirmemiş olmak (01 Ocak 1999 ve sonrası doğumlular).",
+    "Boy ve kilo standartlarına (Ek-2) uygun olmak.",
+    "Yazılı sınav yoktur: evrak kontrol, fiziki değerlendirme, uygulama sınavı, fiziki yeterlilik testi, mülakat, sağlık raporu, güvenlik soruşturması."
+   ],
+   "ozet": "Kara Kuvvetleri 2026/5 dönem uzman erbaş alacak; kadro sayısı belgede yok. Ön başvuru 28 Aralık 2026'ya kadar personeltemin.msb.gov.tr'den; sınav ücreti 29 Aralık'a kadar.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
   }
  },
  "sbb-34ff9b1619b2c88dbf5c05f2": {
