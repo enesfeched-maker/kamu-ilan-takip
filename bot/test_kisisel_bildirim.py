@@ -47,6 +47,14 @@ class Gonder(unittest.TestCase):
         self.assertEqual(kb.gonder(kayitlar, [ILAN], patla), 0)
         self.assertNotIn('gonderildi', kayitlar[KK])
 
+    def test_ikinci_kisi_ayri_kayit_ve_baslik(self):
+        kayitlar = kb.isle([{'id': KK, 'karar': 'uygun'}, {'id': KK, 'karar': 'belki', 'kisi': 'Abin'}], {})
+        self.assertEqual(sorted(kayitlar), sorted([KK, 'Abin|' + KK]))
+        kayitlar = kb.birlestir({}, kayitlar)
+        giden = []
+        self.assertEqual(kb.gonder(kayitlar, [ILAN], lambda m: giden.append(m) or True), 2)
+        self.assertEqual(sum(m['title'].startswith('Abin için · ⚠️') for m in giden), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

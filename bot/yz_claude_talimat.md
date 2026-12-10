@@ -22,6 +22,8 @@ doğru** yazmak. Hız değil doğruluk önemli. Belgede açıkça yazmayan hiçb
    - `belki`: bölümü listede tam adıyla yok ama aynı alandan/fakülteden yakın bir bölüm var; ya da profilde bilinmeyen bir
      şart var (ehliyet, cinsiyet, deneyim gibi); ya da puan şartı belgede okunamadı. Kaçırmaktansa `belki` yaz.
    - Açıkça uymuyorsa (başka alanın bölümleri, puan yetmiyor, yaş sınırını aşıyor, akademik kadro) hiçbir şey yazma.
+   İstemde birden çok profil varsa her profili ayrı değerlendir; istemde `kisi` değeri verilen profilin kararlarına o
+   değeri ekle (ör. `"kisi": "Abin"`), asıl profilde `kisi` yazma. Bir ilan iki kişiye de uyuyorsa iki ayrı kayıt yaz.
    Kararları `yz-is/kisisel.json` dosyasına liste olarak yaz ve `python bot/kisisel_bildirim.py isle yz-is/kisisel.json`
    çalıştır:
    ```json
