@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-10T06:29:44.383594+00:00",
+ "guncelleme": "2026-12-10T07:02:20.523859+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-10T06:31:26.508307+00:00",
+   "kontrol": "2026-12-10T07:02:25.534125+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -264,6 +264,36 @@
      "belge_sha256": "23302850bcb8201717944fc452f156c0153e5530abd90d79775a9ab7694f3435",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-ad00735d99a639f243e99db7",
+     "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - İPTAL İLANI",
+     "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
+     "kadro": "İPTAL İLANI",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-24",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 10 Aralık - 24 Aralık)",
+     "baslangic_zaman": "2026-12-10T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-10T10:02:25+03:00",
+     "belge_ozeti": "24f785d831eba98a94f66b9f8fd0f4e5d8f0df7fc437a6ea90097e21e97e8655",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "duyuru_turu": "İptal duyurusu",
+     "ozet": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden: İPTAL İLANI 09.12.2026 tarihli ve 33455 sayılı Resmî Gazete'de yayımlanan i landa yer alan aşağıda birim, bölüm, anabilim dalı belirtilen kadro ilanı iptal edilmiştir.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/24f785d831eba98a94f66b9f8fd0f4e5d8f0df7fc437a6ea90097e21e97e8655.pdf",
+     "belge_sha256": "24f785d831eba98a94f66b9f8fd0f4e5d8f0df7fc437a6ea90097e21e97e8655",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "duyuru_cumlesi": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden: İPTAL İLANI 09.12.2026 tarihli ve 33455 sayılı Resmî Gazete'de yayımlanan i landa yer alan aşağıda birim, bölüm, anabilim dalı belirtilen kadro ilanı iptal edilmiştir."
     },
     {
      "id": "sbb-f5bfbaf5dce4afb62529072c",
@@ -2070,34 +2100,6 @@
      "duyuru_cumlesi": "Uşak Üniversitesi Rektörlüğünden: DÜZELTME İLANI 27.11.2026 tarihli ve 33443 sayılı Resmî Gazete’de aslına uygun olarak yayımlanan 154945 ve 154727 Kadro Nolu Öğretim Üyesi ve Öğretim Elemanı Alım ilanımızın ilan açıklaması kısmı aşağıda belirtildiği şekilde düzeltilmiştir."
     },
     {
-     "id": "sbb-66e21938676add3d2e5b4b79",
-     "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - 7 ÖĞRETİM ELEMANI ALACAK",
-     "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
-     "kadro": "7 ÖĞRETİM ELEMANI ALACAK",
-     "ilan_turu": "Öğretim Elemanı",
-     "son_tarih": "2026-12-17",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 3 Aralık - 17 Aralık)",
-     "baslangic_zaman": "2026-12-03T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-10T04:11:54+03:00",
-     "belge_ozeti": "d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "7 ÖĞRETİM ELEMANI alımı. Son başvuru: 17.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23.pdf",
-     "belge_sha256": "d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
-    },
-    {
      "id": "sbb-42e78796159a0471ba484f32",
      "baslik": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ - 16 ÖĞRETİM ÜYESİ ALACAK",
      "kurum": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ",
@@ -2178,6 +2180,34 @@
       "lisans",
       "onlisans"
      ]
+    },
+    {
+     "id": "sbb-66e21938676add3d2e5b4b79",
+     "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - 7 ÖĞRETİM ELEMANI ALACAK",
+     "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
+     "kadro": "7 ÖĞRETİM ELEMANI ALACAK",
+     "ilan_turu": "Öğretim Elemanı",
+     "son_tarih": "2026-12-17",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 3 Aralık - 17 Aralık)",
+     "baslangic_zaman": "2026-12-03T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-10T04:11:54+03:00",
+     "belge_ozeti": "d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "7 ÖĞRETİM ELEMANI alımı. Son başvuru: 17.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23.pdf",
+     "belge_sha256": "d4440cf726363c0a8fe9cbbae40d74a4e01d26aff7f24463b5403bb07a0d6c23",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-411832fd8f7fe9d159bf9e41",
@@ -5071,8 +5101,8 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-10T06:31:28.060180+00:00",
-   "hata_sayisi": 1,
+   "kontrol": "2026-12-10T07:02:28.023431+00:00",
+   "hata_sayisi": 0,
    "ilanlar": [
     {
      "id": "csb-479597",
