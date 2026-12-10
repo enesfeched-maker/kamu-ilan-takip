@@ -6,7 +6,7 @@ name: Claude ilan okumasını al
 on:
   push:
     branches: [yz-okuma, "yz-okuma-*"]
-    paths: [denetim/yz.json]
+    paths: [denetim/yz.json, denetim/kisisel.json]
   workflow_dispatch:
 
 permissions:
@@ -49,8 +49,13 @@ jobs:
           yeni = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
           yol.write_text(json.dumps(birlestir(eski, yeni), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
           PY
+              # Kişisel uygunluk kararları (bot/kisisel_bildirim.py): main'deki gönderildi bilgisi korunur.
+              if git show "origin/$dal:denetim/kisisel.json" > "$RUNNER_TEMP/kisisel.json" 2>/dev/null; then
+                python bot/kisisel_bildirim.py birlestir "$RUNNER_TEMP/kisisel.json"
+              fi
             done
             git add denetim/yz.json
+            [ -f denetim/kisisel.json ] && git add denetim/kisisel.json
             if git diff --cached --quiet; then
               echo "Yeni okuma yok."
             else
@@ -60,5 +65,20 @@ jobs:
             # Yalnız birleştirilen dallar silinir; bu arada gelen yeni dal bir sonraki çalışmada alınır.
             for dal in $dallar; do git push -q origin --delete "$dal" || true; done
             exit 0
+          done
+          exit 1
+      - name: Kişisel bildirimleri gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_YONETICI_ID: ${{ secrets.TELEGRAM_YONETICI_ID }}
+        run: |
+          [ -f denetim/kisisel.json ] || { echo "Kişisel karar yok."; exit 0; }
+          python bot/kisisel_bildirim.py gonder
+          git add denetim/kisisel.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Kişisel bildirim gönderildi [skip ci]"
+          for deneme in 1 2 3; do
+            git push -q origin HEAD:main && exit 0
+            sleep 10; git pull -q --rebase origin main
           done
           exit 1
