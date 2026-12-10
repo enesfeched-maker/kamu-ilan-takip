@@ -173,7 +173,9 @@ def _uygun(item):
         return False
 
 
-KURUM_TAKMA = {'iett': 'elektrik tramvay tunel'}   # kısaltma -> adın ayırt edici sözcükleri
+# kısaltma -> adın ayırt edici sözcükleri (10 Aralık 2026: İŞKUR 'İSKİ Genel Müdürlüğü' / SBB 'İstanbul Su ve Kanalizasyon İdaresi';
+# İŞKUR başlığı 'TCDD İşletmesi …' / Kariyer Kapısı 'Türkiye Cumhuriyeti Devlet Demiryolları İşletmesi …' ayrı satır göründü)
+KURUM_TAKMA = {'iett': 'elektrik tramvay tunel', 'iski': 'su kanalizasyon idaresi', 'tcdd': 'devlet demiryollari'}
 KURUM_GENEL = {'ve', 'ile', 'genel', 'mudurlugu', 'sekreterligi', 'kurumu', 'kurulu', 'cumhurbaskanligi', 'baskanlik',
                'a', 's', 'as', 'anonim', 'sirketi', 'sirket'}
 
@@ -182,6 +184,7 @@ def kurum_sade(ad):
     """'Türkiye Cumhuriyeti Devlet Demiryolları Taşımacılık Anonim Şirketi' ile 'Devlet Demiryolları Taşımacılık A.Ş.' aynı
     çekirdeğe iner: baştaki 'Türkiye Cumhuriyeti' (arkasından ≥3 sözcük geliyorsa) ve şirket türü ekleri atılır."""
     ad = re.sub(r'\ba\.? ?s\.?\b', ' as ', ad)
+    ad = re.sub(r'^t c (?=(?:\S+\s+){2}\S+)', '', ad)   # SBB 'T.C.DEVLET DEMİRYOLLARI …' -> 't c devlet …'
     ad = re.sub(r'^turkiye cumhuriyeti (?=(?:\S+\s+){2}\S+)', '', ad)
     return ' '.join(ad.split())
 BASLIK_GENEL = {'ve', 'ile', 'veya', 'alim', 'alimi', 'ilani', 'duyurusu', 'personel', 'sinav', 'sinavi', 'yili', 'yilinda',
@@ -468,8 +471,13 @@ def kopya_bul(ilanlar):
         her kaynakta tek kaydı varsa aynı ilandır."""
         for x, y in ((a, b), (b, a)):
             bx, by = bilgi[x['id']], bilgi[y['id']]
-            if (not any('iskur.gov.tr' in h for h in bx['host']) or bx['host'] & by['host'] or not by['cekirdek']
+            # 10 Aralık 2026: Kariyer Kapısı da kurum alanına bakanlığı yazar ('TARIM VE ORMAN BAKANLIĞI'), birim başlıktadır
+            # ('… - DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ- SÖZLEŞMELİ PERSONEL ALIMI'); orada iki toplam da bilinip eşit olmalı.
+            iskur_x, kk_x = any('iskur.gov.tr' in h for h in bx['host']), bx['host'] == {KK}
+            if (not (iskur_x or kk_x) or bx['host'] & by['host'] or not by['cekirdek']
                     or by['kan'].endswith(' belediye') or bx['cekirdek'] == by['cekirdek'] or _isci(x) != _isci(y)):
+                continue
+            if kk_x and not (_toplam(x) and _toplam(x) == _toplam(y)):
                 continue
             son = x.get('son_tarih')
             if not son or son != y.get('son_tarih') or not _toplam_esit_ya_da_bilinmiyor(x, y):
@@ -481,18 +489,43 @@ def kopya_bul(ilanlar):
                 bc = bilgi[c['id']]
                 if c.get('son_tarih') != son:
                     continue
-                if bc['cekirdek'] == by['cekirdek'] or (any('iskur.gov.tr' in h for h in bc['host'])
-                                                        and by['cekirdek'] <= baslik_cekirdek(c)):
+                if bc['cekirdek'] == by['cekirdek'] or (bc['host'] & bx['host'] and by['cekirdek'] <= baslik_cekirdek(c)):
                     for h in bc['host']:
                         say[h] = say.get(h, 0) + 1
             if all(n == 1 for n in say.values()):
                 return True
         return False
 
+    def gunun_tek_ilani(a, b):
+        """10 Aralık 2026: aynı ilan SBB'de 'X SÜREKLİ İŞÇİ ALACAK' / '1170 SÖZLEŞMELİ PERSONEL ALACAK' (genel unvan), Kariyer
+        Kapısı'nda 'TÜBA Uzmanı' ya da kadrosuz başlık olarak geliyor; işçi/memur sözcüğü ve unvan uyuşmadığı için iki satır
+        görünüyordu. Belediye dışı aynı kurum çekirdeği, AYNI son tarih, toplam çelişmiyor, unvanlar çelişmiyor (bir taraf boş ya
+        da yalnız genel unvan) ve o gün o kurumun her kaynakta TEK kaydı varsa aynı ilandır."""
+        ba, bb = bilgi[a['id']], bilgi[b['id']]
+        if ba['host'] & bb['host'] or not ba['kan'] or ba['kan'].endswith(' belediye') or bb['kan'].endswith(' belediye'):
+            return False
+        if not (ba['cekirdek'] and ba['cekirdek'] == bb['cekirdek']):
+            return False
+        son = a.get('son_tarih')
+        if not son or son != b.get('son_tarih') or not _toplam_esit_ya_da_bilinmiyor(a, b):
+            return False
+        ua, ub = _unvanlar(a), _unvanlar(b)
+        if ua and ub and not (ua & ub or ua <= GENEL_UNVANLAR or ub <= GENEL_UNVANLAR or ortak_unvan(a, b)):
+            return False
+        if ba['il'] and bb['il'] and ba['il'] != bb['il']:
+            return False
+        say = {}
+        for c in aday:
+            bc = bilgi[c['id']]
+            if bc['cekirdek'] == ba['cekirdek'] and c.get('son_tarih') == son:
+                for h in bc['host']:
+                    say[h] = say.get(h, 0) + 1
+        return all(n == 1 for n in say.values())
+
     def guclu(a, b):
         if _takma_ad(a, b) or _ayni_ilan(a, b) and not (bilgi[a['id']]['host'] & bilgi[b['id']]['host']):
             return True
-        if ust_kurum(a, b):
+        if ust_kurum(a, b) or gunun_tek_ilani(a, b):
             return True
         return temel(a, b) and tarih_uyumlu(a, b) and (kadro_uyumlu(a, b) or detaysiz_tekil(a, b))
 
@@ -504,7 +537,9 @@ def kopya_bul(ilanlar):
         atanan[r['id']] = r['id']
         hostlar = set(bilgi[r['id']]['host'])
         for s in siralama:
-            if s['id'] in atanan or bilgi[s['id']]['host'] & hostlar or not guclu(r, s):
+            # 10 Aralık 2026: yalnız esas kayıtla değil gruptaki her kayıtla karşılaştırılır (TÜBA: İŞKUR kaydı Kariyer Kapısı
+            # kaydına uyuyordu; esas kayıt SBB olunca dışarıda kaldı). Kaynak başına tek kayıt kuralı grubu sınırlar.
+            if s['id'] in atanan or bilgi[s['id']]['host'] & hostlar or not any(guclu(m, s) for m in gruplar[r['id']]):
                 continue
             gruplar[r['id']].append(s)
             atanan[s['id']] = r['id']

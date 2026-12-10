@@ -80,7 +80,9 @@ def _tum_metin(ilan):
 
 # Başlıkta unvan yazmayan akademik ilanlar şart metninden tanınır.
 AKADEMIK_SART = re.compile(r'2547 sayılı|doktora veya tıpta|doçentliğini|doktorasını|öğretim üyeliğine'
-                           r'|profesör\s+kadro|doçent\s+kadro|yabancı dille öğretim yapılmasında|öğretim\s*/\s*görevlisi')
+                           r'|profesör\s+kadro|doçent\s+kadro|yabancı dille öğretim yapılmasında|öğretim\s*/\s*görevlisi'
+                           # 10 Aralık 2026: SBB 'BURSA TEKNİK ÜNİVERSİTESİ - 3 ALACAK' araştırma görevlisi ilanı açık ilanlarda göründü
+                           r'|araştırma görevlisi kadrolarına|öğretim üyesi dışındaki öğretim elemanı')
 
 
 def akademik_mi(ilan):

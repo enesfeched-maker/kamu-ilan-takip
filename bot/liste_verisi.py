@@ -139,9 +139,23 @@ def belge_tamamla(item):
         return item
 
 
+YAYIN_PENCERESI_GUN = 400
+
+
+def yayin_penceresi_ayikla(item):
+    """10 Aralık 2026: Kariyer Kapısı'ndaki 'Sözlü Sınavına İlişkin Duyuru' kayıtlarının bitişi iki yıllık yayın penceresiydi
+    (8 Aralık 2028) ve sitede açık ilan gibi duruyordu. İlk görülmeden YAYIN_PENCERESI_GUN'den uzak son tarih başvuru tarihi
+    değildir: son_tarih/son_zaman atılmış KOPYA döner (tarihsiz kayıt yayın tamlık kapısına takılır)."""
+    son, ilk = _tr_tarih(item.get('son_tarih')), _tr_tarih(item.get('ilk_gorulme'))
+    if son and ilk and (son - ilk).days > YAYIN_PENCERESI_GUN:
+        return dict(item, son_tarih=None, son_zaman=None)
+    return item
+
+
 def tamamla(item):
-    """Derleme zamanı düzeltmeleri (kayıt değişmez, KOPYA döner): SBB belge alanları, belge penceresi ve SBB dönem yedeği."""
-    return donem_tamamla(iskur_tamamla(belge_tamamla(item)))
+    """Derleme zamanı düzeltmeleri (kayıt değişmez, KOPYA döner): SBB belge alanları, belge penceresi, SBB dönem yedeği ve
+    yayın penceresi olan sahte son tarih."""
+    return yayin_penceresi_ayikla(donem_tamamla(iskur_tamamla(belge_tamamla(item))))
 
 
 def puan_duzeyi(p):
