@@ -8259,6 +8259,51 @@
    "duyuru_tipi": "yeni_ilan"
   }
  },
+ "iskur-08f1c72400b23cce6d56ad50": {
+  "zaman": "2026-12-10T11:40:21+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "d48294cd7b9c62a9",
+  "baslik": "Karabük Safranbolu Belediyesi Sözleşmeli Personel Alım İlanı",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Şehir Plancısı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Karabük",
+     "kosullar": [
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-01-27",
+   "baslangic_tarihi": "2027-01-25",
+   "kpss_gerekli": true,
+   "iller": [
+    "Karabük"
+   ],
+   "ortak_kosullar": [
+    "Başvurular 25-27 Ocak 2027 arasında istenen belgelerle basvuru@safranbolu.bel.tr adresine e-posta ile yapılır."
+   ],
+   "ozet": "Safranbolu Belediyesi 1 Şehir Plancısı (tam zamanlı sözleşmeli, KPSS P3 en az 70) alacak. Başvurular 25-27 Ocak 2027'de e-posta ile yapılır.",
+   "okunabilirlik": "kismi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "iskur-090fb7d39012e2f5024f6e1a": {
   "zaman": "2026-11-02T11:23:59+03:00",
   "surum": 4,
@@ -10818,6 +10863,49 @@
    "akademik": false,
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "iskur-ffab6091b5ff1a990fb82b84": {
+  "zaman": "2026-12-10T11:40:21+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "7b17d73116a04e56",
+  "baslik": "Nükleer Düzenleme Kurumu Personel Alımı Sınav İlanı",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Veri Hazırlama ve Kontrol İşletmeni",
+     "adet": 7,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Üniversitelerin belgedeki tabloda belirtilen en az dört yıllık lisans eğitimi veren fakültelerinden ya da denkliği YÖK tarafından kabul edilen yurt içi veya yurt dışı yükseköğretim kurumlarından mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 7,
+   "son_basvuru_tarihi": null,
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "Başvuru e-Devlet'teki \"Nükleer Düzenleme Kurumu - Kariyer Kapısı Kamu İşe Alım\" hizmeti veya Kariyer Kapısı üzerinden elektronik ortamda yapılır.",
+    "Giriş sınavında başarılı sayılmak için KPSS puanı ile giriş sınavı puanının aritmetik ortalaması en az 70 olmalıdır."
+   ],
+   "ozet": "Nükleer Düzenleme Kurumu merkez teşkilatına giriş sınavıyla 7 Veri Hazırlama ve Kontrol İşletmeni alacak. Başvurular e-Devlet veya Kariyer Kapısı üzerinden yapılır.",
+   "okunabilirlik": "kismi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": []
   }
  },
  "sbb-0789771f8e6c1c43dd7bd8fe": {
