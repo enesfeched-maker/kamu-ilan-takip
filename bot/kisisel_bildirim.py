@@ -1,0 +1,155 @@
+"""Site sahibine kişisel "bu ilana başvurabilirsin" bildirimi.
+
+Claude okuma rutini (bot/yz_claude_talimat.md, adım 3a) yeni okuduğu ilanları, rutin isteminde yazan kişisel profile
+göre değerlendirir ve uygun/belki kararlarını `isle` ile denetim/kisisel.json'a ekler. Profil depoda DURMAZ (depo
+herkese açık); dosyada yalnız ilan kimliği, karar ve ilanın şartını anlatan kısa gerekçe bulunur.
+.github/workflows/yz-okuma-al.yml dalları birleştirirken `birlestir`, ardından `gonder` çalıştırır: gönderilmemiş
+kayıtlar TELEGRAM_BOT_TOKEN ile TELEGRAM_YONETICI_ID sohbetine yazılır ve `gonderildi` işaretlenir.
+
+  python bot/kisisel_bildirim.py isle yz-is/kisisel.json     # rutin: yeni kararları ekler (var olana dokunmaz)
+  python bot/kisisel_bildirim.py birlestir <dal-kopyası.json> # iş akışı: daldaki kayıtları main'e katar
+  python bot/kisisel_bildirim.py gonder                       # iş akışı: bekleyenleri Telegram'a yollar
+"""
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOSYA = ROOT / 'denetim' / 'kisisel.json'
+ILANLAR = ROOT / 'docs' / 'ilanlar.json'
+SITE = 'https://kpsstercihi.com/'
+KARARLAR = {'uygun', 'belki'}
+NEDEN_MAX = 400
+
+
+def _oku(yol, varsayilan):
+    try:
+        return json.loads(Path(yol).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return varsayilan
+
+
+def _yaz(yol, veri):
+    Path(yol).parent.mkdir(parents=True, exist_ok=True)
+    Path(yol).write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+
+
+def temiz_kayit(k):
+    """Rutinin yazdığı tek kararı doğrular; geçersizse None."""
+    if not isinstance(k, dict):
+        return None
+    kimlik, karar = k.get('id'), k.get('karar')
+    if not isinstance(kimlik, str) or not kimlik.strip() or karar not in KARARLAR:
+        return None
+    neden = k.get('neden') if isinstance(k.get('neden'), str) else ''
+    kadrolar = [str(x).strip() for x in (k.get('kadrolar') or []) if str(x).strip()][:8]
+    return kimlik.strip(), {'karar': karar, 'neden': neden.strip()[:NEDEN_MAX], 'kadrolar': kadrolar}
+
+
+def isle(yeni_liste, mevcut):
+    """Yeni kararları ekler; zaten kayıtlı ilan (gönderilmiş ya da beklemede) değişmez → aynı ilan iki kez gelmez."""
+    sonuc = dict(mevcut)
+    for k in yeni_liste if isinstance(yeni_liste, list) else []:
+        t = temiz_kayit(k)
+        if t and t[0] not in sonuc:
+            sonuc[t[0]] = t[1]
+    return sonuc
+
+
+def birlestir(ana, dal):
+    """Daldaki kayıtları main'e katar. main'de olan kayıt (gonderildi bilgisiyle) korunur."""
+    sonuc = dict(ana)
+    for kimlik, kayit in (dal or {}).items():
+        if kimlik not in sonuc and isinstance(kayit, dict) and kayit.get('karar') in KARARLAR:
+            sonuc[kimlik] = {a: kayit[a] for a in ('karar', 'neden', 'kadrolar') if a in kayit}
+    return sonuc
+
+
+def _tarih(t):
+    try:
+        return datetime.strptime(t[:10], '%Y-%m-%d').strftime('%d.%m.%Y')
+    except (TypeError, ValueError):
+        return None
+
+
+def sayfa(ilan):
+    try:
+        from ilan_baglanti import ilan_sayfasi
+        return ilan_sayfasi(ilan, SITE)
+    except Exception:
+        return ilan.get('link') or SITE
+
+
+def mesaj(kayit, ilan):
+    bas = '✅ Başvurabileceğin yeni ilan' if kayit['karar'] == 'uygun' else '⚠️ Başvurabilirsin, şartı kontrol et'
+    govde = [s for s in (ilan.get('kurum'), ilan.get('baslik')) if s]
+    if kayit.get('kadrolar'):
+        govde.append('Kadro: ' + ', '.join(kayit['kadrolar']))
+    son = _tarih(ilan.get('son_zaman') or ilan.get('son_tarih'))
+    if son:
+        govde.append('Son başvuru: ' + son)
+    parcalar = [bas, '\n'.join(govde), kayit.get('neden') or '', sayfa(ilan)]
+    return '\n\n'.join(p for p in parcalar if p)
+
+
+def telegram(token, sohbet, metin):
+    veri = urllib.parse.urlencode({'chat_id': sohbet, 'text': metin, 'disable_web_page_preview': 'true'}).encode()
+    with urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage', data=veri),
+                                timeout=30) as r:
+        return json.loads(r.read()).get('ok') is True
+
+
+def gonder(kayitlar, ilanlar, yolla, simdi=None):
+    """Gönderilmemiş kayıtları yollar; gönderileni işaretler. Açık ilanlarda olmayan (kapanmış) kayıt gönderilmez."""
+    simdi = simdi or datetime.now(timezone.utc).isoformat(timespec='seconds')
+    harita = {i.get('id'): i for i in ilanlar}
+    sayi = 0
+    for kimlik, kayit in sorted(kayitlar.items()):
+        if kayit.get('gonderildi'):
+            continue
+        ilan = harita.get(kimlik)
+        if ilan is None:
+            continue
+        try:
+            gitti = yolla(mesaj(kayit, ilan))
+        except Exception as e:   # bir ileti düşerse diğerleri ve işaretler kaybolmasın; sonraki çalışmada yeniden denenir
+            print(f'Kişisel bildirim gönderilemedi: {type(e).__name__}')
+            gitti = False
+        if gitti:
+            kayit['gonderildi'] = simdi
+            sayi += 1
+    return sayi
+
+
+def main(arg):
+    if not arg:
+        print(__doc__)
+        return 2
+    mevcut = _oku(DOSYA, {})
+    if arg[0] == 'isle' and len(arg) == 2:
+        sonuc = isle(_oku(arg[1], []), mevcut)
+        print(f'{len(sonuc) - len(mevcut)} yeni kişisel karar eklendi.')
+        _yaz(DOSYA, sonuc)
+    elif arg[0] == 'birlestir' and len(arg) == 2:
+        _yaz(DOSYA, birlestir(mevcut, _oku(arg[1], {})))
+    elif arg[0] == 'gonder':
+        token, sohbet = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip(), os.environ.get('TELEGRAM_YONETICI_ID', '').strip()
+        if not token or not sohbet:
+            print('Telegram bilgisi yok; kişisel bildirim gönderilmedi.')
+            return 0
+        ilanlar = _oku(ILANLAR, {}).get('ilanlar', [])
+        sayi = gonder(mevcut, ilanlar, lambda m: telegram(token, sohbet, m))
+        print(f'{sayi} kişisel bildirim gönderildi.')
+        _yaz(DOSYA, mevcut)
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
