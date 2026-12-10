@@ -34,8 +34,9 @@ class Gonder(unittest.TestCase):
         self.assertEqual(kb.gonder(kayitlar, [ILAN], lambda m: giden.append(m) or True, simdi='t'), 1)
         self.assertEqual(kb.gonder(kayitlar, [ILAN], lambda m: giden.append(m) or True), 0)
         self.assertEqual(len(giden), 1)
-        self.assertIn('kpsstercihi.com/ilan/23e7a18e-d4dc-4da0-b402-5048c419dd4f/', giden[0])
-        self.assertIn('Son başvuru: 18.12.2026', giden[0])
+        self.assertEqual(giden[0]['click'], 'https://kpsstercihi.com/ilan/23e7a18e-d4dc-4da0-b402-5048c419dd4f/')
+        self.assertIn('Son başvuru: 18.12.2026', giden[0]['message'])
+        self.assertTrue(giden[0]['title'].startswith('✅'))
         self.assertNotIn('gonderildi', kayitlar['kapandi'])
 
     def test_hata_isaretlemez(self):
