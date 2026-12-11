@@ -8850,27 +8850,43 @@
   }
  },
  "iskur-1d09c7889f53e4e2d5106458": {
-  "zaman": "2026-12-11T09:11:43+03:00",
+  "zaman": "2026-12-11T21:42:12+03:00",
   "surum": 4,
   "model": "claude",
   "kaynak": "metin",
-  "imza": "53bba71439efb9f7",
+  "imza": "c220f3c7d8e3f96b",
   "baslik": "Hazine ve Maliye Bakanlığı Stajyer Muhasebat Kontrolörlüğü Sınav İlanı",
   "farklar": [],
   "yz": {
-   "kadrolar": [],
-   "toplam": null,
-   "son_basvuru_tarihi": null,
-   "son_basvuru_saati": null,
-   "baslangic_tarihi": null,
+   "kadrolar": [
+    {
+     "unvan": "Stajyer Muhasebat Kontrolörü",
+     "adet": 10,
+     "ogrenim": null,
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": []
+    }
+   ],
+   "toplam": 10,
+   "son_basvuru_tarihi": "2027-01-08",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-28",
    "kpss_gerekli": null,
-   "iller": [],
-   "ortak_kosullar": [],
-   "ozet": "",
-   "okunabilirlik": "kotu",
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Kariyer Kapısı Platformu üzerinden elektronik ortamda yapılır; şahsen, kargo veya posta ile başvuru kabul edilmez."
+   ],
+   "ozet": "Hazine ve Maliye Bakanlığı Muhasebat Genel Müdürlüğü için 10 Stajyer Muhasebat Kontrolörü alacak. Başvurular 28 Aralık 2026 - 8 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "kismi",
    "akademik": false,
    "iptal_veya_duzeltme": false,
-   "duyuru_tipi": "yeni_ilan"
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [],
+   "puan_turleri": []
   }
  },
  "iskur-1e2acfa8ac4efdbef5d7ce28": {
