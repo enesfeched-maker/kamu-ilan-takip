@@ -86,9 +86,11 @@ def collect(registry,old,sure=None):
         try:
             result['detaylar'][item['id']]=detay_oku(item['link'])
             failures=0
-        except Exception:
+        except Exception as exc:
             failures+=1
+            print(f'Kariyer Kapısı ayrıntısı okunamadı ({type(exc).__name__}: {str(exc)[:150]}): {item.get("baslik","")[:70]}',flush=True)
             if failures>=3:
+                print('Kariyer Kapısı ayrıntı okuması üst üste 3 hatada durdu.',flush=True)
                 break
         time.sleep(.25)
     result['detaylar']={k:v for k,v in result['detaylar'].items() if k in previous and (fresh(v) or k in ertelenen)}
