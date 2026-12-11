@@ -288,6 +288,53 @@ class Yayin(unittest.TestCase):
                 y.buffer_tiktok({'aciklama': 'A'}, 'gizli', 'https://ornek/reel.mp4')
 
 
+class InstagramBufferYedek(unittest.TestCase):
+    ORTAM = {'IG_KULLANICI_ID': '42', 'IG_ERISIM_ANAHTARI': 'eski', 'BUFFER_API_ANAHTARI': 'gizli',
+             'VIDEO_URL': 'https://ornek/reel.mp4', 'BUFFER_INSTAGRAM_KANAL': 'ig1'}
+
+    def sahte(self, sorgular):
+        def cevap(url, json_veri=None, **kw):
+            if 'graph.instagram.com' in url:
+                raise y.YayinHatasi('HTTP 400: OAuthException 190')
+            sorgular.append(json_veri['query'])
+            if 'createPost' in json_veri['query']:
+                return {'data': {'createPost': {'post': {'id': 'b1', 'status': 'sending'}}}}
+            return {'data': {'post': {'status': 'sent'}}}
+        return cevap
+
+    def test_gecersiz_anahtarda_buffer_reel_paylasir(self):
+        sorgular = []
+        with mock.patch.object(y, '_istek', side_effect=self.sahte(sorgular)), mock.patch.object(y.time, 'sleep'), \
+                mock.patch.dict(os.environ, self.ORTAM, clear=True):
+            sonuc = y.instagram(None, {'aciklama': 'A'})
+        self.assertEqual(sonuc, {'id': 'b1', 'gorunurluk': 'buffer', 'durum': 'sent'})
+        self.assertIn('channelId: "ig1"', sorgular[0])
+        self.assertIn('instagram: { type: reel shouldShareToFeed: true }', sorgular[0])
+
+    def test_ig_anahtari_yoksa_da_buffer_kullanilir(self):
+        ortam = {k: v for k, v in self.ORTAM.items() if not k.startswith('IG_')}
+        with mock.patch.object(y, '_istek', side_effect=self.sahte([])), mock.patch.object(y.time, 'sleep'), \
+                mock.patch.dict(os.environ, ortam, clear=True):
+            self.assertEqual(y.instagram(None, {'aciklama': 'A'})['gorunurluk'], 'buffer')
+
+    def test_buffer_da_olmazsa_iki_hata_birlikte(self):
+        def cevap(url, json_veri=None, **kw):
+            if 'graph.instagram.com' in url:
+                raise y.YayinHatasi('HTTP 400: OAuthException 190')
+            return {'data': {'channels': [{'id': 'i', 'service': 'instagram', 'isDisconnected': True}],
+                             'account': {'organizations': [{'id': 'o'}]}}}
+        ortam = {k: v for k, v in self.ORTAM.items() if k != 'BUFFER_INSTAGRAM_KANAL'}
+        with mock.patch.object(y, '_istek', side_effect=cevap), mock.patch.dict(os.environ, ortam, clear=True):
+            with self.assertRaisesRegex(y.YayinHatasi, '190.*bağlı instagram kanalı yok'):
+                y.instagram(None, {'aciklama': 'A'})
+
+    def test_kapali_ayarinda_buffer_denenmez(self):
+        with mock.patch.object(y, '_istek', side_effect=self.sahte([])), \
+                mock.patch.dict(os.environ, dict(self.ORTAM, BUFFER_INSTAGRAM='kapali'), clear=True):
+            with self.assertRaisesRegex(y.YayinHatasi, '190'):
+                y.instagram(None, {'aciklama': 'A'})
+
+
 class FacebookYayin(unittest.TestCase):
     ORTAM = {'FB_SAYFA_ID': '123', 'FB_ERISIM_ANAHTARI': 'gizli', 'VIDEO_URL': 'https://ornek/reel.mp4'}
 
