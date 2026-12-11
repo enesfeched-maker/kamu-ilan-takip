@@ -1,0 +1,54 @@
+name: Instagram deneme yüklemesi
+
+# Bir sosyal videoyu YALNIZ Instagram'a yükler (doğrudan anahtar geçersizse Buffer ile) ve cevabı yazar.
+# YouTube, TikTok ve Facebook'a dokunmaz, geçmişe yazmaz. Etiket boşsa en son "sosyal-" sürümü kullanılır.
+on:
+  workflow_dispatch:
+    inputs:
+      etiket:
+        description: Sürüm etiketi (ör. sosyal-20261211-sabah); boşsa en son sosyal sürümü
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Videoyu indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIKET_GIRDI: ${{ inputs.etiket }}
+        run: |
+          ETIKET="$ETIKET_GIRDI"
+          if [ -z "$ETIKET" ]; then
+            ETIKET="$(gh release list --limit 30 --json tagName --jq '[.[] | select(.tagName | startswith("sosyal-"))][0].tagName')"
+          fi
+          echo "Sürüm: $ETIKET"
+          echo "ETIKET=$ETIKET" >> "$GITHUB_ENV"
+          mkdir -p dene
+          gh release download "$ETIKET" --dir dene --pattern reel.mp4 --pattern paylasim.json
+          ls -la dene
+      - name: Instagram'a yükle
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_ERISIM_ANAHTARI: ${{ secrets.IG_ERISIM_ANAHTARI }}
+          BUFFER_API_ANAHTARI: ${{ secrets.BUFFER_API_ANAHTARI }}
+          VIDEO_URL: https://github.com/${{ github.repository }}/releases/download/${{ env.ETIKET }}/reel.mp4
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, 'bot')
+          import sosyal_yayinla as y
+          metin = json.loads(Path('dene/paylasim.json').read_text(encoding='utf-8'))
+          sonuc = y.instagram(Path('dene/reel.mp4'), metin)
+          print('Instagram:', sonuc)
+          sys.exit(0 if sonuc and 'hata' not in sonuc else 1)
+          PY
