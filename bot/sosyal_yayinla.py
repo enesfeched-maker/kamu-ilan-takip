@@ -94,9 +94,27 @@ def sir_guncelle(ad, deger):
 
 # ---------------------------------------------------------------- Instagram
 def instagram(video, metin, ortam=None):
-    ig_id, anahtar = ortam or _env('IG_KULLANICI_ID', 'IG_ERISIM_ANAHTARI') or (None, None)
-    if not ig_id:
-        return None
+    """Instagram Login API ile Reels yayını; olmazsa (ör. şifre değişince anahtar geçersiz) Buffer'a düşer."""
+    ig = ortam or _env('IG_KULLANICI_ID', 'IG_ERISIM_ANAHTARI')
+    buffer_anahtari, video_url = os.environ.get('BUFFER_API_ANAHTARI', '').strip(), os.environ.get('VIDEO_URL', '').strip()
+    yedek = ortam is None and buffer_anahtari and video_url and \
+        os.environ.get('BUFFER_INSTAGRAM', '').strip().lower() != 'kapali'
+    if not ig:
+        return buffer_paylas(metin, buffer_anahtari, video_url, 'instagram') if yedek else None
+    try:
+        return _instagram_dogrudan(video, metin, ig)
+    except Exception as hata:
+        if not yedek:
+            raise
+        print(f'::warning::Instagram doğrudan yayın olmadı, Buffer deneniyor: {str(hata)[:200]}')
+        try:
+            return buffer_paylas(metin, buffer_anahtari, video_url, 'instagram')
+        except Exception as hata2:
+            raise YayinHatasi(f'{str(hata)[:150]} | Buffer: {str(hata2)[:150]}') from hata2
+
+
+def _instagram_dogrudan(video, metin, ortam):
+    ig_id, anahtar = ortam
     taban = f'https://graph.instagram.com/{IG_SURUM}'
     # Instagram Login API videoyu herkese açık adresten çeker (VIDEO_URL: önizleme sürümündeki reel.mp4);
     # adres yoksa doğrudan yükleme (resumable) denenir.
@@ -250,11 +268,19 @@ def buffer_tiktok(metin, anahtar, video_url, bekle=40):
 
     TikTok kendi incelemesinden geçmemiş uygulamalara herkese açık paylaşım izni vermiyor; Buffer onaylı bir
     aracı olduğu için ücretsiz planıyla (API dahil) bu sınır aşılır. Buffer videoyu herkese açık adresten çeker."""
-    kanal = buffer_kanal(anahtar)
-    sorgu = ('mutation { createPost(input: { text: %s channelId: %s schedulingType: automatic mode: shareNow '
+    return buffer_paylas(metin, anahtar, video_url, 'tiktok', bekle)
+
+
+def buffer_paylas(metin, anahtar, video_url, servis, bekle=40):
+    """Videoyu Buffer'daki bağlı kanaldan (tiktok | instagram) hemen yayınlar. Instagram'da Reels olarak, akışa da düşer
+    (11 Ara 2026: Instagram Login anahtarı şifre değişince geçersizleşti; Buffer yedek yol)."""
+    kanal = buffer_kanal(anahtar, servis)
+    ek = ' metadata: { instagram: { type: reel shouldShareToFeed: true } }' if servis == 'instagram' else ''
+    sorgu = ('mutation { createPost(input: { text: %s channelId: %s schedulingType: automatic mode: shareNow%s '
              'assets: [{ video: { url: %s metadata: { thumbnailOffset: %d } } }] }) '
              '{ ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }'
-             % (json.dumps(metin['aciklama'][:2200], ensure_ascii=False), json.dumps(kanal), json.dumps(video_url), BUFFER_KAPAK_MS))
+             % (json.dumps(metin['aciklama'][:2200], ensure_ascii=False), json.dumps(kanal), ek, json.dumps(video_url),
+                BUFFER_KAPAK_MS))
     yanit = _buffer(sorgu, anahtar).get('createPost') or {}
     gonderi = yanit.get('post') or {}
     if not gonderi.get('id'):
@@ -265,7 +291,7 @@ def buffer_tiktok(metin, anahtar, video_url, bekle=40):
         son = (_buffer('query { post(input: { id: %s }) { status error { message } } }' % json.dumps(gonderi['id']), anahtar).get('post')) or {}
         durum = son.get('status') or durum
         if (son.get('error') or {}).get('message'):
-            raise YayinHatasi(f"Buffer TikTok'ta yayınlayamadı: {son['error']['message'][:200]}")
+            raise YayinHatasi(f"Buffer {servis} yayınlayamadı: {son['error']['message'][:200]}")
     return {'id': gonderi['id'], 'gorunurluk': 'buffer', 'durum': durum}
 
 
