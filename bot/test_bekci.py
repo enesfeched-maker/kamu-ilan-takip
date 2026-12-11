@@ -52,19 +52,45 @@ class YerelKaynak(unittest.TestCase):
         return {'kontrol': (SIMDI - timedelta(hours=saat_once)).isoformat(), 'hata_sayisi': 0}
 
     def test_yerel_tarayici_yarim_gunden_uzun_susarsa_uyarir(self):
-        s = bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, None, {'sbb': self.durum(13), 'csb': self.durum(2), 'iskur': self.durum(40)})
+        s = bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, None, {'sbb': self.durum(13), 'csb': self.durum(2), 'iskur': self.durum(2)})
         self.assertEqual(list(s), ['yerel_kaynak'])
         self.assertIn('SBB', s['yerel_kaynak'])
         self.assertNotIn('ÇŞB', s['yerel_kaynak'])
 
     def test_gece_kapali_bilgisayar_ve_kullanilmayan_kaynak_uyarmaz(self):
         self.assertEqual(bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, None, {'sbb': self.durum(9), 'csb': self.durum(11)}), {})
-        self.assertEqual(bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, None, {'iskur': self.durum(99)}), {})
+        self.assertEqual(bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, None, {'iskur': self.durum(2), 'kariyerkapisi': self.durum(1)}), {})
         self.assertEqual(bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, None, None), {})
 
     def test_hic_basarili_okuma_yoksa_ve_saat_dilimsiz_tarihte_cokmez(self):
         self.assertEqual(bekci.yerel_gecikenler(SIMDI, {'sbb': {'son_deneme': SIMDI.isoformat(), 'hata_sayisi': 1}}), ['SBB'])
         self.assertEqual(bekci.yerel_gecikenler(SIMDI, {'csb': {'kontrol': '2026-01-01T00:00:00'}}), ['ÇŞB'])
+
+
+class GithubKaynak(unittest.TestCase):
+    def durum(self, saat_once):
+        return {'kontrol': (SIMDI - timedelta(hours=saat_once)).isoformat(), 'hata_sayisi': 0}
+
+    def sorun(self, durumlar):
+        return bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, None, durumlar)
+
+    def test_iskur_3_saatten_uzun_okunamazsa_uyarir(self):
+        s = self.sorun({'iskur': self.durum(4), 'kariyerkapisi': self.durum(1)})
+        self.assertEqual(list(s), ['kaynak_okunamiyor'])
+        self.assertIn('İŞKUR', s['kaynak_okunamiyor'])
+        self.assertNotIn('Kariyer Kapısı', s['kaynak_okunamiyor'])
+
+    def test_taze_kaynaklar_uyarmaz(self):
+        self.assertEqual(self.sorun({'kariyerkapisi': self.durum(1), 'iskur': self.durum(0)}), {})
+
+    def test_hic_yazilmamis_kaynak_kullanilmiyor_sayilir(self):
+        self.assertEqual(self.sorun({'iskur': self.durum(1)}), {})
+
+    def test_okunamayan_kontrol_gecikmis_sayilir(self):
+        self.assertEqual(bekci.geciken_kaynaklar(SIMDI, {'kariyerkapisi': {'kontrol': 'bozuk'}}, bekci.GITHUB_KAYNAKLAR,
+                                                 bekci.GITHUB_KAYNAK_EN_GEC), ['Kariyer Kapısı'])
+        self.assertEqual(bekci.geciken_kaynaklar(SIMDI, {'iskur': {'son_deneme': SIMDI.isoformat()}}, bekci.GITHUB_KAYNAKLAR,
+                                                 bekci.GITHUB_KAYNAK_EN_GEC), ['İŞKUR'])
 
 
 class Ana(unittest.TestCase):

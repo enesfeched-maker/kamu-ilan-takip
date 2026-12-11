@@ -1588,11 +1588,19 @@ def _ana():
         if not rss_listesi and not cfg.get('ek_kaynaklar'):
             sys.exit("Hata: config.json içine 'rss_urls' ekle (README'ye bak).")
         for url in rss_listesi:
+            kk_rss = (urllib.parse.urlparse(url).hostname or '').endswith('kariyerkapisi.gov.tr')
             try:
-                gelen += rss_coz(indir(url))
+                parca = rss_coz(indir(url))
+                gelen += parca
                 basarili += 1
+                if kk_rss:  # 'kontrol' yalnız başarılı okumada ilerler; bekçi bunun bayatlığına bakar
+                    kaynak_durumlari['kariyerkapisi'] = {'kontrol': simdi().isoformat(timespec='seconds'),
+                        'ilan_sayisi': len(parca), 'hata_sayisi': 0}
             except Exception as h:  # ağ, XML vb.
                 print(f"Uyarı: {url[:60]}... okunamadı: {h}", file=sys.stderr)
+                if kk_rss:  # hata_sayisi bilerek yazılmaz: portal uyarısı İŞKUR diye etiketlerdi
+                    kaynak_durumlari['kariyerkapisi'] = {**kaynak_durumlari.get('kariyerkapisi', {}),
+                        'son_deneme': simdi().isoformat(timespec='seconds')}
         for kaynak, okuyucu in [('sbb',read_sbb), ('iskur',read_iskur), ('csb',None)]:
             if kaynak not in cfg.get('ek_kaynaklar', []):
                 continue

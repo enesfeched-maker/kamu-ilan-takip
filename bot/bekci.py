@@ -23,6 +23,8 @@ SITE_EN_GEC = timedelta(minutes=170)
 HATIRLATMA = timedelta(hours=6)
 YEREL_EN_GEC = timedelta(hours=12)       # bilgisayar gece kapalı olabilir; yarım günden uzun kesinti gerçek sorundur
 YEREL_KAYNAKLAR = {'sbb': 'SBB', 'csb': 'ÇŞB'}   # yalnız kullanıcının bilgisayarındaki yerel tarayıcıdan gelen kaynaklar
+GITHUB_KAYNAKLAR = {'kariyerkapisi': 'Kariyer Kapısı', 'iskur': 'İŞKUR'}   # GitHub taramasının kendi okuduğu kaynaklar
+GITHUB_KAYNAK_EN_GEC = timedelta(hours=3)   # tarama 30 dk'da bir; 3 saat = yaklaşık 6 tarama üst üste okunamadı
 
 
 def gh(*args):
@@ -41,23 +43,28 @@ def zaman(deger):
     return datetime.fromisoformat(str(deger).replace('Z', '+00:00'))
 
 
-def yerel_gecikenler(simdi, kaynak_durumlari):
-    """Yerel tarayıcıdan YEREL_EN_GEC'tir veri gelmeyen kaynakların adları. 'kontrol' yalnız başarılı okumada yazılır
+def geciken_kaynaklar(simdi, kaynak_durumlari, kaynaklar, esik):
+    """kaynaklar {anahtar: ad} içinde, 'kontrol'ü esik'ten eski olanların adları. 'kontrol' yalnız başarılı okumada yazılır
     (ilan_bot); hiç yazılmamışsa ya da okunamıyorsa kaynak gecikmiş sayılır."""
     geciken = []
-    for anahtar, ad in YEREL_KAYNAKLAR.items():
+    for anahtar, ad in kaynaklar.items():
         durum = (kaynak_durumlari or {}).get(anahtar)
         if not isinstance(durum, dict):
             continue   # kaynak bu kurulumda hiç kullanılmıyor
         try:
             son = zaman(durum.get('kontrol'))
             son = son if son.tzinfo else son.replace(tzinfo=TR)
-            gecikti = simdi - son > YEREL_EN_GEC
+            gecikti = simdi - son > esik
         except (TypeError, ValueError):
             gecikti = True
         if gecikti:
             geciken.append(ad)
     return geciken
+
+
+def yerel_gecikenler(simdi, kaynak_durumlari):
+    """Yerel tarayıcıdan YEREL_EN_GEC'tir veri gelmeyen kaynakların adları."""
+    return geciken_kaynaklar(simdi, kaynak_durumlari, YEREL_KAYNAKLAR, YEREL_EN_GEC)
 
 
 def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_kontrol=None, kaynak_durumlari=None):
@@ -101,6 +108,10 @@ def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_
     if geciken:
         s['yerel_kaynak'] = (f'{" ve ".join(geciken)} ilanları 12 saatten uzun süredir gelmiyor: bilgisayardaki yerel tarayıcı '
                              'çalışmıyor ya da gönderdiği dosya okunamıyor. Yeni ilanlar kaçıyor olabilir.')
+    okunamayan = geciken_kaynaklar(simdi, kaynak_durumlari, GITHUB_KAYNAKLAR, GITHUB_KAYNAK_EN_GEC)
+    if okunamayan:
+        s['kaynak_okunamiyor'] = (f'{" ve ".join(okunamayan)} ilanları 3 saatten uzun süredir okunamıyor; kaynak sitesi değişmiş '
+                                  'ya da erişim engellenmiş olabilir. Yeni ilanlar kaçıyor olabilir.')
     if bekleyen is not None and bekleyen >= 6:
         s['kuyruk'] = f'Telegram sırasında {bekleyen} ilan bekliyor (gönderim takılmış olabilir).'
     return s
