@@ -1,10 +1,28 @@
 {
+ "Abin|https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d": {
+  "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
+  "kadrolar": [
+   "Destek Personeli (Şoför)"
+  ],
+  "karar": "belki",
+  "kisi": "Abin",
+  "neden": "Ön lisans bölüm listesinde Makine, Otomotiv gibi programlar var; kendi programın ayrıca yazmıyor, kuruma sor. B sınıfı sürücü belgesi ve P93 en az 50 isteniyor."
+ },
  "Abin|sbb-18ba7b672a63d7ae570ee7ca": {
   "id": "sbb-18ba7b672a63d7ae570ee7ca",
   "kadrolar": [],
   "karar": "belki",
   "kisi": "Abin",
   "neden": "İlan belgesinde kadro (özel nitelik) tablosu yok; önlisans için P93 kullanılacağı yazıyor. Unvan, program ve puan şartını Kariyer Kapısı'ndaki tablodan kontrol et."
+ },
+ "Abin|sbb-a8716d4e4326083d29017fc7": {
+  "id": "sbb-a8716d4e4326083d29017fc7",
+  "kadrolar": [
+   "Koruma ve Güvenlik Görevlisi II. Grup"
+  ],
+  "karar": "belki",
+  "kisi": "Abin",
+  "neden": "Herhangi bir ön lisans bölümü, erkek, P93 en az 60 isteniyor. Özel güvenlik kimlik kartı, boy-kilo şartı ve 35 yaş sınırı kontrol edilmeli."
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f": {
   "gonderildi": "2026-12-10T15:41:10+00:00",
@@ -13,6 +31,13 @@
   ],
   "karar": "uygun",
   "neden": "Deneme bildirimi: bölüm şartı yok; lisans mezunu ve bilgisayar sertifikası yeterli, en az 70 puan isteniyor. Başvuru 14–18 Aralık, Kariyer Kapısı."
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=378b8c4b-4957-4880-98fb-008725c4f164": {
+  "kadrolar": [
+   "Veri Hazırlama ve Kontrol İşletmeni"
+  ],
+  "karar": "belki",
+  "neden": "Bölüm listesi ve taban puan ilan tablosunda; metinde okunamadı. Tabloya bakıp bölüm ve puan şartını kontrol et."
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=976153f5-4389-4e48-bbc9-15e646572b48": {
   "kadrolar": [
@@ -25,5 +50,12 @@
   "kadrolar": [],
   "karar": "belki",
   "neden": "İlan belgesinde kadro (özel nitelik) tablosu yok; lisans için P3 kullanılacağı yazıyor. Unvan, bölüm ve puan şartını Kariyer Kapısı'ndaki tablodan kontrol et."
+ },
+ "sbb-a8716d4e4326083d29017fc7": {
+  "kadrolar": [
+   "Büro Personeli (Muhasebe)"
+  ],
+  "karar": "belki",
+  "neden": "Bölüm listesinde İşletme, İktisat, Maliye var; bölüm adının ayrıca yazıp yazmadığını kuruma sor. KPSS P3 en az 70 isteniyor."
  }
 }
