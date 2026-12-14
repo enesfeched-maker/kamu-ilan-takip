@@ -1,11 +1,60 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-14T07:06:45.455189+00:00",
+ "guncelleme": "2026-12-14T07:37:25.912289+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-14T07:06:50.716966+00:00",
+   "kontrol": "2026-12-14T07:38:08.134716+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
+    {
+     "id": "sbb-67cf5bf56470e9cd52b1f184",
+     "baslik": "ATATÜRK ÜNİVERSİTESİ - 5 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "ATATÜRK ÜNİVERSİTESİ",
+     "kadro": "5 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-28",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 14 Aralık - 28 Aralık)",
+     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-14T10:37:30+03:00",
+     "belge_ozeti": "b1e6be66bd8e4db7053a0bd2079895bdd93e6edfe1a9572b1ddceedd9163b600",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "5 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 28.12.2026. Bu nedenle adaylar, başvuru işlemlerinin tamamlanıp tamamlanmadığını dikkatlice kontrol etmelidirler.  Elektronik ortamda yaşanabilecek teknik aksaklıklar ve yoğunluk riski göz önünde bulundurularak, başvuruların son güne bırakı lmaması gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "İLAN EDİLEN POZİSYONLARA AİT BİLGİLER İLAN NO ÜNVAN ve KPSS ARANILAN ŞARTLAR VE DİĞER HUSUSLAR CİNSİYET ÖĞRENİM ADET KPSS PUAN YILI TÜRÜ  Fakültelerin Psikoloji Bölümü Lisans mezunu olmak.  Klinik Psikoloji Alanında Yüksek Lisans yapmış olmak. PSK 01 Psikolog Lisans 3  2026 yılı Kamu Personeli Seçme Sınavından (P3) en az 60 puan almış olmak. (Kadın/Erkek) 2026 P3  Üniversitemiz Sağlık Araştırma ve Uygulama Merkezi Müdürlüğü (Hastane) emrinde görevlendirilecektir."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": " Ortaöğretim kurumlarının Hasta ve Yaşlı Hizmetleri alanı ve dallarından mezun olmak. Destek Personeli  2026 yılı KPSS sınavından (P94) en az 60 puan almış olmak. DP 01 (Kadın/Erkek) Ortaöğretim 2 2026 P94  Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.  İhtiyaç halinde vardiyalı çalışma düzenine uyum sağlamak.  Üniversitemiz Sağlık Araştırma ve Uygulama Merkezi Müdürlüğü (Hastane) emrinde görevlendirilecektir."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "Destek Personeli  2026 yılı KPSS sınavından (P94) en az 60 puan almış olmak."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/b1e6be66bd8e4db7053a0bd2079895bdd93e6edfe1a9572b1ddceedd9163b600.pdf",
+     "belge_sha256": "b1e6be66bd8e4db7053a0bd2079895bdd93e6edfe1a9572b1ddceedd9163b600",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3",
+      "P94"
+     ],
+     "belge_ogrenim": [
+      "lisans",
+      "ortaogretim"
+     ]
+    },
     {
      "id": "sbb-6e9814fb981a4761838385d9",
      "baslik": "BALIKESİR ÜNİVERSİTESİ - 5 ÖĞRETİM ÜYESİ ALACAK",
@@ -301,6 +350,39 @@
      ]
     },
     {
+     "id": "sbb-236d95fbe4398cdecbf5778b",
+     "baslik": "ŞIRNAK ÜNİVERSİTESİ - 6 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "ŞIRNAK ÜNİVERSİTESİ",
+     "kadro": "6 ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2026-12-28",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 14 Aralık - 28 Aralık)",
+     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-14T10:37:40+03:00",
+     "belge_ozeti": "7d1f8a6ef7d5ef5df06ea099997b8d413415c591470c513064e110b58bee3441",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "6 ÖĞRETİM ÜYESİ alımı. Son başvuru: 28.12.2026. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a)Lisans, Yüksek Lisans ve Gastronomi ve Mutfak olmak, Turizm Doçentlik belgesine sahip olmak. b)Fizik doçentlik olmak ve hidrojen enerjisi konusunda bilimsel olmak. c)Petrol ve Gaz yüksek lisans ve doktora olmak. rezervuarlarda, rezervuar simülasyonunda ve termal yöntemler ile petrol üretimi bilimsel olmak. d)Lisans ve lisansüstü Bilgisayar olmak. yapay zeka konusunda bilimsel olmak. e)Petrol ve Gaz lisans ve yüksek lisans olmak, Petrol ve Gaz veya Makine doktora olmak. Petrol sondaj teknolojileri ile sondaj mekanik ve analizi bilimsel olmak. f)Makine doktora olmak. Alternatif teknolojileri ve batarya termal yönetimi bilimsel olmak."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/7d1f8a6ef7d5ef5df06ea099997b8d413415c591470c513064e110b58bee3441.pdf",
+     "belge_sha256": "7d1f8a6ef7d5ef5df06ea099997b8d413415c591470c513064e110b58bee3441",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
      "id": "sbb-4965f1a8634212252c62cdc3",
      "baslik": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ VE 20 ESKİ HÜKÜMLÜ/TMY İŞÇİ ALACAK",
      "kurum": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
@@ -331,6 +413,51 @@
       "onlisans",
       "ortaogretim"
      ]
+    },
+    {
+     "id": "sbb-3f73c45ad55f51bd0513c744",
+     "baslik": "İPEKYOLU KALKINMA AJANSI - 2 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "İPEKYOLU KALKINMA AJANSI",
+     "kadro": "2 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2027-01-20",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 6 Ocak - 20 Ocak)",
+     "baslangic_zaman": "2027-01-06T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-14T10:37:59+03:00",
+     "belge_ozeti": "a64cdbe0c873bc77d04f6e2ce743be1a83b50eca236ae50f8e12e8ccdd482f7d",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "2 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 20.01.2027. Adaylar, ilana e-Devlet Kapısı “İpekyolu Kalkınma Ajansı –Kamu İşe BAŞVURU YERİ Alım” hizmeti aracılığıyla veya Kariyer Kapısı Platformu (https://kariyerkapisi.gov.tr) internet adresinden başvurabilecektir. (Online Başvuru) T.C İpekyolu Kalkınma Ajansı SINAV YERİ Değirmiçem Mah. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "* Asgari lisans mezuniyeti aranan pozisyonlar için yer verilir. ** İkinci yabancı dile ilişkin değerlendirmede adayların puan alabilmesi için sınav ilanında ön koşul olan YDS şartında olduğu gibi asgari ( C ) seviyesinde bir puan almış olmaları gerekir. İkinci yabancı dil belgesinin geçerliliğinde ve eşdeğerliğinde ÖSYM tarafından belirlenen kriterler sağlanmak zorundadır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "b) Son Başvuru tarihinden önceki 5 yıl içinde İngilizce dilinden Yabancı Dil Seviye Belirleme Sınavı (YDS/E-YDS)’ den (C) düzeyinde veya dil yeterliği bakımından bunlara denkliği kabul edilen ve geçerlilik süresi dolmamış uluslararası geçerliliği bulunan başka bir sınavdan asgari (C) düzeyine karşılık gelen puanın eşdeğerini sağlayan belgeye başvuru tarihi itibarıyla sahip olmak, (Denklikte ÖSYM’nin dil eşdeğerliğine ilişkin güncel denklik çizelgesi temel alınmaktadır. YÖKDİL kabul edilmemektedir.)"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a) Tablo-3’te belirtilen bölümlerden veya bunlara denkliği Yükseköğretim Kurulu’nca kabul edilen yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından lisans düzeyinde mezun olmak,"
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "YÖKDİL kabul edilmemektedir.) c) Öğrenci Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yapılan son başvuru tarihi itibarıyla geçerliliği bulunan Kamu Personeli Seçme Sınavından (2025 ve 2026 yıllarında yapılan KPSS) mezun oldukları öğrenim dallarına göre Tablo 2’ de belirtilen puan türlerinden birinden en az 80 puan almış olmak."
+      }
+     ],
+     "basvuru_notu": "Başvurular, \"Başvuru Formu\" eksiksiz ve doğru bir şekilde doldurulmak suretiyle elektronik ortamda yapılacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/a64cdbe0c873bc77d04f6e2ce743be1a83b50eca236ae50f8e12e8ccdd482f7d.pdf",
+     "belge_sha256": "a64cdbe0c873bc77d04f6e2ce743be1a83b50eca236ae50f8e12e8ccdd482f7d",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-a8716d4e4326083d29017fc7",
@@ -394,6 +521,36 @@
       "onlisans",
       "ortaogretim"
      ]
+    },
+    {
+     "id": "sbb-8083ded41898201ca1e4b90a",
+     "baslik": "İÇİŞLERİ BAKANLIĞI - SÜRE UZATIM İLANI",
+     "kurum": "İÇİŞLERİ BAKANLIĞI",
+     "kadro": "SÜRE UZATIM İLANI",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-24",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 14 Aralık - 24 Aralık)",
+     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-14T10:38:07+03:00",
+     "belge_ozeti": "055295c460ad400b47e501b4116d4f036e732e714ed1a7ec31f0d0cebb127907",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "duyuru_turu": "Düzeltme / süre değişikliği",
+     "ozet": "SÜRE UZATIM İLANI. Son başvuru: 24.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/055295c460ad400b47e501b4116d4f036e732e714ed1a7ec31f0d0cebb127907.pdf",
+     "belge_sha256": "055295c460ad400b47e501b4116d4f036e732e714ed1a7ec31f0d0cebb127907",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "duyuru_cumlesi": ""
     },
     {
      "id": "sbb-0d53303354af9782d5f36ab1",
