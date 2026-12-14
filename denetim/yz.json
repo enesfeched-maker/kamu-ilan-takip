@@ -13732,6 +13732,71 @@
    "duyuru_tipi": "yeni_ilan"
   }
  },
+ "sbb-3f73c45ad55f51bd0513c744": {
+  "zaman": "2026-12-14T11:23:20+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "975f7ff057da21fb",
+  "baslik": "İPEKYOLU KALKINMA AJANSI - 2 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Uzman Personel",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3,P12,P13,P14,P19,P24,P25,P26,P29,P34,P39",
+     "en_dusuk_puan": 80,
+     "il": "Adıyaman",
+     "kosullar": [
+      "Mühendislik bölümlerinden; ya da İşletme, İktisat, İstatistik, Ekonometri, Çalışma Ekonomisi ve Endüstri İlişkileri, Hukuk, Maliye, Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi, Uluslararası İlişkiler, Siyaset Bilimi ve Uluslararası İlişkiler bölümlerinden lisans mezunu olmak.",
+      "Son 5 yıl içinde İngilizce YDS/e-YDS'den en az (C) düzeyinde (veya denk belge) puana sahip olmak.",
+      "Adıyaman Yatırım Destek Ofisi'nde görevlendirilecektir."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Büro Görevlisi)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3,P14,P15,P16,P19,P20,P21,P24,P25,P26,P29,P30,P31",
+     "en_dusuk_puan": 70,
+     "il": "Gaziantep",
+     "kosullar": [
+      "İşletme, İktisat, Ekonometri, Maliye, Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi bölümlerinden lisans mezunu olmak.",
+      "Ajans merkezinde (Gaziantep) görevlendirilecektir."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2027-01-20",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2027-01-06",
+   "kpss_gerekli": true,
+   "iller": [
+    "Gaziantep",
+    "Adıyaman"
+   ],
+   "ortak_kosullar": [
+    "2025 veya 2026 yılında yapılan, geçerli KPSS puanı istenir.",
+    "Sözlü yarışma sınavı yapılır; sınava girecekler 25.01.2027'de ilan edilir.",
+    "Erkek adaylar için askerliğini yapmış, ertelemiş veya yedek sınıfa geçmiş olmak.",
+    "Başvuru Kariyer Kapısı veya e-Devlet üzerinden 6–20 Ocak 2027 arasında yapılır."
+   ],
+   "ozet": "İpekyolu Kalkınma Ajansı 1 uzman (Adıyaman) ve 1 büro görevlisi (Gaziantep) alacak. Başvurular 6–20 Ocak 2027'de Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P1,P2,P3,P12,P13,P14,P19,P24,P25,P26,P29,P34,P39",
+    "P1,P2,P3,P14,P15,P16,P19,P20,P21,P24,P25,P26,P29,P30,P31"
+   ]
+  }
+ },
  "sbb-408d0d4e8f68329f245717f2": {
   "zaman": "2026-12-02T14:49:44+03:00",
   "surum": 4,
@@ -15551,6 +15616,70 @@
    ],
    "puan_turleri": [
     "P3"
+   ]
+  }
+ },
+ "sbb-67cf5bf56470e9cd52b1f184": {
+  "zaman": "2026-12-14T11:23:20+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "b66c12f8bb126fe2",
+  "baslik": "ATATÜRK ÜNİVERSİTESİ - 5 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Psikolog",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Fakültelerin Psikoloji Bölümü lisans mezunu olmak.",
+      "Klinik Psikoloji alanında yüksek lisans yapmış olmak.",
+      "Sağlık Araştırma ve Uygulama Merkezi Müdürlüğü (Hastane) emrinde görevlendirilecektir."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının Hasta ve Yaşlı Hizmetleri alanı ve dallarından mezun olmak.",
+      "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+      "İhtiyaç halinde vardiyalı çalışma düzenine uyum sağlamak."
+     ]
+    }
+   ],
+   "toplam": 5,
+   "son_basvuru_tarihi": "2026-12-28",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-14",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "2026 KPSS (B grubu) puan sıralaması esas alınır; yazılı ve sözlü sınav yoktur.",
+    "Erkek adaylar için askerliğini yapmış, muaf veya tecilli olmak.",
+    "Güvenlik soruşturması ve arşiv araştırması sonucu olumlu olmak.",
+    "Başvuru Kariyer Kapısı veya e-Devlet üzerinden 14.12.2026 saat 09:00 – 28.12.2026 saat 13:00 arasında yapılır."
+   ],
+   "ozet": "Atatürk Üniversitesi 3 psikolog (lisans, P3) ve 2 destek personeli (ortaöğretim, P94) olmak üzere 5 sözleşmeli personel alacak. Başvurular 14–28 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
    ]
   }
  },
