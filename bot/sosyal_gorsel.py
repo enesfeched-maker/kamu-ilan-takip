@@ -13,7 +13,7 @@ Program (Türkiye saatiyle, günde bir çalışma ~11:00):
 Verisi yetmeyen tür o gün paylaşılmaz. Aynı gün aynı tür+biçim iki kez paylaşılmaz.
 
 Platformlar (SOSYAL_KAPALI=facebook,tiktok ile kapatılabilir; biri hata verirse diğerleri yine denenir):
-  Instagram  hikâye + karusel (Instagram Login API)
+  Instagram  hikâye + karusel (Instagram Login API; olmazsa Buffer, BUFFER_INSTAGRAM=kapali ile kapatılır)
   Facebook   hikâye (sayfa video_stories) + karusel (çok fotoğraflı sayfa gönderisi: photos published=false + feed)
   TikTok     yalnız karusel, Buffer üzerinden fotoğraf gönderisi (TikTok'un hikâye API'si yok). Buffer ücretsiz planında
              kanal başına 30 günde 1000 istek var; Reels ve panel de aynı kotayı kullandığı için TikTok'a günde en çok
@@ -312,11 +312,40 @@ def _bekle(taban, kap_id, anahtar, deneme=60, aralik=5):
     raise YayinHatasi('Instagram işleme zaman aşımı')
 
 
-def instagram_hikaye(video_url, ortam=None, aralik=5):
-    from sosyal_yayinla import IG_SURUM, YayinHatasi, _env, _istek
-    ig_id, anahtar = ortam or _env('IG_KULLANICI_ID', 'IG_ERISIM_ANAHTARI') or (None, None)
-    if not ig_id:
+def _instagram_yedekli(dogrudan, ortam, aciklama, varliklar, tur):
+    """dogrudan(ortam) ile yayınlar; hata verirse ya da Instagram anahtarı yoksa aynı gönderiyi Buffer'dan yollar."""
+    import os
+    from sosyal_yayinla import YayinHatasi, _env, buffer_gonder
+    ig = ortam or _env('IG_KULLANICI_ID', 'IG_ERISIM_ANAHTARI')
+    buffer_anahtari = os.environ.get('BUFFER_API_ANAHTARI', '').strip()
+    yedek = ortam is None and buffer_anahtari and os.environ.get('BUFFER_INSTAGRAM', '').strip().lower() != 'kapali'
+    ilk_hata = None
+    if ig:
+        try:
+            return dogrudan(ig)
+        except (YayinHatasi, OSError, ValueError) as hata:
+            if not yedek:
+                raise
+            ilk_hata = hata
+            print(f'::warning::Instagram doğrudan yayın olmadı, Buffer deneniyor: {str(hata)[:200]}')
+    if not yedek:
         return None
+    try:
+        return buffer_gonder(buffer_anahtari, 'instagram', aciklama, varliklar, tur)
+    except (YayinHatasi, OSError, ValueError) as hata:
+        if ilk_hata is None:
+            raise
+        raise YayinHatasi(f'{str(ilk_hata)[:140]} | Buffer: {str(hata)[:140]}') from hata
+
+
+def instagram_hikaye(video_url, ortam=None, aralik=5):
+    return _instagram_yedekli(lambda ig: _hikaye_dogrudan(video_url, ig, aralik), ortam, '',
+                              '{ video: { url: %s } }' % json.dumps(video_url), 'story')
+
+
+def _hikaye_dogrudan(video_url, ortam, aralik):
+    from sosyal_yayinla import IG_SURUM, YayinHatasi, _istek
+    ig_id, anahtar = ortam
     taban = f'https://graph.instagram.com/{IG_SURUM}'
     kap = _istek(f'{taban}/{ig_id}/media', veri={'media_type': 'STORIES', 'video_url': video_url, 'access_token': anahtar})
     if not kap.get('id'):
@@ -327,12 +356,16 @@ def instagram_hikaye(video_url, ortam=None, aralik=5):
 
 
 def instagram_karusel(resim_urller, metin, ortam=None, aralik=5):
-    from sosyal_yayinla import IG_SURUM, YayinHatasi, _env, _istek
-    ig_id, anahtar = ortam or _env('IG_KULLANICI_ID', 'IG_ERISIM_ANAHTARI') or (None, None)
-    if not ig_id:
-        return None
+    from sosyal_yayinla import YayinHatasi
     if not 2 <= len(resim_urller) <= 10:
         raise YayinHatasi(f'Karusel 2–10 görsel ister, {len(resim_urller)} verildi')
+    return _instagram_yedekli(lambda ig: _karusel_dogrudan(resim_urller, metin, ig, aralik), ortam, metin,
+                              ' '.join('{ image: { url: %s } }' % json.dumps(u) for u in resim_urller), 'post')
+
+
+def _karusel_dogrudan(resim_urller, metin, ortam, aralik):
+    from sosyal_yayinla import IG_SURUM, YayinHatasi, _istek
+    ig_id, anahtar = ortam
     taban = f'https://graph.instagram.com/{IG_SURUM}'
     cocuklar = []
     for url in resim_urller:
