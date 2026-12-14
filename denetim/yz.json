@@ -13649,6 +13649,86 @@
    ]
   }
  },
+ "sbb-2f9d479e7d90fd98f1d3c75c": {
+  "zaman": "2026-12-15T00:42:59+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "45ad01c3064a6547",
+  "baslik": "HACETTEPE ÜNİVERSİTESİ - 3 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Kıdemli Yazılım Geliştirme Uzmanı (Java)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği ve endüstri mühendisliği bölümlerinden ya da bunlara denkliği YÖK tarafından kabul edilmiş yurt dışındaki yükseköğretim kurumlarından mezun olmak.",
+      "En az 5 yıl Spring Framework ve Spring Boot mimarileriyle kurumsal yazılım geliştirme süreçlerinde çalışmış olmak.",
+      "Spring Boot, Spring Core, Spring Data, Spring Security, ORM, JPA (Hibernate), Maven, Apache Tomcat, JSF, JSP konularında tecrübeye sahip olmak.",
+      "Web servisleri (SOAP, REST) ve mikroservis mimarisi konusunda bilgi ve tecrübe sahibi olmak.",
+      "Büyük sistemlerde (en az 50.000 kullanıcılı) Weblogic, Apache, IIS vb. ortamların kurulumuna ve yönetimine hakim olmak."
+     ]
+    },
+    {
+     "unvan": "Frontend Yazılım Geliştirme Uzmanı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği ve endüstri mühendisliği bölümlerinden ya da bunlara denkliği YÖK tarafından kabul edilmiş yurt dışındaki yükseköğretim kurumlarından mezun olmak; ya da bunlar dışındaki dört yıllık fakültelerin mühendislik bölümlerinden, fen-edebiyat ve eğitim fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri ile istatistik, matematik ve fizik bölümlerinden mezun olmak.",
+      "UI/UX tasarımı, HTML/CSS/JavaScript ve TypeScript konularında bilgi ve tecrübe sahibi olmak.",
+      "Angular, React ve/veya Vue JS gibi ön uç çerçevelerinden birinde bilgi ve tecrübe sahibi olmak.",
+      "Git, SVN gibi sürüm kontrol sistemlerinde ve responsive tasarımda (Bootstrap, Material vb.) bilgi ve tecrübe sahibi olmak."
+     ]
+    },
+    {
+     "unvan": "Sistem Uzmanı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği ve endüstri mühendisliği bölümlerinden ya da bunlara denkliği YÖK tarafından kabul edilmiş yurt dışındaki yükseköğretim kurumlarından mezun olmak; ya da bunlar dışındaki dört yıllık fakültelerin mühendislik bölümlerinden, fen-edebiyat ve eğitim fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri ile istatistik, matematik ve fizik bölümlerinden mezun olmak.",
+      "Ağ ve sistem projelerinde tasarımdan devreye almaya kadar tüm aşamalarda en az 3 yıl görev almış olmak.",
+      "Microsoft Windows Server (2016, 2019, 2022, 2025) bakım, izleme ve yapılandırması konusunda bilgi sahibi olmak.",
+      "Sistem odası / veri merkezi elektrik altyapısının periyodik kontrol ve muayenesi konusunda eğitim sertifikasına sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 3,
+   "son_basvuru_tarihi": "2026-12-30",
+   "baslangic_tarihi": "2026-12-15",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "Yazılım ya da büyük ölçekli ağ sistemleri alanında, ücret tavanı 2 katını geçmeyen pozisyonlar için en az 3, diğerleri için en az 5 yıl mesleki tecrübe gerekir.",
+    "Başvuru 15.12.2026 - 30.12.2026 arasında e-Devlet üzerinden Kariyer Kapısı'ndan yapılır; şahsen ya da posta ile başvuru kabul edilmez.",
+    "KPSS P3 puanı %70, yabancı dil puanı %30 etkili olur; her unvan için en yüksek puanlı 10 aday yazılı sınava çağrılır.",
+    "Yazılı sınav 14.01.2027, sözlü sınav 29.01.2027 tarihinde Hacettepe Üniversitesi Beytepe Kampüsü'nde (Ankara) yapılır."
+   ],
+   "ozet": "Hacettepe Üniversitesi Bilgi İşlem Daire Başkanlığı 3 sözleşmeli bilişim personeli alacak (Java geliştirici, frontend geliştirici, sistem uzmanı). Başvurular 15–30 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "sbb-303f0798530a5eab8afb2bd4": {
   "zaman": "2026-11-02T01:12:55+03:00",
   "surum": 4,
