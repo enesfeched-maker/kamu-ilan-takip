@@ -181,8 +181,50 @@ class Yayin(unittest.TestCase):
             sg.instagram_karusel(['tek.jpg'], 'x', ortam=('IG', 'a'), aralik=0)
 
     def test_anahtar_yoksa_none(self):
-        with mock.patch.dict('os.environ', {'IG_KULLANICI_ID': '', 'IG_ERISIM_ANAHTARI': ''}):
+        with mock.patch.dict('os.environ', {'IG_KULLANICI_ID': '', 'IG_ERISIM_ANAHTARI': '', 'BUFFER_API_ANAHTARI': ''}):
             self.assertIsNone(sg.instagram_hikaye('u'))
+
+    def buffer_ile(self, sorgular, kabul=True, **ek):
+        """Instagram anahtarı geçersiz; Buffer kabul eder (ya da etmez). yayinla() sonucunu döndürür."""
+        from sosyal_yayinla import YayinHatasi
+
+        def sahte(url, veri=None, json_veri=None, **_):
+            if 'graph.instagram.com' in url:
+                raise YayinHatasi('HTTP 400: OAuthException 190')
+            sorgular.append(json_veri['query'])
+            if 'createPost' not in json_veri['query']:
+                return {'data': {'post': {'status': 'sent'}}}
+            return {'data': {'createPost': {'post': {'id': f'b{len(sorgular)}', 'status': 'sending'}} if kabul
+                             else {'message': 'Channel limit reached'}}}
+        ortam = {'IG_KULLANICI_ID': '42', 'IG_ERISIM_ANAHTARI': 'eski', 'BUFFER_API_ANAHTARI': 'b',
+                 'BUFFER_INSTAGRAM_KANAL': 'ig1', 'SOSYAL_KAPALI': 'facebook,tiktok', **ek}
+        with mock.patch('sosyal_yayinla._istek', sahte), mock.patch('sosyal_yayinla.time.sleep'), \
+                mock.patch.dict('os.environ', ortam):
+            return sg.yayinla(self.d, 'https://ornek', aralik=0, gecmis_yolu=self.d / 'yok')
+
+    def test_gecersiz_anahtarda_hikaye_ve_karusel_bufferdan_gider(self):
+        sorgular = []
+        sonuc = self.buffer_ile(sorgular)
+        self.assertTrue(all(s['instagram'].get('id') for s in sonuc))
+        hikaye, karusel = [s for s in sorgular if 'createPost' in s]
+        self.assertIn('type: story shouldShareToFeed: false', hikaye)
+        self.assertIn('video: { url: "https://ornek/son-gun-hikaye.mp4" }', hikaye)
+        self.assertIn('type: post shouldShareToFeed: true', karusel)
+        self.assertEqual(karusel.count('image: { url:'), 2)
+        self.assertIn('channelId: "ig1"', karusel)
+        self.assertIn('Açıklama', karusel)
+        self.assertEqual(sg.kaydet(self.d, self.d / 'g.json'), 2)
+
+    def test_buffer_da_olmazsa_iki_hata_yazilir_gecmise_girmez(self):
+        sonuc = self.buffer_ile([], kabul=False)
+        self.assertRegex(sonuc[1]['instagram']['hata'], '190.*Channel limit reached')
+        self.assertEqual(sg.kaydet(self.d, self.d / 'g.json'), 0)
+
+    def test_buffer_instagram_kapaliysa_denenmez(self):
+        sorgular = []
+        sonuc = self.buffer_ile(sorgular, BUFFER_INSTAGRAM='kapali')
+        self.assertIn('hata', sonuc[0]['instagram'])
+        self.assertEqual(sorgular, [])
 
 
 class Ilan(unittest.TestCase):

@@ -274,13 +274,18 @@ def buffer_tiktok(metin, anahtar, video_url, bekle=40):
 def buffer_paylas(metin, anahtar, video_url, servis, bekle=40):
     """Videoyu Buffer'daki bağlı kanaldan (tiktok | instagram) hemen yayınlar. Instagram'da Reels olarak, akışa da düşer
     (11 Ara 2026: Instagram Login anahtarı şifre değişince geçersizleşti; Buffer yedek yol)."""
+    varlik = '{ video: { url: %s metadata: { thumbnailOffset: %d } } }' % (json.dumps(video_url), BUFFER_KAPAK_MS)
+    return buffer_gonder(anahtar, servis, metin['aciklama'], varlik, 'reel' if servis == 'instagram' else None, bekle)
+
+
+def buffer_gonder(anahtar, servis, aciklama, varliklar, ig_turu=None, bekle=40):
+    """Buffer'da hemen yayınlanan gönderi açar. varliklar: GraphQL varlık listesi; ig_turu: reel | post (karusel) | story."""
     kanal = buffer_kanal(anahtar, servis)
-    ek = ' metadata: { instagram: { type: reel shouldShareToFeed: true } }' if servis == 'instagram' else ''
+    ek = (' metadata: { instagram: { type: %s shouldShareToFeed: %s } }'
+          % (ig_turu, 'false' if ig_turu == 'story' else 'true')) if ig_turu else ''
     sorgu = ('mutation { createPost(input: { text: %s channelId: %s schedulingType: automatic mode: shareNow%s '
-             'assets: [{ video: { url: %s metadata: { thumbnailOffset: %d } } }] }) '
-             '{ ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }'
-             % (json.dumps(metin['aciklama'][:2200], ensure_ascii=False), json.dumps(kanal), ek, json.dumps(video_url),
-                BUFFER_KAPAK_MS))
+             'assets: [%s] }) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }'
+             % (json.dumps(aciklama[:2200], ensure_ascii=False), json.dumps(kanal), ek, varliklar))
     yanit = _buffer(sorgu, anahtar).get('createPost') or {}
     gonderi = yanit.get('post') or {}
     if not gonderi.get('id'):
