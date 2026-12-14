@@ -19,3 +19,8 @@ Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
 Bu hafta 23 paylaşımın 0'ı ölçülmüş; önceki hafta 27'nin 22'si ölçülmüş (toplam 22, eşik olan 6'nın üstünde) ama bu haftadan karşılaştırma verisi yok. Önceki hafta medyanlar: özel 2150 (6 video), meslek 1093 (2), kanca 956 (3), düzey 610 (4), kimler 408 (6), özet 386 (1); tek ilan ve son gün o haftanın ölçülen videoları arasında yok. ilan_gunluk zaten alt sınırda (1); tek ilan türünün etkisi okunamadığı için hiçbir sayısal ayar değiştirilmedi. Soru karnesinde değiştir işaretli cümle yok, listelere dokunulmadı.
 
 Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
+
+## 2026-12-14
+Bu hafta 21, önceki hafta 23 paylaşım var ama ikisinde de ölçülmüş video 0; eşik olan 6'nın altında, Instagram ölçümleri iki haftadır gelmiyor. Veri yetmediği için hiçbir sayısal ayar değiştirilmedi. Soru karnesinde değiştir işaretli cümle yok, listelere dokunulmadı.
+
+Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
