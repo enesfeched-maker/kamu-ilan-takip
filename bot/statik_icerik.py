@@ -138,15 +138,38 @@ def tercih_metni(simdi):
     return baslik, f'{ad} tercihleri {aralik}. {ACIKLAMA_GENEL}'
 
 
-def tercih_yaz(metin, simdi):
+TERCIH_BAG = (('puanlar/', 'Tercih robotu (kutu)', 'Tercih robotu'), ('rehber/kpss-tercih/', 'Tercih rehberi (kutu)', 'Tercih nasıl yapılır?'))
+SONUC_BAG = (('rehber/kpss-yerlestirme-sonuclari/', 'Yerleştirme sonuçları (kutu)', 'Sonuçlar ne zaman?'),
+             ('puanlar/', 'Tercih robotu (kutu)', 'Tercih robotu'))
+PUAN_BAG = (('kpss-taban-puanlari/', 'Yeni taban puanları (kutu)', 'Taban puanları'),
+            ('rehber/kpss-yerlestirme-sonuclari/', 'Yerleştirme sonuçları (kutu)', 'Yerleştiysen ne yapmalısın?'))
+
+
+def _kutu(baslik, baglar):
+    bag = ''.join(f'<a{" class=" + chr(34) + "ana" + chr(34) if n == 0 else ""} href="{esc(h)}" data-a="menu" data-a-x="{esc(x)}">{esc(ad)}</a>'
+                  for n, (h, x, ad) in enumerate(baglar))
+    return (f'<section class="wrap ny-tercih-kap" aria-labelledby="tercih-baslik"><div class="ny-tercih"><h2 id="tercih-baslik">{esc(baslik)}</h2>'
+            f'<div class="ny-tercih-bag">{bag}</div></div></section>')
+
+
+def sonuc_kutusu(simdi, docs=None):
+    """Tercihler bitince: 'sonuçlar bekleniyor' → 'açıklandı' → 'yeni taban puanları eklendi'; süresi dolunca boş metin."""
+    from rehberler import sonuc_durumu
+    durum, d = sonuc_durumu(simdi, docs)
+    if not durum:
+        return ''
+    ad = d[0].replace('-', ' ', 1)
+    if durum == 'puanlar':
+        return _kutu(f'{ad} taban puanları eklendi', PUAN_BAG)
+    return _kutu(f'{ad} yerleştirme sonuçları ' + ('açıklandı' if durum == 'aciklandi' else 'bekleniyor'), SONUC_BAG)
+
+
+def tercih_yaz(metin, simdi, docs=None):
     """Ana sayfadaki tercih kutusunu ve açıklamayı tarihe göre yazar; dönem yoksa kutu boş kalır. İşaret yoksa metin değişmez."""
     if not TERCIH_KUTU.search(metin):
         return metin
     baslik, aciklama = tercih_metni(simdi)
-    kutu = '' if not baslik else (
-        f'<section class="wrap ny-tercih-kap" aria-labelledby="tercih-baslik"><div class="ny-tercih"><h2 id="tercih-baslik">{esc(baslik)}</h2>'
-        '<div class="ny-tercih-bag"><a class="ana" href="puanlar/" data-a="menu" data-a-x="Tercih robotu (kutu)">Tercih robotu</a>'
-        '<a href="rehber/kpss-tercih/" data-a="menu" data-a-x="Tercih rehberi (kutu)">Tercih nasıl yapılır?</a></div></div></section>')
+    kutu = _kutu(baslik, TERCIH_BAG) if baslik else sonuc_kutusu(simdi, docs)
     metin = TERCIH_KUTU.sub(lambda m: f'<!--tercih-->{kutu}<!--/tercih-->', metin, count=1)
     return ACIKLAMA_META.sub(lambda m: m.group(1) + esc(aciklama) + m.group(2), metin, count=1)
 
@@ -214,7 +237,7 @@ def yaz(docs, gorunen, sayfali, noindex, simdi=None):
         eski = _oku(ana)
         uygun = uygun_ilanlar(gorunen)
         yeni = anasayfa_html(eski, sec(gorunen, sayfali, noindex, simdi), ozet_cumlesi(gorunen), len(uygun))
-        sonuc.append(_yaz(ana, eski, yeni and tercih_yaz(yeni, simdi)))
+        sonuc.append(_yaz(ana, eski, yeni and tercih_yaz(yeni, simdi, docs)))
     except Exception as hata:
         print(f'Uyarı: ana sayfa statik içeriği yazılamadı: {hata}')
     puan = docs / 'puanlar' / 'index.html'

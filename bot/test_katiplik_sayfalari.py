@@ -52,6 +52,18 @@ class KatiplikSayfalari(unittest.TestCase):
         self.assertNotIn('adsbygoogle.js', html)
         _, dizin = katiplik_sayfalari.dizin_sayfasi(su, su.BASE, self.metinler)
         self.assertNotIn('noindex', dizin)
+        for _, metin in self.metinler:   # 30 metnin tamamı dizinlenen tek sayfada
+            self.assertIn(metin, dizin)
+        self.assertEqual(dizin.count('<details class="ks-ac">'), 30)
+
+    def test_deneme_ve_rehber_ayni_soruyu_sormaz(self):
+        deneme = (DOCS / 'katiplik' / 'index.html').read_text(encoding='utf-8')
+        _, rehber = katiplik_sayfalari.rehber_sayfasi(su, su.BASE)
+        soru = lambda h: {q['name'] for b in ld_bloklari(h) for g in b['@graph'] if g['@type'] == 'FAQPage' for q in g['mainEntity']}
+        self.assertTrue(soru(deneme))
+        self.assertFalse(soru(deneme) & soru(rehber))
+        self.assertNotIn('klavye sınavı', re.search('<title>(.*?)</title>', deneme).group(1).lower())   # bu arama rehberin
+        self.assertIn('href="klavye-sinavi-rehberi/"', deneme.split('</section>', 1)[0].split('<main', 1)[1])   # ilk ekranda
 
     def test_kriter_sayfasi_hesaplayici_ve_sss(self):
         _, html = katiplik_sayfalari.kriter_sayfasi(su, su.BASE)
@@ -66,7 +78,7 @@ class KatiplikSayfalari(unittest.TestCase):
         govde = html.split('<main', 1)[1]
         self.assertEqual(re.search(r'<h2>([^<]+)</h2>', govde).group(1), 'Kısa cevaplar')
         self.assertIn('Katiplik klavye sınavının şartları neler?', html)
-        self.assertIn('<title>Zabıt Katipliği Klavye Sınavı: Kaç Kelime, F mi Q mu?</title>', html)   # 62 sınırında kesilmez
+        self.assertIn('<title>Zabıt Katipliği Klavye Sınavı: Kaç Kelime, Şartlar, F/Q</title>', html)   # 62 sınırında kesilmez
         self.assertEqual(html.count('<h2>Sık sorulanlar</h2>'), 0)   # sorular bir kez, üstte
         tipler = [g['@type'] for b in ld_bloklari(html) for g in b['@graph']]
         self.assertIn('FAQPage', tipler)

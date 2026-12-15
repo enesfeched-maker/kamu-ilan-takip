@@ -71,7 +71,8 @@ class AnaSayfaTest(unittest.TestCase):
         self.assertEqual(si.tercih_yaz(once, an(3, 1)), once)   # idempotent
         for gun in (10, 17):
             self.assertIn('tercihleri başladı: son gün 17 Mart</h2>', si.tercih_yaz(once, an(3, gun)))
-        sonra = si.tercih_yaz(once, an(3, 18))   # dönem bitince kutu kendiliğinden kalkar
+        self.assertIn('yerleştirme sonuçları bekleniyor</h2>', si.tercih_yaz(once, an(3, 18)))   # ayrıntısı test_tercih_haftasi.py'de
+        sonra = si.tercih_yaz(once, an(6, 1))   # sonuç dönemi de geçince kutu kendiliğinden kalkar
         self.assertIn('<!--tercih--><!--/tercih--><p>son</p>', sonra)
         self.assertIn(si.ACIKLAMA_GENEL, sonra)
         self.assertEqual(si.tercih_yaz('<p>x</p>', an(3, 1)), '<p>x</p>')   # işaret yoksa dokunmaz

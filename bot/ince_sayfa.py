@@ -17,7 +17,7 @@ KLASOR_ESIGI = {'meslek': 180}   # meslek sayfası aramadan trafik alıyor (zab�
 SABLON_KLASORLERI = ('kurum', 'meslek', 'il', 'kpss-taban-puanlari', 'kamu-personel-alimi', 'kpss-puanla', 'nitelik-kodu')
 REKLAMSIZ_SAYFALAR = ('iletisim', 'gizlilik', 'kullanim-kosullari')
 NOINDEX = '<meta name="robots" content="noindex,follow">'
-_REKLAM = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*" crossorigin="anonymous"></script>')
+_REKLAM = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*" crossorigin="anonymous"[^>]*></script>')
 
 
 def ana_kelime_sayisi(html):

@@ -18,7 +18,7 @@ TR = timezone(timedelta(hours=3))
 KART_GENISLIK = 720
 LOGO_BOYUT = 128
 EN_COK_LOGO_INDIRME = 150
-CSS_SURUM = 26
+CSS_SURUM = 27
 LOGO_SURUM = 2
 ACIK_ZEMIN, KOYU_ZEMIN = '#F6F6F1', '#0D0E0C'
 FORUM_SURUM = 20   # docs/forum.js + docs/forum.css önbellek sürümü
@@ -1636,7 +1636,7 @@ def main():
         import rehberler   # özgün rehber yazıları (/rehber/)
         rehber_adresleri = rehberler.yaz(docs, BASE, gorunen, sayfa_anahtarlari, haritada_olmayan, datetime.now(TR))   # açık ilan blokları için statik ana sayfayla aynı veri
         urls += rehber_adresleri
-        degisim.update({u: rehberler.GUNCELLEME for u in rehber_adresleri})
+        degisim.update({u: rehberler.GUNCELLEMELER.get(u.rstrip('/').rsplit('/', 1)[-1], rehberler.GUNCELLEME) for u in rehber_adresleri})
         sayfali = sayfa_anahtarlari
         import puan_sayfalari
         puan_bilgileri = puan_sayfalari.kisa_bilgiler(docs)
@@ -1667,7 +1667,7 @@ def main():
         print(f'Uyarı: analiz sayfaları üretilemedi: {hata}')
     try:
         import il_sayfalari   # kalıcı il sayfaları (/il/): açık ilanlar + yerleştirme geçmişi; kurum ve taban puanı sayfalarından sonra (bağlantı denetimi)
-        urls += il_sayfalari.yaz(docs, BASE, gorunen, sayfa_anahtarlari, haritada_olmayan, datetime.now(TR))
+        urls += il_sayfalari.yaz(docs, BASE, gorunen, sayfa_anahtarlari, haritada_olmayan, datetime.now(TR), data.get('ilanlar'), kopyalar)
     except Exception as hata:
         print(f'Uyarı: il sayfaları üretilemedi: {hata}')
     try:
@@ -1749,6 +1749,11 @@ def main():
         statik_icerik.yaz(docs, gorunen, sayfa_anahtarlari, haritada_olmayan, datetime.now(TR))
     except Exception as hata:
         print(f'Uyarı: statik ana sayfa içeriği yazılamadı: {hata}')
+    try:
+        import tercih_haftasi   # tercih haftasında ana sayfa reklamsız, tercih yolunda sabit reklam yalnız altta
+        print(f'Tercih haftası reklam düzeni: {tercih_haftasi.uygula(docs, datetime.now(TR))} sayfa değişti')
+    except Exception as hata:
+        print(f'Uyarı: tercih haftası reklam düzeni uygulanamadı: {hata}')
     print(f'{count} public detail pages and sitemap generated.')
 
 

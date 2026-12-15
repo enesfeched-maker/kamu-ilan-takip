@@ -14,6 +14,7 @@ KAYNAK_DUYURU = 'https://karsiyaka.adalet.gov.tr/sozlesmeli-zabit-katibi-uygulam
 KRITER_ZABIT = 'https://pgm.adalet.gov.tr/Resimler/SayfaDokuman/5092025151355Değerlendirme%20Kriterleri.pdf'
 KRITER_ICRA = 'https://iidb.adalet.gov.tr/Resimler/SayfaDokuman/20260714115700787İcra%20Kâtipliği%20Uygulama%20Sınavı%20Değerlendirme%20Kriterleri.pdf'
 GUNCELLEME = '2026-11-01'
+REHBER_GUNCELLEME = '2026-12-15'   # klavye sınavı rehberi ve metin dizini (deneme sayfasıyla görev ayrımı)
 OG_GORSEL = 'assets/katiplik-og.png'
 STIL = ('<style>.ks-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.ks-metin{font:16px/1.75 ui-monospace,Consolas,"Courier New",monospace;'
         'background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;color:var(--ink);word-spacing:.04em}'
@@ -48,7 +49,10 @@ STIL = ('<style>.ks-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.
         '.ks-metin{border-left:5px solid var(--k-lime)}.ks-kelimeler code{background:color-mix(in srgb,var(--k-mor) 14%,var(--surface-2))}'
         '.ks-tablo tbody td:first-child b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--k-tur)}'
         '.ks-hesap{padding:18px;border-radius:16px;background:color-mix(in srgb,var(--k-mavi) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--k-mavi) 30%,var(--line))}'
-        '.ks-sonuc{border-left:5px solid var(--k-mavi)}</style>')
+        '.ks-sonuc{border-left:5px solid var(--k-mavi)}.ks-liste li{scroll-margin-top:90px}.ks-ac{flex:1 0 100%}.ks-ac summary{cursor:pointer;min-height:44px;'
+        'display:flex;align-items:center;font-weight:600}.ks-ac summary::before{content:"+";width:20px;font-weight:800}.ks-ac[open] summary::before{content:"–"}'
+        '@media print{.katip-sayfa .tb,.katip-sayfa .ab,.katip-sayfa .btn,.katip-sayfa .kp-hero,.katip-sayfa .ks-cta,.katip-sayfa .ks-ac summary,ins.adsbygoogle{display:none!important}'
+        '.ks-liste li{display:block;break-inside:avoid;border:0}.ks-metin{border:0;font-size:12pt}}</style>')
 
 
 def metinleri_oku(docs):
@@ -90,13 +94,13 @@ def _kabuk(su, baslik, aciklama, canonical, kok, kirinti_html, eyebrow, h1, giri
 
 def _araclar(kok):
     return ('<section class="bolum"><h2>Ücretsiz çalışma araçları</h2><ul>'
-            f'<li><a href="{kok}katiplik/">Katiplik klavye deneme sınavı</a>: resmî kriterlerle 3 dakikalık deneme, sonuç tutanağı ve klavye analizi</li>'
+            f'<li><a href="{kok}katiplik/">Online klavye denemesi</a>: resmî kriterlerle 3 dakikalık deneme, sonuç tutanağı ve klavye analizi</li>'
             f'<li><a href="{kok}katiplik/sinav-metinleri/">2025 zabıt katipliği sınav metinleri</a>: 30 resmî metin</li>'
             f'<li><a href="{kok}katiplik/dersler/">On parmak klavye dersleri</a>: Türkçe Q ve F klavye, 16 ders</li>'
             f'<li><a href="{kok}katiplik/antrenman/">Klavye hız testi ve kelime antrenmanı</a>: zayıf tuşların, sık hukuk kelimeleri</li>'
             f'<li><a href="{kok}katiplik/oyunlar/">Klavye oyunları</a>: Dosya Yetiştir ve Hata Avı</li>'
             f'<li><a href="{kok}katiplik/degerlendirme-kriterleri/">Değerlendirme kriterleri ve net hesaplama</a></li>'
-            f'<li><a href="{kok}katiplik/klavye-sinavi-rehberi/">Klavye sınavı nasıl yapılır? Hazırlık rehberi</a></li></ul></section>')
+            f'<li><a href="{kok}katiplik/klavye-sinavi-rehberi/">Zabıt katipliği klavye sınavı rehberi</a>: kaç kelime, şartlar, çalışma planı</li></ul></section>')
 
 
 def _ozet(metin, n=10):
@@ -155,12 +159,14 @@ def metin_sayfasi(su, base, metinler, i):
 def dizin_sayfasi(su, base, metinler):
     kok = '../../'
     canonical = f'{base}katiplik/sinav-metinleri/'
-    baslik = 'Katiplik Metinleri: 30 Resmî Zabıt Katipliği Sınav Metni | KPSS Tercihi'
-    aciklama = ('Zabıt katipliği sınav metinleri: Adalet Bakanlığının 2025 uygulamalı (klavye) sınavında kullandığı 30 resmî metin. Her metni oku, '
-                'aynı metinle 3 dakikalık deneme sınavını çöz ve net kelimeni gör.')
+    baslik = 'Katiplik Metinleri: 30 Resmî Klavye Sınavı Metni (Tamamı) | KPSS Tercihi'
+    aciklama = ('Katiplik metinlerinin tamamı tek sayfada: Adalet Bakanlığının 2025 zabıt katipliği klavye sınavı için yayımladığı 30 resmî metin. '
+                'Oku, yazdır ya da aynı metinle denemeyi başlat.')
     satirlar = ''.join(
-        f'<li><div><a href="metin-{i + 1}/"><b>Metin {i + 1}</b></a><small>{su.esc(_ozet(m[1], 12))} · {len(m[1].split())} kelime</small></div>'
-        f'<a class="btn btn-ikinci" href="{kok}katiplik/?k=zk2025&amp;m={i}&amp;mod=sinav&amp;basla=1" data-a="katiplik" data-a-x="dizin-sinav">Sınava gir</a></li>'
+        f'<li id="metin-{i + 1}"><div><b>Metin {i + 1}</b><small>{su.esc(_ozet(m[1], 12))} · {len(m[1].split())} kelime</small></div>'
+        f'<a class="btn btn-ikinci" href="{kok}katiplik/?k=zk2025&amp;m={i}&amp;mod=sinav&amp;basla=1" data-a="katiplik" data-a-x="dizin-sinav">Bu metinle dene</a>'
+        f'<details class="ks-ac"><summary>Metnin tamamını oku</summary><div class="ks-metin" lang="tr">{su.esc(m[1])}</div>'
+        f'<p><a href="metin-{i + 1}/">Metnin zor kelimeleri ve istatistikleri →</a></p></details></li>'
         for i, m in enumerate(metinler))
     sorular = [
         ('Zabıt katipliği sınav metinleri önceden yayımlanıyor mu?',
@@ -174,7 +180,13 @@ def dizin_sayfasi(su, base, metinler):
     ]
     govde = (f'<div class="ks-cta"><a class="btn btn-ana btn-buyuk" href="{kok}katiplik/?k=zk2025&amp;mod=sinav&amp;basla=1" data-a="katiplik" data-a-x="dizin-rastgele">'
              'Rastgele metinle sınava gir · 3:00</a><a class="btn btn-ikinci btn-buyuk" href="../degerlendirme-kriterleri/">Değerlendirme kriterleri</a></div>'
-             f'<section class="bolum"><h2>30 resmî metin</h2><ul class="ks-liste">{satirlar}</ul></section>'
+             '<section class="bolum"><h2>30 resmî metnin tamamı</h2><p>Metinler Bakanlığın yayımladığı gibi küçük harfli ve noktalamasızdır. Başlığa dokununca metnin '
+             'tamamı açılır.</p><div class="ks-cta"><button type="button" class="btn btn-ikinci" id="ks-hepsi" data-a="katiplik" data-a-x="dizin-hepsini-ac">Hepsini aç</button>'
+             '<button type="button" class="btn btn-ikinci" id="ks-yazdir" data-a="katiplik" data-a-x="dizin-yazdir">30 metni yazdır</button></div>'
+             f'<ul class="ks-liste">{satirlar}</ul></section>'
+             '<script>(function(){var d=[].slice.call(document.querySelectorAll(".ks-ac")),b=document.getElementById("ks-hepsi");function ac(x){d.forEach(function(e){e.open=x});'
+             'b.textContent=x?"Hepsini kapat":"Hepsini aç"}b.addEventListener("click",function(){ac(!d.every(function(e){return e.open}))});'
+             'document.getElementById("ks-yazdir").addEventListener("click",function(){ac(true);window.print()})})()</script>'
              + _sss_html(su.esc, sorular)
              + f'<p class="kp-note">Kaynak: Adalet Bakanlığı Personel Genel Müdürlüğü (<a href="{KAYNAK_ZIP}" rel="noopener" target="_blank">resmî arşiv</a>, '
                f'<a href="{KAYNAK_DUYURU}" rel="noopener" target="_blank">duyuru</a>). Daha eski yılların ve icra/CTE katipliğinin çalışma metinleri için '
@@ -182,13 +194,13 @@ def dizin_sayfasi(su, base, metinler):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'CollectionPage', 'name': 'Zabıt katipliği 2025 sınav metinleri', 'description': aciklama, 'url': canonical, 'inLanguage': 'tr-TR',
          'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(metinler), 'itemListElement': [
-             {'@type': 'ListItem', 'position': i + 1, 'url': f'{canonical}metin-{i + 1}/', 'name': f'Metin {i + 1}'} for i in range(len(metinler))]}},
+             {'@type': 'ListItem', 'position': i + 1, 'url': f'{canonical}#metin-{i + 1}', 'name': f'Metin {i + 1}'} for i in range(len(metinler))]}},
         _kirinti(base, [('Ana sayfa', base), ('Katiplik', f'{base}katiplik/'), ('Sınav metinleri', canonical)]),
         _sss_ld(sorular)]}
     kir = f'<a href="{kok}">Ana sayfa</a><span aria-hidden="true">/</span><a href="{kok}katiplik/">Katiplik</a>'
-    return canonical, _kabuk(su, baslik, aciklama, canonical, kok, kir, 'Zabıt katipliği · resmî metinler', 'Zabıt katipliği 2025 sınav metinleri',
+    return canonical, _kabuk(su, baslik, aciklama, canonical, kok, kir, 'Zabıt katipliği · resmî metinler', 'Katiplik metinleri: 2025 klavye sınavının 30 resmî metni',
                              'Adalet Bakanlığının 2025 zabıt katibi uygulamalı sınavı için sınavdan önce yayımladığı <b>30 resmî klavye metni</b>. '
-                             'Her metni oku, aynı metinle 3 dakikalık deneme sınavını çöz.', govde, ld, 'website')
+                             'Tamamı bu sayfada: oku, yazdır ya da aynı metinle 3 dakikalık denemeyi başlat.', govde, ld, 'website')
 
 
 HATA_TURLERI = [
@@ -262,9 +274,9 @@ def kriter_sayfasi(su, base):
 def rehber_sayfasi(su, base):
     kok = '../../'
     canonical = f'{base}katiplik/klavye-sinavi-rehberi/'
-    baslik = 'Zabıt Katipliği Klavye Sınavı: Kaç Kelime, F mi Q mu? | KPSS Tercihi'
-    aciklama = ('Zabıt katipliği klavye sınavı 3 dakika sürer, ilanlarda en az 90 net kelime aranır. Şartlar, sınavın işleyişi, '
-                'F mi Q klavye mi, 4 haftalık çalışma planı ve ücretsiz deneme sınavı.')
+    baslik = 'Zabıt Katipliği Klavye Sınavı: Kaç Kelime, Şartlar, F/Q | KPSS Tercihi'
+    aciklama = ('Zabıt katipliği klavye sınavı 3 dakika sürer, ilanlarda en az 90 net kelime aranır. Başarı şartları, hata oranı, atlanan kelime, '
+                'F mi Q klavye mi ve 4 haftalık plan.')
     # Search Console'daki uzun sorgulara (21 Kasım 2026) birebir cevap: sayfanın en üstünde durur.
     sorular = [
         ('Zabıt katipliği klavye sınavı nasıl oluyor?',
@@ -275,6 +287,9 @@ def rehber_sayfasi(su, base):
         ('Katiplik klavye sınavının şartları neler?',
          'Sınava, ilandaki eğitim ve KPSS şartlarını taşıyıp başvurusu kabul edilen adaylar girer. Başarılı sayılmak için net kelimenin ilandaki barajı '
          '(çoğunlukla 90) geçmesi, toplam atlamanın 22 kelimenin altında kalması ve hata oranının yüzde 25’i aşmaması gerekir.'),
+        ('Atlanan kelime ve hata oranı sonucu nasıl etkiler?',
+         'Atlanan kelime tek başına hata sayılmaz, ama toplam 22 kelimeye ulaşırsa sınav başarısızdır. Hatalı kelimelerin toplama oranı yüzde 25’i '
+         'aşarsa net kelimen yetse bile başarısız sayılırsın.'),
         ('Klavye sınavı ne zaman?',
          'Tarih her alım için ayrı belirlenir ve Adalet Bakanlığı ile adalet komisyonlarının duyurularında ilan edilir. Kesin tarih için başvurduğun ilanın duyurularını izle.'),
         ('Sınavda çıkacak metin önceden belli mi?', 'Bakanlık uygulamalı sınav metinlerini sınavdan önce yayımlar ve sınavda bu metinlerden biri kurayla seçilir. Yayımlanan metinlerle önceden çalışmak büyük avantaj sağlar.'),
@@ -291,7 +306,13 @@ def rehber_sayfasi(su, base):
     govde = ('<div class="ks-cta"><a class="btn btn-ana btn-buyuk" href="../" data-a="katiplik" data-a-x="rehber-sinav">Ücretsiz deneme sınavına gir</a>'
              '<a class="btn btn-ikinci btn-buyuk" href="../sinav-metinleri/">2025 resmî metinler</a></div>'
              + _sss_html(su.esc, sorular, 'Kısa cevaplar')
-             + '<section class="bolum"><h2>Klavye (uygulama) sınavı nasıl yapılır?</h2><p>Zabıt katipliği ve icra katipliği alımlarında adaylar önce uygulamalı '
+             + '<section class="bolum"><h2>Başarı şartları tek tabloda</h2><div style="overflow-x:auto"><table class="ks-tablo"><thead><tr><th>Ölçüt</th><th>Sınır</th>'
+             '<th>Ne demek?</th></tr></thead><tbody><tr><td><b>Süre</b></td><td>3 dakika</td><td>Süre dolunca yazım alanı kapanır; yarım kalan son kelime hata sayılmaz.</td></tr>'
+             '<tr><td><b>Net kelime</b></td><td>İlandaki baraj, çoğunlukla 90</td><td>Toplam yazılan kelimeden hatalı kelimeler çıkarılır.</td></tr>'
+             '<tr><td><b>Atlanan kelime</b></td><td>Toplam 22’den az</td><td>Ayrı ayrı ya da peş peşe atlamalar toplanır.</td></tr>'
+             '<tr><td><b>Hata oranı</b></td><td>En çok %25</td><td>Hatalı kelime sayısı, toplam yazılan kelimeye bölünür.</td></tr></tbody></table></div>'
+             '<p>Üç sınırdan biri aşılırsa sınav başarısızdır. Kendi sayılarını <a href="../degerlendirme-kriterleri/#hesapla">net hesaplayıcıda</a> deneyebilirsin.</p></section>'
+             '<section class="bolum"><h2>Klavye (uygulama) sınavı nasıl yapılır?</h2><p>Zabıt katipliği ve icra katipliği alımlarında adaylar önce uygulamalı '
              '(klavye) sınavına, başarılı olanlar sözlü sınava alınır. Uygulamalı sınavda bilgisayarda <b>3 dakika</b> boyunca ekranda verilen metni yazarsın. '
              'Metinler tamamen küçük harf ve noktalamasızdır. Süre bitince yazılan metin, Bakanlığın değerlendirme kriterlerine göre kelime kelime incelenir ve '
              '<b>net kelime</b> sayın bulunur.</p><p>Bakanlık, sınavda kullanılacak metinleri sınavdan önce internet sitesinde yayımlar; sınavda bu metinlerden '
@@ -311,7 +332,7 @@ def rehber_sayfasi(su, base):
                'ilanın resmî metnini ve Adalet Bakanlığı duyurularını esas al.</p>' + _araclar(kok))
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', 'headline': 'Zabıt katipliği klavye sınavı nasıl yapılır? Hazırlık rehberi', 'description': aciklama, 'inLanguage': 'tr-TR',
-         'mainEntityOfPage': canonical, 'datePublished': GUNCELLEME, 'dateModified': GUNCELLEME,
+         'mainEntityOfPage': canonical, 'datePublished': GUNCELLEME, 'dateModified': REHBER_GUNCELLEME,
          'author': {'@type': 'Organization', 'name': 'KPSS Tercihi', 'url': base}, 'publisher': {'@type': 'Organization', 'name': 'KPSS Tercihi', 'url': base}},
         _kirinti(base, [('Ana sayfa', base), ('Katiplik', f'{base}katiplik/'), ('Klavye sınavı rehberi', canonical)]), _sss_ld(sorular)]}
     kir = f'<a href="{kok}">Ana sayfa</a><span aria-hidden="true">/</span><a href="{kok}katiplik/">Katiplik</a>'
