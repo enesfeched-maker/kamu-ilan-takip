@@ -158,6 +158,22 @@ class KopyaTests(unittest.TestCase):
         self.assertEqual(kopya.kaynak_adlari(uyeler), ['SBB', 'ÇŞB', 'İŞKUR'])
         self.assertEqual(len(kopya.kaynak_baglantilari(uyeler)), 3)
 
+    def test_silinen_csb_sayfasi_ilan_belgesine_gider(self):
+        from datetime import datetime
+        import csb_kaynak
+        sayfa = 'https://yerelyonetimler.csb.gov.tr/x-duyuru-1'
+        ek = 'https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/ilan.docx'
+        pusula = {'ad': 'pusula.docx', 'link': 'https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-1.docx'}
+        k = {'id': 'csb-1', 'link': sayfa, 'kaynak': 'ÇŞB Yerel Yönetimler', 'son_tarih': '2026-01-02', 'belgeler': [pusula, {'ad': 'ilan.docx', 'link': ek}]}
+        self.assertEqual([b for _, b in kopya.kaynak_baglantilari([k])], [ek])
+        self.assertEqual([b for _, b in kopya.kaynak_baglantilari([dict(k, belgeler=[pusula])])], [''])
+        self.assertEqual([b for _, b in kopya.kaynak_baglantilari([dict(k, son_tarih='2099-01-02')])], [sayfa])
+        gun = datetime(2026, 12, 15)
+        self.assertTrue(csb_kaynak.sayfasi_silinir({'yayim_tarihi': '2026-10-26'}, gun))
+        self.assertFalse(csb_kaynak.sayfasi_silinir({'yayim_tarihi': '2026-12-03'}, gun))
+        self.assertFalse(csb_kaynak.sayfasi_silinir({'son_tarih': '2026-12-15'}, gun))
+        self.assertFalse(csb_kaynak.sayfasi_silinir({}, gun))
+
 
 def kk_kayit(n, kurum, baslik, son, **ek):
     return {'id': 'https://kariyerkapisi.gov.tr/IlanDetay?i=%08d-2222-4222-8222-222222222222' % n,
@@ -411,7 +427,7 @@ class SayfaKopyaTests(unittest.TestCase):
 
     def sayfa(self, kimlik):
         item = self.harita[kimlik]
-        bilgi = kopya.sayfa_bilgisi(self.kopyalar, item, self.harita)
+        bilgi = kopya.sayfa_bilgisi(self.kopyalar, item, self.harita, SIMDI)
         return site_uret.detail_page(item, kopya=bilgi, simdi=SIMDI)[1], bilgi
 
     def test_birincil_sayfada_kaynak_satiri(self):

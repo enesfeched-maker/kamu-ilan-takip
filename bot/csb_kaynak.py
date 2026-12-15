@@ -45,6 +45,31 @@ ARALIK = re.compile(r'(\d{1,2})\s*[./]\s*(\d{1,2})\s*[./]\s*(20\d{2})\s*[-–—
                     r'(\d{1,2})\s*[./]\s*(\d{1,2})\s*[./]\s*(20\d{2})(?!\d)(?:\s*tarihleri\s+aras)?')   # 'tarihleri arasında' yazılmayabilir: '01/12/2026-3/12/2026 istenilen belgeler…'
 
 
+SAYFA_OMRU_GUN = 45   # son tarihi yazmayan duyurunun sayfası yayımından bu kadar gün sonra silinmiş sayılır
+
+
+def ilan_eki(item):
+    """Duyurunun ilan belgesi (docx/pdf) ya da None. 'pusula örneği' her duyuruda duran genel dosyadır, ilan belgesi sayılmaz."""
+    for b in item.get('belgeler') or []:
+        adres = str(b.get('link') or '')
+        if EK_ADRESI.match(adres) and not adres.rsplit('/', 1)[1].lower().startswith('pusula'):
+            return adres
+    return None
+
+
+def sayfasi_silinir(item, simdi=None):
+    """ÇŞB, başvurusu biten duyurunun sayfasını siliyor (404), ilan belgesi ise webdosya'da açık kalıyor (15 Aralık 2026 ölçümü).
+    Son gün geçtiyse, son gün yazmıyorsa yayımından SAYFA_OMRU_GUN sonra True."""
+    bugun = (simdi or now()).date()
+    try:
+        son = str(item.get('son_zaman') or item.get('son_tarih') or '')[:10]
+        if son:
+            return date.fromisoformat(son) < bugun
+        return (bugun - date.fromisoformat(str(item.get('yayim_tarihi') or item.get('ilk_gorulme') or '')[:10])).days > SAYFA_OMRU_GUN
+    except ValueError:
+        return False
+
+
 def guvenli_adres(deger, taban=''):
     adres = urllib.parse.urljoin(taban, deger)
     p = urllib.parse.urlsplit(adres)

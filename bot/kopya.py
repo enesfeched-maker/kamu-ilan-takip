@@ -574,7 +574,7 @@ def kopya_bul(ilanlar):
             'uyeler': {l: g for l, g in gruplar.items() if len(g) > 1}}
 
 
-def sayfa_bilgisi(kopyalar, item, kimlik_harita):
+def sayfa_bilgisi(kopyalar, item, kimlik_harita, simdi=None):
     """Ayrıntı sayfası için: ikincil kayıtta {'rol': 'ikincil', 'birincil': anahtar}; birincilde {'rol': 'birincil', 'adlar', 'baglantilar'}; yoksa None."""
     kimlik = item.get('id')
     birincil = (kopyalar.get('kopya_of') or {}).get(kimlik)
@@ -583,7 +583,7 @@ def sayfa_bilgisi(kopyalar, item, kimlik_harita):
         return {'rol': 'ikincil', 'birincil': ks.anahtar(hedef)} if hedef else None
     uyeler = (kopyalar.get('uyeler') or {}).get(kimlik)
     if uyeler:
-        return {'rol': 'birincil', 'adlar': kaynak_adlari(uyeler), 'baglantilar': kaynak_baglantilari(uyeler), 'ikincil_idler': [m['id'] for m in uyeler[1:]]}
+        return {'rol': 'birincil', 'adlar': kaynak_adlari(uyeler), 'baglantilar': kaynak_baglantilari(uyeler, simdi), 'ikincil_idler': [m['id'] for m in uyeler[1:]]}
     return None
 
 
@@ -598,13 +598,17 @@ def kaynak_adlari(uyeler):
     return sorted(sonuc, key=lambda a: AD_SIRASI.index(a) if a in AD_SIRASI else 9)
 
 
-def kaynak_baglantilari(uyeler):
-    """[(kısa ad, resmî bağlantı)] — yalnız resmî sunucular, tekrarsız."""
+def kaynak_baglantilari(uyeler, simdi=None):
+    """[(kısa ad, resmî bağlantı)] — yalnız resmî sunucular, tekrarsız. Sayfası silinen ÇŞB duyurusunda bağlantı ilan belgesine
+    gider; belge de yoksa bağlantı '' olur (yalnız ad yazılır)."""
+    from csb_kaynak import ilan_eki, sayfasi_silinir
     sonuc, gorulen = [], set()
     for m in uyeler:
+        silinen = sayfasi_silinir(m, simdi)
         for s in _kaynak_listesi(m):
             u = urlparse(s.get('link') or '')
             if u.scheme == 'https' and u.hostname in RUTBE and not u.username and not u.password and s['link'] not in gorulen:
                 gorulen.add(s['link'])
-                sonuc.append((_ad_kisalt(s.get('ad') or ''), s['link']))
+                bag = (ilan_eki(m) or '') if silinen and u.hostname == CSB_HOST else s['link']
+                sonuc.append((_ad_kisalt(s.get('ad') or ''), bag))
     return sonuc

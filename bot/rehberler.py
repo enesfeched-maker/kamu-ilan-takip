@@ -1015,7 +1015,10 @@ def hub(base):
     kartlar = ''.join(f'<li><a href="{su.esc(r[0])}/"><b>{su.esc(r[1])}</b></a><p class="muted">{su.esc(r[2])}</p></li>' for r in [(r[0], _baslik(r), r[2]) for r in REHBERLER])
     aciklama = 'KPSS ile memur olmak, puan türleri, belediye ve işçi alımları, 4/B, bilişim personeli ve başvuru belgeleri üzerine sade rehberler.'
     html = (su.sayfa_basi('KPSS ve kamu ilanları rehberleri | KPSS Tercihi', aciklama, su.esc(canonical), kok,
-                          ek_head=f'<meta property="og:url" content="{su.esc(canonical)}"><link rel="stylesheet" href="../rehber.css?v=1">')
+                          ek_head=f'<meta property="og:url" content="{su.esc(canonical)}"><link rel="stylesheet" href="../rehber.css?v=1">'
+                                  + su.sayfa_ld('CollectionPage', base, canonical, 'KPSS ve kamu ilanları rehberleri', aciklama, mainEntity={
+                                      '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': n, 'name': _baslik(r), 'url': f'{canonical}{r[0]}/'}
+                                                                               for n, r in enumerate(REHBERLER, 1)]}))
             + f'<body class="kurum-page"><a class="skip" href="#icerik">İçeriğe geç</a>{su.ust_html(kok)}'
             + '<section class="kp-hero"><div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="../">Ana sayfa</a>'
               '<span aria-hidden="true">/</span><span>Rehberler</span></nav><span class="eyebrow">Rehber</span>'

@@ -170,6 +170,26 @@ class PuanSayfalariTest(unittest.TestCase):
             self.assertNotIn('döneminde aynı aralıkta', h)   # önceki dönem yok
 
 
+class BolumBasligiTest(unittest.TestCase):
+    def test_ayni_bolum_iki_duzeyde_ayri_baslik_alir(self):
+        import puan_sayfalari as ps
+        for ad in ('Lojistik Yönetimi', 'Tapu ve Kadastro / Tapu Kadastro'):
+            bir = ps.bolum_basligi(ad, 'Lisans')
+            iki = ps.bolum_basligi(ad, 'Önlisans', {bir})
+            self.assertNotEqual(bir, iki)
+            self.assertIn('(Önlisans)', iki)
+
+    def test_uzun_dal_adi_yarida_kesilmez(self):
+        import puan_sayfalari as ps
+        from site_uret import TITLE_SINIRI
+        b = {ps.bolum_basligi('Elektrik-elektronik Teknolojisi — ' + d, 'Ortaöğretim')
+             for d in ('Elektrik Tesisatları ve Dağıtımı', 'Elektrik Tesisatları ve Pano Montörlüğü')}
+        self.assertEqual(len(b), 2)
+        for x in b:
+            self.assertLessEqual(len(x), TITLE_SINIRI)
+            self.assertIn('KPSS kadroları', x)
+
+
 class BolumSayfalariTest(unittest.TestCase):
     """Üniversite bölümüne göre sayfalar (docs/kpss-taban-puanlari/<düzey>/bolumler/)."""
 
