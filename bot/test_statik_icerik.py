@@ -56,6 +56,33 @@ class AnaSayfaTest(unittest.TestCase):
         self.assertIn('<div class="bos-kutu" id="empty" hidden>', yeni)
         self.assertEqual(si.anasayfa_html(yeni, self.sec(), si.ozet_cumlesi(self.liste), 6), yeni)   # ikinci çalıştırma aynı
 
+    def test_tercih_kutusu_tarihe_gore(self):
+        import rehberler
+        eski = rehberler.TERCIH_DONEMLERI
+        self.addCleanup(setattr, rehberler, 'TERCIH_DONEMLERI', eski)
+        rehberler.TERCIH_DONEMLERI = [('KPSS-2098/1', 'Örnek yerleştirme', '2099-03-10', '2099-03-17')]
+        sayfa = '<meta name="description" content="eski"><!--tercih--><!--/tercih--><p>son</p>'
+        an = lambda ay, gun: datetime(2099, ay, gun, 12, 0, tzinfo=TR)
+        once = si.tercih_yaz(sayfa, an(3, 1))
+        self.assertIn('KPSS 2098/1 tercihleri: 10–17 Mart</h2>', once)
+        self.assertIn('content="KPSS 2098/1 tercihleri 10–17 Mart. ', once)
+        self.assertIn('href="puanlar/"', once)
+        self.assertIn('href="rehber/kpss-tercih/"', once)
+        self.assertEqual(si.tercih_yaz(once, an(3, 1)), once)   # idempotent
+        for gun in (10, 17):
+            self.assertIn('tercihleri başladı: son gün 17 Mart</h2>', si.tercih_yaz(once, an(3, gun)))
+        sonra = si.tercih_yaz(once, an(3, 18))   # dönem bitince kutu kendiliğinden kalkar
+        self.assertIn('<!--tercih--><!--/tercih--><p>son</p>', sonra)
+        self.assertIn(si.ACIKLAMA_GENEL, sonra)
+        self.assertEqual(si.tercih_yaz('<p>x</p>', an(3, 1)), '<p>x</p>')   # işaret yoksa dokunmaz
+        self.assertEqual(si._aralik('2099-12-28', '2100-01-04'), '28 Aralık – 4 Ocak')
+        self.assertLessEqual(len(si.tercih_metni(an(3, 1))[1]), 180)
+
+    def test_ana_sayfada_tercih_isareti_var(self):
+        metin = (Path(__file__).resolve().parents[1] / 'docs' / 'index.html').read_text(encoding='utf-8')
+        self.assertEqual(len(si.TERCIH_KUTU.findall(metin)), 1)
+        self.assertEqual(len(si.ACIKLAMA_META.findall(metin)), 1)
+
     def test_isaret_yoksa_none(self):
         self.assertIsNone(si.anasayfa_html('<html></html>', [], '', 0))
         self.assertIsNone(si.anasayfa_html(ANA.replace('id="filter-summary"', 'id="x"'), [], '', 0))

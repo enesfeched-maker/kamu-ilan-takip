@@ -22,7 +22,7 @@ class NereyeSayfaTesti(unittest.TestCase):
         import site_uret as su
         ust = su.ust_html('../')
         self.assertIn('<a href="../nereye/" data-a="menu" data-a-x="Bana Uygun İlanlar" class="tb-cta">Bana Uygun İlanlar</a>', ust)
-        self.assertNotIn('>Tercih Robotu</a>', ust)   # 24 Kasım 2026: kullanıcı menüden kaldırdı
+        self.assertIn('<a href="../puanlar/" data-a="menu" data-a-x="Tercih Robotu">Tercih Robotu</a>', ust)   # 15 Aralık 2026: menüye geri kondu
 
     def test_telefon_seridi(self):
         import site_uret as su

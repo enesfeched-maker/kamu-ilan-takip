@@ -246,3 +246,22 @@ html body .tb-nav>a.tb-cta::after{display:none}
 @media (max-width:1020px){.tb .tb-uygun{display:flex;align-items:center;justify-content:center;gap:8px;background:#F99D1B;color:#12354E;font-weight:800;font-size:15px;letter-spacing:-.005em;text-decoration:none;min-height:42px;padding:0 16px}
 .tb .tb-uygun svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .tb .tb-uygun:active{background:#E58C0C}}
+
+/* Altı bağlantılı menü (15 Aralık 2026: Tercih Robotu geri geldi) masaüstünde taşmasın; çubuk en çok 1200 px */
+@media (min-width:1021px){
+  html body .tb-ic{gap:12px}
+  html body .tb-nav>a{padding:8px}
+  html body .tb-nav>a.tb-cta{padding:8px 13px}
+  html body .tb-nav>a.tb-yeni{padding:7px 12px}
+  html body .tb-ayrac{margin:0 4px}
+  html body .tb-tg{margin-left:4px}
+  html body .tb-tg .tam{display:none}
+  html body .tb-tg .kisa{display:inline}
+}
+@media (min-width:1021px) and (max-width:1279px){html body .tb-nav .tb-rozet{display:none}}
+@media (min-width:1021px) and (max-width:1080px){html body .tb-marka span{display:none}}
+@media (min-width:1021px) and (max-width:1160px){
+  html body .tb-nav>a{font-size:13px;padding:8px 6px}
+  html body .tb-nav>a.tb-cta{padding:8px 11px}
+  html body .tb-nav>a.tb-yeni{padding:7px 10px;margin:0 2px}
+}

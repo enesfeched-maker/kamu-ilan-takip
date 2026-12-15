@@ -111,6 +111,46 @@ def anasayfa_html(metin, satirlar, toplam_cumle, uygun_sayi):
     return yeni
 
 
+TERCIH_KUTU = re.compile(r'<!--tercih-->.*?<!--/tercih-->', re.S)
+ACIKLAMA_META = re.compile(r'(<meta name="description" content=")[^"]*(">)')
+ACIKLAMA_GENEL = ('KPSS tercih robotuna puanını yaz, önceki dönemlerde puanının yettiği kadroları gör. '
+                  'KPSS taban puanları ve açık kamu ilanları tek yerde.')
+
+
+def _aralik(bas, son):
+    """'17–24 Aralık'; ay değişiyorsa '28 Aralık – 4 Ocak'."""
+    b, s = date.fromisoformat(bas), date.fromisoformat(son)
+    if (b.year, b.month) == (s.year, s.month):
+        return f'{b.day}–{s.day} {AY[s.month - 1]}'
+    return f'{b.day} {AY[b.month - 1]} – {s.day} {AY[s.month - 1]}'
+
+
+def tercih_metni(simdi):
+    """(kutu başlığı, sayfa açıklaması): tercih dönemi yaklaşıyor ya da sürüyorsa; değilse (None, genel açıklama).
+    Tarihler rehberler.TERCIH_DONEMLERI'nden (ÖSYM takvimi) gelir."""
+    from rehberler import tercih_donemi
+    durum, d = tercih_donemi(simdi)
+    if durum not in ('yaklasan', 'suruyor'):
+        return None, ACIKLAMA_GENEL
+    ad, aralik = d[0].replace('-', ' ', 1), _aralik(d[2], d[3])
+    son = date.fromisoformat(d[3])
+    baslik = f'{ad} tercihleri: {aralik}' if durum == 'yaklasan' else f'{ad} tercihleri başladı: son gün {son.day} {AY[son.month - 1]}'
+    return baslik, f'{ad} tercihleri {aralik}. {ACIKLAMA_GENEL}'
+
+
+def tercih_yaz(metin, simdi):
+    """Ana sayfadaki tercih kutusunu ve açıklamayı tarihe göre yazar; dönem yoksa kutu boş kalır. İşaret yoksa metin değişmez."""
+    if not TERCIH_KUTU.search(metin):
+        return metin
+    baslik, aciklama = tercih_metni(simdi)
+    kutu = '' if not baslik else (
+        f'<section class="wrap ny-tercih-kap" aria-labelledby="tercih-baslik"><div class="ny-tercih"><h2 id="tercih-baslik">{esc(baslik)}</h2>'
+        '<div class="ny-tercih-bag"><a class="ana" href="puanlar/" data-a="menu" data-a-x="Tercih robotu (kutu)">Tercih robotu</a>'
+        '<a href="rehber/kpss-tercih/" data-a="menu" data-a-x="Tercih rehberi (kutu)">Tercih nasıl yapılır?</a></div></div></section>')
+    metin = TERCIH_KUTU.sub(lambda m: f'<!--tercih-->{kutu}<!--/tercih-->', metin, count=1)
+    return ACIKLAMA_META.sub(lambda m: m.group(1) + esc(aciklama) + m.group(2), metin, count=1)
+
+
 def _puan(p):
     return '—' if p is None else f'{p:.5f}'.replace('.', ',')
 
@@ -173,7 +213,8 @@ def yaz(docs, gorunen, sayfali, noindex, simdi=None):
     try:
         eski = _oku(ana)
         uygun = uygun_ilanlar(gorunen)
-        sonuc.append(_yaz(ana, eski, anasayfa_html(eski, sec(gorunen, sayfali, noindex, simdi), ozet_cumlesi(gorunen), len(uygun))))
+        yeni = anasayfa_html(eski, sec(gorunen, sayfali, noindex, simdi), ozet_cumlesi(gorunen), len(uygun))
+        sonuc.append(_yaz(ana, eski, yeni and tercih_yaz(yeni, simdi)))
     except Exception as hata:
         print(f'Uyarı: ana sayfa statik içeriği yazılamadı: {hata}')
     puan = docs / 'puanlar' / 'index.html'
