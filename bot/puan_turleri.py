@@ -42,10 +42,10 @@ def bolum(esc):
     """Rehberdeki 'Bütün puan türleri' bölümü: üç tablo."""
     from puan_sayfalari import _tablo
     gk = ('Genel yetenek', 'Genel kültür')
-    genel = _tablo(['Puan türü', 'Mezuniyet', 'Ağırlıklar'], [[f'<b>KPSS{esc(p)}</b>', esc(m), esc(_yaz(a))] for p, m, a in GENEL])
+    genel = _tablo(['Puan türü', 'Mezuniyet', 'Ağırlıklar'], [[f'<b>KPSS{esc(p)}</b>', esc(m), f'<span class="kp-uzun">{esc(_yaz(a))}</span>'] for p, m, a in GENEL])
     alan = _tablo(['Puan türü', 'Alan testleri', 'Yetenek + kültür'],
                   [[f'<b>KPSS{esc(p)}</b>', esc(_yaz(a, gk)), esc(' + '.join(f'%{v}' for ad, v in agirlik(a) if ad in gk))] for p, a in ALAN])
-    dhbt = _tablo(['Puan türü', 'Mezuniyet', 'Ağırlıklar'], [[f'<b>KPSS{esc(p)}</b>', esc(m), esc(_yaz(a))] for p, m, a in DHBT])
+    dhbt = _tablo(['Puan türü', 'Mezuniyet', 'Ağırlıklar'], [[f'<b>KPSS{esc(p)}</b>', esc(m), f'<span class="kp-uzun">{esc(_yaz(a))}</span>'] for p, m, a in DHBT])
     return ('<section class="bolum"><h2>Bütün KPSS puan türleri ve ağırlıkları</h2>'
             f'<h3>Memur alımlarında kullanılanlar</h3>{genel}'
             f'<h3>A grubu puan türleri (P4–P48)</h3><p>Müfettiş, uzman ve denetmen yardımcılığı gibi kadrolarda ilan hangi numarayı istiyorsa o puana bakılır. P10 tabloda yoktur.</p>{alan}'

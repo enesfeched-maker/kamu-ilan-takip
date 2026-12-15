@@ -236,13 +236,17 @@ def kadro_cumleleri(donemler):
     return cumleler
 
 
-def kadro_sorulari(ad, duzey_ad, donemler):
+def kadro_sorulari(ad, duzey_ad, donemler, son_yerlestirme=None):
     """Kadro sayfasının kısa cevapları (15 Kasım 2026 SEO denetimi: kadro sayfalarının çoğu ince kalıp dizin dışındaydı).
     Tamamı veriden: son dönemin en düşük puanı ve medyanı, kontenjan/yerleşen, en çok kadro açan kurumlar, dönem dönem kontenjan."""
     sirali = sorted(donemler, key=_donem_anahtar)
     son = sirali[-1]
     d, dz = donem_yaz(son), duzey_ad.lower()
     sc = []
+    if son_yerlestirme and _donem_anahtar(son_yerlestirme) > _donem_anahtar(son):   # '2026 hemşire atama puanları' aramasının açık cevabı
+        sc.append((f'{donem_yaz(son_yerlestirme)} yerleştirmesinde {dz} {ad} kadrosu açıldı mı?',
+                   f'Hayır. ÖSYM’nin {donem_yaz(son_yerlestirme)} {dz} yerleştirmesinde {ad} kadrosu yoktu; bu yüzden o döneme ait atama puanı da yok. '
+                   f'En son {d} döneminde kadro açıldı, aşağıdaki puanlar o döneme ait.'))
     rows = [r for r in donemler[son] if isinstance(r.get('min'), (int, float))]
     if rows:
         en = min(rows, key=lambda r: (r['min'], str(r.get('kurum'))))
@@ -292,8 +296,8 @@ def kurum_bolumu(ad, donemler):
             + _tablo(['Kurum', 'Kadro sayısı', 'Toplam kontenjan', 'En düşük puan'], satir) + '</section>')
 
 
-def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, son_yil, acik=None):
-    """donemler: {dönem: [satır]}; acik: bu unvanla başvurusu açık ilan kayıtları."""
+def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, son_yil, acik=None, son_yerlestirme=None):
+    """donemler: {dönem: [satır]}; acik: bu unvanla başvurusu açık ilan kayıtları; son_yerlestirme: düzeyin verideki en son dönemi."""
     sirali = sorted(donemler, key=_donem_anahtar)
     son = sirali[-1]
     oz = _ozet(donemler[son])
@@ -309,7 +313,7 @@ def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, so
         cumle += f'; en düşük puan {_p(oz["min"])}, en yüksek {_p(oz["max"])}'
     cumle += '.'
     toplam_kadro = sum(len(v) for v in donemler.values())
-    ozet_p = (f'KPSS {duzey_ad.lower()} {ad} kadrosu için {len(sirali)} dönemde toplam {tam(toplam_kadro)} kadro yer aldı. '
+    ozet_p = (f'KPSS ile {duzey_ad.lower()} {ad} atama puanları: {ad} kadrosu için {len(sirali)} dönemde toplam {tam(toplam_kadro)} kadro yer aldı. '
               + cumle + ' Puanlar ÖSYM\'nin yayımladığı yerleştirme sayısal bilgilerindeki en düşük ve en yüksek puanlardır; aşağıda dönem dönem özet ve son iki dönemin kadro kadro dökümü var.')
     aciklama = f'{ad} ({duzey_ad}) KPSS taban puanları: {cumle}'
     if len(aciklama) + 30 <= 160:
@@ -332,7 +336,7 @@ def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, so
     tespit = f'<section class="bolum">{tespit}</section>' if tespit else ''
     icerik = (_hero(_crumbs(kok, kir), f'KPSS {ad} Taban Puanları ({duzey_ad})', ozet_p)
               + f'<main id="icerik" class="wrap kp-main">{_acik_bolum(f"Başvurusu açık {ad} ilanları", acik, kok)}{tespit}<section class="bolum"><div class="bolum-bas"><h2>Dönem dönem özet</h2></div>{ozet_tablo}</section>{detay}'
-              f'{kurum_bolumu(ad, donemler)}{_soru_bolumu(kadro_sorulari(ad, duzey_ad, donemler))}'
+              f'{kurum_bolumu(ad, donemler)}{_soru_bolumu(kadro_sorulari(ad, duzey_ad, donemler, son_yerlestirme))}'
               f'<section class="bolum"><p><a href="../">← Tüm {esc(duzey_ad.lower())} kadroları</a> · <a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p></section></main>')
     kirinti = [('Ana sayfa', base), ('KPSS Taban Puanları', base + KLASOR + '/'), (duzey_ad, f'{base}{KLASOR}/{duzey_slug}/'),
                (ad, f'{base}{KLASOR}/{duzey_slug}/{slug}/')]
@@ -812,7 +816,7 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
         sluglar = benzersiz_sluglar([u for u, d in grup.items() if sum(len(r) for r in d.values()) >= MIN_SATIR])
         for unvan, s in sluglar.items():
             acik_k = acik_kadro_ilanlari(adaylar, slug, unvan)
-            url, h = kadro_sayfasi(base, slug, ad, unvan, s, grup[unvan], ilk_yil, son_yil, acik_k)
+            url, h = kadro_sayfasi(base, slug, ad, unvan, s, grup[unvan], ilk_yil, son_yil, acik_k, son_donem)
             _yaz(docs, f'{slug}/{s}', h)
             if kadro_dizinlenir(grup[unvan]):
                 adresler.append(url)
