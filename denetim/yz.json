@@ -20630,6 +20630,70 @@
    ]
   }
  },
+ "sbb-e269231e94e141c09144ebcd": {
+  "zaman": "2026-12-15T10:39:26+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "8bcb0ed99cc1ec9f",
+  "baslik": "MARDİN ARTUKLU ÜNİVERSİTESİ - 2 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Telkari Ustası",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Mardin",
+     "kosullar": [
+      "Altın-gümüş işlemeciliğinde en az 5 yıl tecrübeli olduğunu barkodlu SGK Hizmet Dökümü veya Çalışma Belgesiyle belgelemek.",
+      "İlgili alanda yükseköğretim kurumlarında eğitmenlik yaptığını belgelemek.",
+      "KPSS şartı yok; yalnızca mesleki uygulama sınavına girilir."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Tespihçi)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Mardin",
+     "kosullar": [
+      "Herhangi bir ortaöğretim programından mezun olmak.",
+      "Tespihçilik Ustalık Yeterlilik Belgesine sahip olmak.",
+      "İlgili alanda yükseköğretim kurumlarında eğitmenlik yaptığını belgelemek.",
+      "Tespih imalatı ve işlenmesinde en az 3 yıl mesleki tecrübeye sahip olduğunu belgelemek."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2026-12-29",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-15",
+   "kpss_gerekli": true,
+   "iller": [
+    "Mardin"
+   ],
+   "ortak_kosullar": [
+    "Başvuru Kariyer Kapısı'ndan 15–29 Aralık 2026 arasında yapılır.",
+    "Başvuru bilgileri belgesi en geç 5 Ocak 2027 saat 17:00'ye kadar Rektörlük Genel Evrak Birimine elden teslim edilir.",
+    "Tespihçi için sınav yok; KPSS P94 puan sırasına göre alınır. Telkari Ustası mesleki uygulama sınavıyla alınır."
+   ],
+   "ozet": "Mardin Artuklu Üniversitesi 1 telkari ustası ve 1 tespihçi (destek personeli) sözleşmeli alacak. Başvurular 15–29 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P94"
+   ]
+  }
+ },
  "sbb-e42f54f6c5a3e6f7131e32b7": {
   "zaman": "2026-12-02T14:49:44+03:00",
   "surum": 4,
