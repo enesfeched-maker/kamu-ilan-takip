@@ -91,6 +91,7 @@ def uygula(ilanlar, bugun=None, kopya_of=None):
         except Exception:
             kopya_of = {}
     bagli = 0
+    from csb_kaynak import ilan_eki
     duyurular = sorted((i for i in ilanlar if i.get('duyuru_turu') and 'iptal' not in norm(i.get('duyuru_turu'))
                         and not akademik_ilan(i)), key=lambda i: i.get('ilk_gorulme') or '')
     for d in duyurular:
@@ -114,6 +115,9 @@ def uygula(ilanlar, bugun=None, kopya_of=None):
             d['duzeltme_yeni_tarih'] = yeni.isoformat()
         kayit = {'id': d['id'], 'link': d.get('link', ''), 'tur': tur, 'cumle': _bitisik(duzeltilen_kisim(d))[:400],
                  'tarih': (d.get('ilk_gorulme') or '')[:10]}
+        ek = ilan_eki(d)
+        if ek:
+            kayit['belge'] = ek   # ÇŞB duyuru sayfası sonradan silinince ilan sayfasındaki bağlantı buraya gider
         if yeni:
             kayit['yeni_son_tarih'] = yeni.isoformat()
         for a in adaylar:
