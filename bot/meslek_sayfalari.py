@@ -46,6 +46,24 @@ MESLEKLER = (
 # Mesleğe özgü sabit kısa cevaplar (veriden gelenlerin ardından, sayfanın en üstünde). Sorular Search Console'da gösterimi
 # yüksek, tıklaması düşük sorgulardan (21 Kasım 2026). Yaş ve puan cümleleri ilanlar.json'daki zabıta ilanlarıyla doğrulandı.
 GENEL_SORULAR = {
+    'itfaiye-eri': (
+        ('İtfaiye eri alımı ne zaman yapılır?',
+         'Merkezi bir takvim yoktur. Belediyeler kadro izni çıktıkça yıl içinde ayrı ayrı ilan açar; ilanda başvuru günleri, sınav günü ve yeri '
+         'birlikte yazar. Başvurusu açık olanlar bu sayfada listelenir.'),
+        ('İtfaiye eri olmak için yaş sınırı kaç?',
+         'İlanlarda “sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak” şartı aranır. Yaş, başvuru gününe göre değil sınav gününe göre hesaplanır.'),
+        ('İtfaiye eri boy ve kilo şartı nedir?',
+         'Boy erkeklerde en az 1,67 metre, kadınlarda en az 1,60 metre olmalı. Boyun bir metreden fazla olan kısmı ile kilo arasında en fazla 10 kilo '
+         'fark aranır; ölçüm tartı aletinde, aç ve çıplak ayakla yapılır.'),
+        ('İtfaiye eri KPSS puanı kaç olmalı?',
+         'Puan türü mezuniyete göre değişir: lisans P3, önlisans P93, ortaöğretim P94. Bu sayfadaki son ilanlarda kadroya göre en az 60, 65 ya da '
+         '70 puan istendi. Asgari puan ilandan ilana değişir.'),
+        ('İtfaiye eri alımında ehliyet şart mı?',
+         'Evet. İlanların çoğu en az B sınıfı, bir kısmı C sınıfı sürücü belgesi ister. Hangi sınıfın arandığı kadronun satırında yazar.'),
+        ('İtfaiye eri başvurusu nasıl yapılır, sınavda ne sorulur?',
+         'Başvuru belediyeye yapılır; son ilanlarda çoğunlukla şahsen başvuru istendi. Puanı yetenler sözlü ve uygulamalı sınava çağrılır. Başarılı '
+         'sayılmak için gereken puan ve sınav konuları ilan metninde yazar.'),
+    ),
     'zabita-memuru': (
         ('Zabıta alımı başvurusu nasıl yapılır?',
          'Zabıta memurlarını belediyeler kendisi alır; ÖSYM tercihiyle zabıta alımı yapılmaz. Başvuru yolu ilanda yazar: çoğu belediye '
@@ -251,7 +269,7 @@ def meslek_sayfasi(base, slug, ad, acik, gecmis, puanlar, simdi, sayfali=None, d
               f'<a href="{kok}">Tüm açık ilanlar</a></p>'
               '<p><a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="meslek">'
               f'Yeni {esc(adk)} ilanlarını Telegram kanalında duyuruyoruz →</a></p></section>')
-    baslik = (f'{ad} Alımı {yil}: Yaş Sınırı ve KPSS Puanı' if genel
+    baslik = (f'{ad} Alımı {yil}: Ne Zaman, Yaş Sınırı, KPSS Puanı' if genel
               else f'{ad} Alımı {yil}: Açık İlanlar ve Başvuru Tarihleri')
     aciklama = f'{ad} alımı {yil}: ' + giris.replace(' İlanlar resmî kaynaklardan derlenir; yeni ilan çıktığında bu sayfaya eklenir.', '')
     if puanlar:

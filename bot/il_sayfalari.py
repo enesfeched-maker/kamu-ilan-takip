@@ -147,16 +147,18 @@ def _bolum(baslik, govde, sayi_=None):
     return f'<section class="bolum"><div class="bolum-bas"><h2>{esc(baslik)}{rozet}</h2></div>{govde}</section>'
 
 
-def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_slug=None, kurum_var=None):
+def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_slug=None, kurum_var=None, ortak=None, gecmis=None,
+               sayfali=None, docs='.'):
     """kadro_slug(düzey, unvan) -> slug|None (taban puanı sayfası varsa); kurum_var(slug) -> bool. (canonical, html)."""
     kok = '../../'
     ks = _ks()
+    import il_zengin as iz
     satir_n, kontenjan, donemler = _toplam(il_duzeyleri)
     giris = (f'ÖSYM\'nin KPSS merkezi yerleştirme sonuçlarında {il} için {donem_yaz(donemler[0])}–{donem_yaz(donemler[-1])} dönemlerinde '
              f'{tam(satir_n)} kadro satırı ve {tam(kontenjan)} kontenjan yer aldı.')
     if acik:
         giris += f' Şu an ili {il} olan başvurusu açık {tam(len(acik))} ilan var.'
-    tespitler = bulgular(il, il_duzeyleri, veriler, secili)
+    tespitler = bulgular(il, il_duzeyleri, veriler, secili) + (iz.konum_cumleleri(il, ortak) if ortak else [])
     bolumler = ''
     if acik:
         bolumler += _bolum('Başvurusu açık ilanlar', acik_satirlari(acik, kok), len(acik))
@@ -164,6 +166,17 @@ def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_
         bolumler += _bolum('Başvurusu açık ilanlar', f'<p>Şu an ili {esc(il)} olarak belirtilmiş açık ilan yok. <a href="{kok}#ilanlar">Tüm açık ilanlar →</a></p>')
     if tespitler:
         bolumler += _bolum('Öne çıkanlar', '<ul>' + ''.join(f'<li>{esc(c)}</li>' for c in tespitler) + '</ul>')
+    if ortak:
+        bolumler += ps._soru_bolumu(iz.sorular(il, il_duzeyleri, veriler, len(acik), guncelleme))
+        basamak = iz.basamak_tablosu(il, il_duzeyleri, veriler)
+        if basamak:
+            bolumler += _bolum(f'Kaç puanla {il} kadrolarına yerleşildi?', basamak)
+        kadrolar = iz.kadro_tablosu(il_duzeyleri, veriler, secili, kok, kadro_slug)
+        if kadrolar:
+            bolumler += _bolum(f'En çok kontenjan açılan kadrolar ({an.donem_araligi(secili)})', kadrolar)
+        b_baslik, b_govde = iz.bolum_tablosu(il, il_duzeyleri, ortak, kok, docs)
+        if b_govde:
+            bolumler += _bolum(b_baslik, b_govde)
     for duzey, (ad, _) in veriler.items():
         dz = il_duzeyleri.get(duzey)
         if not dz:
@@ -194,6 +207,13 @@ def il_sayfasi(base, il, il_duzeyleri, veriler, secili, acik, guncelleme, kadro_
         bolumler += _bolum(f'En çok kontenjan açan kurumlar ({an.donem_araligi(secili)})', _tablo(
             ['Kurum', 'Kontenjan', 'Kadro satırı', 'Ortalama taban puan'],
             [[kurum_html(o), tam(o['kontenjan']), tam(o['satir']), ps._p(o['med'])] for o in kurumlar]))
+    if ortak:
+        gecmis_html, gecmis_n = iz.gecmis_listesi(il, gecmis, sayfali, kok)
+        if gecmis_html:
+            bolumler += _bolum('Başvurusu biten ilanlar', gecmis_html, gecmis_n)
+        r_baslik, r_govde = iz.bolge_tablosu(il, ortak, il_slug)
+        if r_govde:
+            bolumler += _bolum(r_baslik, r_govde)
     bolumler += (f'<section class="bolum"><p><a href="../">← Tüm iller</a> · <a href="{kok}analiz/il-il-taban-puanlari/">İl il taban puanı karşılaştırması</a>'
                  f' · <a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p></section>')
     alt = f'<p class="kp-note">{esc(KAYNAK)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p>'
@@ -233,8 +253,9 @@ def hub_sayfasi(base, iller, veriler, secili, acik_sayilari, guncelleme):
     return _sayfa(base, '', baslik, aciklama, [('Ana sayfa', base), ('İller', base + KLASOR + '/')], icerik)
 
 
-def yaz(docs, base, ilanlar=None, sayfali=None, noindex=None, simdi=None):
-    """docs/il/ altını baştan yazar; site haritasına girecek adresleri döndürür. `ilanlar`: liste.json kayıtları (kopyasız)."""
+def yaz(docs, base, ilanlar=None, sayfali=None, noindex=None, simdi=None, ham=None, kopyalar=None):
+    """docs/il/ altını baştan yazar; site haritasına girecek adresleri döndürür. `ilanlar`: liste.json kayıtları (kopyasız);
+    ham: ilanlar.json kayıtları (başvurusu biten ilanlar için)."""
     docs = Path(docs)
     simdi = (simdi or datetime.now(an.TR)).astimezone(an.TR)
     if not base.endswith('/'):
@@ -253,11 +274,17 @@ def yaz(docs, base, ilanlar=None, sayfali=None, noindex=None, simdi=None):
         return s if s and (docs / ps.KLASOR / duzey / s / 'index.html').is_file() else None
 
     kurum_var = lambda s: (docs / 'kurum' / s / 'index.html').is_file()
+    import il_zengin
+    ortak = il_zengin.hazirla(iller, veriler, secili, docs)
+    gecmis = []
+    if ham:
+        import meslek_sayfalari
+        gecmis = meslek_sayfalari.gecmis_kayitlari(ham, simdi, kopyalar)
     adresler, acik_sayilari = [], {}
     for il, dz in iller.items():
         acik = acik_ilanlar(il, ilanlar or [], sayfali, noindex, simdi)
         acik_sayilari[il] = len(acik)
-        url, html = il_sayfasi(base, il, dz, veriler, secili, acik, guncelleme, kadro_slug, kurum_var)
+        url, html = il_sayfasi(base, il, dz, veriler, secili, acik, guncelleme, kadro_slug, kurum_var, ortak, gecmis, sayfali, docs)
         hedef = docs / KLASOR / il_slug(il) / 'index.html'
         hedef.parent.mkdir(parents=True, exist_ok=True)
         hedef.write_text(html, encoding='utf-8')

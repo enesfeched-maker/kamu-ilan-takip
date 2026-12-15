@@ -181,6 +181,14 @@ def _tablo(basliklar, satirlar):
     return f'<div class="tablo-kap"><table class="kp-tablo"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 
+def il_baglantisi(ham, kok):
+    """İl adı, il sayfasına (/il/<slug>/) bağlantılı; 81 ilden biri değilse düz yazı."""
+    import il_sayfalari as ils
+    ad = esc(_duzgun(ham))
+    il = ils.il_adi(ham)
+    return f'<a href="{kok}il/{esc(ils.il_slug(il))}/">{ad}</a>' if il else ad
+
+
 def _hero(kirinti_html, baslik, giris):
     return (f'<section class="kp-hero"><div class="wrap">{kirinti_html}<span class="eyebrow">KPSS yerleştirme taban puanları</span>'
             f'<h1>{esc(baslik)}</h1><p>{esc(giris)}</p></div></section>')
@@ -318,7 +326,7 @@ def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, so
         rows = sorted(donemler[d], key=lambda r: (r.get('min') if isinstance(r.get('min'), (int, float)) else 1e9, str(r.get('kurum'))))
         detay += (f'<section class="bolum"><div class="bolum-bas"><h2>{esc(donem_yaz(d))} dönemi kadro kadro puanlar <span class="sayi">{len(rows)}</span></h2></div>'
                   + _tablo(['Kurum', 'İl', 'Teşkilat', 'Kontenjan', 'Atanan', 'Taban puan', 'En yüksek puan'],
-                           [[esc(_kurum(r.get('kurum'))), esc(_duzgun(r.get('il'))), esc(_duzgun(r.get('teskilat'))), tam(r.get('kontenjan') or 0),
+                           [[esc(_kurum(r.get('kurum'))), il_baglantisi(r.get('il'), kok), esc(_duzgun(r.get('teskilat'))), tam(r.get('kontenjan') or 0),
                              tam(r.get('yerlesen') or 0), _p(r.get('min'), 3), _p(r.get('max'), 3)] for r in rows]) + '</section>')
     tespit = ''.join(f'<p>{esc(c)}</p>' for c in kadro_cumleleri(donemler))
     tespit = f'<section class="bolum">{tespit}</section>' if tespit else ''
@@ -413,7 +421,7 @@ def aralik_sayfasi(base, duzey_slug, duzey_ad, alt, son, araliklar, sluglar, onc
         il = _duzgun(r.get('il'))
         if il:
             iller.setdefault(il, []).append(r)
-    il_satir = [[esc(il), tam(len(iller[il])), _p(min(r['min'] for r in iller[il]))]
+    il_satir = [[il_baglantisi(il, kok), tam(len(iller[il])), _p(min(r['min'] for r in iller[il]))]
                 for il in sorted(iller, key=lambda i: (-len(iller[i]), _kucuk(i)))[:ARALIK_IL_N]]
     il_bolum = (f'<section class="bolum"><div class="bolum-bas"><h2>İllere göre</h2></div>{_tablo(["İl", "Kadro sayısı", "En düşük puan"], il_satir)}</section>'
                 if len(il_satir) >= 3 else '')

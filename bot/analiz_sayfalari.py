@@ -68,7 +68,8 @@ def donem_ozetleri(donemler):
         mins = ps._puanlar(satirlar, 'min')
         sonuc.append({'donem': d, 'satir': len(satirlar), 'kontenjan': kont, 'yerlesen': yer,
                       'doluluk': (yer / kont * 100) if kont else None,
-                      'med': statistics.median(mins) if mins else None, 'en_dusuk': min(mins) if mins else None})
+                      'med': statistics.fmean(mins) if mins else None,   # tabloda 'ortalama' yazar
+                      'en_dusuk': min(mins) if mins else None})
     return sonuc
 
 

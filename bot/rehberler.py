@@ -10,6 +10,10 @@ from datetime import datetime
 
 YAYIN = '2026-10-19'
 GUNCELLEME = '2026-11-01'
+# İçeriği sonradan değişen yazılar: slug -> güncelleme günü (künyede ve şemada görünür).
+GUNCELLEMELER = {'kpss-puan-turleri': '2026-12-15', 'kamu-isci-alimi': '2026-12-15', 'ekpss-engelli-memur-alimi': '2026-12-15',
+                 'kpss-tercih': '2026-12-15', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
+YAYINLAR = {'kpss-yerlestirme-sonuclari': '2026-12-15'}
 
 # (slug, başlık, açıklama, giriş, [(ara başlık, [paragraf | ('madde', [maddeler])])], [(ilgili bağlantı adı, göreli yol)])
 REHBERLER = [
@@ -98,8 +102,8 @@ REHBERLER = [
       ('KPSS tercih dönemi', 'rehber/kpss-tercih/'), ('Tercih listesini sırala', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
       ('KPSS taban puanları', 'kpss-taban-puanlari/'), ('Tercih robotu', 'puanlar/'), ('Açık ilanlar', '#ilanlar')]),
 
-    ('kpss-puan-turleri', 'KPSS puan türleri nedir? P3, P93, P94 ne demek?',
-     'KPSS puan türü nedir: P3 lisans, P93 önlisans, P94 ortaöğretim puanıdır. Hangi alımda hangi puan türü istenir, puan nasıl hesaplanır?',
+    ('kpss-puan-turleri', 'KPSS puan türleri: P1, P2, P3, P93, P94 ve P4–P48 tablosu',
+     'Bütün KPSS puan türleri ve ağırlıkları tek tabloda: lisans P1–P3, önlisans P93, ortaöğretim P94, A grubu P4–P48. Hangi alımda hangisi istenir?',
      'İlanda “KPSSP3” ya da “KPSSP94” yazıyorsa kurum, başvuruları o puan türüne göre sıralayacak demektir. Türü yanlış okursan '
      'elindeki puan işe yaramaz. Bu rehber, puanın nasıl hesaplandığını ve hangi türün nerede kullanıldığını ÖSYM kılavuzlarına '
      'dayanarak anlatır.',
@@ -399,8 +403,8 @@ REHBERLER = [
      [('Açık ilanlar', '#ilanlar'), ('KPSS puan türleri', 'rehber/kpss-puan-turleri/'),
       ('Kamu işçi alımları', 'rehber/kamu-isci-alimi/'), ('Merkezi yerleştirme ve kurum ilanları', 'rehber/merkezi-yerlestirme-ve-kurum-ilanlari/')]),
 
-    ('kamu-isci-alimi', 'Kamu işçi alımları: İŞKUR, kura ve öncelikli gruplar',
-     'Kamu işçi alımları nasıl işler? İŞKUR başvurusu, önlisans ve lisansta KPSS, diğer düzeylerde noter kurası, öncelikli gruplar.',
+    ('kamu-isci-alimi', 'İŞKUR kura ile işçi alımı: KPSS gerekir mi, nasıl başvurulur?',
+     'Kamu işçi alımında kura kimlere uygulanır, KPSS ne zaman gerekir, “kurum dışı” ilan ne demek? İŞKUR başvurusu, noter kurası ve öncelikli gruplar.',
      'Kamuya işçi alımı memur alımından farklı kurallarla yapılır. Başvuru İŞKUR üzerinden alınır; sıralamayı ise ilanın '
      'eğitim düzeyi belirler. Önlisans ve lisans düzeyinde KPSS aranır, ortaöğretim ve altında noter kurası yapılır. Bu '
      'ayrım, ilanı doğru okumanın anahtarıdır.',
@@ -542,8 +546,8 @@ REHBERLER = [
      [('Bilişim ilanları', '#ilanlar'), ('Kariyer Kapısı rehberi', 'rehber/kariyer-kapisi-basvuru/'),
       ('Başvuru belgeleri ve hatalar', 'rehber/basvuru-belgeleri-ve-hatalar/')]),
 
-    ('ekpss-engelli-memur-alimi', 'EKPSS ve engelli kamu personeli alımları',
-     'EKPSS nedir, engelli memur ve işçi alımları nasıl yapılır? Puan türleri, geçerlilik, kura, sağlık raporu ve tercih kuralları.',
+    ('ekpss-engelli-memur-alimi', 'EKPSS alımları: engelli memur ve işçi alımı nasıl yapılır?',
+     'EKPSS alımları nasıl işler? Puan kaç yıl geçerli, kaç tercih yapılır, kura kimlere uygulanır, işçi alımında puan gerekir mi? Açık engelli ilanları.',
      'Engelli adayların kamuya atanması için ayrı bir sınav, ayrı bir tercih kılavuzu ve ayrı kadrolar vardır. Bu rehber EKPSS’nin '
      'nasıl işlediğini, memur ve işçi alımlarında nelere dikkat etmen gerektiğini yönetmelik ve ÖSYM kılavuzuna göre anlatır.',
      [('EKPSS nedir?', [
@@ -815,7 +819,42 @@ REHBERLER = [
      [('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
       ('Nitelik kodu nasıl okunur?', 'rehber/kpss-nitelik-kodu-nasil-okunur/'), ('Nitelik kodu listesi', 'nitelik-kodu/'),
       ('Tercih listesi nasıl sıralanır?', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
-      ('KPSS puan türleri', 'rehber/kpss-puan-turleri/')]),
+      ('KPSS puan türleri', 'rehber/kpss-puan-turleri/'), ('Yerleştirme sonuçları ne zaman?', 'rehber/kpss-yerlestirme-sonuclari/')]),
+
+    ('kpss-yerlestirme-sonuclari', 'KPSS {donem} tercih sonuçları ne zaman açıklanacak?',
+     'KPSS tercih sonuçları ne zaman ve nereden açıklanır? Önceki dönemlerin gerçek tarihleri, yerleşenin yapacakları, itiraz süresi ve yeni taban puanları.',
+     'Tercihler bitince ÖSYM yerleştirmeyi puan ve tercih sırasına göre yapar, sonucu kendi sitesinden duyurur. Bu sayfada sonucun '
+     'nereden öğrenildiği, önceki dönemlerde kaç gün sürdüğü ve sonuç geldikten sonra ne yapman gerektiği yazar.',
+     [('Sonuç ekranında ne yazar?', [
+         ('madde', ['Yerleştiysen: kadronun kodu, kurumu, ili ve unvanı.',
+                    'Yerleşemediysen: yazdığın kadrolara senden yüksek puanlı adaylar yerleşmiş demektir.',
+                    'Sonuçla birlikte ÖSYM, her kadro için yerleşen aday sayısını, en küçük ve en büyük puanı da yayımlar. Taban puanı '
+                    'dediğimiz sayı buradaki en küçük puandır.'])]),
+      ('ÖSYM yerleştirmeyi nasıl yapar?', [
+         'Önce puana bakılır, sonra tercih sırasına. Puanın ilk tercihine yetmezse ikinciye, ona da yetmezse üçüncüye bakılır ve liste '
+         'böyle devam eder. Son tercihine de senden yüksek puanlı biri yerleştiyse hiçbir kadroya yerleşemezsin.',
+         'Puanlar eşitse mezuniyet tarihi daha eski olan öne geçer. Mezuniyet tarihi de aynıysa yaşı büyük olana öncelik verilir.',
+         'ÖSYM, öğrenim düzeyini, mezun olduğun programı, cinsiyeti ve kadronun aradığı nitelikleri kayıtlarındaki bilgilerle '
+         'karşılaştırır. Uyuşmayan tercih iptal edilir.']),
+      ('Yerleştiysen: ilk yapılacaklar', [
+         ('madde', ['Sonuç sayfasının çıktısını al.',
+                    'Yerleştiğin kurumun internet sitesinde personel ya da insan kaynakları duyurularını aç.',
+                    'İstenen evrakı, son teslim gününü ve teslim yolunu kurumdan öğren. ÖSYM kuruma ve sana ayrıca belge göndermez.',
+                    'Nitelik kodunda sertifika, ehliyet ya da kimlik kartı varsa aslını hazırla.',
+                    'Evrakı süresinde teslim et; geciken ya da şartı taşımayan adayın ataması yapılmaz.']),
+         'Merkezi yerleştirmede ayrıca sınav ya da mülakat yapılmaz. Kurum belgelerini inceler, uygunsa doğrudan atar.']),
+      ('Yerleşemediysen: puanın boşa gitmez', [
+         'Yerleşemeyen adayın puanı geçerlilik süresi bitene kadar kullanılabilir. Sonraki merkezi yerleştirmeye ve kurumların kendi '
+         'ilanlarına aynı puanla başvurabilirsin.',
+         'Yerleşip göreve başlamayan aday için durum farklıdır. ÖSYM’nin kılavuzuna göre bir kadroya yerleşen aday, ataması yapılsın ya da '
+         'yapılmasın, o puanla sonraki yerleştirmelerde tercih yapamaz.',
+         'Listeni yeniden kurarken yeni taban puanlarına bak: aynı kadronun tabanı bir önceki döneme göre yükselmiş ya da düşmüş olabilir.']),
+      ('Yeni taban puanları bu sitede ne zaman olur?', [
+         'ÖSYM kadro kadro en küçük ve en büyük puanları yayımladığında verileri işleyip tercih robotuna, taban puanı sayfalarına ve il '
+         'sayfalarına ekliyoruz. Yeni dönem eklenene kadar robot bir önceki dönemin puanlarını gösterir; hangi dönemin gösterildiği '
+         'sayfada yazar.'])],
+     [('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'), ('KPSS tercih rehberi', 'rehber/kpss-tercih/'),
+      ('Kadro puan sıralaması', 'analiz/kadro-puan-siralamasi/'), ('Başvuruda istenen belgeler', 'rehber/basvuru-belgeleri-ve-hatalar/')]),
 ]
 
 # ÖSYM sınav takviminden (osym.gov.tr, 4 Aralık 2026): (sınav adı, yerleştirmenin adı, tercih başlangıcı, tercih bitişi).
@@ -876,6 +915,34 @@ def tercih_cevaplari(simdi):
 # Sayfanın en üstünde duran kısa cevaplar + FAQPage. Sorular Search Console'da gösterimi yüksek, tıklaması düşük
 # uzun sorgulardan alındı (21 Kasım 2026). Kelime sayısı testine girmez.
 KISA_CEVAPLAR = {
+    'kamu-isci-alimi': [
+        ('İŞKUR’da kura ile işçi alımı nasıl yapılır?',
+         'Başvuruyu İŞKUR üzerinden yaparsın. Süre bitince kurum, ilanda yazan gün ve adreste noter huzurunda kura çeker; açık iş sayısının '
+         'dört katı kadar asıl ve aynı sayıda yedek aday belirlenir. Kura sonucunu ve sınav gününü kurum kendi sitesinde duyurur.'),
+        ('İŞKUR işçi alımında KPSS şartı var mı?',
+         'İlanın eğitim düzeyine bağlı. Ortaöğretim ve altındaki ilanlarla temizlik, güvenlik, bakım ve onarım işlerinde KPSS aranmaz, kura '
+         'çekilir. Önlisans ve lisans düzeyindeki ilanlarda ilgili KPSS puanından en az 60 almış olman gerekir.'),
+        ('Kura ile memur alımı var mı?',
+         'ÖSYM’nin KPSS yerleştirmesinde kura yoktur, sıralamayı puan belirler. Engelli memur alımında ise ilkokul, ortaokul ve özel eğitim '
+         'okulu mezunları sınavsız, kura ile yerleştirilir. “Kura ile alım” ilanlarının çoğu memur değil, işçi ilanıdır.'),
+        ('İŞKUR’da “kurum dışı” kamu işçi ilanı ne demek?',
+         'İşçi alım yönetmeliğinin kapsamı dışındaki kuruluşların ilanıdır. İlan İŞKUR sitesinde duyurulur ama başvuru, ilanı veren kurumun '
+         'belirttiği yöntemle yapılır; kura ve KPSS kuralları bu ilanlarda aynen uygulanmayabilir.'),
+    ],
+    'ekpss-engelli-memur-alimi': [
+        ('EKPSS alımları nasıl yapılır?',
+         'Engelli memur kadrolarına ÖSYM yerleştirir: EKPSS/Kura tercih kılavuzu yayımlanır, adaylar internetten en fazla 30 tercih bildirir. '
+         'Engelli işçi alımları ise İŞKUR üzerinden ayrı ilanlarla yapılır.'),
+        ('EKPSS puanı kaç yıl geçerli?',
+         'Dört yıl. Kura kaydı da dört yıl içindeki engelli memur alımları için geçerlidir. Her tercih kılavuzu, hangi yılların sonucunu kabul '
+         'ettiğini ayrıca yazar.'),
+        ('EKPSS’ye girmeden engelli memur olunur mu?',
+         'İlkokul, ortaokul ve özel eğitim okulu mezunları için evet: bu düzeyde sınav değil kura uygulanır, kura kaydı yaptırmak gerekir. '
+         'Ortaöğretim, önlisans ve lisans mezunları EKPSS’ye girmelidir.'),
+        ('EKPSS ile işçi alımında kaç puan gerekir?',
+         'Puan barajı yoktur; önlisans ve lisans düzeyindeki yalnız engelli ilanlarında EKPSS’ye girmiş olmak yeterlidir. Daha alt düzeylerde '
+         'noter kurası çekilir.'),
+    ],
     'kariyer-kapisi-basvuru': [
         ('KPSS ile iş başvurusu nasıl yapılır?',
          'Üç ayrı yol var ve hangisinin geçerli olduğunu ilan metni söyler. Merkezi yerleştirmede tercihler ÖSYM Aday İşlemleri Sistemi’nden '
@@ -904,6 +971,7 @@ ACIK_KURALLARI = {
     'sozlesmeli-bilisim-personeli': ('baslik', ('bilisim', 'yazilim', 'sistem uzmani')),
     'kamu-isci-alimi': ('baslik', ('isci',)),
     'sozlesmeli-personel-4b': ('baslik', ('sozlesmeli',)),
+    'ekpss-engelli-memur-alimi': ('baslik', ('engelli', 'ekpss')),
 }
 ACIK_EN_COK = 5
 _KATLA = str.maketrans('ıüşöçğ', 'iusocg')
@@ -961,14 +1029,42 @@ def _paragraf(p, esc):
 
 def _baslik(r, simdi=None):
     import statik_icerik as si
-    return r[1].replace('{yil}', str(tercih_yili(simdi or datetime.now(si.TR))))
+    simdi = simdi or datetime.now(si.TR)
+    if '{donem}' in r[1]:
+        import yerlestirme_sonuclari as ys
+        ad = r[1].replace('{donem}', ys.ilgili_donem(simdi))
+        # Sonuç açıklandıysa başlık soru sormaz.
+        return ad if ys.durum(simdi)[0] != 'aciklandi' else ad.replace('ne zaman açıklanacak?', 'açıklandı')
+    return r[1].replace('{yil}', str(tercih_yili(simdi)))
 
 
 def kisa_cevaplar(slug, simdi=None):
     import statik_icerik as si
     if slug == 'kpss-tercih':
         return tercih_cevaplari(simdi or datetime.now(si.TR))
+    if slug == 'kpss-yerlestirme-sonuclari':
+        import yerlestirme_sonuclari as ys
+        return ys.cevaplar(simdi or datetime.now(si.TR))
+    if slug == 'kpss-puan-turleri':
+        import puan_turleri
+        return puan_turleri.CEVAPLAR
     return KISA_CEVAPLAR.get(slug) or []
+
+
+def sonuc_durumu(simdi, docs=None):
+    import yerlestirme_sonuclari as ys
+    return ys.durum(simdi, docs)
+
+
+def ek_bolum(slug, esc):
+    """Veriden üretilen tablo bölümü (kısa cevapların hemen altında); olmayan yazıda boş metin."""
+    if slug == 'kpss-puan-turleri':
+        import puan_turleri
+        return puan_turleri.bolum(esc)
+    if slug == 'kpss-yerlestirme-sonuclari':
+        import yerlestirme_sonuclari as ys
+        return ys.bolum(esc)
+    return ''
 
 
 def sayfa(r, base, acik=None, simdi=None):
@@ -976,10 +1072,11 @@ def sayfa(r, base, acik=None, simdi=None):
     import site_uret as su
     slug, _, aciklama, giris, bolumler, ilgili = r
     baslik = _baslik(r, simdi)
+    yayin, guncelleme = YAYINLAR.get(slug, YAYIN), GUNCELLEMELER.get(slug, GUNCELLEME)
     canonical = f'{base}rehber/{slug}/'
     kok = '../../'
     ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': baslik, 'description': aciklama,
-          'inLanguage': 'tr', 'datePublished': YAYIN, 'dateModified': GUNCELLEME, 'mainEntityOfPage': canonical,
+          'inLanguage': 'tr', 'datePublished': yayin, 'dateModified': guncelleme, 'mainEntityOfPage': canonical,
           'author': {'@type': 'Organization', 'name': 'KPSS Tercihi', 'url': base},
           'publisher': {'@type': 'Organization', 'name': 'KPSS Tercihi', 'url': base}}
     kisa = kisa_cevaplar(slug, simdi)
@@ -990,6 +1087,7 @@ def sayfa(r, base, acik=None, simdi=None):
         faq = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': s, 'acceptedAnswer': {'@type': 'Answer', 'text': c}}
                                                   for s, c in kisa]}
         ld = {'@context': ld.pop('@context'), '@graph': [ld, faq]}
+    govde += ek_bolum(slug, su.esc)
     govde += ''.join(f'<section class="bolum"><h2>{su.esc(h)}</h2>' + ''.join(_paragraf(p, su.esc) for p in ps) + '</section>'
                      for h, ps in bolumler)
     govde += acik_html(acik, su.esc)
@@ -1002,7 +1100,7 @@ def sayfa(r, base, acik=None, simdi=None):
             + f'<body class="kurum-page"><a class="skip" href="#icerik">İçeriğe geç</a>{su.ust_html(kok)}'
             + '<section class="kp-hero"><div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="../../">Ana sayfa</a>'
               '<span aria-hidden="true">/</span><a href="../">Rehberler</a></nav>'
-            + f'<span class="eyebrow">Rehber</span><h1>{su.esc(baslik)}</h1><p>{su.esc(giris)}</p>{su.kunye_html(kok, YAYIN, GUNCELLEME)}</div></section>'
+            + f'<span class="eyebrow">Rehber</span><h1>{su.esc(baslik)}</h1><p>{su.esc(giris)}</p>{su.kunye_html(kok, yayin, guncelleme)}</div></section>'
             + f'<main id="icerik" class="wrap kp-main"><article>{govde}</article></main>{su.alt_html(kok)}</body></html>')
     return canonical, html
 
