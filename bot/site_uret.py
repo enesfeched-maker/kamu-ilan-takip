@@ -569,9 +569,16 @@ def _kopya_notlari(kopya):
 _DUZELTME_BASLIK = {'tarih': 'Başvuru tarihi değişti', 'basvuru': 'Başvuru şekli değişti'}
 
 
-def _duzeltme_kutusu(item):
+def _silinen_csb_eki(item, simdi=None):
+    """ÇŞB duyurusunun sayfası silinmiş sayılıyorsa açık kalan ilan belgesi; yoksa None."""
+    from csb_kaynak import ilan_eki, sayfasi_silinir
+    return ilan_eki(item) if str(item.get('link') or '').startswith('https://yerelyonetimler.csb.gov.tr/') and sayfasi_silinir(item, simdi) else None
+
+
+def _duzeltme_kutusu(item, simdi=None):
     """Orijinal ilan sayfasında düzeltme uyarısı (duzeltme.uygula): ne değişti + resmî metindeki yeni hâl + resmî duyuru."""
     from urllib.parse import urlparse
+    from csb_kaynak import EK_ADRESI, sayfasi_silinir
     kutular = ''
     for d in item.get('duzeltmeler') or []:
         baslik = _DUZELTME_BASLIK.get(d.get('tur'), 'Bu ilanda düzeltme yapıldı')
@@ -585,6 +592,11 @@ def _duzeltme_kutusu(item):
         if d.get('cumle'):
             satir += f' <span class="muted">“{esc(d["cumle"])}”</span>'
         link = str(d.get('link') or '')
+        if link.startswith('https://yerelyonetimler.csb.gov.tr/') and (sayfasi_silinir(item, simdi) or sayfasi_silinir({'yayim_tarihi': d.get('tarih')}, simdi)):
+            ek = str(d.get('belge') or '')
+            if EK_ADRESI.match(ek):
+                satir += f' <a class="yazi-link" href="{esc(ek)}" target="_blank" rel="noopener noreferrer">Resmî düzeltme ↗</a>'
+            link = ''
         u = urlparse(link)
         if u.scheme == 'https' and u.hostname in {'kariyerkapisi.gov.tr', 'kamuilan.sbb.gov.tr', 'www.iskur.gov.tr', 'iskur.gov.tr', 'yerelyonetimler.csb.gov.tr','www.ogm.gov.tr','pgm.ktb.gov.tr','pdb.marmara.edu.tr'}:
             satir += f' <a class="yazi-link" href="{esc(link)}" target="_blank" rel="noopener noreferrer">Resmî düzeltme ↗</a>'
@@ -912,7 +924,7 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     sections = ''
     if item.get('iptal_edildi'):
         sections += '<p class="not uyari"><strong>İptal edildi.</strong> Bu ilan için resmî iptal duyurusu yayımlandı. Başvuru yapmadan önce resmî kaynağı kontrol et.</p>'
-    duzeltme_kutusu = _duzeltme_kutusu(item)
+    duzeltme_kutusu = _duzeltme_kutusu(item, simdi)
     from sbb_detay import document_url
     pdf_satirlari = _pdf_kadrolari(item)
     kk_hepsi = [k for k in item.get('kadro_detay') or [] if isinstance(k, dict) and k.get('unvan')]
@@ -921,11 +933,11 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     kk_kadrolar = [] if pdf_satirlari else kk_hepsi
     sart_bolumleri = () if pdf_satirlari or kk_kadrolar else _pdf_sart_bolumleri(item)
     if item.get('yz_kadrolar'):   # Gemini'nin resmî belgeden okuduğu kadrolar ve kısa koşullar
-        tablo = _yz_kadro_kartlari(item, document_url(item) or item.get('link'))
+        tablo = _yz_kadro_kartlari(item, document_url(item) or _silinen_csb_eki(item, simdi) or item.get('link'))
     elif pdf_satirlari:
         tablo = _kadro_kartlari(item, pdf_satirlari, document_url(item))
     elif kk_kadrolar:
-        tablo = _kk_kadro_kartlari(kk_kadrolar, document_url(item) or item.get('link'), item.get('kadro_ortak'))
+        tablo = _kk_kadro_kartlari(kk_kadrolar, document_url(item) or _silinen_csb_eki(item, simdi) or item.get('link'), item.get('kadro_ortak'))
     elif sart_bolumleri:
         tablo = _kadro_tablosu(item, kosulsuz=True) + _sart_bolumleri_html(sart_bolumleri, document_url(item))
     else:
@@ -997,8 +1009,7 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     kurum_kirinti = _kurum_bloklari(item, gorsel, '')[1]
     from sbb_detay import document_url
     document = document_url(item)
-    from csb_kaynak import ilan_eki, sayfasi_silinir
-    csb_eki = ilan_eki(item) if not document and url.hostname == 'yerelyonetimler.csb.gov.tr' and sayfasi_silinir(item, simdi) else None
+    csb_eki = None if document else _silinen_csb_eki(item, simdi)
     target = document or csb_eki or item['link']
     button = 'İlan belgesini aç (PDF) ↗' if document else f'İlan belgesini aç ({"PDF" if csb_eki.lower().endswith(".pdf") else "Word"}) ↗' if csb_eki else 'Resmî ilana git · Başvur ↗' if acik_ilan else 'Resmî duyuruyu aç ↗' if item.get('duyuru_turu') else 'Resmî ilanı aç ↗'
     if document:

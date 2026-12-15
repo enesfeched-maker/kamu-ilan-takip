@@ -62,6 +62,20 @@ class Baglama(unittest.TestCase):
         duzeltme.uygula(liste, BUGUN, {})   # her taramada yeniden: sonuç aynı, tarih bir kez kaydırılır
         self.assertEqual((o['son_tarih'], o['ilk_son_tarih'], len(o['duzeltmeler'])), ('2026-11-04', '2026-10-20', 1))
 
+    def test_silinen_csb_duzeltmesi_belgeye_gider(self):
+        sayfa = 'https://yerelyonetimler.csb.gov.tr/x-duyuru-1'
+        ek = 'https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/10/duzeltme.docx'
+        o, d = ilan('sbb-o'), duyuru('csb-1', link=sayfa, belgeler=[{'ad': 'duzeltme.docx', 'link': ek}])
+        duzeltme.uygula([o, d], BUGUN, {})
+        self.assertEqual(o['duzeltmeler'][0]['belge'], ek)
+        acik = site_uret._duzeltme_kutusu(o, datetime(2026, 10, 15, tzinfo=TR))
+        self.assertIn(sayfa, acik)
+        kapali = site_uret._duzeltme_kutusu(o, datetime(2026, 12, 15, tzinfo=TR))
+        self.assertIn(ek, kapali)
+        self.assertNotIn(sayfa, kapali)
+        o['duzeltmeler'][0].pop('belge')
+        self.assertNotIn('href', site_uret._duzeltme_kutusu(o, datetime(2026, 12, 15, tzinfo=TR)))
+
     def test_kaynak_yeni_tarih_yazdiysa_eski_geri_konmaz(self):
         o, d = ilan('sbb-o'), duyuru()
         duzeltme.uygula([o, d], BUGUN, {})
