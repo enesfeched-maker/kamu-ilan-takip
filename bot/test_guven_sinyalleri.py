@@ -73,8 +73,20 @@ class KunyeTest(unittest.TestCase):
         self.assertEqual(_ld(html)[0]['@type'], 'ContactPage')
         for ad in ('gizlilik', 'kullanim-kosullari'):
             _, html = bilgi_sayfalari.sayfa(ad, BASE)
-            self.assertEqual(_ld(html), [])
+            self.assertEqual([s['@type'] for s in _ld(html)], ['WebPage', 'BreadcrumbList'])
             self.assertIn('Son güncelleme: ', html)
+
+    def test_rehber_dizini_sonuclar_ve_puanlar_semasi(self):
+        import sonuc_takip
+        ld = _ld(rehberler.hub(BASE)[1])
+        self.assertEqual(ld[0]['@type'], 'CollectionPage')
+        self.assertEqual(len(ld[0]['mainEntity']['itemListElement']), len(rehberler.REHBERLER))
+        k = {'adres': 'https://ornek.gov.tr/a', 'baslik': 'Sonuç', 'kurum': 'Örnek', 'tarih': '2026-12-01', 'ilk_gorulme': '2026-12-01'}
+        _, html, dizin = sonuc_takip.sayfa({'sonuclar': [k] * sonuc_takip.EN_AZ_DIZIN_KAYDI}, BASE)
+        self.assertTrue(dizin)
+        self.assertEqual([s['@type'] for s in _ld(html)], ['CollectionPage', 'BreadcrumbList'])
+        html = (site_uret.ROOT / 'docs' / 'puanlar' / 'index.html').read_text(encoding='utf-8')
+        self.assertEqual([s['@type'] for s in _ld(html)], ['WebApplication', 'BreadcrumbList'])
 
 
 class GercekOrnekTest(unittest.TestCase):

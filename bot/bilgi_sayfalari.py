@@ -4,7 +4,7 @@ Metin docs/portal.js 'bilgi/gizlilik' ve 'bilgi/hakkimizda' ile aynı tutulur.""
 
 ILETISIM = 'https://t.me/kpsstercihi'
 ILETISIM_EPOSTA = 'iletisim@kpsstercihi.com'   # Cloudflare Email Routing ile yönlenir; boşsa /iletisim/ sayfasında E-posta bölümü çıkmaz
-GUNCELLEME = '2026-11-25'   # sayfa metinleri değişince elle artırılır; sayfada "Son güncelleme" olarak görünür
+GUNCELLEME = '2026-12-15'   # sayfa metinleri değişince elle artırılır; sayfada "Son güncelleme" olarak görünür
 SEMA_TURU = {'hakkimizda': 'AboutPage', 'iletisim': 'ContactPage'}
 
 SAYFALAR = {
@@ -83,6 +83,11 @@ def _iletisim_bolumleri():
                      'hata varsa ilan sayfasını düzeltiriz.'))
     bolumler.append(('Neler için yazabilirsin?', 'Yanlış tarih, kontenjan ya da koşul bildirimi; eksik bir kurum veya kaynak önerisi; taban puanı verisi, tercih robotu ve '
                      'klavye sınavıyla ilgili sorunlar; iş birliği ve reklam teklifleri.'))
+    bolumler.append(('Yazmadan önce', 'Aradığın bilgi sitede olabilir. Başvurusu biten ilanların sonuç duyurularını Sınav sonuçları sayfasında topluyoruz. '
+                     'Puanının geçmiş yıllarda hangi kadrolara yettiğini KPSS tercih robotunda görebilirsin. Başvuru belgeleri, puan türleri ve '
+                     'atama süreciyle ilgili soruların cevapları rehberlerde var.',
+                     '<ul><li><a class="yazi-link" href="../sonuclar/">Sınav sonuçları</a></li><li><a class="yazi-link" href="../puanlar/">KPSS tercih robotu</a></li>'
+                     '<li><a class="yazi-link" href="../rehber/">KPSS rehberleri</a></li></ul>'))
     bolumler.append(('Yardımcı olamayacağımız konular', 'Kamu kurumlarına bağlı değiliz. Başvuru almıyoruz, başvurunun sonucunu göremiyoruz ve kurumlar adına karar veremiyoruz. '
                      'Başvuru ve atama sürecindeki sorular için ilanı yayımlayan kurumla görüşmelisin.'))
     return bolumler
@@ -95,11 +100,11 @@ def _sayfalar():
 
 
 def _sema(ad, base, canonical, baslik, aciklama):
-    """Hakkımızda ve İletişim için yayıncı kimliği (JSON-LD); diğer sayfalarda boş."""
-    if ad not in SEMA_TURU:
-        return ''
+    """JSON-LD: Hakkımızda ve İletişim'de yayıncı kimliği; Gizlilik ve Kullanım koşulları'nda sayfa bilgisi."""
     import json
     import site_uret as su
+    if ad not in SEMA_TURU:
+        return su.sayfa_ld('WebPage', base, canonical, baslik, aciklama, dateModified=GUNCELLEME, publisher=su.kurulus_ld(base))
     ld = {'@context': 'https://schema.org', '@type': SEMA_TURU[ad], 'url': canonical, 'name': baslik, 'description': aciklama,
           'inLanguage': 'tr', 'dateModified': GUNCELLEME, 'mainEntity': su.kurulus_ld(base)}
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>'

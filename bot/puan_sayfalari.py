@@ -606,7 +606,20 @@ def _bolum_cta(kok, duzey_slug, ad):
     return f'<p><a href="{esc(href)}">Puanınla şu an hangi ilanlara başvurabileceğini gör →</a></p>'
 
 
-def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_sayi, donemler, dizin=True):
+def bolum_basligi(ad, duzey_ad, kullanilan=()):
+    """Arama başlığı: sınıra sığan ve daha önce verilmemiş ilk kalıp.
+    Aynı bölüm iki düzeyde varsa (Lojistik Yönetimi: lisans + önlisans) ikincisi düzey adıyla ayrılır. Hiçbiri sığmayan uzun adda
+    'Alan — Dal' için dal, 'Ad / Eski ad' için ilk ad kullanılır; başlık ad ortasından kesilip iki sayfada aynı olmaz."""
+    sinir = _su().TITLE_SINIRI
+    soru = f'{ad} mezunları KPSS ile hangi kadrolara atanır?'
+    adaylar = [f'{soru} ({duzey_ad})', soru]
+    kisa = ad.split(' — ', 1)[1] if ' — ' in ad else ad.split(' / ', 1)[0]
+    for a in dict.fromkeys((ad, kisa)):
+        adaylar += [f'{a} mezunları KPSS kadroları ({duzey_ad})', f'{a} mezunları KPSS kadroları', f'{a} KPSS kadroları ({duzey_ad})', f'{a} KPSS kadroları']
+    return next((b for b in adaylar if len(b) <= sinir and b not in kullanilan), f'{ad} KPSS kadroları')
+
+
+def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_sayi, donemler, dizin=True, baslik=None):
     """satirlar: [(dönem, satır)] — bu bölümü özel olarak kabul eden kadrolar; acik_sayi: aynı dönemlerde tüm bölümlere açık kadro sayısı."""
     ad = baslik_hali(bolum_ad)
     dz = duzey_ad.lower()
@@ -620,12 +633,7 @@ def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_say
     en_unvan = sorted(unvanlar, key=lambda u: (-len(unvanlar[u]), _kucuk(u)))
     ilk_d, son_d = donem_yaz(donemler[0]), donem_yaz(donemler[-1])
     baslik_h1 = f'{ad} mezunları KPSS ile hangi kadrolara atanır?'
-    # uzun bölüm adında soru yarıda kesilmesin ("…hangi kadrolara"): sığan ilk kalıp seçilir
-    sinir = _su().TITLE_SINIRI
-    adaylar = [f'{baslik_h1} ({duzey_ad})', baslik_h1,
-               f'{ad} mezunları KPSS kadroları ({duzey_ad})', f'{ad} mezunları KPSS kadroları',
-               f'{ad} KPSS kadroları']
-    baslik = next((b for b in adaylar if len(b) <= sinir), adaylar[-1])
+    baslik = baslik or bolum_basligi(ad, duzey_ad)
     kisa = (f'{ilk_d}–{son_d} KPSS {dz} yerleştirmelerinde {ad} mezunlarının başvurabildiği {tam(len(satirlar))} kadro vardı; toplam kontenjan {tam(kont)}. '
             f'Yerleşilen kadrolarda en düşük taban puan {_p(min(mins))}, en yüksek {_p(max(mins))} oldu. '
             f'En çok kadro açılan unvan {baslik_hali(en_unvan[0])} ({tam(len(unvanlar[en_unvan[0]]))} kadro).')
@@ -706,8 +714,10 @@ def bolum_dizin_sayfasi(base, duzey_slug, duzey_ad, liste, donemler):
     return _sayfa(base, yol, 3, baslik, aciklama, kirinti, icerik)
 
 
-def _bolum_uret(docs, base, slug, ad, veri, adresler):
-    """Bir düzey için bölüm sayfalarını ve dizinini yazar; adresleri ekler, sayfa sayısını döndürür."""
+def _bolum_uret(docs, base, slug, ad, veri, adresler, basliklar=None):
+    """Bir düzey için bölüm sayfalarını ve dizinini yazar; adresleri ekler, sayfa sayısını döndürür.
+    basliklar: önceki düzeylerde verilmiş arama başlıkları (iki sayfa aynı başlığı almasın)."""
+    basliklar = set() if basliklar is None else basliklar
     try:
         bv = json.loads((docs / 'puanlar' / f'{slug}-bolum.json').read_text(encoding='utf-8'))
     except (OSError, ValueError):
@@ -725,11 +735,13 @@ def _bolum_uret(docs, base, slug, ad, veri, adresler):
         satirlar = ozel[b]
         ozel_idler = {id(r) for _, r in satirlar}
         acik_n = sum(1 for _, r in acik if id(r) not in ozel_idler)
-        url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler)
+        baslik = bolum_basligi(baslik_hali(bolum_ad), ad, basliklar)
+        basliklar.add(baslik)
+        url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler, baslik=baslik)
         # ince sayfa kalkanıyla aynı kelime ölçüsü: eşiğin altındaysa noindex yazılır ve site haritasına girmez
         dizin = ince_sayfa.ana_kelime_sayisi(h) >= ince_sayfa.MIN_KELIME
         if not dizin:
-            url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler, dizin=False)
+            url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler, dizin=False, baslik=baslik)
         _yaz(docs, f'{slug}/bolumler/{s}', h)
         if dizin:
             yeni.append(url)
@@ -782,7 +794,7 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
         return []
     yillar = [_donem_anahtar(d)[0] for _, v in veriler.values() for d in v['donemler']]
     ilk_yil, son_yil = min(yillar), max(yillar)
-    adresler, ozetler = [], []
+    adresler, ozetler, bolum_basliklari = [], [], set()
     kok_url = base + KLASOR + '/'
     for slug, (ad, veri) in veriler.items():
         grup = unvanlari_grupla(veri)
@@ -806,7 +818,7 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
             if len(araliklar[alt]) >= MIN_ARALIK_SATIR:
                 adresler.append(url)
         bolum_adresleri = []
-        bolum_n = _bolum_uret(docs, base, slug, ad, veri, bolum_adresleri)
+        bolum_n = _bolum_uret(docs, base, slug, ad, veri, bolum_adresleri, bolum_basliklari)
         adresler.extend(bolum_adresleri)
         acik_d = acik_kadro_ilanlari(adaylar, slug)
         url, h = duzey_sayfasi(base, slug, ad, grup, sluglar, son_donem, ilk_yil, son_yil, acik_d, araliklar,

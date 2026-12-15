@@ -362,9 +362,13 @@ class AkisTesti(unittest.TestCase):
 
     def test_site_sayfasi_ve_telegram_baglantisi(self):
         k=self.kayit()
-        anahtar,sayfa=detail_page(k)
+        from datetime import datetime, timezone
+        anahtar,sayfa=detail_page(k,simdi=datetime(2026,10,5,tzinfo=timezone.utc))
         self.assertEqual(anahtar,'csb-477952')
         self.assertIn(k['link'],sayfa)
+        bitmis=detail_page(k,simdi=datetime(2026,12,15,tzinfo=timezone.utc))[1]   # başvurusu bitince ÇŞB sayfayı siler: düğme ilan belgesine gider
+        self.assertNotIn(f'href="{k["link"]}"',bitmis)
+        self.assertIn('İlan belgesini aç (Word) ↗',bitmis)
         self.assertIn('webdosya.csb.gov.tr/v2/yerelyonetimler/2026/09/',sayfa)
         self.assertEqual(ilan_sayfasi(k,'https://kpsstercihi.com/'),
                          'https://kpsstercihi.com/ilan/csb-477952/')

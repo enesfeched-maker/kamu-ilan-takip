@@ -560,7 +560,7 @@ def _kopya_notlari(kopya):
         return (f'<p class="not kopya-not"><strong>Bu ilan başka bir kaynakta da yayımlandı.</strong> '
                 f'<a class="yazi-link" href="../{esc(kopya["birincil"])}/">Bu ilanın daha ayrıntılı kaydı →</a></p>'), ''
     adlar = kopya.get('adlar') or []
-    baglar = ', '.join(f'<a href="{esc(h)}" target="_blank" rel="noopener noreferrer">{esc(a)} ↗</a>' for a, h in kopya.get('baglantilar') or [])
+    baglar = ', '.join(f'<a href="{esc(h)}" target="_blank" rel="noopener noreferrer">{esc(a)} ↗</a>' if h else esc(a) for a, h in kopya.get('baglantilar') or [])
     if len(adlar) < 2 or not baglar:
         return '', ''
     return '', f'<p class="d-kaynaklar">Bu ilan {len(adlar)} kaynakta yayımlandı: {baglar}</p>'
@@ -790,6 +790,15 @@ def _ld(veri):
             + '</script>')
 
 
+def sayfa_ld(tur, base, canonical, baslik, aciklama, **ek):
+    """İlan olmayan sabit sayfalar için JSON-LD: sayfanın kendisi + sayfadaki konum satırı (Ana sayfa / bu sayfa)."""
+    return (_ld({'@context': 'https://schema.org', '@type': tur, 'url': canonical, 'name': baslik, 'description': aciklama, 'inLanguage': 'tr',
+                 'isPartOf': {'@type': 'WebSite', 'name': 'KPSS Tercihi', 'url': base}, **ek})
+            + _ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'Ana sayfa', 'item': base},
+                {'@type': 'ListItem', 'position': 2, 'name': baslik, 'item': canonical}]}))
+
+
 def yapisal_veri(item, canonical, end, alanlar, kayit, gorsel, simdi, is_ilani, ad=None):
     """Kırıntı (BreadcrumbList) her ilanda; JobPosting yalnız başvurusu açık, son tarihi belli, esas kayıtta (Google İş İlanları).
     Süresi dolan ilan sayfası her derlemede yeniden yazıldığı için JobPosting kendiliğinden kalkar.
@@ -973,6 +982,8 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     if not any(item.get(k) for k in ('kadro', 'duyuru_cumlesi', 'ozet', 'basvuru_notu', 'sartlar')):
         diger += '<p class="muted">Bu ilanın kadro, şart ve başvuru ayrıntıları henüz kaynaktan okunamadı. Tüm bilgiler için resmî ilan belgesini aç.</p>'
     for belge in item.get('belgeler', [])[:3]:
+        if str(belge.get('ad') or '').lower().startswith('pusula'):   # ÇŞB'nin her duyuruya koyduğu genel dosya, ilanla ilgisi yok
+            continue
         if str(belge.get('link', '')).startswith(('https://webdosya.csb.gov.tr/v2/yerelyonetimler/', BASE + 'belgeler/csb/')):
             diger += f'<p><a class="yazi-link" href="{esc(belge["link"])}" target="_blank" rel="noopener noreferrer">Duyuru eki: {esc(belge.get("ad"))} ↗</a></p>'
     ikincil = (kopya or {}).get('rol') in ('ikincil', 'duzeltme')
@@ -986,8 +997,10 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     kurum_kirinti = _kurum_bloklari(item, gorsel, '')[1]
     from sbb_detay import document_url
     document = document_url(item)
-    target = document or item['link']
-    button = 'İlan belgesini aç (PDF) ↗' if document else 'Resmî ilana git · Başvur ↗' if acik_ilan else 'Resmî duyuruyu aç ↗' if item.get('duyuru_turu') else 'Resmî ilanı aç ↗'
+    from csb_kaynak import ilan_eki, sayfasi_silinir
+    csb_eki = ilan_eki(item) if not document and url.hostname == 'yerelyonetimler.csb.gov.tr' and sayfasi_silinir(item, simdi) else None
+    target = document or csb_eki or item['link']
+    button = 'İlan belgesini aç (PDF) ↗' if document else f'İlan belgesini aç ({"PDF" if csb_eki.lower().endswith(".pdf") else "Word"}) ↗' if csb_eki else 'Resmî ilana git · Başvur ↗' if acik_ilan else 'Resmî duyuruyu aç ↗' if item.get('duyuru_turu') else 'Resmî ilanı aç ↗'
     if document:
         diger += f'<p class="muted">{esc(item.get("belge_aciklamasi"))}</p>'
     kurum_ici_not = '<p class="not kopya-not"><strong>Kurum içi yeterlik sınavı;</strong> açıktan başvuruya açık değil.</p>' if (kayit or {}).get('kurum_ici') else ''
