@@ -5170,6 +5170,79 @@
    ]
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=55f1bfc2-2536-4118-a2e9-70d470bbcc50": {
+  "zaman": "2026-12-15T19:45:24+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "c2250631113ef90c",
+  "baslik": "HACETTEPE ÜNİVERSİTESİ REKTÖRLÜĞÜ - Hacettepe Üniversitesi - Sözleşmeli Bilişim Personeli Alım İlanı",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Kıdemli Yazılım Geliştirme Uzmanı (Java)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği ve endüstri mühendisliği bölümlerinden ya da denkliği YÖK'çe kabul edilmiş yurt dışı kurumlardan mezun olmak.",
+      "Yazılım geliştirmede en az 5 yıl mesleki tecrübeye sahip olmak.",
+      "Spring Framework ve Spring Boot ile en az 5 yıl kurumsal yazılım geliştirmiş olmak.",
+      "50.000 veya üzeri kullanıcılı en az bir sistemin yazılım geliştirme aşamalarında çalışmış olmak."
+     ]
+    },
+    {
+     "unvan": "Frontend Yazılım Geliştirme Uzmanı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Dört yıllık bilgisayar, yazılım, elektrik, elektronik, elektrik ve elektronik veya endüstri mühendisliği bölümlerinden; ya da bunlar dışındaki fakültelerin mühendislik bölümlerinden, fen-edebiyat ve eğitim fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri ile istatistik, matematik ve fizik bölümlerinden (veya YÖK'çe denkliği kabul edilmiş yurt dışı bölümlerden) mezun olmak.",
+      "Yazılımda veya ağ sistemlerinde en az 3 yıl mesleki tecrübeye sahip olmak.",
+      "Angular, React ve/veya Vue JS gibi bir ön uç çerçevesinde bilgi ve tecrübe sahibi olmak.",
+      "10.000 veya üzeri kullanıcılı en az bir sistemin yazılım geliştirme aşamalarında çalışmış olmak."
+     ]
+    },
+    {
+     "unvan": "Sistem Uzmanı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Dört yıllık bilgisayar, yazılım, elektrik, elektronik, elektrik ve elektronik veya endüstri mühendisliği bölümlerinden; ya da bunlar dışındaki fakültelerin mühendislik bölümlerinden, fen-edebiyat ve eğitim fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri ile istatistik, matematik ve fizik bölümlerinden (veya YÖK'çe denkliği kabul edilmiş yurt dışı bölümlerden) mezun olmak.",
+      "Ağ ve sistem projelerinde tasarımdan devreye almaya en az 3 yıl görev almış olmak.",
+      "Sistem odası / veri merkezi elektrik altyapısının periyodik kontrol ve muayenesi konusunda eğitim sertifikasına sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 3,
+   "son_basvuru_tarihi": "2026-12-30",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-15",
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [
+    "Başvuru 15–30 Aralık 2026'da Kariyer Kapısı'ndan (e-Devlet) yapılır; şahsen veya posta ile başvuru kabul edilmez.",
+    "Yazılı ve sözlü sınav başarı sırasına göre alım yapılır."
+   ],
+   "ozet": "Hacettepe Üniversitesi Bilgi İşlem Daire Başkanlığı 1 kıdemli yazılım geliştirme uzmanı (Java), 1 frontend yazılım geliştirme uzmanı ve 1 sistem uzmanı sözleşmeli alacak. Başvurular 15–30 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": []
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=56b19c9c-b32c-45ae-8fdc-101d776c8df3": {
   "zaman": "2026-10-30T18:05:06+03:00",
   "surum": 4,
@@ -6828,6 +6901,66 @@
     "Şahsen, posta veya diğer yollarla yapılan başvurular kabul edilmez."
    ],
    "ozet": "Sivas Bilim ve Teknoloji Üniversitesi 2 erkek teknisyen (sözleşmeli) alacak. Başvurular 8–22 Aralık 2026 arasında yapılır; şahsen ve posta ile başvuru alınmaz.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P94"
+   ]
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=80bfcf58-ee4c-42de-b2e1-55d33812395e": {
+  "zaman": "2026-12-15T19:45:24+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "05937442a81a5e00",
+  "baslik": "MARDİN ARTUKLU ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4B SÖZLEŞMELİ PERSONEL ALIMII",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Destek Personeli (Tespihçi)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": null,
+     "il": "Mardin",
+     "kosullar": [
+      "Herhangi bir ortaöğretim mezunu olmak.",
+      "Tespihçilik Ustalık Yeterlilik Belgesine sahip olmak.",
+      "Tespih imalatı ve işlenmesi alanında en az 3 yıl mesleki tecrübeye sahip olmak (barkodlu SGK Hizmet Dökümü veya Çalışma Belgesi ile belgelemek)."
+     ]
+    },
+    {
+     "unvan": "Telkari Ustası",
+     "adet": 1,
+     "ogrenim": null,
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Mardin",
+     "kosullar": [
+      "Altın-gümüş işlemeciliğinde en az 5 yıl tecrübeye sahip olmak (barkodlu SGK Hizmet Dökümü veya Çalışma Belgesi ile belgelemek).",
+      "Yalnızca mesleki uygulama sınavına girilir; KPSS aranmaz."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2026-12-29",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-15",
+   "kpss_gerekli": true,
+   "iller": [
+    "Mardin"
+   ],
+   "ortak_kosullar": [
+    "Başvuru Kariyer Kapısı'ndan yapılır; 'Aday Başvuru Bilgileri' belgesi en geç 05.01.2027 17:00'ye kadar Üniversite Genel Evrak Birimine elden teslim edilir."
+   ],
+   "ozet": "Mardin Artuklu Üniversitesi 1 tespihçi (destek personeli) ve 1 telkari ustası sözleşmeli alacak. Başvurular 15–29 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
    "okunabilirlik": "iyi",
    "akademik": false,
    "iptal_veya_duzeltme": false,
