@@ -10,10 +10,13 @@ html{scroll-padding-top:76px}
 .manset{background:radial-gradient(900px 340px at 88% -20%,rgba(200,241,105,.13),transparent 62%),radial-gradient(700px 300px at 0% 120%,rgba(23,76,70,.55),transparent 65%),linear-gradient(180deg,var(--koyu) 0%,var(--koyu-2) 100%);color:#fff;border-bottom:1px solid #21393B}
 .manset[hidden]{display:none}
 .manset-ic{max-width:var(--wrap);margin:0 auto;padding:40px 24px 24px}
-.manset-bos{margin:0;min-height:220px;display:grid;place-items:center;color:#A3B5B0}
+/* Slaytlar kodla gelmeden önce de aynı yer ayrılır; yoksa altındaki her şey aşağı kayar (CLS). */
+.manset-ic{box-sizing:border-box;min-height:456px;display:flex;flex-direction:column;justify-content:center}
+.manset-bos{margin:0;min-height:350px;display:grid;place-items:center;color:#A3B5B0}
 .manset-slaytlar{display:grid}
 .slayt{grid-area:1/1;display:flex;align-items:center;justify-content:center;min-height:210px}
-.slayt[hidden]{display:flex;visibility:hidden}
+/* Gizli slayt yer tutmalı: vitrin en uzun slaytın boyunda sabit kalır. Genel [hidden] kuralını !important geçer. */
+.slayt[hidden]{display:flex!important;visibility:hidden}
 .slayt:not([hidden]){animation:slayt-gir .45s ease both}
 @keyframes slayt-gir{from{opacity:0;transform:translate(var(--gx,0px),var(--gy,6px))}to{opacity:1;transform:none}}
 .slayt-link{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:900px;color:inherit;text-decoration:none;border-radius:16px;padding:8px}
@@ -177,7 +180,8 @@ html{scroll-padding-top:76px}
 }
 @media (max-width:760px){
   body,body.ana-sayfa{padding-bottom:0}
-  .manset-ic{padding:22px 16px 16px}
+  .manset-ic{padding:22px 16px 16px;min-height:344px}
+  .manset-bos{min-height:280px}
   .slayt{min-height:0}
   .slayt-link{gap:10px;padding:4px}
   .slayt-logo{width:64px;height:64px;box-shadow:0 0 0 4px rgba(255,255,255,.07)}
@@ -241,3 +245,7 @@ html{scroll-padding-top:76px}
 .ny-davet-metin small{font-size:.9rem;opacity:.75}
 .ny-davet-ok{font-size:1.4rem;font-weight:600;color:var(--lime)}
 :root[data-theme=dark] .ny-davet{background:var(--surface-3);color:var(--ink)}.ny-davet-kap{margin-top:16px}.ny-davet-kap .ny-davet{margin:0}
+/* Kategori ve süzgeçler sonradan dolar; altındaki kart itilmesin. */
+@media (min-width:901px){.yan-panel{min-height:585px}}
+@media (max-width:440px){.manset-ic{min-height:354px}}
+@media (max-width:380px){.manset-ic{min-height:406px}}
