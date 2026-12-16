@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-16T06:10:08.601221+00:00",
+ "guncelleme": "2026-12-16T06:41:39.557148+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-16T06:10:25.537722+00:00",
+   "kontrol": "2026-12-16T06:41:50.123058+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -248,6 +248,47 @@
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6,
      "duyuru_cumlesi": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden: İPTAL İLANI Üniversitemizin birimlerine öğretim üyesi alımı ile ilgili 03.12.2026 tarihli ve 33449 sayılı Resmî Gazete’de aslına uygun yayımlanan ilanımızda aşağıda bilgileri bulunan Doktor Öğretim Üyesi kadrosu iptal edilmiştir."
+    },
+    {
+     "id": "sbb-1158ed63f25881fef9f19177",
+     "baslik": "EMİRDAĞ BELEDİYE BAŞKANLIĞI - 2 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "EMİRDAĞ BELEDİYE BAŞKANLIĞI",
+     "kadro": "2 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2027-01-22",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 20 Ocak - 22 Ocak)",
+     "baslangic_zaman": "2027-01-20T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-16T09:41:46+03:00",
+     "belge_ozeti": "f1364721f24039dc80cd2ebb8a8ff6f981346ff6a4b26f5c036f5a44a70e34b4",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "2 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 22.01.2027. e) Son altı ay içerisinde çekilmiş 2 adet biyometrik fotoğraf(l adedi forma yapıştınlacak), f) Hangi pozisyona başvuracağına dair dilekçe (Adaylar şartlarınr sağladığı yalnızca bir pozisyona başvuru yapabileceklerdir). Belirtilen başvuru tarihlerinde elektronik ortamda veya posta yoluyla yapılan başvurularda fotokopisi gönderilen belgelerin aslının sınav tarihine kadar Kurumumuza ibraz edilmesi gerekmektedir. (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilecektir.) Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Sıra Pozis1,on Iliznıct Pozisvon Pozisyon KPsS KPSS No lJnvanı Sınıfı Derecesi Adedi NiteIiği Cinsiyeti Puan Taban Türü Puanı -Lisans diiaeyinde eğitim veren fakültelerin inşaat l Mühendis TH 1mühendisliği program ı ndarı mezun olmak. Kadırı/Erkek P3 70 -En az (B) sınıfi sürücü belgesine sahip olmak. -Lisans düzeyinde eğitim veren fakültelerin jeodezi ve fotogrametri mühendisl iği, jeodezi ve haritacılık 2 Mühendis I,H 5 l mühendisliği, harita kadııvErkek P3 70 mühendisliği, geomatik mühendisliği programından mezun olmak. -En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a) İlan edilen pozisyonlar için, mezun olunan okul itibarıyla öğrenim şartını taşımak ve bu öğrenimle ilgili olarak 2026 yıIı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak pozisyonların karşısındaki puan türünden, belirtilen asgaıi KPSS puanını almış olmak,"
+      }
+     ],
+     "basvuru_notu": "4. BAŞVURU YERİ, TARiHi, şEKLİ VE SÜRESİ: Adaylar, sözlü sınava katılabilmek için; a) Başvurular elektronik ortamda, 20l0ll2027 - 2210|12027 tarihleri arasında istenilen belgeler eklenmek suretiyIe Belediyemizin info@emirdag.bel.tr adresine yapılacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f1364721f24039dc80cd2ebb8a8ff6f981346ff6a4b26f5c036f5a44a70e34b4.pdf",
+     "belge_sha256": "f1364721f24039dc80cd2ebb8a8ff6f981346ff6a4b26f5c036f5a44a70e34b4",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "yer": "Afyonkarahisar",
+     "belge_ogrenim": [
+      "lisans"
+     ]
     },
     {
      "id": "sbb-36cc7bebbbbc46ddb2399b86",
@@ -2473,83 +2514,6 @@
      "sbb_detay_surumu": 6
     },
     {
-     "id": "sbb-b589f420f9f5b9295b4bc623",
-     "baslik": "BURSA TEKNİK ÜNİVERSİTESİ - 11 ÖĞRETİM ÜYESİ ALACAK",
-     "kurum": "BURSA TEKNİK ÜNİVERSİTESİ",
-     "kadro": "11 ÖĞRETİM ÜYESİ ALACAK",
-     "ilan_turu": "Öğretim Üyesi",
-     "son_tarih": "2026-12-22",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 8 Aralık - 22 Aralık)",
-     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-16T04:49:32+03:00",
-     "belge_ozeti": "67e25101bc130e023b0322e58a74c6316df59ef995c63ff67128a96e2b585534",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "11 ÖĞRETİM ÜYESİ alımı. Son başvuru: 22.12.2026. Üniversitemizin aşağıda belirtilen birimlerine, 657 sayılı Devlet Memurları Kanunu’nun 48. Maddesi, 2547 ve 2914 sayılı Kanun ve bu kanunlara dayalı olarak çıkarılan ilgili yönetmelik hükümleri ile “Bursa Teknik Üniversitesi Öğretim Üyeliğine Yükseltilme ve Atanma Yönergesi” doğrultusunda Öğretim Üyesi alınacaktır. Başvuru süresi ilanın Resmî Gazetede yayımlandığı tarih itibariyle başlar 15 inci günü saat 23:59 da sona erer. Başvurular https://basvuru.btu.edu.tr adresinden yapılacak olup şahsen ya da posta yoluyla yapılacak başvurular kabul edilmeyecektir. İlan olunur. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Makine Mühendisliği lisans mezunu olmak, doktorasını Denizcilik Makine Mühendisliği alanında yapmış olmak, A26- Gemi İnşaatı ve Gemi Makineleri Doçent 3 1 Doçentliğini Makine Mühendisliği alanında almış olmak, 03/11 Mühendisliği Denizcilikte Emniyet ve Risk Analizi, Malzeme Gemi İnşaatı Korozyonu ve Bozunması ve Üretim Teknolojileri konularında çalışmalar yapmış olmak."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/67e25101bc130e023b0322e58a74c6316df59ef995c63ff67128a96e2b585534.pdf",
-     "belge_sha256": "67e25101bc130e023b0322e58a74c6316df59ef995c63ff67128a96e2b585534",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
-    },
-    {
-     "id": "sbb-38ba6d0fc492ba2afd12a03e",
-     "baslik": "BURSA TEKNİK ÜNİVERSİTESİ - 3 ALACAK",
-     "kurum": "BURSA TEKNİK ÜNİVERSİTESİ",
-     "kadro": "3 ALACAK",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-22",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 8 Aralık - 22 Aralık)",
-     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-16T04:49:40+03:00",
-     "belge_ozeti": "8038c0d295374c5aad8384a6c1881ffbcd8c50771b8d2e08a98c9cc395251426",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "3 alımı. Son başvuru: 22.12.2026. Başvurular https://basvuru.btu.edu.tr adresinden yapılacak olup şahsen ya da posta yoluyla başvurular kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1- Araştırma Görevlisi kadrolarına başvuracak adayların Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav İle Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik’ te belirlenen şartları sağlamaları gerekir. ALES’ten en az 70, Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan veya eşdeğerliği kabul edilen bir sınavdan bu puan muadili bir puan almış olmak gerekir. Merkezi sınav muafiyetinden yararlanmayı talep edenlerin ön değerlendirme ve nihai değerlendirme aşamalarında ALES puanı 70 olarak kabul edilir."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "6- Araştırma Görevlisi için başvuran adayların, Lisansüstü Eğitim Öğretim Yönetmeliğinin 35 inci maddesinin 6 inci fıkrası “Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edilemez” hükmü gereğince sadece ilgili programda öğrencilik şartı aranmaktadır. Aksi takdirde başvurusu geçersiz sayılacaktır."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "ALES’ten en az 70, Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan veya eşdeğerliği kabul edilen bir sınavdan bu puan muadili bir puan almış olmak gerekir."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/8038c0d295374c5aad8384a6c1881ffbcd8c50771b8d2e08a98c9cc395251426.pdf",
-     "belge_sha256": "8038c0d295374c5aad8384a6c1881ffbcd8c50771b8d2e08a98c9cc395251426",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
      "id": "sbb-cbc1c1e703cfc540f7dec5e5",
      "baslik": "GİRESUN ÜNİVERSİTESİ - İPTAL İLANI",
      "kurum": "GİRESUN ÜNİVERSİTESİ",
@@ -2653,6 +2617,83 @@
      "belge_ogrenim": [
       "lisans",
       "onlisans"
+     ]
+    },
+    {
+     "id": "sbb-b589f420f9f5b9295b4bc623",
+     "baslik": "BURSA TEKNİK ÜNİVERSİTESİ - 11 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "BURSA TEKNİK ÜNİVERSİTESİ",
+     "kadro": "11 ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2026-12-22",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 8 Aralık - 22 Aralık)",
+     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-16T04:49:32+03:00",
+     "belge_ozeti": "67e25101bc130e023b0322e58a74c6316df59ef995c63ff67128a96e2b585534",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "11 ÖĞRETİM ÜYESİ alımı. Son başvuru: 22.12.2026. Üniversitemizin aşağıda belirtilen birimlerine, 657 sayılı Devlet Memurları Kanunu’nun 48. Maddesi, 2547 ve 2914 sayılı Kanun ve bu kanunlara dayalı olarak çıkarılan ilgili yönetmelik hükümleri ile “Bursa Teknik Üniversitesi Öğretim Üyeliğine Yükseltilme ve Atanma Yönergesi” doğrultusunda Öğretim Üyesi alınacaktır. Başvuru süresi ilanın Resmî Gazetede yayımlandığı tarih itibariyle başlar 15 inci günü saat 23:59 da sona erer. Başvurular https://basvuru.btu.edu.tr adresinden yapılacak olup şahsen ya da posta yoluyla yapılacak başvurular kabul edilmeyecektir. İlan olunur. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Makine Mühendisliği lisans mezunu olmak, doktorasını Denizcilik Makine Mühendisliği alanında yapmış olmak, A26- Gemi İnşaatı ve Gemi Makineleri Doçent 3 1 Doçentliğini Makine Mühendisliği alanında almış olmak, 03/11 Mühendisliği Denizcilikte Emniyet ve Risk Analizi, Malzeme Gemi İnşaatı Korozyonu ve Bozunması ve Üretim Teknolojileri konularında çalışmalar yapmış olmak."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/67e25101bc130e023b0322e58a74c6316df59ef995c63ff67128a96e2b585534.pdf",
+     "belge_sha256": "67e25101bc130e023b0322e58a74c6316df59ef995c63ff67128a96e2b585534",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-38ba6d0fc492ba2afd12a03e",
+     "baslik": "BURSA TEKNİK ÜNİVERSİTESİ - 3 ALACAK",
+     "kurum": "BURSA TEKNİK ÜNİVERSİTESİ",
+     "kadro": "3 ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-22",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 8 Aralık - 22 Aralık)",
+     "baslangic_zaman": "2026-12-08T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-16T04:49:40+03:00",
+     "belge_ozeti": "8038c0d295374c5aad8384a6c1881ffbcd8c50771b8d2e08a98c9cc395251426",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "3 alımı. Son başvuru: 22.12.2026. Başvurular https://basvuru.btu.edu.tr adresinden yapılacak olup şahsen ya da posta yoluyla başvurular kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1- Araştırma Görevlisi kadrolarına başvuracak adayların Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav İle Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik’ te belirlenen şartları sağlamaları gerekir. ALES’ten en az 70, Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan veya eşdeğerliği kabul edilen bir sınavdan bu puan muadili bir puan almış olmak gerekir. Merkezi sınav muafiyetinden yararlanmayı talep edenlerin ön değerlendirme ve nihai değerlendirme aşamalarında ALES puanı 70 olarak kabul edilir."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "6- Araştırma Görevlisi için başvuran adayların, Lisansüstü Eğitim Öğretim Yönetmeliğinin 35 inci maddesinin 6 inci fıkrası “Tezsiz yüksek lisans programları hariç, aynı anda birden fazla lisansüstü programa kayıt yaptıramaz ve devam edilemez” hükmü gereğince sadece ilgili programda öğrencilik şartı aranmaktadır. Aksi takdirde başvurusu geçersiz sayılacaktır."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "ALES’ten en az 70, Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan veya eşdeğerliği kabul edilen bir sınavdan bu puan muadili bir puan almış olmak gerekir."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/8038c0d295374c5aad8384a6c1881ffbcd8c50771b8d2e08a98c9cc395251426.pdf",
+     "belge_sha256": "8038c0d295374c5aad8384a6c1881ffbcd8c50771b8d2e08a98c9cc395251426",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
      ]
     },
     {
@@ -5142,7 +5183,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-16T06:10:28.586178+00:00",
+   "kontrol": "2026-12-16T06:41:53.128168+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
