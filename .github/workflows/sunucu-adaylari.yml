@@ -1,0 +1,53 @@
+name: Sunucu adayları (Z-Image, ücretsiz)
+
+# Yalnız sunucu-adaylari dalında çalışır; var olmayan üç sunucu yüzü üretir, çıktı yapıt olarak iner.
+on:
+  push:
+    branches: ['sunucu-adaylari']
+
+permissions:
+  contents: read
+
+jobs:
+  uret:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        aday: [a, b, c]
+        tohum: [11, 47]
+    steps:
+      - name: Araç ve model
+        run: |
+          set -e
+          curl -fsSL -o sd.zip https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1254-25168e5/sd-master-25168e5-bin-Linux-Ubuntu-24.04-x86_64.zip
+          mkdir sd && unzip -q sd.zip -d sd && find sd -type f | head -20
+          H=https://huggingface.co
+          curl -fL --retry 5 -sS -o dit.gguf $H/leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q6_K.gguf
+          curl -fL --retry 5 -sS -o llm.gguf $H/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q5_K_M.gguf
+          curl -fL --retry 5 -sS -o ae.safetensors $H/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors
+          ls -la
+      - name: Üret
+        env:
+          ADAY: ${{ matrix.aday }}
+          TOHUM: ${{ matrix.tohum }}
+        run: |
+          set -e
+          ORTAK="Vertical candid still frame from a real smartphone video, framed from the waist up, she looks straight into the lens, face large and sharp in the upper half of the frame. Photorealistic, natural skin texture with visible pores and small imperfections, no beauty filter, realistic daylight, slight phone camera noise. Plain simple clothes, no text, no logo, no watermark."
+          case "$ADAY" in
+            a) P="A friendly 32-year-old Turkish woman, warm and down-to-earth like an older sister, shoulder-length wavy chestnut brown hair, brown eyes, soft round face, light freckles, mustard yellow knit sweater, relaxed warm smile. She sits at a wooden kitchen table in a lived-in bright apartment, a mug and papers nearby, window light from the left.";;
+            b) P="An energetic 26-year-old Turkish woman with a short chin-length straight black bob and bangs, dark eyes, defined cheekbones, small hoop earrings, plain white t-shirt under an open cobalt blue denim jacket, eyebrows raised in a pleasantly surprised expression with a slight open smile. She stands in front of a plain warm orange wall, bright soft light.";;
+            c) P="A confident 38-year-old Turkish woman with dark blonde hair tied back in a low ponytail, thin black-rimmed glasses, hazel eyes, oval face with fine smile lines, dark navy blazer over a plain cream top, calm trustworthy half-smile. She sits in a modest office with shelves of folders softly out of focus, daylight from a window.";;
+          esac
+          SD=$(find sd -type f -name 'sd-cli' | head -1); [ -n "$SD" ] || SD=$(find sd -type f -name 'sd' | head -1)
+          chmod +x "$SD"; export LD_LIBRARY_PATH=$(dirname "$SD")
+          mkdir cikti
+          "$SD" --diffusion-model dit.gguf --llm llm.gguf --vae ae.safetensors --cfg-scale 1.0 --steps 8 -W 768 -H 1344 --seed "$TOHUM" --diffusion-fa --vae-tiling -t 4 -p "$P $ORTAK" -o "cikti/sunucu-$ADAY-$TOHUM.png"
+          ls -la cikti
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sunucu-${{ matrix.aday }}-${{ matrix.tohum }}
+          path: cikti/
+          retention-days: 14
