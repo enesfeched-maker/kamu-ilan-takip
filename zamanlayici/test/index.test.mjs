@@ -50,6 +50,7 @@ test('sosyal paylaşımlar TR 12:30, 18:00 ve 21:00 tetiklenir, girdilerde kayna
   assert.deepEqual(saatliIsler(Date.parse('2026-11-27T09:30:00Z'))[0][1].vakit, 'sabah');
   assert.deepEqual(adlar('2026-11-27T15:00:00Z'), ['sosyal-ozel.yml', 'sosyal-ilan.yml']);
   assert.deepEqual(saatliIsler(Date.parse('2026-11-27T18:00:00Z'))[0][1].vakit, 'aksam');
+  for (const saat of ['05:30', '12:30']) assert.deepEqual(adlar(`2026-11-27T${saat}:00Z`), ['trend.yml']);
   assert.deepEqual(adlar('2026-11-27T01:00:00Z'), []);            // gece hiçbir sosyal iş yok
   assert.deepEqual(adlar('2026-11-29T16:00:00Z'), ['sosyal.yml']); // pazar haftalık
   assert.deepEqual(adlar('2026-11-28T16:00:00Z'), []);
