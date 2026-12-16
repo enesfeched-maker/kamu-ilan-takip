@@ -20346,6 +20346,110 @@
    ]
   }
  },
+ "sbb-b7eb0d8679ebf5517b2b7c6b": {
+  "zaman": "2026-12-17T00:42:40+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "5f217d437e43715e",
+  "baslik": "SAĞLIK BAKANLIĞI - 9 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Kıdemli Yazılım Uzmanı",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği veya endüstri mühendisliği bölümlerinden (ya da YÖK denkliği olan yurt dışı okullardan) mezun olmak.",
+      ".NET Core, ASP.NET MVC ve mikroservis mimarisinde tecrübe sahibi olmak.",
+      "MSSQL, Oracle veya PostgreSQL ile uygulama geliştirmiş olmak."
+     ]
+    },
+    {
+     "unvan": "Kıdemli Yapay Zekâ Uzmanı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği veya endüstri mühendisliği bölümlerinden (ya da YÖK denkliği olan yurt dışı okullardan) mezun olmak.",
+      "Python ile kurumsal yazılım geliştirmede ileri düzey tecrübe sahibi olmak.",
+      "Makine öğrenmesi ve derin öğrenme ile model geliştirmiş olmak."
+     ]
+    },
+    {
+     "unvan": "Kıdemli Sızma Testi Uzmanı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği veya endüstri mühendisliği bölümlerinden (ya da YÖK denkliği olan yurt dışı okullardan) mezun olmak.",
+      "Siber güvenlik alanında en az 5 yıl çalışmış olmak.",
+      "TSE 13638 uyarınca beyaz kutu sızma testi yapabilmek."
+     ]
+    },
+    {
+     "unvan": "Kıdemli Windows Sistem Uzmanı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği veya endüstri mühendisliği bölümlerinden (ya da YÖK denkliği olan yurt dışı okullardan) mezun olmak.",
+      "Active Directory yönetiminde uzman olmak; en az 50.000 aktif kullanıcı yönetmiş olmak.",
+      "Belirtilen Microsoft sertifikalarından en az birine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Linux Sistem Uzmanı",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": null,
+     "il": "Ankara",
+     "kosullar": [
+      "Fakültelerin dört yıllık bilgisayar, yazılım, elektrik, elektronik, elektrik-elektronik veya endüstri mühendisliği bölümlerinden; ya da diğer mühendislik bölümlerinden, fen-edebiyat ve eğitim fakültelerinin bilgisayar ve teknoloji eğitimi veren bölümlerinden ya da istatistik, matematik, fizik bölümlerinden mezun olmak.",
+      "Linux sistem yönetiminde en az 3 yıl tecrübe sahibi olmak.",
+      "Kurumsal yedekleme sistemlerinde en az 3 yıl tecrübe sahibi olmak."
+     ]
+    }
+   ],
+   "toplam": 9,
+   "son_basvuru_tarihi": "2027-01-04",
+   "son_basvuru_saati": "15:00",
+   "baslangic_tarihi": "2026-12-17",
+   "kpss_gerekli": false,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "Genel şartlarda en az 5 yıl yazılım ya da büyük ölçekli ağ yönetimi mesleki tecrübesi istenir.",
+    "En az iki güncel programlama dilini bildiğini belgelemek.",
+    "KPSS P3 (2025 veya 2026) puanının %70'i ile YDS puanının %30'u toplanarak sıralanır; KPSS ya da YDS yoksa puan 70 ve 0 sayılır.",
+    "Başvuru yalnız Kariyer Kapısı'ndan (e-Devlet) yapılır; en çok bir pozisyona başvurulabilir.",
+    "Sözlü ve uygulamalı mülakat 20-29 Ocak 2027'de Ankara'da yapılır."
+   ],
+   "ozet": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Genel Müdürlüğü 9 sözleşmeli bilişim personeli alacak. Başvurular 17 Aralık 2026 - 4 Ocak 2027 saat 15:00 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "sbb-b843bed4bfeaf1faf4fac3cf": {
   "zaman": "2026-12-02T14:49:44+03:00",
   "surum": 4,
