@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-16T14:49:00.947302+00:00",
+ "guncelleme": "2026-12-16T15:23:51.143962+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-16T14:52:37.774185+00:00",
-   "hata_sayisi": 2,
+   "kontrol": "2026-12-16T15:25:30.592984+00:00",
+   "hata_sayisi": 0,
    "ilanlar": [
     {
      "id": "sbb-533043d7876c39d5b5f59078",
@@ -58,6 +58,92 @@
      "belge_sha256": "67f2fdf7713a712adf9593feff06b90fe6dee0be612e00236222c4e676b066c3",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-f8bf6b572d59b6ac49372786",
+     "baslik": "DİYANET İŞLERİ BAŞKANLIĞI - 10 DİYANET İŞLERİ UZMAN YARDIMCISI ALACAK",
+     "kurum": "DİYANET İŞLERİ BAŞKANLIĞI",
+     "kadro": "10 DİYANET İŞLERİ UZMAN YARDIMCISI ALACAK",
+     "ilan_turu": "Uzman",
+     "son_tarih": "2026-12-28",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 18 Aralık - 28 Aralık)",
+     "baslangic_zaman": "2026-12-18T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-16T18:23:58+03:00",
+     "belge_ozeti": "e342cb54fa232b8c87cf06658049d7cfc24421f6fce47d65bae8cb4561cc87b6",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "10 DİYANET İŞLERİ UZMAN YARDIMCISI alımı. Son başvuru: 28.12.2026. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1. 657 sayılı Devlet Memurları Kanunu’nun 48’inci maddesinin (A) bendindeki genel şartları taşımak, 2. Diyanet İşleri Başkanlığı Atama ve Yer Değiştirme Yönetmeliği’nin 5’inci maddesinin (B) bendinde belirtilen “Ortak Nitelik” şartını taşımak, 3. En az dört yıllık dini yükseköğrenim mezunu olmak, 4. Sınavın yapılacağı yılın ilk günü itibarıyla 35 (otuz beş) yaşını doldurmamış olmak (01.01.1992 tarihi ve sonrasında doğmuş olmak), 5. 2025 veya 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın (KPSS) P3 puan türünden en az 70 (yetmiş) puan almış olmak, 6. Daha önce yapılmış Diyanet işleri uzman yardımcılığı yarışma sınavlarında iki defa başarısız olmamak."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "2025 veya 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın (KPSS) P3 puan türünden en az 70 (yetmiş) puan almış olmak, 6."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e342cb54fa232b8c87cf06658049d7cfc24421f6fce47d65bae8cb4561cc87b6.pdf",
+     "belge_sha256": "e342cb54fa232b8c87cf06658049d7cfc24421f6fce47d65bae8cb4561cc87b6",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
+     "id": "sbb-b31dfd36ef9c02d3d4563aec",
+     "baslik": "DİYANET İŞLERİ BAŞKANLIĞI - 7 DİN İŞLERİ YÜKSEK KURULU UZMAN YARDIMCISI ALACAK",
+     "kurum": "DİYANET İŞLERİ BAŞKANLIĞI",
+     "kadro": "7 DİN İŞLERİ YÜKSEK KURULU UZMAN YARDIMCISI ALACAK",
+     "ilan_turu": "Uzman",
+     "son_tarih": "2026-12-28",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 18 Aralık - 28 Aralık)",
+     "baslangic_zaman": "2026-12-18T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-16T18:24:07+03:00",
+     "belge_ozeti": "4f96a25a61aec915f2342c08fa5d0084b6235a76b6d36051d452a0316b63e2b0",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "7 DİN İŞLERİ YÜKSEK KURULU UZMAN YARDIMCISI alımı. Son başvuru: 28.12.2026. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1. 657 sayılı Devlet Memurları Kanunu’nun 48’inci maddesinin (A) bendindeki genel şartları taşımak, 2. Diyanet İşleri Başkanlığı Atama ve Yer Değiştirme Yönetmeliği’nin 5’inci maddesinin (B) bendinde belirtilen “Ortak Nitelik” şartını taşımak, 3. En az dört yıllık dini yükseköğrenim mezunu olmak, 4. Sınavın yapılacağı yılın ilk günü itibariyle 35 (otuz beş) yaşını doldurmamış olmak (01.01.1992 tarihi ve sonrasında doğmuş olmak), 5. 2025 veya 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın (KPSS) P3 puan türünden en az 70 (yetmiş) puan almış olmak, 6. Daha önce yapılmış Din İşleri Yüksek Kurulu uzman yardımcılığı yarışma sınavlarında iki defa başarısız olmamak."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "2025 veya 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın (KPSS) P3 puan türünden en az 70 (yetmiş) puan almış olmak, 6."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/4f96a25a61aec915f2342c08fa5d0084b6235a76b6d36051d452a0316b63e2b0.pdf",
+     "belge_sha256": "4f96a25a61aec915f2342c08fa5d0084b6235a76b6d36051d452a0316b63e2b0",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
     },
     {
      "id": "sbb-4a47472492da35048a49ae67",
@@ -1548,7 +1634,7 @@
      "donem": "( 14 Aralık - 28 Aralık)",
      "baslangic_zaman": "2026-12-14T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-16T06:02:04+03:00",
+     "detay_guncelleme": "2026-12-16T18:24:35+03:00",
      "belge_ozeti": "b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18",
      "kaynaklar": [
       {
@@ -5365,7 +5451,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-16T14:53:02.785668+00:00",
+   "kontrol": "2026-12-16T15:25:33.352133+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
