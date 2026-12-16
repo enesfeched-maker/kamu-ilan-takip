@@ -18,9 +18,11 @@ export const ISLER = {
 // Değer: [iş akışı, girdiler]. Girdilerde kaynak=zamanlayici: iş akışının saat kapısı (bot/yayin_kapisi.py) uygulanır.
 const Z = { kaynak: 'zamanlayici' };
 export const SAATLI = {
+  '05:30': [['trend.yml', { ...Z }]],   // 08:30 TR arama taraması
   '08:00': [['sosyal-gorsel.yml', { tur: 'otomatik', yayinla: 'true', ...Z }]],   // 11:00 TR hikâye + günlük karusel
   '09:30': [['sosyal.yml', { vakit: 'sabah', yayinla: 'true', ...Z }]],           // 12:30 TR öğle videosu (kancalı)
   '11:00': [['sosyal-gorsel.yml', { tur: 'yalniz-ilan', yayinla: 'true', ...Z }]], // 14:00 TR yeni ilan karuseli
+  '12:30': [['trend.yml', { ...Z }]],   // 15:30 TR arama taraması
   '13:30': [['sosyal-gorsel.yml', { tur: 'yalniz-ilan', yayinla: 'true', ...Z }]], // 16:30 TR
   '15:00': [['sosyal-ozel.yml', { ...Z }], ['sosyal-ilan.yml', { yayinla: 'true', ...Z }]], // 18:00 TR özel video ya da yeni ilan videosu
   '16:30': [['sosyal-gorsel.yml', { tur: 'yalniz-ilan', yayinla: 'true', ...Z }]], // 19:30 TR
