@@ -217,6 +217,18 @@ class Sayfalar(unittest.TestCase):
         for s, c in rehberler.tercih_cevaplari(once):
             self.assertTrue(s.endswith('?'), s)
 
+    def test_kilavuz_ve_ucret_cevabi_doneme_gore(self):
+        yeni = ('KPSS-2098/1', 'Örnek yerleştirme', '2099-03-10', '2099-03-17')
+        self.assertNotIn('Evet', rehberler.kilavuz_cevabi(yeni))
+        self.assertIn('170 TL’ydi', rehberler.ucret_cevabi(yeni))          # eski tutar eski dönemin adıyla yazılır
+        self.assertIn('KPSS-2026/1', rehberler.ucret_cevabi(yeni))
+        self.assertNotIn('None', rehberler.ucret_cevabi(None) + rehberler.kilavuz_cevabi(None))
+        for ad, deger in (('KILAVUZ_GUNU', '2099-03-09'), ('TERCIH_UCRETI', 500)):
+            self.addCleanup(setattr, rehberler, ad, getattr(rehberler, ad))
+            setattr(rehberler, ad, {**getattr(rehberler, ad), 'KPSS-2098/1': deger})
+        self.assertIn('Evet. KPSS-2098/1 tercih kılavuzu 9 Mart 2099', rehberler.kilavuz_cevabi(yeni))
+        self.assertTrue(rehberler.ucret_cevabi(yeni).startswith('KPSS-2098/1 için 500 TL.'))
+
     def test_baslik_ve_ilgili_bolumu(self):
         _, oku = self.yaz()
         h = oku('kpss-puan-turleri')

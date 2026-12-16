@@ -12,7 +12,7 @@ YAYIN = '2026-10-19'
 GUNCELLEME = '2026-11-01'
 # İçeriği sonradan değişen yazılar: slug -> güncelleme günü (künyede ve şemada görünür).
 GUNCELLEMELER = {'kpss-puan-turleri': '2026-12-15', 'kamu-isci-alimi': '2026-12-15', 'ekpss-engelli-memur-alimi': '2026-12-15',
-                 'kpss-tercih': '2026-12-15', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
+                 'kpss-tercih': '2026-12-16', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
 YAYINLAR = {'kpss-yerlestirme-sonuclari': '2026-12-15'}
 
 # (slug, başlık, açıklama, giriş, [(ara başlık, [paragraf | ('madde', [maddeler])])], [(ilgili bağlantı adı, göreli yol)])
@@ -773,7 +773,7 @@ REHBERLER = [
       ('Açık ilanlar', '#ilanlar')]),
     # 4 Aralık 2026: "kpss tercih" sorgusu (28 günde 16 bin gösterim) ana sayfaya düşüyordu; kalıcı adres. {yil} derlemede dolar.
     ('kpss-tercih', 'KPSS tercih {yil}: tercihler ne zaman, nasıl yapılır?',
-     'KPSS tercihleri ne zaman, nereden ve nasıl yapılır? Tercih tarihleri, tercih kılavuzu, kaç tercih hakkı olduğu, sıralama ve puanın yetip yetmeyeceği.',
+     'KPSS tercihleri ne zaman, nereden ve nasıl yapılır? Tercih tarihleri, kılavuz, tercih ücreti, kaç tercih hakkı olduğu ve puanın yetip yetmeyeceği.',
      'KPSS tercihi, puanınla kamu kadrolarına yerleşmek için yaptığın başvurudur. Tercihleri ÖSYM alır ve yerleştirmeyi puan '
      'sırasına göre yapar. Doğru tercih için üç şeyi bilmen yeter: tercih dönemi ne zaman, kılavuz nasıl okunur, puanın hangi '
      'kadroya yeter.',
@@ -784,6 +784,18 @@ REHBERLER = [
                     'Tercih ücretini süresi içinde öde; ödenmeyen tercih işleme alınmaz.',
                     'Tercih süresi bitmeden listeni yeniden kontrol et. Süre içinde değiştirebilirsin; süre bitince değiştiremezsin.']),
          'Tercih için kuruma ayrıca dilekçe ya da belge göndermezsin. Belgeler yerleştikten sonra, atama aşamasında istenir.']),
+      ('KPSS tercih ücreti nasıl yatırılır?', [
+         'Önce tercihlerini kaydet, sonra ücreti yatır. Aşağıdaki yollar KPSS-2026/1 kılavuzundan alındı. Yeni dönemin listesi kılavuzun '
+         'son sayfasında yazar.',
+         ('madde', ['Kredi kartı ya da banka kartı: ÖSYM’nin sitesinde e-İşlemler, ardından Ödemeler (sanalpos.osym.gov.tr).',
+                    'Ziraat Bankası: yalnız internet ve mobil bankacılık. Şubeden ve ATM’den yatırılmaz.',
+                    'Halkbank, İş Bankası, Akbank, Ziraat Katılım, Vakıf Katılım, Kuveyt Türk ve Albaraka Türk: şube, ATM ve internet bankacılığı.',
+                    'QNB: şube, ATM ve mobil bankacılık.',
+                    'ING: şube ve internet bankacılığı.',
+                    'Yapı Kredi: yalnız mobil bankacılık.']),
+         'Ödemenin son günü, tercihin son gününden farklı olabilir. KPSS-2026/1’de tercihler 16 Temmuz’da bitti, ücret 17 Temmuz’a kadar yatırılabildi. '
+         'Yatırılan ücret geri verilmez.',
+         'Gaziler ile gazi ve şehitlerin eş ve çocukları ücret ödemez. Bunun için yakınlık bilgisinin ÖSYM sistemine işlenmiş olması gerekir.']),
       ('Tercih kılavuzunda nelere bakılır?', [
          'Kılavuzda her kadronun bir kodu, kurumu, ili, kontenjanı, puan türü ve nitelik kodları vardır. Nitelik kodları o kadronun '
          'istediği bölümü, sertifikayı, cinsiyeti ya da yaş şartını gösterir. Kodun karşılığı kılavuzun nitelikler bölümünde yazar.',
@@ -862,6 +874,9 @@ REHBERLER = [
 TERCIH_DONEMLERI = [
     ('KPSS-2026/2', 'Bazı kurum ve kuruluşların kadro ve pozisyonlarına 2. yerleştirme', '2026-12-17', '2026-12-24'),
 ]
+# Kılavuz çıkınca iki satır eklenir: yayım günü ve kılavuzda yazan yerleştirme ücreti (TL). Kaynak: ÖSYM duyurusu ve kılavuzun son sayfası.
+KILAVUZ_GUNU = {'KPSS-2026/1': '2026-07-03'}
+TERCIH_UCRETI = {'KPSS-2026/1': 170}
 _AYLAR = ('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık')
 
 
@@ -879,6 +894,22 @@ def tercih_donemi(simdi):
         if bugun <= d[3]:
             return 'suruyor', d
     return ('bitti', max(TERCIH_DONEMLERI, key=lambda d: d[3])) if TERCIH_DONEMLERI else (None, None)
+
+
+def kilavuz_cevabi(d):
+    if d and d[0] in KILAVUZ_GUNU:
+        return f'Evet. {d[0]} tercih kılavuzu {_tarih(KILAVUZ_GUNU[d[0]])} günü ÖSYM’nin sitesinde (osym.gov.tr) yayınlandı.'
+    return ('Kılavuz ÖSYM’nin sitesinde (osym.gov.tr), duyurular bölümünde yayınlanır. 2025/2 kılavuzu tercihlerin '
+            'başladığı gün, 2026/1 kılavuzu tercihlerden altı gün önce çıktı.')
+
+
+def ucret_cevabi(d):
+    if d and d[0] in TERCIH_UCRETI:
+        bas = f'{d[0]} için {TERCIH_UCRETI[d[0]]} TL.'
+    else:
+        onceki, tl = max(TERCIH_UCRETI.items())
+        bas = f'{onceki} döneminde {tl} TL’ydi.' + (f' {d[0]} için ödenecek tutar tercih kılavuzunda yazar.' if d else '')
+    return bas + ' Ücreti yatırmazsan tercihlerin geçersiz sayılır.'
 
 
 def tercih_yili(simdi):
@@ -899,6 +930,8 @@ def tercih_cevaplari(simdi):
                     + 'Yeni tercih dönemi ÖSYM’nin sınav takviminde ve duyurularında yayımlanır.')
     return [
         ('KPSS tercihleri ne zaman?', ne_zaman),
+        ('KPSS tercih kılavuzu yayınlandı mı?', kilavuz_cevabi(d)),
+        ('KPSS tercih ücreti ne kadar?', ucret_cevabi(d)),
         ('KPSS tercihi nasıl yapılır?',
          'ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir, tercih kılavuzundaki kadroları koduyla seç, sırala ve '
          'tercih ücretini süresi içinde öde. Süre bitene kadar tercihlerini değiştirebilirsin.'),
