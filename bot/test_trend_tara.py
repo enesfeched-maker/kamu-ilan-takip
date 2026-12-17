@@ -91,7 +91,7 @@ class Secim(unittest.TestCase):
     def test_artis_isareti_yoksa_konu_secilmez(self):
         adaylar = self.degerlendir({'ogm personel alımı': 1})
         self.assertFalse(adaylar[0]['uygun'])
-        self.assertIsNone(t.sec(adaylar, [], SIMDI))
+        self.assertEqual(t.sec(adaylar, [], SIMDI), (None, None))
 
     def test_rakip_isareti_iki_ayri_kanal_ister(self):
         tek = {'kurum:orman': [{'kanal': 'A'}, {'kanal': 'A'}]}
@@ -110,8 +110,15 @@ class Secim(unittest.TestCase):
 
     def test_gunde_en_cok_bir_konu(self):
         adaylar = self.degerlendir({'kpss tercih kılavuzu': 1}, donemler=DONEM)
-        self.assertEqual(t.sec(adaylar, [], SIMDI)['konu'], 'tercih:kilavuz')
-        self.assertIsNone(t.sec(adaylar, [{'konu': 'x', 'zaman': SIMDI.replace(hour=8).isoformat()}], SIMDI))
+        self.assertEqual(t.sec(adaylar, [], SIMDI)[0]['konu'], 'tercih:kilavuz')
+        self.assertEqual(t.sec(adaylar, [{'konu': 'x', 'zaman': SIMDI.replace(hour=8).isoformat()}], SIMDI), (None, None))
+
+    def test_sayfasi_olmayan_konu_atlanir(self):
+        adaylar = self.degerlendir({'kpss tercih ücreti': 1, 'kpss tercih robotu': 2}, donemler=DONEM)
+        self.assertEqual([a['konu'] for a in adaylar], ['tercih:ucret', 'tercih:robot'])
+        secim, istek = t.sec(adaylar, [], SIMDI, lambda a: {'i': 1} if a['konu'] == 'tercih:robot' else None)
+        self.assertEqual((secim['konu'], istek), ('tercih:robot', {'i': 1}))
+        self.assertEqual(t.sec(adaylar, [], SIMDI, lambda a: None), (None, None))
 
 
 class Calistir(unittest.TestCase):
@@ -134,10 +141,11 @@ class Calistir(unittest.TestCase):
                           trend_oku=lambda: [], rakip_yolu=self.rakip, bekle=0, **k)
 
     def test_secim_ancak_istenince_gecmise_yazilir(self):
-        durum, secim = self.calistir()
+        durum, secim, _ = self.calistir()
         self.assertEqual(secim['konu'], 'tercih:ucret')
         self.assertEqual((durum['secilen'], durum['son']['okunamayan']), ([], 1))
-        durum, _ = self.calistir(kaydet=True)
+        durum, _, istek = self.calistir(kaydet=True, istek=lambda a: {'konu': a['konu']})
+        self.assertEqual(istek, {'konu': 'tercih:ucret'})
         self.assertEqual(durum['secilen'][0]['konu'], 'tercih:ucret')
         self.assertIn('KPSS tercih ücreti', t.ozet(durum))
         json.dumps(durum, ensure_ascii=False)

@@ -1,0 +1,77 @@
+name: Trend metni
+
+# Claude rutini (sosyal/trend-talimat.md) yazdığı soru-cevapları trend-icerik-<zaman> dalına gönderir. Burada main'deki kodla yeniden
+# denetlenir (bot/trend_icerik.py) ve sosyal/trend-icerik.json'a eklenir; dal silinir. İlk üç metin onay bekler ve telefona bildirim gider.
+# Onay: bu iş akışını elle çalıştır, karar = yayinla ya da sil.
+on:
+  push:
+    branches: ["trend-icerik-*"]
+    paths: [sosyal/trend-cikti.json]
+  workflow_dispatch:
+    inputs:
+      karar:
+        description: "yayinla = bekleyen metni siteye koy, sil = metni kaldır"
+        type: choice
+        options: [yayinla, sil]
+        default: yayinla
+      konu:
+        description: "Konu (boş bırakılırsa en son bekleyen metin)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write   # yayın için site-yayinla.yml başlatılır (botun commit'i iş akışı tetiklemez)
+
+concurrency:
+  group: trend-icerik
+  cancel-in-progress: false
+
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow==11.3.0 beautifulsoup4==4.13.5 pypdf==6.0.0 pdfplumber==0.11.7
+      - name: Denetle, kaydet, yayınla
+        shell: bash
+        env:
+          KARAR: ${{ github.event_name == 'workflow_dispatch' && inputs.karar || '' }}
+          KONU: ${{ inputs.konu }}
+          NTFY_KONU: ${{ secrets.NTFY_KONU }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name ilan-bot
+          git config user.email ilan-bot@users.noreply.github.com
+          sonuc="$RUNNER_TEMP/sonuc.txt"; : > "$sonuc"; hata=0; dallar=""
+          if [ -n "$KARAR" ]; then
+            if [ -n "$KONU" ]; then python bot/trend_icerik.py karar "$KARAR" "$KONU" | tee -a "$sonuc"
+            else python bot/trend_icerik.py karar "$KARAR" | tee -a "$sonuc"; fi
+          else
+            git fetch -q --depth=1 origin '+refs/heads/trend-icerik-*:refs/remotes/origin/trend-icerik-*'
+            dallar=$(git for-each-ref --sort=committerdate --format='%(refname:lstrip=3)' 'refs/remotes/origin/trend-icerik-*')
+            for dal in $dallar; do
+              git show "origin/$dal:sosyal/trend-cikti.json" > "$RUNNER_TEMP/cikti.json" && python bot/trend_icerik.py al "$RUNNER_TEMP/cikti.json" | tee -a "$sonuc" || { echo "::error::$dal alınmadı"; hata=1; }
+            done
+            python bot/trend_icerik.py bildir || echo "::warning::bildirim gönderilemedi"
+          fi
+          [ -f sosyal/trend-icerik.json ] && git add sosyal/trend-icerik.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Trend metni"
+            gitti=0
+            for i in 1 2 3 4 5; do
+              git pull --rebase -q origin main && git push -q origin HEAD:main && { gitti=1; break; }
+              sleep 5
+            done
+            [ "$gitti" = 1 ] || exit 1
+            if grep -qE ': (yayinda|silindi)$' "$sonuc"; then gh workflow run site-yayinla.yml --ref main; fi
+          fi
+          for dal in $dallar; do git push -q origin --delete "$dal" || true; done
+          cat "$sonuc" >> "$GITHUB_STEP_SUMMARY"
+          exit $hata

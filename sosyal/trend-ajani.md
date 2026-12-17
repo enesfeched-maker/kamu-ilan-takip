@@ -1,6 +1,6 @@
 # Trend ajanı
 
-Durum: kullanıcı planı 16 Aralık 2026'da onayladı (sunucu olarak 3. aday seçildi). Bu PR yalnız 1. adımı getirir.
+Durum: kullanıcı planı 16 Aralık 2026'da onayladı (sunucu olarak 3. aday seçildi). 1. ve 2. adım kuruldu.
 
 ## Amaç
 
@@ -32,10 +32,20 @@ Tarama 08:30 ve 15:30'da çalışır, ücretsizdir, yapay zekâ kullanmaz. Üç 
 - Video 18:00 sırasına girer; konu yoksa oradaki düzen sürer.
 - Sunucu gerçek bir kişi değildir, konuşmaz, kısa tepki sahnelerinde görünür; yapay zekâ etiketi açık kalır.
 
+## Akış
+
+1. `trend.yml` konuyu seçer, sitedeki sayfanın ve ilanların metnini `sosyal/trend-istek.json` dosyasına yazar.
+2. Bu dosya main'e gelince Claude rutini uyanır, `sosyal/trend-talimat.md` ile en çok üç soru-cevap yazar.
+3. `trend-icerik.yml` metni yeniden denetler (sayı, birebir alıntı, yasak sözler), `sosyal/trend-icerik.json` dosyasına ekler.
+4. İlk üç metin telefona bildirimle gelir ve onay bekler: Actions → "Trend metni" → yayinla / sil. Sonrakiler kendiliğinden yayınlanır.
+5. Metin, ilgili sayfanın "Kısa cevaplar" bölümünde durur; süresi dolunca kendiliğinden düşer.
+
+Yayındaki bir metni kaldırmak: aynı iş akışı, karar = sil, konu = kaydın konusu.
+
 ## Sıra
 
-1. Tarama ve eleme (bu PR)
-2. Seçilen konuyu Claude rutinine bağlama, sayfa taslağı
+1. Tarama ve eleme (tamam)
+2. Seçilen konuyu Claude rutinine bağlama (tamam)
 3. Biçim arşivi (alanda çok izlenen videoların kalıbı)
 4. Sunucu sahneleri ve 18:00 videosu
 5. Panelde takvim, "gerçekten yayınlandı mı" kontrolü, haftalık ölçüm

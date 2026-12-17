@@ -147,11 +147,11 @@ def konu_bul(sorgu, acik):
                 return k('unvan:' + ad, ad + ' alımı', None, f'{len(es)} açık ilan', es) if es and sayi_tutuyor(sorgu, es) else bos
         if re.search(r'kpss\s*(şartsız|siz|şartı olmayan|olmadan)', s):
             es = [i for i in acik if i.get('kpss') == 'kpsssiz']
-            return k('liste:kpss-sartsiz', 'KPSS şartsız alımlar', 'kamu-personel-alimi/', f'{len(es)} açık ilan', es) if es else bos
-        for duzey, desen in (('ortaogretim', r'lise|ortaöğretim'), ('onlisans', r'ön ?lisans'), ('lisans', r'\blisans')):
+            return k('liste:kpss-sartsiz', 'KPSS şartsız alımlar', 'kamu-personel-alimi/kpss-sartsiz/', f'{len(es)} açık ilan', es) if es else bos
+        for duzey, slug, desen in (('ortaogretim', 'lise', r'lise|ortaöğretim'), ('onlisans', 'onlisans', r'ön ?lisans'), ('lisans', 'lisans', r'\blisans')):
             if re.search(desen, s):
                 es = [i for i in acik if duzey in (i.get('ogrenim') or [])]
-                return k('liste:' + duzey, f'{sorgu}', 'kamu-personel-alimi/', f'{len(es)} açık ilan', es) if es else bos
+                return k('liste:' + duzey, f'{sorgu}', f'kamu-personel-alimi/{slug}-mezunu/', f'{len(es)} açık ilan', es) if es else bos
     if 'kpss' in s and (re.search(r'taban puan|atama puan|en düşük puan', s) or re.search(r'\b[5-9]\d\s*puan', s)):
         return k('puan:taban', 'KPSS taban puanları', 'kpss-taban-puanlari/', 'taban puanları')
     if 'kpss' in s and re.search(r'ne olunur|nereler?e|hangi (kurum|meslek|bölüm)|olunacak meslek|alım yapan', s):
@@ -244,11 +244,17 @@ def degerlendir(sorgular, tarama_gunleri, olcum, trendler, rakip, acik, secilen,
     return sorted(sonuc, key=lambda o: (not o['uygun'], -o['puan'], o['konu']))
 
 
-def sec(adaylar, secilen, simdi):
-    """Günde en çok bir konu; bugün seçildiyse None."""
+def sec(adaylar, secilen, simdi, istek=None):
+    """(konu, istek). Günde en çok bir konu; bugün seçildiyse (None, None).
+    `istek` verilirse konunun metni girecek sayfası ve kanıtı da olmalı; olmayan konu atlanır, sıradakine bakılır."""
     if any(s['zaman'][:10] == simdi.date().isoformat() for s in secilen):
-        return None
-    return next((a for a in adaylar if a['uygun']), None)
+        return None, None
+    for a in adaylar:
+        if a['uygun']:
+            i = istek(a) if istek else None
+            if i or not istek:
+                return a, i
+    return None, None
 
 
 # ---------------------------------------------------------------- ağ
@@ -324,8 +330,8 @@ def durum_oku(yol=DURUM_YOLU):
     # Bozuk dosya sessizce sıfırlanmaz: geçmiş kaybolursa aynı konu yeniden seçilir.
 
 
-def calistir(durum, acik, gecmis, donemler, simdi, indir=_indir, trend_oku=None, rakip_yolu=RAKIP_YOLU, bekle=0.4, kaydet=False):
-    """kaydet=False: konu yalnız önerilir. Üretilmeden 'işlendi' sayılmasın diye seçim ancak --sec ile geçmişe yazılır."""
+def calistir(durum, acik, gecmis, donemler, simdi, indir=_indir, trend_oku=None, rakip_yolu=RAKIP_YOLU, bekle=0.4, kaydet=False, istek=None):
+    """(durum, seçim, içerik isteği). kaydet=False: konu yalnız önerilir; seçim ancak --sec ile geçmişe yazılır."""
     from sosyal_motor import ilgili_trendler, trendler
     tohumlar = list(TOHUMLAR) + kurum_tohumlari(acik)
     olcum, hata = ara(tohumlar, indir, bekle)
@@ -337,14 +343,14 @@ def calistir(durum, acik, gecmis, donemler, simdi, indir=_indir, trend_oku=None,
     durum['taramalar'] = sorted(set(durum['taramalar']) | {gun})[-SAKLA_GUN:]
     gecmise_isle(durum['sorgular'], olcum, simdi)
     adaylar = degerlendir(durum['sorgular'], durum['taramalar'], olcum, tl, rakip, acik, durum['secilen'], gecmis, donemler, simdi)
-    secim = sec(adaylar, durum['secilen'], simdi)
+    secim, istenen = sec(adaylar, durum['secilen'], simdi, istek)
     if secim and kaydet:
         durum['secilen'] = (durum['secilen'] + [{'zaman': simdi.isoformat(timespec='seconds'),
                                                  **{a: secim[a] for a in ('konu', 'ad', 'sayfa', 'veri', 'ilanlar', 'sorgular', 'isaretler')}}])[-60:]
     durum['son'] = {'zaman': simdi.isoformat(timespec='seconds'), 'sorgu': len(olcum), 'okunamayan': hata + rakip_hata,
                     'trends': tl[:10], 'secim': secim['konu'] if secim else None,
                     'adaylar': [{a: o[a] for a in ('konu', 'ad', 'sayfa', 'veri', 'puan', 'isaretler', 'uygun', 'tekrar', 'sorgular')} for o in adaylar[:12]]}
-    return durum, secim
+    return durum, secim, istenen
 
 
 ISARET_ADI = {'trends': "Google Trends'te", 'takvim': 'Takvim', 'rakip': 'Rakipler', 'yukseldi': 'Yükseldi', 'yeni': 'Yeni arama'}
@@ -365,7 +371,7 @@ def ozet(durum):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--yaz', action='store_true', help='sosyal/trend.json dosyasını günceller')
-    p.add_argument('--sec', action='store_true', help='seçilen konuyu işlendi sayar (içerik üretimi bağlanınca kullanılır)')
+    p.add_argument('--sec', action='store_true', help='seçilen konuyu işlendi sayar; --yaz ile içerik isteğini de yazar (Claude rutini uyanır)')
     a = p.parse_args()
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -373,10 +379,14 @@ def main():
     from rehberler import TERCIH_DONEMLERI
     simdi = datetime.now(m.TR)
     acik = m.acik_ilanlar(m.ilanlari_yukle(), simdi)
-    durum, _ = calistir(durum_oku(), acik, m.gecmis_oku(), TERCIH_DONEMLERI, simdi, kaydet=a.sec)
+    import trend_icerik as ti
+    durum, _, istek = calistir(durum_oku(), acik, m.gecmis_oku(), TERCIH_DONEMLERI, simdi, kaydet=a.sec,
+                               istek=(lambda aday: ti.istek_kur(aday, acik, simdi)) if a.sec else None)
     print(ozet(durum))
     if a.yaz:
         DURUM_YOLU.write_text(json.dumps(durum, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        if istek:
+            ti.ISTEK.write_text(json.dumps(istek, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

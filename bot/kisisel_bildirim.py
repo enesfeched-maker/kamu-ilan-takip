@@ -108,7 +108,7 @@ def mesaj(kayit, ilan):
 def ntfy(konu, m, sunucu='https://ntfy.sh/'):
     """JSON ile yayın: Türkçe başlık HTTP başlığında bozulmasın diye başlık gövdede gider."""
     veri = json.dumps({'topic': konu, 'title': m['title'], 'message': m['message'], 'click': m['click'],
-                       'actions': [{'action': 'view', 'label': 'İlanı aç', 'url': m['click']}]}).encode()
+                       'actions': [{'action': 'view', 'label': m.get('dugme', 'İlanı aç'), 'url': m['click']}]}).encode()
     istek = urllib.request.Request(sunucu, data=veri, headers={'Content-Type': 'application/json'})
     with urllib.request.urlopen(istek, timeout=30) as r:
         return 200 <= r.status < 300
