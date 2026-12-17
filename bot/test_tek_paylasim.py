@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest import mock
 
 import tek_paylasim
 
@@ -24,6 +25,30 @@ class IkiliDugmeTesti(unittest.TestCase):
     def test_cok_dugmeli_satir_bozulmaz(self):
         d = [[['A', 'u']], [['B', 'u'], ['C', 'u']], [['D', 'u']], [['E', 'u']]]
         self.assertEqual([[x[0] for x in s] for s in tek_paylasim._ikili(d)], [['A'], ['B', 'C'], ['D', 'E']])
+
+
+class SabitTesti(unittest.TestCase):
+    def _kos(self, is_, sabit=None):
+        cagri = []
+
+        def sahte(yontem, govde, tur):
+            cagri.append((yontem, json.loads(govde)))
+            return {'pinned_message': sabit} if yontem == 'getChat' else {'message_id': 9}
+        with mock.patch.object(tek_paylasim, 'telegram', sahte), mock.patch.dict('os.environ', TELEGRAM_CHAT_ID='-1'):
+            is_()
+        return cagri
+
+    def test_gonderilir_ve_sessizce_sabitlenir(self):
+        c = self._kos(lambda: tek_paylasim.main('paylasim/tercih-2026-2-sabit.json'))
+        self.assertEqual([y for y, _ in c], ['sendMessage', 'pinChatMessage'])
+        self.assertNotIn('reply_markup', c[0][1])
+        self.assertEqual((c[1][1]['message_id'], c[1][1]['disable_notification']), (9, True))
+
+    def test_yalniz_kendi_sabiti_kaldirilir(self):
+        kaldir = lambda: tek_paylasim.sabit_kaldir('kpss-2026-2')
+        self.assertEqual(self._kos(kaldir, {'message_id': 5, 'text': 'x/kpss-2026-2-merkezi'})[-1][1]['message_id'], 5)
+        self.assertEqual([y for y, _ in self._kos(kaldir, {'message_id': 6, 'text': 'başka'})], ['getChat'])
+        self.assertEqual([y for y, _ in self._kos(kaldir)], ['getChat'])
 
 
 if __name__ == '__main__':
