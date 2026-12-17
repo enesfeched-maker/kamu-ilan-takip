@@ -17131,6 +17131,127 @@
    "puan_turleri": []
   }
  },
+ "sbb-578ab8b8155434e073d7a8ef": {
+  "zaman": "2026-12-17T14:59:35+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "9274220c25b63c4a",
+  "baslik": "KADIKÖY (İSTANBUL) BELEDİYE BAŞKANLIĞI - 31 ZABITA MEMURU ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Zabıta Memuru — Erkek (Lise)",
+     "adet": 9,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 65,
+     "il": "İstanbul",
+     "kosullar": [
+      "Mesleki ve teknik anadolu liseleri ya da teknik ve endüstri meslek liselerinin herhangi bir alanından mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
+     ]
+    },
+    {
+     "unvan": "Zabıta Memuru — Kadın (Lise)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 65,
+     "il": "İstanbul",
+     "kosullar": [
+      "Mesleki ve teknik anadolu liseleri ya da teknik ve endüstri meslek liselerinin herhangi bir alanından mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Kadın olmak."
+     ]
+    },
+    {
+     "unvan": "Zabıta Memuru — Erkek (Önlisans)",
+     "adet": 8,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 65,
+     "il": "İstanbul",
+     "kosullar": [
+      "Herhangi bir önlisans programından mezun olmak.",
+      "En az (A2) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
+     ]
+    },
+    {
+     "unvan": "Zabıta Memuru — Kadın (Önlisans)",
+     "adet": 2,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 65,
+     "il": "İstanbul",
+     "kosullar": [
+      "Herhangi bir önlisans programından mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Kadın olmak."
+     ]
+    },
+    {
+     "unvan": "Zabıta Memuru — Erkek (Lisans)",
+     "adet": 8,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 65,
+     "il": "İstanbul",
+     "kosullar": [
+      "İktisat, işletme, maliye, çalışma ekonomisi ve endüstri ilişkileri, uluslararası ilişkiler, kamu yönetimi, yerel yönetimler, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler lisans programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
+     ]
+    },
+    {
+     "unvan": "Zabıta Memuru — Kadın (Lisans)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 65,
+     "il": "İstanbul",
+     "kosullar": [
+      "İktisat, işletme, maliye, çalışma ekonomisi ve endüstri ilişkileri, uluslararası ilişkiler, kamu yönetimi, yerel yönetimler, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler lisans programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Kadın olmak."
+     ]
+    }
+   ],
+   "toplam": 31,
+   "son_basvuru_tarihi": "2027-03-19",
+   "son_basvuru_saati": "16:00",
+   "baslangic_tarihi": "2027-03-15",
+   "kpss_gerekli": true,
+   "iller": [
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak.",
+    "Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boy-kilo farkı en çok 10 kg.",
+    "2026 KPSS'den kadro karşısındaki puan türünden en az 65 puan almış olmak.",
+    "Başvuru şahsen, mesai günlerinde 08.30–16.00 arası Kadıköy Belediyesi İnsan Kaynakları ve Eğitim Müdürlüğü'ne yapılır.",
+    "Sözlü sınav 5–6 Nisan, uygulamalı sınav 7–8 Nisan 2027'de yapılır."
+   ],
+   "ozet": "Kadıköy Belediyesi 31 zabıta memuru alacak (lise, önlisans ve lisans mezunları). Başvurular 15–19 Mart 2027'de belediyeye şahsen yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
+  }
+ },
  "sbb-5e79f0bb94375a5983455b84": {
   "zaman": "2026-12-08T11:38:53+03:00",
   "surum": 4,
