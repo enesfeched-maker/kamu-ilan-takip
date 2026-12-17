@@ -101,6 +101,7 @@ SAYFALAR = (
     ('Önlisans taban puanları', 'kpss-taban-puanlari/onlisans/', ['onlisans', 'on lisans', 'p93']),
     ('Ortaöğretim taban puanları', 'kpss-taban-puanlari/ortaogretim/', ['ortaogretim', 'lise', 'p94']),
     ('Tercih robotu', 'puanlar/', ['tercih', 'tercih robotu', 'puan turu', 'yerlestirme']),
+    ('KPSS 2026/2 merkezi atama kadroları', 'kpss-2026-2-merkezi-atama/', ['2026/2', 'merkezi atama', 'yeni kadro', 'kilavuz', '4001', '3001', '2001']),
     ('Sonuç duyuruları', 'sonuclar/', ['sonuc', 'sonuclar', 'sinav sonucu', 'aday listesi', 'mulakat']),
     ('Katiplik klavye sınavı', 'katiplik/', ['katip', 'katiplik', 'zabit katibi', 'klavye', 'adliye']),
     ('Sık sorulan sorular', 'sss/', ['sss', 'sik sorulan', 'soru']),
@@ -124,6 +125,9 @@ def _uretilir(yol):
     """docs/ altında henüz üretilmemiş sayfaların (site_uret çalışmadan önce) üretici koddan doğrulanması."""
     if yol == 'sonuclar/':
         return (Path(__file__).resolve().parent / 'sonuc_takip.py').exists()
+    if yol.endswith('-merkezi-atama/'):
+        import acilan_kadrolar
+        return yol.rstrip('/') in {acilan_kadrolar.klasor(f.stem[len('acilan-'):]) for f in acilan_kadrolar.dosyalar(ROOT / 'docs')}
     if yol == 'sss/':
         return callable(getattr(yz_gorunurluk, 'sss_sayfasi', None))
     if yol.startswith('kpss-taban-puanlari/'):

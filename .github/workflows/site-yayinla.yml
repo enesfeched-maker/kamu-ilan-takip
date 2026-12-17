@@ -53,6 +53,7 @@ on:
       - 'bot/il_sayfalari.py'
       - 'bot/alim_sayfalari.py'
       - 'bot/puanla_sayfalari.py'
+      - 'bot/acilan_kadrolar.py'
       - 'bot/nitelik_sayfalari.py'
       - 'bot/ilan_baglanti.py'
       - 'bot/ilan_bakis.py'

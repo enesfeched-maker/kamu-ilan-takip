@@ -1691,6 +1691,11 @@ def main():
     except Exception as hata:
         print(f'Uyarı: KPSS puanla sayfaları üretilemedi: {hata}')
     try:
+        import acilan_kadrolar   # yeni tercih kılavuzunun kadroları (/kpss-2026-2-merkezi-atama/): puan, bölüm ve ile göre arama
+        urls += acilan_kadrolar.yaz(docs, BASE, datetime.now(TR))
+    except Exception as hata:
+        print(f'Uyarı: merkezi atama kadro sayfası üretilemedi: {hata}')
+    try:
         import nitelik_sayfalari   # nitelik kodu sayfaları (/nitelik-kodu/): bölüm ve kadro sayfalarından sonra (bağlantı denetimi)
         urls += nitelik_sayfalari.yaz(docs, BASE, datetime.now(TR))
     except Exception as hata:

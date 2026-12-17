@@ -36,6 +36,25 @@
 .secim-alt{display:flex;justify-content:space-between;gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
 .secim-alt button{height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .secim-alt .secim-tamam{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+/* Merkezi atama kadroları (acilan.js) */
+#ac-form{margin-bottom:6px}
+.ac-kucuk{min-height:34px;padding:0 12px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ac-kucuk[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.ac-kucuk:disabled{opacity:.4;cursor:default}
+.robot-puan .ac-kucuk{margin-top:8px}
+.ac-sart{margin-top:6px;font-size:13.5px}
+.ac-sart summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+.ac-sart ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.robot-liste .ac-sart li{display:list-item;padding:2px 0;border:0;background:none}
+.ac-kadrolar>li{grid-template-columns:184px minmax(0,1fr) auto}
+.ac-kadrolar>li>.rozet{justify-self:start}
+#ac-liste{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r)}
+#ac-liste h3{margin:0 0 8px;font-size:16px}
+.ac-listem{margin:0 0 10px;padding-left:24px}
+.ac-listem li{padding:4px 0;font-size:14px}
+.ac-listem li span{margin-right:8px}
+.ac-listem .ac-kucuk{margin-right:6px}
+.ac-daha{margin-top:14px}
 .muted.not{margin:14px 0 0}
 .profil-ipucu{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--lime-soft);color:var(--ink);font-size:13.5px}
 .robot-ozet{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
@@ -76,3 +95,8 @@ td small,.robot-liste small{display:block;margin-top:2px;color:var(--muted);font
 }
 
 .aranan-cip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.aranan-cip .cip{border:1px solid var(--line,#ccc);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:.9em;cursor:pointer}.aranan-cip .cip:hover{border-color:currentColor}
+@media(max-width:760px){
+  .ac-kadrolar>li{grid-template-columns:minmax(0,1fr)}
+  .ac-kadrolar .robot-puan{display:flex;justify-content:space-between;align-items:center;text-align:left}
+  .ac-kadrolar .robot-puan .ac-kucuk{margin:0 0 0 auto}
+}

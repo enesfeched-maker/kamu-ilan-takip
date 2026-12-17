@@ -145,6 +145,17 @@ PUAN_BAG = (('kpss-taban-puanlari/', 'Yeni taban puanları (kutu)', 'Taban puanl
             ('rehber/kpss-yerlestirme-sonuclari/', 'Yerleştirme sonuçları (kutu)', 'Yerleştiysen ne yapmalısın?'))
 
 
+def kadro_bagi(simdi, docs=None):
+    """Süren dönemin kılavuz kadroları yayındaysa (acilan_kadrolar) o sayfanın kutu bağlantısı, değilse None."""
+    from acilan_kadrolar import klasor, son_donem
+    from rehberler import tercih_donemi
+    _, d = tercih_donemi(simdi)
+    donem = son_donem(docs) if docs else None
+    if not d or not donem or d[0] != 'KPSS-' + donem.replace('-', '/'):
+        return None
+    return klasor(donem) + '/', 'Yeni kadrolar (kutu)', 'Kadroları gör'
+
+
 def _kutu(baslik, baglar):
     bag = ''.join(f'<a{" class=" + chr(34) + "ana" + chr(34) if n == 0 else ""} href="{esc(h)}" data-a="menu" data-a-x="{esc(x)}">{esc(ad)}</a>'
                   for n, (h, x, ad) in enumerate(baglar))
@@ -169,7 +180,8 @@ def tercih_yaz(metin, simdi, docs=None):
     if not TERCIH_KUTU.search(metin):
         return metin
     baslik, aciklama = tercih_metni(simdi)
-    kutu = _kutu(baslik, TERCIH_BAG) if baslik else sonuc_kutusu(simdi, docs)
+    kadro = kadro_bagi(simdi, docs) if baslik else None
+    kutu = _kutu(baslik, ((kadro,) if kadro else ()) + TERCIH_BAG) if baslik else sonuc_kutusu(simdi, docs)
     metin = TERCIH_KUTU.sub(lambda m: f'<!--tercih-->{kutu}<!--/tercih-->', metin, count=1)
     return ACIKLAMA_META.sub(lambda m: m.group(1) + esc(aciklama) + m.group(2), metin, count=1)
 
@@ -199,8 +211,8 @@ def puan_secimi(veri, en_cok=PUAN_SATIR):
     return son, sirali[:en_cok], len(satirlar)
 
 
-def puan_html(metin, secim):
-    """Tercih robotu sayfasının tablo gövdesini ve /analiz/ bağlantısını doldurur; işaret yoksa None."""
+def puan_html(metin, secim, kadro=None):
+    """Tercih robotu sayfasının tablo gövdesini ve bağlantılarını doldurur; işaret yoksa None. kadro: (adres, yazı) yeni kılavuzun kadro sayfası."""
     govde = re.compile(r'(<tbody id="satirlar">).*?(</tbody>)', re.S)
     ozet = re.compile(r'(<span class="sayi" id="tablo-ozet">)[^<]*(</span>)')
     giris = re.compile(r'(<section class="puan-intro"><h1>[^<]*</h1>)(?:<p class="statik-baglanti">.*?</p>)*(</section>)', re.S)
@@ -209,7 +221,8 @@ def puan_html(metin, secim):
     donem, satirlar, toplam = secim
     yeni = govde.sub(lambda m: m.group(1) + ''.join(puan_satiri(donem, r) for r in satirlar) + m.group(2), metin, count=1)
     yeni = ozet.sub(lambda m: m.group(1) + f'{esc(donem.replace("-", "/"))} dönemi: {tam(toplam)} kadro' + m.group(2), yeni, count=1)
-    baglanti = ('<p class="statik-baglanti"><a href="../kpss-taban-puanlari/">Dönem dönem bütün taban puanları →</a></p>'
+    baglanti = ((f'<p class="statik-baglanti"><a href="../{esc(kadro[0])}">{esc(kadro[1])} →</a></p>' if kadro else '')
+                + '<p class="statik-baglanti"><a href="../kpss-taban-puanlari/">Dönem dönem bütün taban puanları →</a></p>'
                 '<p class="statik-baglanti"><a href="../analiz/">Puan istatistikleri: değişim, il il karşılaştırma, kadro sıralaması →</a></p>')
     return giris.sub(lambda m: m.group(1) + baglanti + m.group(2), yeni, count=1)
 
@@ -244,7 +257,10 @@ def yaz(docs, gorunen, sayfali, noindex, simdi=None):
     try:
         eski = _oku(puan)
         veri = json.loads(_oku(docs / 'puanlar' / 'lisans.json'))
-        sonuc.append(_yaz(puan, eski, puan_html(eski, puan_secimi(veri))))
+        import acilan_kadrolar as ak
+        d = ak.son_donem(docs)
+        kadro = (ak.klasor(d) + '/', f'KPSS {d.replace("-", "/")} merkezi atama kadroları') if d else None
+        sonuc.append(_yaz(puan, eski, puan_html(eski, puan_secimi(veri), kadro)))
     except Exception as hata:
         print(f'Uyarı: puanlar sayfası statik içeriği yazılamadı: {hata}')
     return sonuc
