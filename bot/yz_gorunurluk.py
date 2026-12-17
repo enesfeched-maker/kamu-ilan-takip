@@ -56,6 +56,14 @@ def llms_tam_metni(kayitlar, base, simdi, sayfasi_olan=None, puan_bilgileri=None
     return llms_metni(kayitlar, base, simdi, sayfasi_olan, None, puan_bilgileri) + '\n## Sık sorulan sorular\n' + sss
 
 
+def _yeni_kadrolar(base):
+    """Yeni tercih kılavuzunun kadro sayfası (acilan_kadrolar) varsa llms.txt satırı."""
+    from pathlib import Path
+    import acilan_kadrolar as ak
+    d = ak.son_donem(Path(__file__).resolve().parent.parent / 'docs')
+    return [f'- [KPSS {d.replace("-", "/")} merkezi atama kadroları]({base}{ak.klasor(d)}/): tercih kılavuzundaki kadroların tamamı; puan, bölüm ve ile göre arama'] if d else []
+
+
 def llms_metni(kayitlar, base, simdi, sayfasi_olan=None, en_cok=LLMS_EN_COK, puan_bilgileri=None):
     """kayitlar: liste.json 'ilanlar' (kopyalar hariç). sayfasi_olan: yalnız bu anahtarların ilan sayfası var."""
     acik = [k for k in kayitlar if k.get('durum') not in ('expired', 'belirsiz') and not k.get('kopya_of')
@@ -79,6 +87,7 @@ def llms_metni(kayitlar, base, simdi, sayfasi_olan=None, en_cok=LLMS_EN_COK, pua
         '## Ana sayfalar',
         f'- [Güncel kamu ilanları]({base}): açık ilanlar, son başvuru tarihine göre',
         f'- [KPSS tercih robotu]({base}puanlar/): puanını gir, geçmiş yerleştirmelerde yettiği kadroları gör',
+        *_yeni_kadrolar(base),
         f'- [KPSS taban puanları]({base}kpss-taban-puanlari/): lisans, önlisans, ortaöğretim kadro kadro en düşük/en yüksek puanlar',
         f'- [Katiplik klavye deneme sınavı]({base}katiplik/): zabıt, icra ve CTE katipliği uygulama sınavı; Adalet Bakanlığı değerlendirme kriterleriyle 3 dakikalık deneme, 2025 resmî sınav metinleri',
         f'- [Zabıt katipliği 2025 sınav metinleri]({base}katiplik/sinav-metinleri/): Bakanlığın yayımladığı 30 uygulamalı sınav metni',

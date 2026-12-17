@@ -15,6 +15,7 @@ REKLAM_ISARET = re.compile(r'<!--reklam-->.*?<!--/reklam-->', re.S)
 BETIK = re.compile(r'(<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*" crossorigin="anonymous")(?: data-overlays="[^"]*")?(></script>)')
 TERCIH_YOLU = ('puanlar', 'kpss-taban-puanlari', 'rehber/kpss-tercih', 'rehber/kpss-tercih-listesi-nasil-siralanir',
                'rehber/kpss-nitelik-kodu-nasil-okunur', 'rehber/kpss-yerlestirme-sonuclari', 'nitelik-kodu', 'bolum')
+KADRO_DESENI = 'kpss-*-merkezi-atama'   # yeni kılavuzun kadro sayfaları (acilan_kadrolar)
 
 
 def aktif(simdi):
@@ -37,7 +38,7 @@ def sabit_reklam_alta(metin, acik):
 def uygula(docs, simdi):
     """Derlemenin sonunda çalışır; değişen dosya sayısını döndürür."""
     docs, acik, n = Path(docs), aktif(simdi), 0
-    for yol in ('',) + TERCIH_YOLU:
+    for yol in ('',) + TERCIH_YOLU + tuple(p.name for p in sorted(docs.glob(KADRO_DESENI))):
         dosya = docs / yol / 'index.html'
         if not dosya.is_file():
             continue

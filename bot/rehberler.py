@@ -743,7 +743,7 @@ REHBERLER = [
       ('Üç kanalı yan yana koy', [
          ('madde', ['Kariyer Kapısı: e-Devlet şifresiyle giriş, kurum ilanları, başvuruda istenen belgelerin e-Devlet üzerinden '
                     'kuruma iletilmesi. Platform kullanıcıya ücretsizdir.',
-                    'ÖSYM aday işlemleri: merkezi yerleştirme tercihi. Dönem başına en fazla 30 kadro, yerleştirme ücreti, kesin '
+                    'ÖSYM aday işlemleri: merkezi yerleştirme tercihi. Dönem başına en fazla 30 kadro, ilk yerleştirmeden sonraki dönemlerde yerleştirme ücreti, kesin '
                     'tercih tarihleri ve tercih süresi bitince değişiklik yapılamaması.',
                     'İŞKUR: kamu işçi alımları. Başvuru süresi beş gün, ADNKS adresi esas, önlisans ve lisansta KPSS, alt '
                     'düzeylerde noter kurası.']),
@@ -828,7 +828,7 @@ REHBERLER = [
                     'Listeyi yalnız yüksek taban puanlı kadrolarla doldurmak.',
                     'Tercih süresi bitmeden son listeyi kontrol etmemek.',
                     'Kurumların kendi ilanlarını ÖSYM tercihiyle karıştırmak: onlara Kariyer Kapısı ya da kurumun sitesinden başvurulur.'])])],
-     [('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
+     [('KPSS 2026/2 merkezi atama kadroları', 'kpss-2026-2-merkezi-atama/'), ('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
       ('Nitelik kodu nasıl okunur?', 'rehber/kpss-nitelik-kodu-nasil-okunur/'), ('Nitelik kodu listesi', 'nitelik-kodu/'),
       ('Tercih listesi nasıl sıralanır?', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
       ('KPSS puan türleri', 'rehber/kpss-puan-turleri/'), ('Yerleştirme sonuçları ne zaman?', 'rehber/kpss-yerlestirme-sonuclari/')]),
