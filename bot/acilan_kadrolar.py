@@ -31,8 +31,8 @@ BOLUMLER = {
                  'ANESTEZİ', 'AĞIZ VE DİŞ SAĞLIĞI', 'BİLGİSAYAR PROGRAMCILIĞI', 'DİYALİZ', 'ELEKTRİK', 'BANKACILIK VE SİGORTACILIK', 'DIŞ TİCARET', 'LOJİSTİK',
                  'İLK VE ACİL YARDIM', 'İNŞAAT TEKNOLOJİSİ', 'ELEKTRONİK TEKNOLOJİSİ', 'ADALET', 'AŞÇILIK', 'TIBBİ LABORATUVAR', 'İNSAN KAYNAKLARI YÖNETİMİ'),
 }
-JS_SURUM = 1
-CSS_SURUM = 9
+JS_SURUM = 2
+CSS_SURUM = 10
 KAYNAK = 'Kaynak: ÖSYM KPSS-{d} tercih kılavuzu kadro tabloları. Geçmiş taban puanları: ÖSYM yerleştirme sayısal bilgileri.'
 
 
@@ -167,7 +167,9 @@ def arac(veri, kok):
             f'<h2 id="kadro-baslik">Puanına ve bölümüne göre kadro bul</h2>'
             f'<div class="segment" role="group" aria-label="Mezuniyet" id="ac-duzey">{sekme}</div>'
             '<form id="ac-form" class="robot-form"><label>KPSS puanın<input id="ac-puan" type="text" inputmode="decimal" placeholder="ör. 82,5" autocomplete="off"></label>'
-            '<label>Bölümün<input id="ac-bolum" type="search" list="ac-bolumler" placeholder="ör. işletme" autocomplete="off"><datalist id="ac-bolumler"></datalist></label>'
+            '<div class="alan"><label for="ac-bolum">Bölümün</label><div class="secim secim-yaz"><input id="ac-bolum" type="text" placeholder="ör. işletme" autocomplete="off" '
+            'role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-bolumler"><span class="secim-ok" aria-hidden="true"></span>'
+            '<ul class="secim-panel secim-liste" id="ac-bolumler" role="listbox" aria-label="Bölümler" hidden></ul></div></div>'
             '<label>İl<select id="ac-il"><option value="">Tüm iller</option></select></label>'
             '<label>Kadro / kurum<input id="ac-ara" type="search" placeholder="ör. memur" autocomplete="off"></label>'
             '<button class="btn btn-ana" type="submit">Kadroları bul</button></form>'
