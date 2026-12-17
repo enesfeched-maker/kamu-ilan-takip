@@ -2141,11 +2141,11 @@
   }
  },
  "csb-479840": {
-  "zaman": "2026-12-17T12:12:34+03:00",
+  "zaman": "2026-12-18T00:53:24+03:00",
   "surum": 4,
   "model": "claude",
   "kaynak": "csb",
-  "imza": "19071af056902827",
+  "imza": "29cb2d67a9c95718",
   "baslik": "KADIKÖY BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE ZABITA MEMURU ALIM İLANI",
   "farklar": [],
   "yz": {
@@ -2159,7 +2159,8 @@
      "il": "İstanbul",
      "kosullar": [
       "Mesleki ve teknik anadolu liseleri ya da teknik ve endüstri meslek liselerinin herhangi bir alanından mezun olmak.",
-      "En az (B) sınıfı sürücü belgesine sahip olmak."
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
      ]
     },
     {
@@ -2171,7 +2172,8 @@
      "il": "İstanbul",
      "kosullar": [
       "Mesleki ve teknik anadolu liseleri ya da teknik ve endüstri meslek liselerinin herhangi bir alanından mezun olmak.",
-      "En az (B) sınıfı sürücü belgesine sahip olmak."
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Kadın olmak."
      ]
     },
     {
@@ -2183,7 +2185,8 @@
      "il": "İstanbul",
      "kosullar": [
       "Herhangi bir önlisans programından mezun olmak.",
-      "En az (A2) sınıfı sürücü belgesine sahip olmak."
+      "En az (A2) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
      ]
     },
     {
@@ -2195,7 +2198,8 @@
      "il": "İstanbul",
      "kosullar": [
       "Herhangi bir önlisans programından mezun olmak.",
-      "En az (B) sınıfı sürücü belgesine sahip olmak."
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Kadın olmak."
      ]
     },
     {
@@ -2207,7 +2211,8 @@
      "il": "İstanbul",
      "kosullar": [
       "İktisat, işletme, maliye, çalışma ekonomisi ve endüstri ilişkileri, uluslararası ilişkiler, kamu yönetimi, yerel yönetimler, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler lisans programlarının birinden mezun olmak.",
-      "En az (B) sınıfı sürücü belgesine sahip olmak."
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
      ]
     },
     {
@@ -2219,7 +2224,8 @@
      "il": "İstanbul",
      "kosullar": [
       "İktisat, işletme, maliye, çalışma ekonomisi ve endüstri ilişkileri, uluslararası ilişkiler, kamu yönetimi, yerel yönetimler, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler lisans programlarının birinden mezun olmak.",
-      "En az (B) sınıfı sürücü belgesine sahip olmak."
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Kadın olmak."
      ]
     }
    ],
@@ -2234,11 +2240,10 @@
    "ortak_kosullar": [
     "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak.",
     "Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boy-kilo farkı en çok 10 kg.",
-    "2026 KPSS'den ilgili puan türünden en az 65 puan almış olmak.",
-    "Başvuru şahsen, mesai günlerinde 08.30-16.00 arasında Kadıköy Belediyesi İnsan Kaynakları ve Eğitim Müdürlüğüne yapılır.",
-    "Sözlü sınav 5-6 Nisan 2027, uygulamalı sınav 7-8 Nisan 2027."
+    "2026 KPSS puanı gerekir; başvuru Kadıköy Belediyesi İnsan Kaynakları ve Eğitim Müdürlüğüne şahsen, mesai günlerinde 08.30–16.00 arası yapılır.",
+    "Sözlü sınav 5–6 Nisan 2027, uygulamalı sınav 7–8 Nisan 2027."
    ],
-   "ozet": "Kadıköy Belediyesi 31 zabıta memuru alacak (lise, önlisans ve lisans mezunları). Başvurular 15–19 Mart 2027'de belediyeye şahsen yapılır.",
+   "ozet": "Kadıköy Belediyesi 31 zabıta memuru alacak (lise, önlisans ve lisans düzeyinde). Başvurular 15–19 Mart 2027'de belediyeye şahsen yapılır.",
    "okunabilirlik": "iyi",
    "akademik": false,
    "iptal_veya_duzeltme": false,
@@ -18736,6 +18741,54 @@
    "puan_turleri": [
     "P93"
    ]
+  }
+ },
+ "sbb-87b917f286b786b1d01a2459": {
+  "zaman": "2026-12-18T00:53:24+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf-gorsel",
+  "imza": "464c866d5b1538ad",
+  "baslik": "YUNAK BELEDİYE BAŞKANLIĞI - 1 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Elektronik Haberleşme (Telekomünikasyon) Teknikeri (Sürekli İşçi)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Konya",
+     "kosullar": [
+      "Elektronik Haberleşme Teknolojisi önlisans programından mezun olmak.",
+      "En az 160 saatlik MEB onaylı Bilgisayar İşletmenliği (Operatörlüğü) sertifikasına sahip olmak.",
+      "En az B sınıfı sürücü belgesine sahip olmak.",
+      "Yaş: 18-35 arasında olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2026-12-22",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2026-12-18",
+   "kpss_gerekli": false,
+   "iller": [
+    "Konya"
+   ],
+   "ortak_kosullar": [
+    "Seçim noter kurasıyla yapılır: 28.12.2026 Pazartesi saat 15.00, Yunak Belediyesi Meclis Salonu.",
+    "Evrak teslimi 23–24.12.2026 arasında mesai saatlerinde Yunak Belediyesi Mali Hizmetler Müdürlüğüne yapılır."
+   ],
+   "ozet": "Yunak Belediyesi (Konya) 1 sürekli işçi (Elektronik Haberleşme Teknikeri) alacak. KPSS aranmaz; başvuru tarihleri 18–22 Aralık 2026, kura 28 Aralık 2026.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans"
+   ],
+   "puan_turleri": []
   }
  },
  "sbb-88a9760a607c548d73c7b5c9": {
