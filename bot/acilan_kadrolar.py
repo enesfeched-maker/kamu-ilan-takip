@@ -17,7 +17,7 @@ from puan_sayfalari import esc, tam, donem_yaz, _crumbs, _tablo
 DUZEYLER = (('lisans', 'Lisans', 'P3'), ('onlisans', 'Önlisans', 'P93'), ('ortaogretim', 'Ortaöğretim', 'P94'))
 HERKES = {'lisans': ('4001', 'lisans bölümünden mezun olan'), 'onlisans': ('3001', 'önlisans bölümünden mezun olan'),
           'ortaogretim': ('2001', 'lise alanından mezun olan')}
-ALAN_N, KURUM_N, IL_N = 12, 15, 15
+ALAN_N, KURUM_N, IL_N, UNVAN_N = 12, 15, 15, 15
 # Tabloda gösterilen, çok aranan bölümler: kılavuzdaki adın " / " öncesi. Kılavuz aynı kadroya onlarca eş anlamlı program adı yazar;
 # hepsi listelenirse tablo okunmaz (arama aracı hepsini tanır). Kadrosu olmayan bölüm yazılmaz.
 BOLUMLER = {
@@ -93,6 +93,13 @@ def bolum_tablosu(veri, duzey):
     return sorted((g[b] for b in BOLUMLER[duzey] if b in g), key=lambda x: (-x[1], ps._kucuk(x[0])))
 
 
+def unvan_tablosu(veri):
+    """[(ünvan, toplam, {düzey: kişi})] en çok kişi alınan ünvanlar."""
+    ayri = {x: dict(topla(veri['kadrolar'][x], 'u')) for x, _, _ in DUZEYLER}
+    hepsi = topla([k for x, _, _ in DUZEYLER for k in veri['kadrolar'][x]], 'u')[:UNVAN_N]
+    return [(u, n, {x: ayri[x].get(u, 0) for x in ayri}) for u, n in hepsi]
+
+
 def herkese_acik(veri, duzey):
     """O düzeyin her mezununa açık kadrolar (4001 / 3001 / 2001), kişi sayısı çoktan aza."""
     kod = HERKES[duzey][0]
@@ -147,7 +154,8 @@ def sorular(veri, simdi, docs=None):
 
 def _sartlar(veri, k):
     metinler = [veri['sart'].get(s, s).rstrip('.') for s in k['s']]
-    return '; '.join('Kılavuzdaki özel şartlar' if m.startswith('Bakınız') else m for m in metinler) or '—'
+    # Birden çok 'Bakınız …' kodu olan kadroda aynı söz bir kez yazılır.
+    return '; '.join(dict.fromkeys('Kılavuzdaki özel şartlar' if m.startswith('Bakınız') else m for m in metinler)) or '—'
 
 
 def _yer(k):
@@ -213,6 +221,8 @@ def sayfa(base, veri, docs, simdi):
     b = arac(veri, kok)
     b += ps._soru_bolumu(sorular(veri, simdi, docs))
     b += al.bolum('Önceki dönemlerle karşılaştırma', _tablo(basliklar, satirlar))
+    b += al.bolum('En çok alım yapılan kadrolar', _tablo(['Kadro (ünvan)', 'Mezuniyet', 'Kişi'],
+                  [[esc(ps.baslik_hali(u)), ', '.join(ad2 for x, ad2, _ in DUZEYLER if g[x]), tam(n)] for u, n, g in unvan_tablosu(veri)]))
     for duzey, ad2, _ in DUZEYLER:
         l = bolum_tablosu(veri, duzey)
         alan = 'Alan' if duzey == 'ortaogretim' else 'Bölüm'

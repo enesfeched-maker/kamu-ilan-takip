@@ -43,6 +43,15 @@ class AcilanKadrolarTesti(unittest.TestCase):
         self.assertEqual([ak.kisi(v['kadrolar'][d]) for d, _, _ in ak.DUZEYLER], [2180, 1030, 568])
         self.assertEqual(ak.kisi(ak.herkese_acik(v, 'lisans')), 27)
 
+    def test_unvan_tablosu(self):
+        tablo = ak.unvan_tablosu(self.veri)
+        self.assertEqual(len(tablo), ak.UNVAN_N)
+        self.assertEqual([x[1] for x in tablo], sorted((x[1] for x in tablo), reverse=True))
+        for u, n, g in tablo:
+            self.assertEqual(n, sum(g.values()), u)
+        # Birden çok 'Bakınız' şartı olan kadroda aynı söz yinelenmez
+        self.assertNotIn('Kılavuzdaki özel şartlar; Kılavuzdaki özel şartlar', self.html(datetime(2026, 12, 18, 12, tzinfo=TR)))
+
     def test_bolum_tablosu(self):
         for duzey in ak.BOLUMLER:
             tablo = ak.bolum_tablosu(self.veri, duzey)
