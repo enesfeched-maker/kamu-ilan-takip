@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-17T19:13:33+03:00",
+ "guncelleme": "2026-12-17T20:08:36+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -49659,7 +49659,7 @@
    "donem": "( 14 Aralık - 28 Aralık)",
    "baslangic_zaman": "2026-12-14T00:00:00+03:00",
    "link": "https://kamuilan.sbb.gov.tr/",
-   "detay_guncelleme": "2026-12-17T06:41:01+03:00",
+   "detay_guncelleme": "2026-12-17T19:05:40+03:00",
    "belge_ozeti": "b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18",
    "kaynaklar": [
     {
@@ -50061,7 +50061,7 @@
    "donem": "( 18 Aralık - 28 Aralık)",
    "baslangic_zaman": "2026-12-18T00:00:00+03:00",
    "link": "https://kamuilan.sbb.gov.tr/",
-   "detay_guncelleme": "2026-12-17T06:40:23+03:00",
+   "detay_guncelleme": "2026-12-17T19:04:52+03:00",
    "belge_ozeti": "e342cb54fa232b8c87cf06658049d7cfc24421f6fce47d65bae8cb4561cc87b6",
    "kaynaklar": [
     {
@@ -50112,7 +50112,7 @@
    "donem": "( 18 Aralık - 28 Aralık)",
    "baslangic_zaman": "2026-12-18T00:00:00+03:00",
    "link": "https://kamuilan.sbb.gov.tr/",
-   "detay_guncelleme": "2026-12-17T06:40:33+03:00",
+   "detay_guncelleme": "2026-12-17T19:05:03+03:00",
    "belge_ozeti": "4f96a25a61aec915f2342c08fa5d0084b6235a76b6d36051d452a0316b63e2b0",
    "kaynaklar": [
     {
@@ -58429,26 +58429,18 @@
   "https://kariyerkapisi.gov.tr/IlanDetay?i=f175acc7-8a3a-4916-8ecf-d26c5189ebe1",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=fd2c023e-494f-4d6f-a5f5-d1248ec0f650",
   "iskur-08f1c72400b23cce6d56ad50",
-  "iskur-1297f2230bae0ab64bde59fd",
   "iskur-19c82fb7005fa2f62fc3646b",
   "iskur-1d09c7889f53e4e2d5106458",
   "iskur-1e2acfa8ac4efdbef5d7ce28",
   "iskur-21dfba2eebd5c383d4996f2c",
-  "iskur-26a99415af5dc2074036f1b9",
   "iskur-2f9f8af77c3f0f5f7eba9633",
   "iskur-3852728033cfa299390a619f",
   "iskur-3a3f594e08d8a90ad16a8008",
   "iskur-3b3b365f913bb1ad6108c912",
-  "iskur-40b22935e450ea8eb8928a34",
-  "iskur-61c6334ab87620adf8a2b1ed",
-  "iskur-6b9b7003fbe53135144a7e2e",
   "iskur-8bdad6390d230c804ff68aec",
-  "iskur-8e0689129dbc99dd99f13697",
-  "iskur-96a7c5b65d58f9a995a6d4c6",
   "iskur-a0350c6aaee8a0f62a97ca3d",
   "iskur-bc6a2f1c69094431350d6242",
   "iskur-bcab8840c8ff5def180da4d0",
-  "iskur-da0cb53d44e24e5475a1ac08",
   "iskur-f3c7382b30547d342cc01d0d",
   "iskur-f4c19420f4e0befc73e67f9b",
   "iskur-ffab6091b5ff1a990fb82b84",
@@ -58541,26 +58533,27 @@
  ],
  "kaynak_durumlari": {
   "sbb": {
-   "kontrol": "2026-12-17T19:08:41+03:00",
+   "kontrol": "2026-12-17T20:04:12+03:00",
    "ilan_sayisi": 132,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-17T15:33:42.779295+00:00",
+   "yerel_kontrol": "2026-12-17T16:37:31.310525+00:00",
    "calisma_yeri": "yerel"
   },
   "iskur": {
    "kontrol": "2026-12-17T19:09:57+03:00",
    "ilan_sayisi": 42,
-   "hata_sayisi": 0
+   "hata_sayisi": 1,
+   "son_deneme": "2026-12-17T20:04:13+03:00"
   },
   "csb": {
-   "kontrol": "2026-12-17T19:09:57+03:00",
+   "kontrol": "2026-12-17T20:04:13+03:00",
    "ilan_sayisi": 24,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-17T15:34:09.544495+00:00",
+   "yerel_kontrol": "2026-12-17T16:37:34.897538+00:00",
    "calisma_yeri": "yerel"
   },
   "kariyerkapisi": {
-   "kontrol": "2026-12-17T19:08:41+03:00",
+   "kontrol": "2026-12-17T20:04:12+03:00",
    "ilan_sayisi": 56,
    "hata_sayisi": 0
   }
