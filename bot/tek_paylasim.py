@@ -4,11 +4,12 @@ Kullanım: python bot/tek_paylasim.py paylasim/<ad>.json   (tek-paylasim.yml, ya
 JSON: {"foto": "paylasim/x.png", "metin": "", "dugmeler": [[["Yazı", "https://..."], ...], ...]}
 Video için "foto" yerine: "video": "paylasim/x.mp4", "kapak": "paylasim/x.jpg", "boyut": [genişlik, yükseklik, saniye]
 Anket için ek alan: "anket": {"soru": "...", "secenekler": ["Evet", "Hayır"]} (görselin altına yanıt olarak gider; oy değiştirilebilir)
-Sabitlemek için: "sabitle": true (ikinci bildirim gitmez). Kaldırmak için: python bot/tek_paylasim.py --sabit-kaldir <mesajda geçen metin>
+Sabitlemek için: "sabitle": true (ikinci bildirim gitmez). Yalnız sabitlemek için tanım: {"sabitle_mesaj": 752}. Kaldırmak için: python bot/tek_paylasim.py --sabit-kaldir <mesajda geçen metin>
 """
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
@@ -91,11 +92,20 @@ def anket_govdesi(anket, chat_id, yanit_id):
 def telegram(yontem, govde, tur):
     istek = urllib.request.Request(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{yontem}",
                                    data=govde, headers={'Content-Type': tur})
-    with urllib.request.urlopen(istek, timeout=180) as r:
-        sonuc = json.load(r)
+    try:
+        with urllib.request.urlopen(istek, timeout=180) as r:
+            sonuc = json.load(r)
+    except urllib.error.HTTPError as e:   # Telegram asıl nedeni gövdede yazar (ör. botun yetkisi yok)
+        raise SystemExit(f'Telegram {yontem} reddetti: {e.code} {e.read().decode("utf-8", "replace")[:300]}')
     if not sonuc.get('ok'):
         raise SystemExit('Telegram gönderimi başarısız.')
     return sonuc['result']
+
+
+def sabitle(mesaj_id):
+    telegram('pinChatMessage', json.dumps({'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'message_id': mesaj_id,
+                                           'disable_notification': True}).encode(), 'application/json')
+    print('Sabitlendi, mesaj:', mesaj_id)
 
 
 def sabit_kaldir(parca):
@@ -112,6 +122,8 @@ def sabit_kaldir(parca):
 
 def main(yol):
     tanim = json.loads((ROOT / yol).read_text(encoding='utf-8'))
+    if tanim.get('sabitle_mesaj'):   # zaten gönderilmiş mesaj: yeniden gönderilmez
+        return sabitle(tanim['sabitle_mesaj'])
     if tanim.get('video'):
         hazirla, yontem = govde_hazirla, 'sendVideo'
     else:
@@ -120,9 +132,7 @@ def main(yol):
     mesaj = telegram(yontem, govde, tur)
     print('Gönderildi, mesaj:', mesaj['message_id'])
     if tanim.get('sabitle'):
-        telegram('pinChatMessage', json.dumps({'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'message_id': mesaj['message_id'],
-                                               'disable_notification': True}).encode(), 'application/json')
-        print('Sabitlendi, mesaj:', mesaj['message_id'])
+        sabitle(mesaj['message_id'])
     if tanim.get('anket'):
         anket = telegram('sendPoll', anket_govdesi(tanim['anket'], os.environ['TELEGRAM_CHAT_ID'], mesaj['message_id']), 'application/json')
         print('Anket gönderildi, mesaj:', anket['message_id'], 'oy değiştirme:', anket['poll'].get('allows_revoting', 'alan yok'))
