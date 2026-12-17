@@ -173,16 +173,19 @@
     kap.scrollIntoView && kap.scrollIntoView({ block: 'start' });
   }
 
-  let duzey = 'lisans';
+  let duzey = 'lisans', adlar = [];
+  const kutu = window.BolumKutusu && window.BolumKutusu.kur($('bf-bolum'), $('bf-liste'), { liste: () => adlar });
   const proper = (s) => String(s).toLocaleLowerCase('tr').replace(/(^|[\s(\/-])([A-Za-z\u00C0-\u024F\u0370-\u052F])/g, (m, a, b) => a + b.toLocaleUpperCase('tr'));
   async function listeDoldur() {
-    const dl = $('bf-liste');
+    const d = duzey;
+    adlar = [];
+    if (kutu) kutu.kapat();
     try {
-      const v = await getJSON('../puanlar/' + duzey + '-bolum.json');
-      if (!v || typeof v.bolumler !== 'object') return;
-      const adlar = [...new Set(Object.values(v.bolumler).filter((x) => typeof x === 'string' && x.length <= 120).map(proper))].sort((a, b) => a.localeCompare(b, 'tr'));
-      dl.replaceChildren(...adlar.map((a) => { const o = document.createElement('option'); o.value = a; return o; }));
-    } catch (e) { dl.replaceChildren(); }
+      const v = await getJSON('../puanlar/' + d + '-bolum.json');
+      if (d !== duzey || !v || typeof v.bolumler !== 'object') return;
+      adlar = [...new Set(Object.values(v.bolumler).filter((x) => typeof x === 'string' && x.length <= 120).map(proper))].sort((a, b) => a.localeCompare(b, 'tr'));
+      if (kutu) kutu.yenile();
+    } catch (e) { /* öneri listesi yüklenemedi; ad elle yazılır */ }
   }
   function duzeySec(d) {
     if (!DUZEY_AD[d]) return;
@@ -199,7 +202,7 @@
     if (!E) { hata('Eşleştirme kodu yüklenemedi; sayfayı yenile.'); return; }
     const y = $('yil'); if (y) y.textContent = String(new Date().getFullYear());
     document.querySelectorAll('#bf-duzey .tab').forEach((b) => { b.onclick = () => duzeySec(b.dataset.duzey); });
-    $('bf').addEventListener('submit', (e) => { e.preventDefault(); calistir(duzey, $('bf-bolum').value); });
+    $('bf').addEventListener('submit', (e) => { e.preventDefault(); if (kutu) kutu.kapat(); calistir(duzey, $('bf-bolum').value); });
     let onceki = null;
     try { onceki = JSON.parse(localStorage.getItem('kit-bolum')); } catch (e) { /* yok */ }
     let profil = null;

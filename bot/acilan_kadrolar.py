@@ -31,7 +31,8 @@ BOLUMLER = {
                  'ANESTEZİ', 'AĞIZ VE DİŞ SAĞLIĞI', 'BİLGİSAYAR PROGRAMCILIĞI', 'DİYALİZ', 'ELEKTRİK', 'BANKACILIK VE SİGORTACILIK', 'DIŞ TİCARET', 'LOJİSTİK',
                  'İLK VE ACİL YARDIM', 'İNŞAAT TEKNOLOJİSİ', 'ELEKTRONİK TEKNOLOJİSİ', 'ADALET', 'AŞÇILIK', 'TIBBİ LABORATUVAR', 'İNSAN KAYNAKLARI YÖNETİMİ'),
 }
-JS_SURUM = 2
+JS_SURUM = 3
+KUTU_SURUM = 1
 CSS_SURUM = 10
 KAYNAK = 'Kaynak: ÖSYM KPSS-{d} tercih kılavuzu kadro tabloları. Geçmiş taban puanları: ÖSYM yerleştirme sayısal bilgileri.'
 
@@ -241,7 +242,8 @@ def sayfa(base, veri, docs, simdi):
     aciklama = (f'KPSS {ad} tercih robotu: puanını ve bölümünü yaz, {tam(toplam)} merkezi atama kadrosunu kurum, il, şart ve geçmiş taban puanıyla gör.')
     icerik = (f'<link rel="stylesheet" href="{kok}puanlar/puanlar.css?v={CSS_SURUM}">'
               + al.hero(_crumbs(kok, [(f'KPSS {ad} merkezi atama', None)]), f'KPSS {ad} tercih', baslik, giris)
-              + f'<main id="icerik" class="wrap kp-main">{b}</main><script src="{kok}puanlar/acilan.js?v={JS_SURUM}" defer></script>')
+              + f'<main id="icerik" class="wrap kp-main">{b}</main>'
+              f'<script src="{kok}puanlar/bolum-kutusu.js?v={KUTU_SURUM}" defer></script><script src="{kok}puanlar/acilan.js?v={JS_SURUM}" defer></script>')
     return al.sayfa(base, klasor(d), '', baslik, aciklama, [('Ana sayfa', base), (f'KPSS {ad} merkezi atama', f'{base}{klasor(d)}/')], icerik)
 
 
