@@ -1715,6 +1715,12 @@ def main():
         print(f'İnce sayfa kalkanı: {len(ince)} sayfa haritadan çıktı')
     except Exception as hata:
         print(f'Uyarı: ince sayfa kalkanı çalışmadı: {hata}')
+    try:   # trend taramasından çıkan kısa soru-cevaplar (sosyal/trend-icerik.json); ince sayfa kalkanından sonra
+        import trend_icerik
+        for yol, gun in trend_icerik.isle(docs, datetime.now(TR)).items():
+            degisim[BASE + yol] = max(gun, degisim.get(BASE + yol) or '')
+    except Exception as hata:
+        print(f'Uyarı: trend metinleri sayfalara eklenemedi: {hata}')
     try:   # ilan sayfalarından dizinlenen meslek / il / kurum / taban puanı sayfalarına tek satır bağlantı (ince sayfa kalkanından sonra: noindex sayfaya bağlanmaz)
         import ilgili_sayfalar
         print(f'İlgili sayfalar satırı: {ilgili_sayfalar.uygula(docs, BASE, set(urls), ilgili_bilgi, datetime.now(TR))} ilan sayfasına eklendi')

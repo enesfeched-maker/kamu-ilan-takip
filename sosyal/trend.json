@@ -2623,7 +2623,22 @@
    }
   }
  },
- "secilen": [],
+ "secilen": [
+  {
+   "zaman": "2026-12-16T23:00:00+03:00",
+   "konu": "tercih:ucret",
+   "ad": "KPSS tercih ücreti",
+   "sayfa": "rehber/kpss-tercih/",
+   "elle": "PR 395, 396"
+  },
+  {
+   "zaman": "2026-12-16T23:30:00+03:00",
+   "konu": "tercih:kilavuz",
+   "ad": "KPSS tercih kılavuzu",
+   "sayfa": "kpss-2026-2-merkezi-atama/",
+   "elle": "PR 397, 400"
+  }
+ ],
  "son": {
   "zaman": "2026-12-17T15:30:44+03:00",
   "sorgu": 300,
