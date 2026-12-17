@@ -4,6 +4,7 @@ Kullanım: python bot/tek_paylasim.py paylasim/<ad>.json   (tek-paylasim.yml, ya
 JSON: {"foto": "paylasim/x.png", "metin": "", "dugmeler": [[["Yazı", "https://..."], ...], ...]}
 Video için "foto" yerine: "video": "paylasim/x.mp4", "kapak": "paylasim/x.jpg", "boyut": [genişlik, yükseklik, saniye]
 Anket için ek alan: "anket": {"soru": "...", "secenekler": ["Evet", "Hayır"]} (görselin altına yanıt olarak gider; oy değiştirilebilir)
+Sabitlemek için: "sabitle": true (ikinci bildirim gitmez). Kaldırmak için: python bot/tek_paylasim.py --sabit-kaldir <mesajda geçen metin>
 """
 import json
 import os
@@ -73,10 +74,11 @@ def govde_hazirla(tanim, chat_id):
 
 def metin_govdesi(tanim, chat_id):
     """Görselsiz paylaşım (ör. düzeltme duyurusu): sendMessage, bağlantı önizlemesi kapalı."""
-    klavye = [[{'text': y, 'url': utm_ekle(u, SITE)} for y, u in satir] for satir in _ikili(tanim['dugmeler'])]
-    return json.dumps({'chat_id': chat_id, 'text': tanim['metin'], 'parse_mode': 'HTML',
-                       'link_preview_options': {'is_disabled': True},
-                       'reply_markup': {'inline_keyboard': klavye}}, ensure_ascii=False).encode(), 'application/json'
+    klavye = [[{'text': y, 'url': utm_ekle(u, SITE)} for y, u in satir] for satir in _ikili(tanim.get('dugmeler') or [])]
+    alanlar = {'chat_id': chat_id, 'text': tanim['metin'], 'parse_mode': 'HTML', 'link_preview_options': {'is_disabled': True}}
+    if klavye:
+        alanlar['reply_markup'] = {'inline_keyboard': klavye}
+    return json.dumps(alanlar, ensure_ascii=False).encode(), 'application/json'
 
 
 def anket_govdesi(anket, chat_id, yanit_id):
@@ -96,6 +98,18 @@ def telegram(yontem, govde, tur):
     return sonuc['result']
 
 
+def sabit_kaldir(parca):
+    """Yalnız en son sabitlenen mesaj `parca` metnini içeriyorsa kaldırır; başka sabit gönderiye dokunmaz."""
+    chat_id = os.environ['TELEGRAM_CHAT_ID']
+    sabit = telegram('getChat', json.dumps({'chat_id': chat_id}).encode(), 'application/json').get('pinned_message') or {}
+    if not parca or parca not in (sabit.get('text') or sabit.get('caption') or ''):
+        print('Kaldırılacak sabit gönderi yok.')
+        return False
+    telegram('unpinChatMessage', json.dumps({'chat_id': chat_id, 'message_id': sabit['message_id']}).encode(), 'application/json')
+    print('Sabit kaldırıldı, mesaj:', sabit['message_id'])
+    return True
+
+
 def main(yol):
     tanim = json.loads((ROOT / yol).read_text(encoding='utf-8'))
     if tanim.get('video'):
@@ -105,10 +119,14 @@ def main(yol):
     govde, tur = hazirla(tanim, os.environ['TELEGRAM_CHAT_ID'])
     mesaj = telegram(yontem, govde, tur)
     print('Gönderildi, mesaj:', mesaj['message_id'])
+    if tanim.get('sabitle'):
+        telegram('pinChatMessage', json.dumps({'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'message_id': mesaj['message_id'],
+                                               'disable_notification': True}).encode(), 'application/json')
+        print('Sabitlendi, mesaj:', mesaj['message_id'])
     if tanim.get('anket'):
         anket = telegram('sendPoll', anket_govdesi(tanim['anket'], os.environ['TELEGRAM_CHAT_ID'], mesaj['message_id']), 'application/json')
         print('Anket gönderildi, mesaj:', anket['message_id'], 'oy değiştirme:', anket['poll'].get('allows_revoting', 'alan yok'))
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    sabit_kaldir(sys.argv[2]) if sys.argv[1] == '--sabit-kaldir' else main(sys.argv[1])

@@ -1,0 +1,27 @@
+name: Sabit tercih gönderisini kaldır
+
+# KPSS 2026/2 tercihleri 24 Aralık 2026 23.59'da biter; kanaldaki sabit gönderi ardından kaldırılır.
+# GitHub zamanlayıcısı çalışma atlayabildiği için üç deneme var; gönderi zaten kalktıysa hiçbir şey yapmaz.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 21,22 24 12 *"
+    - cron: "17 5 25 12 *"
+
+permissions:
+  contents: read
+
+jobs:
+  kaldir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow==11.3.0 beautifulsoup4==4.13.5 pypdf==6.0.0 pdfplumber==0.11.7
+      - name: Kaldır
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot/tek_paylasim.py --sabit-kaldir kpss-2026-2-merkezi-atama
