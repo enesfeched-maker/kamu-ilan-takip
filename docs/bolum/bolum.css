@@ -1,12 +1,27 @@
 .bolum-main{padding-top:28px;padding-bottom:56px}
 .bolum-giris h1{margin:0 0 8px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
 .bolum-giris p{margin:0 0 20px;color:var(--ink-2);max-width:68ch}
-.bolum-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:20px}
-.bolum-form .duzey-tabs{flex:0 0 100%}
-.bf-alan{display:flex;flex-direction:column;gap:6px;flex:1 1 280px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.bolum-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:20px}
+.bolum-form .duzey-tabs{grid-column:1/-1;justify-self:start}
+/* Mezuniyet düğmeleri: puanlar.css ile aynı (bu sayfa o dosyayı yüklemez) */
+.segment{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--surface)}
+.segment .tab{min-height:34px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:550;cursor:pointer}
+.segment .tab.secili{background:var(--ink);color:var(--surface)}
+.bf-alan{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;font-weight:600;color:var(--ink-2)}
 .bf-alan input{height:42px;border:1px solid var(--line-2);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:var(--surface);color:var(--ink)}
 .bf-alan input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.bf-hata{flex:0 0 100%;margin:0;color:var(--alert);font-size:14px}
+/* Bölüm listesi (../puanlar/bolum-kutusu.js); görünüm puanlar.css'teki seçim kutusuyla aynı */
+.secim-yaz{position:relative;min-width:0}
+.secim-yaz input{width:100%;padding-right:34px;text-overflow:ellipsis}
+.secim-yaz .secim-ok{position:absolute;right:15px;top:16px;width:8px;height:8px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:translateY(-2px) rotate(45deg);transition:transform .15s;pointer-events:none}
+.secim-yaz.acik .secim-ok{transform:translateY(2px) rotate(-135deg)}
+.secim-liste{position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;max-height:280px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:0;padding:8px;list-style:none;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.secim-liste[hidden]{display:none}
+.secim-oge{display:flex;align-items:center;min-height:38px;padding:7px 10px;border-radius:8px;color:var(--ink);font-size:14.5px;font-weight:400;line-height:1.3;cursor:pointer}
+.secim-oge:hover,.secim-oge.aktif{background:var(--surface-3)}
+.secim-oge.secili{background:var(--lime-soft);font-weight:600}
+.secim-yok{margin:8px 10px;color:var(--muted);font-size:13.5px;font-weight:400}
+.bf-hata{grid-column:1/-1;margin:0;color:var(--alert);font-size:14px}
 .b-ozet{margin:0 0 16px;color:var(--ink-2);font-size:14px}
 .b-ozet b{color:var(--ink)}
 .b-kontrol{margin:0 0 20px;padding:10px 14px;border-radius:10px;font-size:13px;background:var(--lime-soft);color:var(--lime-ink)}
@@ -38,3 +53,8 @@
 .b-kisa .b-satir h4{font-size:14px;font-weight:600}
 .b-bos{padding:14px 16px;color:var(--muted);font-size:14px;margin:0}
 @media (max-width:560px){.bolum-giris h1{font-size:23px}.b-grup>summary{padding:12px}.b-satir{padding:11px 12px}}
+@media(max-width:600px){
+  .bolum-form{grid-template-columns:minmax(0,1fr)}
+  .bolum-form .duzey-tabs{display:flex;width:100%}
+  .segment .tab{flex:1;padding:0 6px;font-size:13px}
+}

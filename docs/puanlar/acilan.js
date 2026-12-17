@@ -45,49 +45,9 @@
     const q=kucuk(metin);if(!q)return null;
     const tam=bolumListesi.filter(a=>kucuk(a)===q||kucuk(a).split(' / ').includes(q));
     if(tam.length)return {adlar:tam,kesin:true};
-    const l=eslesen(metin);return {adlar:l,kesin:l.length===1};
+    const l=BolumKutusu.eslesen(metin,bolumListesi);return {adlar:l,kesin:l.length===1};
   }
-  /* Türkçe harf farkı aranmaz ("isletme" → İşletme). */
-  const sade=s=>kucuk(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
-  function eslesen(metin){
-    const q=sade(metin),bas=a=>sade(a).startsWith(q)?0:1;
-    return bolumListesi.filter(a=>q.split(' ').every(w=>sade(a).includes(w))).sort((a,b)=>bas(a)-bas(b));
-  }
-
-  /* ---- bölüm kutusu: yazdıkça süzülen liste (tarayıcının datalist'i ekranı kaplıyordu) ---- */
-  const bolumKutusu=(function(){
-    const inp=$('ac-bolum'),ul=$('ac-bolumler'),kok=inp.parentElement;
-    let acik=false,aktif=-1,yeniOdak=false;
-    function kapat(){acik=false;aktif=-1;ul.hidden=true;kok.classList.remove('acik');inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');}
-    function oge(a,n){
-      const deger=a?ad(a):'',secili=kucuk(inp.value)===kucuk(deger),li=E('li','secim-oge'+(secili?' secili':''),deger||'Tüm bölümler');
-      li.id='ac-b'+n;li.setAttribute('role','option');li.setAttribute('aria-selected',String(secili));li.onclick=()=>{inp.value=deger;kapat();};return li;
-    }
-    function ac(suz){
-      if(!veri)return;
-      const l=suz&&kucuk(inp.value)?eslesen(inp.value):['',...bolumListesi];
-      ul.replaceChildren(...(l.length?l.map(oge):[E('li','secim-yok','Eşleşme yok')]));
-      acik=true;aktif=-1;ul.hidden=false;kok.classList.add('acik');inp.setAttribute('aria-expanded','true');inp.removeAttribute('aria-activedescendant');
-      const s=suz?null:ul.querySelector('.secili');ul.scrollTop=s?s.offsetTop-ul.clientHeight/2:0;
-    }
-    function git(yon){
-      const l=ul.querySelectorAll('[role=option]');if(!l.length)return;
-      if(l[aktif])l[aktif].classList.remove('aktif');
-      aktif=aktif<0?(yon>0?0:l.length-1):(aktif+yon+l.length)%l.length;
-      l[aktif].classList.add('aktif');l[aktif].scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',l[aktif].id);
-    }
-    ul.onmousedown=e=>e.preventDefault();   // seçim ve kaydırma sırasında odak kutuda kalır
-    inp.addEventListener('focus',()=>{yeniOdak=true;ac(false);});
-    inp.addEventListener('click',()=>{if(!acik){ac(false);yeniOdak=true;}if(yeniOdak)inp.select();yeniOdak=false;});
-    inp.addEventListener('input',()=>ac(true));
-    inp.addEventListener('blur',kapat);
-    inp.addEventListener('keydown',e=>{
-      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!acik)ac(false);git(e.key==='ArrowDown'?1:-1);}
-      else if(e.key==='Enter'&&acik&&aktif>=0){e.preventDefault();ul.querySelectorAll('[role=option]')[aktif].click();}
-      else if(e.key==='Escape'&&acik){e.preventDefault();kapat();}
-    });
-    return {kapat};
-  })();
+  const bolumKutusu=BolumKutusu.kur($('ac-bolum'),$('ac-bolumler'),{liste:()=>bolumListesi,yazi:ad,bos:'Tüm bölümler'});
   /* 'uygun' | 'kismi' (aynı adlı program kodlarının yalnız bir kısmı) | 'belirsiz' (kılavuzda kod yok) | null */
   function bolumDurumu(k,kodlar){
     if(!k.o.length)return 'belirsiz';
