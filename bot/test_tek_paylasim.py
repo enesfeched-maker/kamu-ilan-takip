@@ -44,6 +44,10 @@ class SabitTesti(unittest.TestCase):
         self.assertNotIn('reply_markup', c[0][1])
         self.assertEqual((c[1][1]['message_id'], c[1][1]['disable_notification']), (9, True))
 
+    def test_gonderilmis_mesaj_yeniden_gonderilmez(self):
+        c = self._kos(lambda: tek_paylasim.main('paylasim/tercih-2026-2-sabitle.json'))
+        self.assertEqual([(y, g['message_id']) for y, g in c], [('pinChatMessage', 752)])
+
     def test_yalniz_kendi_sabiti_kaldirilir(self):
         kaldir = lambda: tek_paylasim.sabit_kaldir('kpss-2026-2')
         self.assertEqual(self._kos(kaldir, {'message_id': 5, 'text': 'x/kpss-2026-2-merkezi'})[-1][1]['message_id'], 5)
