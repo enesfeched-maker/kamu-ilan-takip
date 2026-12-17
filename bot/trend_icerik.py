@@ -324,10 +324,12 @@ def main(arg):
         print(f"{k['konu']}: {k['durum']}")
         return 0
     if arg == ['bildir']:
-        veri, konu = _oku(ICERIK) or {'kayitlar': []}, os.environ.get('NTFY_KONU', '').strip()
+        from kisisel_bildirim import kanal_adi, ntfy
+        veri, konu = _oku(ICERIK) or {'kayitlar': []}, kanal_adi(os.environ.get('NTFY_KONU'))
+        if not konu:
+            print('::warning::NTFY_KONU yok ya da geçersiz; bildirim gönderilmedi.')
         for k in veri['kayitlar']:
             if k['durum'] == 'taslak' and not k.get('bildirildi') and konu:
-                from kisisel_bildirim import ntfy
                 if ntfy(konu, bildirim(k)):
                     k['bildirildi'] = simdi.isoformat(timespec='seconds')
                     _yaz(ICERIK, veri)

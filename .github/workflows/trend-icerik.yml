@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       karar:
-        description: "yayinla = bekleyen metni siteye koy, sil = metni kaldır"
+        description: "yayinla = bekleyen metni siteye koy, sil = metni kaldır, bildir = bekleyen metni telefona yeniden yolla"
         type: choice
-        options: [yayinla, sil]
+        options: [yayinla, sil, bildir]
         default: yayinla
       konu:
         description: "Konu (boş bırakılırsa en son bekleyen metin)"
@@ -50,7 +50,9 @@ jobs:
           git config user.name ilan-bot
           git config user.email ilan-bot@users.noreply.github.com
           sonuc="$RUNNER_TEMP/sonuc.txt"; : > "$sonuc"; hata=0; dallar=""
-          if [ -n "$KARAR" ]; then
+          if [ "$KARAR" = bildir ]; then
+            python bot/trend_icerik.py bildir | tee -a "$sonuc"
+          elif [ -n "$KARAR" ]; then
             if [ -n "$KONU" ]; then python bot/trend_icerik.py karar "$KARAR" "$KONU" | tee -a "$sonuc"
             else python bot/trend_icerik.py karar "$KARAR" | tee -a "$sonuc"; fi
           else
