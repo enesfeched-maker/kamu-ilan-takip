@@ -12,7 +12,7 @@ YAYIN = '2026-10-19'
 GUNCELLEME = '2026-11-01'
 # İçeriği sonradan değişen yazılar: slug -> güncelleme günü (künyede ve şemada görünür).
 GUNCELLEMELER = {'kpss-puan-turleri': '2026-12-15', 'kamu-isci-alimi': '2026-12-15', 'ekpss-engelli-memur-alimi': '2026-12-15',
-                 'kpss-tercih': '2026-12-16', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
+                 'kpss-tercih': '2026-12-17', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
 YAYINLAR = {'kpss-yerlestirme-sonuclari': '2026-12-15'}
 
 # (slug, başlık, açıklama, giriş, [(ara başlık, [paragraf | ('madde', [maddeler])])], [(ilgili bağlantı adı, göreli yol)])
@@ -55,8 +55,8 @@ REHBERLER = [
          'ÖSYM, kurumların atama izni almış boş kadrolarını tercih kılavuzunda yayımlar. Kılavuzdaki kadro kodlarından en fazla 30 '
          'tanesini kendi istek sırana göre internetten bildirirsin. Tercih süresi bitene kadar listeni değiştirebilirsin. Süre '
          'bittikten sonra değişiklik yapılamaz ve kılavuz, sürenin uzatılmayacağını açıkça yazar.',
-         'Tercihin geçerli olması için yerleştirme ücretini de zamanında ödemelisin. Tutarı ve son ödeme saatini her dönemin '
-         'kılavuzu yazar. Ücreti yatırmayan adayın tercihleri silinir ve yerleştirmeye alınmaz. Şehit ve gazi yakınları için '
+         'Sınavdan sonraki ilk yerleştirmede ücret alınmaz. Aynı sınavın puanıyla yapılan sonraki yerleştirmelerde tercihin geçerli '
+         'olması için yerleştirme ücretini zamanında ödemelisin. Tutarı ve son ödeme saatini o dönemin kılavuzu yazar. Ücreti yatırmayan adayın tercihleri silinir ve yerleştirmeye alınmaz. Şehit ve gazi yakınları için '
          'kılavuzda ücret muafiyeti bulunur.',
          'Yerleştirme sonucu çıkınca iş bitmez. Yerleştiğin kuruma, kılavuzda yazan belgelerle ve süresi içinde başvurman gerekir. '
          'Kurumda kurulan beş kişilik komisyon nitelikleri inceler. Şartı taşımıyorsan yerleşmiş olsan bile atama yapılmaz.']),
@@ -95,7 +95,7 @@ REHBERLER = [
                     'Tercih hakkını boş bırakmak. Yerleştirme istek sırana göre yapılır; şartlarını taşıdığın kadroları listene '
                     'eklemek şansını artırır.',
                     'Süresi dolmuş sonuçla başvurmak. İlan hangi sınavın sonucunu kabul ediyorsa onu kullan.',
-                    'Tercih ve ücret ödeme son günlerini kaçırmak. Bu süreler uzatılmaz.'])])],
+                    'Tercihin, ücret alınan dönemlerde de ödemenin son gününü kaçırmak. Bu süreler uzatılmaz.'])])],
      [('Puan türleri rehberi', 'rehber/kpss-puan-turleri/'),
       ('Merkezi yerleştirme ve kurum ilanları', 'rehber/merkezi-yerlestirme-ve-kurum-ilanlari/'),
       ('Nitelik kodlarını kontrol et', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
@@ -683,7 +683,7 @@ REHBERLER = [
          ('madde', ['Son güne bırakmak. ÖSYM kılavuzları tercih süresinin uzatılmayacağını açıkça yazar.',
                     'Yanlış puan türü ya da süresi dolmuş sonuçla başvurmak.',
                     'Mezun olmadan tercih yapmak ya da şartı karşılamayan kadroyu seçmek.',
-                    'Yerleştirme ücretini zamanında ödememek. Bu durumda tercihler geçersiz sayılır.',
+                    'Ücret alınan dönemlerde yerleştirme ücretini zamanında ödememek. Bu durumda tercihler geçersiz sayılır.',
                     'Duyuruları takip etmemek. Sınav yeri ve tarihi kurumun kendi sitesinde duyurulur; işçi alımında bu duyuru '
                     'tebligat yerine geçer.',
                     'İşçi alımında başvuru süresi içinde ikamet adresini değiştirmek.'])]),
@@ -781,12 +781,12 @@ REHBERLER = [
          ('madde', ['ÖSYM tercih kılavuzunu yayımlayınca kadro tablolarını ve nitelik kodlarını oku.',
                     'ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir.',
                     'Şartlarını taşıdığın kadroları kılavuzdaki kodlarıyla listene ekle, sırasını belirle.',
-                    'Tercih ücretini süresi içinde öde; ödenmeyen tercih işleme alınmaz.',
+                    'Ücret alınan bir dönemse tercih ücretini süresi içinde öde; ödenmeyen tercih işleme alınmaz.',
                     'Tercih süresi bitmeden listeni yeniden kontrol et. Süre içinde değiştirebilirsin; süre bitince değiştiremezsin.']),
          'Tercih için kuruma ayrıca dilekçe ya da belge göndermezsin. Belgeler yerleştikten sonra, atama aşamasında istenir.']),
       ('KPSS tercih ücreti nasıl yatırılır?', [
-         'Önce tercihlerini kaydet, sonra ücreti yatır. Aşağıdaki yollar KPSS-2026/1 kılavuzundan alındı. Yeni dönemin listesi kılavuzun '
-         'son sayfasında yazar.',
+         'KPSS-2026/2’de ücret yatırman gerekmez. Ücret alınan dönemlerde önce tercihlerini kaydet, sonra ücreti yatır. Aşağıdaki yollar '
+         'KPSS-2026/1 kılavuzundan alındı.',
          ('madde', ['Kredi kartı ya da banka kartı: ÖSYM’nin sitesinde e-İşlemler, ardından Ödemeler (sanalpos.osym.gov.tr).',
                     'Ziraat Bankası: yalnız internet ve mobil bankacılık. Şubeden ve ATM’den yatırılmaz.',
                     'Halkbank, İş Bankası, Akbank, Ziraat Katılım, Vakıf Katılım, Kuveyt Türk ve Albaraka Türk: şube, ATM ve internet bankacılığı.',
@@ -824,7 +824,7 @@ REHBERLER = [
          'Puanın geçerlilik süresini ve yeni dönemleri takip etmek bu yüzden önemlidir.']),
       ('Sık yapılan hatalar', [
          ('madde', ['Nitelik kodunu okumadan kadro seçmek.',
-                    'Tercih ücretini son güne bırakıp ödemeyi kaçırmak.',
+                    'Ücret alınan dönemlerde ödemeyi son güne bırakıp kaçırmak.',
                     'Listeyi yalnız yüksek taban puanlı kadrolarla doldurmak.',
                     'Tercih süresi bitmeden son listeyi kontrol etmemek.',
                     'Kurumların kendi ilanlarını ÖSYM tercihiyle karıştırmak: onlara Kariyer Kapısı ya da kurumun sitesinden başvurulur.'])])],
@@ -875,8 +875,9 @@ TERCIH_DONEMLERI = [
     ('KPSS-2026/2', 'Bazı kurum ve kuruluşların kadro ve pozisyonlarına 2. yerleştirme', '2026-12-17', '2026-12-24'),
 ]
 # Kılavuz çıkınca iki satır eklenir: yayım günü ve kılavuzda yazan yerleştirme ücreti (TL). Kaynak: ÖSYM duyurusu ve kılavuzun son sayfası.
-KILAVUZ_GUNU = {'KPSS-2026/1': '2026-07-03'}
-TERCIH_UCRETI = {'KPSS-2026/1': 170}
+# 0 = ücret alınmaz: sınavdan sonraki ilk yerleştirme ücretsizdir. 2026/2 için kaynak: 2026-KPSS Lisans başvuru kılavuzu (madde 5.1 ve son sayfa).
+KILAVUZ_GUNU = {'KPSS-2026/1': '2026-07-03', 'KPSS-2026/2': '2026-12-17'}
+TERCIH_UCRETI = {'KPSS-2026/1': 170, 'KPSS-2026/2': 0}
 _AYLAR = ('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık')
 
 
@@ -904,10 +905,13 @@ def kilavuz_cevabi(d):
 
 
 def ucret_cevabi(d):
+    onceki, tl = max((ad, u) for ad, u in TERCIH_UCRETI.items() if u)      # son ücretli dönem
+    if d and TERCIH_UCRETI.get(d[0]) == 0:
+        return (f'{d[0]} ücretsiz. ÖSYM, sınavdan sonraki ilk yerleştirmede ücret almaz. Aynı sınavın puanıyla yapılan sonraki '
+                f'yerleştirmeler ücretlidir; {onceki} döneminde ücret {tl} TL’ydi.')
     if d and d[0] in TERCIH_UCRETI:
         bas = f'{d[0]} için {TERCIH_UCRETI[d[0]]} TL.'
     else:
-        onceki, tl = max(TERCIH_UCRETI.items())
         bas = f'{onceki} döneminde {tl} TL’ydi.' + (f' {d[0]} için ödenecek tutar tercih kılavuzunda yazar.' if d else '')
     return bas + ' Ücreti yatırmazsan tercihlerin geçersiz sayılır.'
 
@@ -933,8 +937,8 @@ def tercih_cevaplari(simdi):
         ('KPSS tercih kılavuzu yayınlandı mı?', kilavuz_cevabi(d)),
         ('KPSS tercih ücreti ne kadar?', ucret_cevabi(d)),
         ('KPSS tercihi nasıl yapılır?',
-         'ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir, tercih kılavuzundaki kadroları koduyla seç, sırala ve '
-         'tercih ücretini süresi içinde öde. Süre bitene kadar tercihlerini değiştirebilirsin.'),
+         'ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir, tercih kılavuzundaki kadroları koduyla seç ve sırala. '
+         'Ücret alınan bir dönemse tercih ücretini de süresi içinde öde. Süre bitene kadar tercihlerini değiştirebilirsin.'),
         ('KPSS tercih hakkı kaç tane?',
          'En fazla 30 tercih yapabilirsin. ÖSYM seni puanının yettiği ilk tercihine yerleştirir; bu yüzden en çok istediğin kadroyu başa yaz.'),
         ('KPSS tercih kılavuzunda neye bakılır?',
@@ -985,7 +989,7 @@ KISA_CEVAPLAR = {
          'Kurum ilanlarında e-Devlet şifresi giriş için kullanılır: kariyerkapisi.gov.tr adresinde e-Devlet ile giriş yap, ilanı aç ve başvuru '
          'adımlarını sonuna kadar tamamla. Mezuniyet ve KPSS bilgilerin e-Devlet üzerinden kuruma iletilir; ayrıca evrak göndermen gerekmez.'),
         ('ÖSYM üzerinden iş başvurusu nasıl yapılır?',
-         'ÖSYM yalnızca merkezi yerleştirmeyi yürütür. Tercih kılavuzu yayımlanınca ais.osym.gov.tr adresine giriş yapar, tercih ücretini öder '
+         'ÖSYM yalnızca merkezi yerleştirmeyi yürütür. Tercih kılavuzu yayımlanınca ais.osym.gov.tr adresine giriş yapar '
          've en fazla 30 kadro seçersin. Kurumların kendi ilanlarına ÖSYM’den başvurulmaz.'),
         ('Kariyer Kapısı’na nasıl giriş yapılır?',
          'kariyerkapisi.gov.tr adresine git, giriş bölümünden e-Devlet ile doğrulama yap. Ayrı bir üyelik açman gerekmez; platform ücretsizdir.'),
