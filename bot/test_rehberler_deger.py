@@ -222,15 +222,18 @@ class Sayfalar(unittest.TestCase):
         self.assertNotIn('Evet', rehberler.kilavuz_cevabi(yeni))
         self.assertIn('170 TL’ydi', rehberler.ucret_cevabi(yeni))          # eski tutar eski dönemin adıyla yazılır
         self.assertIn('KPSS-2026/1', rehberler.ucret_cevabi(yeni))
-        ucretsiz = rehberler.ucret_cevabi(('KPSS-2026/2', '', '', ''))   # sınavdan sonraki ilk yerleştirme ücretsiz (2026-KPSS kılavuzu 2.2)
-        self.assertIn('ücreti yok', ucretsiz)
-        self.assertNotIn('geçersiz', ucretsiz)
         self.assertNotIn('None', rehberler.ucret_cevabi(None) + rehberler.kilavuz_cevabi(None))
         for ad, deger in (('KILAVUZ_GUNU', '2099-03-09'), ('TERCIH_UCRETI', 500)):
             self.addCleanup(setattr, rehberler, ad, getattr(rehberler, ad))
             setattr(rehberler, ad, {**getattr(rehberler, ad), 'KPSS-2098/1': deger})
         self.assertIn('Evet. KPSS-2098/1 tercih kılavuzu 9 Mart 2099', rehberler.kilavuz_cevabi(yeni))
         self.assertTrue(rehberler.ucret_cevabi(yeni).startswith('KPSS-2098/1 için 500 TL.'))
+        rehberler.TERCIH_UCRETI = {'KPSS-2097/2': 400, 'KPSS-2098/1': 0}     # 0 = sınavdan sonraki ilk yerleştirme, ücret yok
+        ucretsiz = rehberler.ucret_cevabi(yeni)
+        self.assertTrue(ucretsiz.startswith('KPSS-2098/1 ücretsiz.'))
+        self.assertIn('KPSS-2097/2 döneminde ücret 400 TL’ydi', ucretsiz)
+        self.assertNotIn('geçersiz', ucretsiz)
+        self.assertIn('400 TL’ydi', rehberler.ucret_cevabi(None))            # dönem yokken ücretsiz dönem örnek gösterilmez
 
     def test_baslik_ve_ilgili_bolumu(self):
         _, oku = self.yaz()
