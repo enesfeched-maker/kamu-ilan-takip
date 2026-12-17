@@ -57,7 +57,7 @@ HTML parse_mode; tüm ilan metinleri kaçışlanır (`&<>`). Başlık (kalın), 
 - `/yardim`. `/vip`: `VIP_ACIK!=="1"` ise "Yakında" yanıtı.
 - Klavyeler: düzey çoklu seçim (✓ işaretli), il seçimi sayfalı (81 il, 3 sütun, sayfa başına 24, "Tüm Türkiye"), kategori çoklu seçim (akademik anahtarı yok). `callback_data` ≤ 64 bayt.
 - Webhook isteği `X-Telegram-Bot-Api-Secret-Token` başlığı `WEBHOOK_SECRET` ile eşleşmiyorsa 401.
-- Grup sohbetlerinden gelen iletiler yok sayılır (yalnız `chat.type === 'private'`).
+- Grup sohbetlerinden gelen iletiler yok sayılır (yalnız `chat.type === 'private'`); tek istisna `GRUP_ADI` sohbet grubu: `src/grup.js` reklam, telefon ve T.C. kimlik mesajlarını siler.
 
 ## Sürüm 2 — ücretsiz plan sınırlarına uygun akış (bağlayıcı)
 Doğrulanmış Cloudflare ücretsiz plan sınırları (çağrı başına): **50 D1 sorgusu** (batch içindeki her ifade ayrı sayılır),

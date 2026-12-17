@@ -20,6 +20,8 @@ binding = "AI"
 ILAN_URL = "https://kpsstercihi.com/bot-ilanlar.json"
 SITE_URL = "https://kpsstercihi.com/"
 VIP_ACIK = "0"
+# Reklam korumasinin calistigi sohbet grubu (t.me/<ad>); bos kalirsa koruma kapali. Bot grupta yonetici olmali (mesaj silme).
+GRUP_ADI = "kpsstercihisohbet"
 # Asistan YZ cilasi KAPALI (25 Kasim 2026): canlida model sorudaki "zabita" kelimesini cevaba ekleyip
 # olmayan ilani var gibi yazdi. Sablon cevaplar zaten dogal; acmak icin "1" yap ve once gercek veride dene.
 ASISTAN_YZ = "0"

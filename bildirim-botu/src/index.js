@@ -2,6 +2,7 @@ import { updateIsle } from './komutlar.js';
 import { yoneticiTani } from './sosyal.js';
 import { webIstek } from './web.js';
 import { asistanIstek } from './asistan.js';
+import { grupMesaji } from './grup.js';
 
 // Sabit süreli karşılaştırma (uzunluk farkında da tüm baytlar dolaşılır).
 function esit(a, b) {
@@ -27,6 +28,7 @@ export default {
       const update = await request.json();
       try { await yoneticiTani(env, update); } catch { /* yönetici tanıma komut akışını bozmaz */ }
       await updateIsle(env, update);
+      await grupMesaji(env, update.message, ctx);
     } catch (e) {
       // Telegram'a 500 dönülmez (tekrar denemesin); kişisel veri loglanmaz.
       console.log('update işlenemedi:', e && e.message);
