@@ -56,5 +56,17 @@ class Gonder(unittest.TestCase):
         self.assertEqual(sum(m['title'].startswith('Abin için · ⚠️') for m in giden), 1)
 
 
+class KanalAdi(unittest.TestCase):
+    def test_gorunmez_karakter_ve_adres_atilir(self):
+        import kisisel_bildirim as kb
+        for ham in ('gizli-Kanal_1', '\ufeffgizli-Kanal_1\r\n', ' "gizli-Kanal_1" ', 'https://ntfy.sh/gizli-Kanal_1', 'ntfy.sh/gizli-Kanal_1/'):
+            self.assertEqual(kb.kanal_adi(ham), 'gizli-Kanal_1', ham)
+
+    def test_duzeltilemeyen_ad_gecersizdir(self):
+        import kisisel_bildirim as kb
+        for ham in (None, '', 'ilan/kanalı', 'çok-özel', 'x' * 65):
+            self.assertIsNone(kb.kanal_adi(ham), ham)
+
+
 if __name__ == '__main__':
     unittest.main()

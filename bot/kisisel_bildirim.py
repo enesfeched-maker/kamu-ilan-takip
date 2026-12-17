@@ -12,7 +12,9 @@ kayıtlar ntfy.sh'ta NTFY_KONU (gizli kanal adı, GitHub sırrı) kanalına tele
 """
 import json
 import os
+import re
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -105,6 +107,14 @@ def mesaj(kayit, ilan):
     return {'title': bas, 'message': metin, 'click': sayfa(ilan)}
 
 
+def kanal_adi(ham):
+    """NTFY_KONU sırrı -> kanal adı. Sır elle ya da komutla girilince başına görünmez karakter (BOM), tırnak veya https://ntfy.sh/
+    adresi gelebiliyor; 10–17 Aralık 2026'da bu yüzden hiçbir bildirim gitmedi. Yine geçersizse None (ad günlüğe yazılmaz)."""
+    ad = re.sub(r'[\s\ufeff\u200b-\u200f\x00-\x1f"\']', '', ham or '')
+    ad = re.sub(r'^(?:https?://)?(?:www\.)?ntfy\.sh/', '', ad, flags=re.I).strip('/')
+    return ad if re.fullmatch(r'[-_A-Za-z0-9]{1,64}', ad) else None
+
+
 def ntfy(konu, m, sunucu='https://ntfy.sh/'):
     """JSON ile yayın: Türkçe başlık HTTP başlığında bozulmasın diye başlık gövdede gider."""
     veri = json.dumps({'topic': konu, 'title': m['title'], 'message': m['message'], 'click': m['click'],
@@ -127,7 +137,8 @@ def gonder(kayitlar, ilanlar, yolla, simdi=None):
         try:
             gitti = yolla(mesaj(kayit, ilan))
         except Exception as e:   # bir ileti düşerse diğerleri ve işaretler kaybolmasın; sonraki çalışmada yeniden denenir
-            print(f'Kişisel bildirim gönderilemedi: {type(e).__name__}')
+            neden = e.read().decode('utf-8', 'replace')[:200].strip() if isinstance(e, urllib.error.HTTPError) else ''
+            print(f'::warning::Kişisel bildirim gönderilemedi: {type(e).__name__} {neden}')
             gitti = False
         if gitti:
             kayit['gonderildi'] = simdi
@@ -147,9 +158,9 @@ def main(arg):
     elif arg[0] == 'birlestir' and len(arg) == 2:
         _yaz(DOSYA, birlestir(mevcut, _oku(arg[1], {})))
     elif arg[0] == 'gonder':
-        konu = os.environ.get('NTFY_KONU', '').strip()
+        konu = kanal_adi(os.environ.get('NTFY_KONU'))
         if not konu:
-            print('NTFY_KONU yok; kişisel bildirim gönderilmedi.')
+            print('::warning::NTFY_KONU yok ya da geçersiz (yalnız harf, rakam, - ve _ olmalı); kişisel bildirim gönderilmedi.')
             return 0
         ilanlar = _oku(ILANLAR, {}).get('ilanlar', [])
         sayi = gonder(mevcut, ilanlar, lambda m: ntfy(konu, m))
