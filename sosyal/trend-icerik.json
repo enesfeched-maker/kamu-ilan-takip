@@ -1,0 +1,22 @@
+{
+ "kayitlar": [
+  {
+   "konu": "tercih:zaman",
+   "ad": "KPSS tercihleri ne zaman",
+   "sayfa": "rehber/kpss-tercih/",
+   "istek": "2026-12-17T19:42:29+03:00",
+   "tarih": "2026-12-17",
+   "bitis": "2026-12-24",
+   "sorular": [
+    {
+     "soru": "KPSS tercihi nereden yapılır?",
+     "cevap": "KPSS tercihi ÖSYM’nin ais.osym.gov.tr adresinden yapılır. T.C. kimlik numaran ve ÖSYM şifrenle girersin.",
+     "kaynak": "rehber/kpss-tercih/",
+     "alinti": "Tercihler ÖSYM’nin ais.osym.gov.tr adresinden yapılır."
+    }
+   ],
+   "neden": "\"kpss tercihi nereden yapılır\" aramasına sayfada doğrudan soru-cevap yoktu; kaynaktaki adresle cevaplandı.",
+   "durum": "taslak"
+  }
+ ]
+}
