@@ -59,6 +59,19 @@ PALETLER = {
     'karmin': dict(zemin_ust=(214, 22, 60), zemin_alt=(190, 14, 50), yazi='#ffffff', soluk='#ffd3db', vurgu='#111314', vurgu_ustu='#ffffff',
                    panel='#111314', panel_cizgi=None, cizgi=(236, 110, 136), cizgi2=(200, 16, 52), acil='#111314', acil_ustu='#ffffff',
                    yakin='#111314', yakin_ustu='#ffffff'),
+    # Tercih dönemi videoları (tercih_video.py): yüksek kontrastlı karşıt renkler. Sıraya girmez.
+    'sari_siyah': dict(zemin_ust=(255, 212, 0), zemin_alt=(255, 204, 0), yazi='#111111', soluk='#3a3000', vurgu='#d60500', vurgu_ustu='#ffffff',
+                       panel='#ffffff', panel_cizgi='#111111', cizgi=(214, 172, 0), cizgi2=(240, 192, 0), acil='#111111', acil_ustu='#ffd400',
+                       yakin='#111111', yakin_ustu='#ffd400'),
+    'siyah_sari': dict(zemin_ust=(17, 17, 17), zemin_alt=(8, 8, 8), yazi='#ffffff', soluk='#d6d6d6', vurgu='#ffd400', vurgu_ustu='#111111',
+                       panel='#262626', panel_cizgi=None, cizgi=(70, 70, 70), cizgi2=(34, 34, 34), acil='#e10600', acil_ustu='#ffffff',
+                       yakin='#ffd400', yakin_ustu='#111111'),
+    'kobalt_turuncu': dict(zemin_ust=(0, 71, 255), zemin_alt=(0, 52, 200), yazi='#ffffff', soluk='#dbe4ff', vurgu='#ffb020', vurgu_ustu='#001a66',
+                           panel='#0030b8', panel_cizgi=None, cizgi=(70, 120, 255), cizgi2=(20, 90, 255), acil='#ff6a00', acil_ustu='#111111',
+                           yakin='#ffb020', yakin_ustu='#001a66'),
+    'mor_sari': dict(zemin_ust=(91, 0, 224), zemin_alt=(66, 0, 168), yazi='#ffffff', soluk='#e2d3ff', vurgu='#ffe600', vurgu_ustu='#2d0070',
+                     panel='#42009f', panel_cizgi=None, cizgi=(128, 60, 240), cizgi2=(108, 24, 234), acil='#ffe600', acil_ustu='#2d0070',
+                     yakin='#ffe600', yakin_ustu='#2d0070'),
 }
 PALET = 'kagit'
 PALET_SIRASI = ('kagit', 'bordo')   # yayında sırayla kullanılır: videolar hep aynı renkte çıkmasın (kullanıcı, 11 Kasım 2026)
