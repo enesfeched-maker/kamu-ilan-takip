@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-18T12:18:07.812557+00:00",
+ "guncelleme": "2026-12-18T12:50:33.440097+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-18T12:19:51.805456+00:00",
-   "hata_sayisi": 4,
+   "kontrol": "2026-12-18T12:51:12.538629+00:00",
+   "hata_sayisi": 0,
    "ilanlar": [
     {
      "id": "sbb-4fbb71c79dc4e090f9dd3df8",
@@ -464,6 +464,34 @@
      "belge_ogrenim": [
       "lisans"
      ]
+    },
+    {
+     "id": "sbb-01c3b03910b5c8afac701566",
+     "baslik": "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ - 15 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "ANKARA YILDIRIM BEYAZIT ÜNİVERSİTESİ",
+     "kadro": "15 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-24",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 17 Aralık - 24 Aralık)",
+     "baslangic_zaman": "2026-12-17T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-18T15:50:38+03:00",
+     "belge_ozeti": "ff50f67390efbc347c7051d31530e690dd0c8da2351dc046b2250de051262f1b",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "15 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 24.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/ff50f67390efbc347c7051d31530e690dd0c8da2351dc046b2250de051262f1b.pdf",
+     "belge_sha256": "ff50f67390efbc347c7051d31530e690dd0c8da2351dc046b2250de051262f1b",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-cb1dabd3d5a39c985a7a28e9",
@@ -1999,7 +2027,7 @@
      "donem": "( 14 Aralık - 28 Aralık)",
      "baslangic_zaman": "2026-12-14T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-18T03:01:14+03:00",
+     "detay_guncelleme": "2026-12-18T15:50:42+03:00",
      "belge_ozeti": "1edb65b2985f7be6695aef71bfb462e3c8d582481514224e937b2d422646ac8d",
      "kaynaklar": [
       {
@@ -2055,7 +2083,7 @@
      "donem": "( 14 Aralık - 28 Aralık)",
      "baslangic_zaman": "2026-12-14T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-18T03:01:23+03:00",
+     "detay_guncelleme": "2026-12-18T15:50:50+03:00",
      "belge_ozeti": "f0cd452f81857ecb2f61f6f7ff106e897950360f2d44841b7b7ebaa96b96c6c4",
      "kaynaklar": [
       {
@@ -2136,7 +2164,7 @@
      "donem": "( 14 Aralık - 18 Aralık)",
      "baslangic_zaman": "2026-12-14T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-18T03:01:39+03:00",
+     "detay_guncelleme": "2026-12-18T15:51:05+03:00",
      "belge_ozeti": "9f144fc6ee2c3f98f5af9b0862ac4e34baf02533cde7ca8ac39b607a2097fa36",
      "kaynaklar": [
       {
@@ -5391,7 +5419,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-18T12:19:54.486856+00:00",
+   "kontrol": "2026-12-18T12:51:19.834298+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -5474,7 +5502,7 @@
       }
      ],
      "yayim_tarihi": "2026-12-16",
-     "detay_guncelleme": "2026-12-18T03:32:39+03:00",
+     "detay_guncelleme": "2026-12-18T15:51:19+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Konya Büyükşehir Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye İtfaiye Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla itfaiye eri alımı yapılacaktır. Son başvuru: 11.02.2027.",
      "belgeler": [
