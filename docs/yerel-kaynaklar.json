@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-18T13:54:14.729489+00:00",
+ "guncelleme": "2026-12-18T14:25:28.499264+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-18T13:54:30.317918+00:00",
+   "kontrol": "2026-12-18T14:26:56.284291+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -247,6 +247,39 @@
      "puan_turleri": [
       "P48"
      ]
+    },
+    {
+     "id": "sbb-7a4ddf8d1b23e0487f702f6f",
+     "baslik": "TARIM VE ORMAN BAKANLIĞI - 2 SÖZLEŞMELİ GEMİ ADAMI ALACAK",
+     "kurum": "TARIM VE ORMAN BAKANLIĞI",
+     "kadro": "2 SÖZLEŞMELİ GEMİ ADAMI ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-27",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 27 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-18T17:25:37+03:00",
+     "belge_ozeti": "d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "2 SÖZLEŞMELİ GEMİ ADAMI alımı. Son başvuru: 27.12.2026. 1) Adaylar başvurularını 21.12.2026-27.12.2026 tarihleri arasında son gün saat 23:59’a kadar Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim ) üzerinden e-Devlet şifresi ile giriş yaparak gerçekleştireceklerdir. Belirtilen süre içinde Kariyer Kapısı haricinde şahsen, posta yoluyla vb. şekilde yapılan başvurular kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "3) Yurt içindeki veya yurt dışındaki öğretim kurumlarından mezun olup ilanda aranılan öğrenim durumuna ilişkin denkliği olan adayların, diploma veya mezuniyet belgesi yerine “Denklik Gösterir Belgelerini” yüklemeleri gerekmektedir. Denklik Gösterir Belge alanına yüklenen diğer evraklar dikkate alınmayacaktır."
+      }
+     ],
+     "basvuru_notu": "1) Bir adet vesikalık fotoğraf, (Adayların fotoğrafı e-Devlet üzerinden otomatik yüklenecek olup, fotoğrafı yüklenmeyenlerin son 6 ay içinde, yüz tamamen görünür şekilde ön cepheden çekilmiş ve adayın kolaylıkla tanınmasına imkân verecek nitelikte vesikalık fotoğrafını başvuru sırasında sisteme yüklemesi gerekmektedir.)",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa.pdf",
+     "belge_sha256": "d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-eea97f109bd1577f5955aff5",
@@ -1225,7 +1258,7 @@
      "donem": "( 15 Aralık - 21 Aralık)",
      "baslangic_zaman": "2026-12-15T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-18T05:06:08+03:00",
+     "detay_guncelleme": "2026-12-18T17:25:58+03:00",
      "belge_ozeti": "3460c113c87f41362d6c9d1b47affa99035c46f15092cb907f72e27a93ced055",
      "kaynaklar": [
       {
@@ -1284,7 +1317,7 @@
      "donem": "( 15 Aralık - 21 Aralık)",
      "baslangic_zaman": "2026-12-15T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-18T05:06:41+03:00",
+     "detay_guncelleme": "2026-12-18T17:26:42+03:00",
      "belge_ozeti": "f9ba7ea81a8a94b9fffa32d4472579765cafbb60118f06fc19ca95a550185b9a",
      "kaynaklar": [
       {
@@ -2582,6 +2615,49 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-18ba7b672a63d7ae570ee7ca",
+     "baslik": "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "TARIM VE ORMAN BAKANLIĞI",
+     "kadro": "128 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-20",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 14 Aralık - 20 Aralık)",
+     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-18T06:09:40+03:00",
+     "belge_ozeti": "9a38f8e336345029badfebaf1967bc512cf7b5e3046aa1a3b7a58fd8460170da",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "128 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 20.12.2026. A) Adayların, başvuru öncesinde e-Devlet üzerindeki iletişim bilgilerini (aktif olarak kullanılan telefon numarası, e-posta adresi ve Ulusal Elektronik Tebligat Adresi) güncel tutmaları önem arz etmektedir. B) Adayların başvuru yapmadan önce “Kariyer Kapısı Aday Kılavuzu” nu incelemeleri gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "3) Yurt içindeki veya yurt dışındaki öğretim kurumlarından mezun olup ilanda aranılan öğrenim durumuna ilişkin denkliği olan adayların, diploma veya mezuniyet belgesi yerine “Denklik Gösterir Belgelerini” yüklemeleri gerekmektedir. Denklik Gösterir Belge alanına yüklenen diğer evraklar dikkate alınmayacaktır."
+      }
+     ],
+     "basvuru_notu": "1) Bir adet vesikalık fotoğraf, (Adayların fotoğrafı e-Devlet üzerinden otomatik yüklenecek olup, fotoğrafı yüklenmeyenlerin son 6 ay içinde, yüz tamamen görünür şekilde ön cepheden çekilmiş ve adayın kolaylıkla tanınmasına imkân verecek nitelikte vesikalık fotoğrafını başvuru sırasında sisteme yüklemesi gerekmektedir.)",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/9a38f8e336345029badfebaf1967bc512cf7b5e3046aa1a3b7a58fd8460170da.pdf",
+     "belge_sha256": "9a38f8e336345029badfebaf1967bc512cf7b5e3046aa1a3b7a58fd8460170da",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3",
+      "P93",
+      "P94"
+     ],
+     "belge_ogrenim": [
+      "lisans",
+      "onlisans",
+      "ortaogretim"
+     ]
+    },
+    {
      "id": "sbb-e6e027775bdc574acfe5ca2f",
      "baslik": "HAZİNE VE MALİYE BAKANLIĞI - 10 STAJYER MUHASEBAT KONTROLÖRÜ ALACAK",
      "kurum": "HAZİNE VE MALİYE BAKANLIĞI",
@@ -2626,49 +2702,6 @@
      ],
      "belge_ogrenim": [
       "lisans"
-     ]
-    },
-    {
-     "id": "sbb-18ba7b672a63d7ae570ee7ca",
-     "baslik": "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALACAK",
-     "kurum": "TARIM VE ORMAN BAKANLIĞI",
-     "kadro": "128 SÖZLEŞMELİ PERSONEL ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2026-12-20",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 14 Aralık - 20 Aralık)",
-     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-18T06:09:40+03:00",
-     "belge_ozeti": "9a38f8e336345029badfebaf1967bc512cf7b5e3046aa1a3b7a58fd8460170da",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "128 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 20.12.2026. A) Adayların, başvuru öncesinde e-Devlet üzerindeki iletişim bilgilerini (aktif olarak kullanılan telefon numarası, e-posta adresi ve Ulusal Elektronik Tebligat Adresi) güncel tutmaları önem arz etmektedir. B) Adayların başvuru yapmadan önce “Kariyer Kapısı Aday Kılavuzu” nu incelemeleri gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "3) Yurt içindeki veya yurt dışındaki öğretim kurumlarından mezun olup ilanda aranılan öğrenim durumuna ilişkin denkliği olan adayların, diploma veya mezuniyet belgesi yerine “Denklik Gösterir Belgelerini” yüklemeleri gerekmektedir. Denklik Gösterir Belge alanına yüklenen diğer evraklar dikkate alınmayacaktır."
-      }
-     ],
-     "basvuru_notu": "1) Bir adet vesikalık fotoğraf, (Adayların fotoğrafı e-Devlet üzerinden otomatik yüklenecek olup, fotoğrafı yüklenmeyenlerin son 6 ay içinde, yüz tamamen görünür şekilde ön cepheden çekilmiş ve adayın kolaylıkla tanınmasına imkân verecek nitelikte vesikalık fotoğrafını başvuru sırasında sisteme yüklemesi gerekmektedir.)",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/9a38f8e336345029badfebaf1967bc512cf7b5e3046aa1a3b7a58fd8460170da.pdf",
-     "belge_sha256": "9a38f8e336345029badfebaf1967bc512cf7b5e3046aa1a3b7a58fd8460170da",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P3",
-      "P93",
-      "P94"
-     ],
-     "belge_ogrenim": [
-      "lisans",
-      "onlisans",
-      "ortaogretim"
      ]
     },
     {
@@ -5467,7 +5500,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-18T13:54:33.228174+00:00",
+   "kontrol": "2026-12-18T14:26:59.078203+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
