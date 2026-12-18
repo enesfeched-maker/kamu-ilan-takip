@@ -19,6 +19,31 @@
    "durum": "yayinda",
    "bildirildi": "2026-12-17T19:51:33+03:00",
    "onay": "kullanici"
+  },
+  {
+   "konu": "tercih:nasil",
+   "ad": "KPSS tercihi nasıl yapılır",
+   "sayfa": "rehber/kpss-tercih/",
+   "istek": "2026-12-18T08:30:48+03:00",
+   "tarih": "2026-12-18",
+   "bitis": "2026-12-24",
+   "sorular": [
+    {
+     "soru": "KPSS tercih sıralaması nasıl yapılmalı?",
+     "cevap": "Listenin başına en çok istediğin kadroyu yaz. ÖSYM her adayı puanının yettiği ilk tercihine yerleştirir. Güvenli seçenekleri listenin sonuna koymak, hiçbir yere yerleşememe riskini azaltır.",
+     "kaynak": "rehber/kpss-tercih/",
+     "alinti": "ÖSYM adayları puan sırasına göre dizer ve her adayı, puanının yettiği ilk tercihine yerleştirir. Yani listenin başına en çok istediğin kadroyu yaz; sıralama puanı değil, isteğini göstermeli. Listeyi yalnız taban puanı seninkinden çok yüksek kadrolarla doldurursan hiçbir yere yerleşmeyebilirsin. Güvenli seçenekleri listenin sonuna koymak bu riski azaltır."
+    },
+    {
+     "soru": "KPSS tercih yaparken nelere dikkat edilmeli?",
+     "cevap": "Kadronun şartlarını taşıdığından emin ol. Şartını taşımadığın bir kadroya yerleşirsen ataman yapılmaz ve o tercih boşa gider.",
+     "kaynak": "rehber/kpss-tercih/",
+     "alinti": "Şartını taşımadığın bir kadroya yerleşirsen ataman yapılmaz ve o tercih boşa gider."
+    }
+   ],
+   "neden": "Sıralama ve dikkat edilecekler aramalarına, sayfadaki mevcut kısa cevaplarda olmayan doğrudan cevap yazıldı.",
+   "durum": "taslak",
+   "bildirildi": "2026-12-18T08:35:07+03:00"
   }
  ]
 }
