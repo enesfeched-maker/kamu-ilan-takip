@@ -13213,6 +13213,50 @@
    ]
   }
  },
+ "iskur-c770464287f139b86ce9bfc2": {
+  "zaman": "2026-12-18T09:31:20+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "d793fc16846c1a4e",
+  "baslik": "Adıyaman Belediyesi Memur Alım İlanı",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mimar",
+     "adet": 3,
+     "ogrenim": null,
+     "puan_turu": "P3",
+     "en_dusuk_puan": 65,
+     "il": "Adıyaman",
+     "kosullar": [
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 3,
+   "son_basvuru_tarihi": "2027-01-27",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": "2027-01-25",
+   "kpss_gerekli": true,
+   "iller": [
+    "Adıyaman"
+   ],
+   "ortak_kosullar": [
+    "Başvuru, 25–27 Ocak 2027 arasında istenen belgelerle belediyenin e-posta adresine elektronik ortamda yapılır."
+   ],
+   "ozet": "Adıyaman Belediyesi 3 mimar memuru alacak. Başvurular 25–27 Ocak 2027'de belgelerle e-posta yoluyla yapılır.",
+   "okunabilirlik": "kismi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "iskur-ca3cc4b686d1b962db765ec2": {
   "zaman": "2026-11-16T09:12:00+03:00",
   "surum": 4,
@@ -13291,6 +13335,49 @@
    "duyuru_tipi": "yeni_ilan",
    "ogrenim": [
     "lisans"
+   ]
+  }
+ },
+ "iskur-d62307f6a0191b81a18a7410": {
+  "zaman": "2026-12-18T09:31:20+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "f345dae76c1c4935",
+  "baslik": "Hazine ve Maliye Bakanlığı Hazine ve Maliye Müfettiş Yardımcılığı Sınav İlanı",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Hazine ve Maliye Müfettiş Yardımcısı",
+     "adet": null,
+     "ogrenim": null,
+     "puan_turu": "P48",
+     "en_dusuk_puan": 80,
+     "il": "Ankara",
+     "kosullar": []
+    }
+   ],
+   "toplam": null,
+   "son_basvuru_tarihi": "2027-01-15",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2027-01-04",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "2025 veya 2026 KPSS sonuçlarına göre KPSSP48 puan türünden en az 80 puan almış olmak.",
+    "Başvuru, 4–15 Ocak 2027 arasında Kariyer Kapısı üzerinden (e-Devlet veya kariyerkapisi.gov.tr/isealim) elektronik ortamda yapılır."
+   ],
+   "ozet": "Hazine ve Maliye Bakanlığı müfettiş yardımcılığı giriş sınavı için başvuru alıyor. Başvurular 4–15 Ocak 2027'de Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "kismi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [],
+   "puan_turleri": [
+    "P48"
    ]
   }
  },
