@@ -1,7 +1,7 @@
 # Trend metni talimatı (Claude bulut rutini, yeni konu gelince)
 
 Amaç: insanların bugün aradığı soruya, sitedeki ilgili sayfanın en üstünde kısa ve doğru cevap vermek.
-Konuyu tarama seçti; sen yalnız soru-cevap yazarsın. Emin olmadığın hiçbir şeyi yazma.
+Konuyu tarama seçti; sen yalnız soru-cevap yazarsın, yayından önce ayrı bir denetçi okur. Emin olmadığın hiçbir şeyi yazma.
 
 ## Adımlar
 
@@ -43,6 +43,7 @@ Konuyu tarama seçti; sen yalnız soru-cevap yazarsın. Emin olmadığın hiçbi
 
 - Soruyu insanların yazdığı gibi yaz: "kpss tercih ücreti" arandıysa "KPSS tercih ücreti ne kadar?".
 - Cevap kısa cümlelerle, günlük dille. İlk cümlede sonuç (tarih, sayı, evet ya da hayır).
+- Genel soruya tek ilanla cevap verme. Cevap bir kurumun ilanındansa soruda o kurumun adı geçmeli.
 - Cevaptaki her bilgi ve her sayı `alinti` içinde geçmeli; gerekiyorsa alıntıyı uzun tut. Birden çok yerden toplama, oran ya da tahmin hesaplama.
 - Tarihi yılıyla yaz: "24 Aralık 2026". "Bugün", "yarın", "bu hafta" yazma; metin günlerce sayfada kalır.
 - Aynı bilgiyi iki soruda verme. "Vb." yazma; bölüm ya da kadro sayıyorsan hepsini yaz, sığmıyorsa o soruyu bırak.

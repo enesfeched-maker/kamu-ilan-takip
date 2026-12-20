@@ -104,26 +104,18 @@ class Onay(unittest.TestCase):
     def kayit(self, n, sorular=True):
         return {'istek': str(n), 'konu': f'k{n}', 'sorular': [1] if sorular else [], 'bitis': '2099-03-20', 'sayfa': 'x/'}
 
-    def test_ilk_uc_metin_onay_bekler_sonrakiler_yayinlanir(self):
-        liste = []
-        for n in range(3):
-            liste = ti.ekle(liste, self.kayit(n))
-            self.assertEqual(liste[-1]['durum'], 'taslak')
-            self.assertEqual(ti.gecerli(liste[-1:], SIMDI), [])
-            ti.karar_ver(liste, 'yayinla')
-        self.assertEqual(ti.ekle(liste, self.kayit(9))[-1]['durum'], 'yayinda')
-        self.assertEqual(ti.ekle(liste, self.kayit(9, sorular=False))[-1]['durum'], 'atlandi')
-        self.assertEqual(len(ti.ekle(liste, self.kayit(2))), 3)   # aynı istek iki kez eklenmez
-
-    def test_silinen_metin_onay_sayilmaz_yayindaki_de_kaldirilabilir(self):
-        liste = ti.ekle([], self.kayit(1))
-        self.assertEqual(ti.karar_ver(liste, 'sil')['durum'], 'silindi')
-        self.assertIsNone(ti.karar_ver(liste, 'yayinla'))
-        liste = ti.ekle(liste, self.kayit(2))
+    def test_metin_denetcisiz_yayinlanmaz(self):
+        liste = [dict(self.kayit(n), durum='yayinda', onay='kullanici') for n in range(5)]
+        liste = ti.ekle(liste, self.kayit(9))
         self.assertEqual(liste[-1]['durum'], 'taslak')
-        ti.karar_ver(liste, 'yayinla')
-        self.assertIsNone(ti.karar_ver(liste, 'sil'))
-        self.assertEqual(ti.karar_ver(liste, 'sil', 'k2')['durum'], 'silindi')
+        self.assertEqual(ti.gecerli(liste[-1:], SIMDI), [])
+        self.assertEqual(ti.ekle(liste, self.kayit(10, sorular=False))[-1]['durum'], 'atlandi')
+        self.assertEqual(len(ti.ekle(liste, self.kayit(2))), 6)   # aynı istek iki kez eklenmez
+
+    def test_bekleyen_ve_yayindaki_metin_kaldirilabilir(self):
+        liste = [dict(self.kayit(1), durum='yayinda'), dict(self.kayit(2), durum='taslak')]
+        self.assertEqual([ti.sil(liste, 'k1')['durum'], ti.sil(liste, 'k2')['durum']], ['silindi', 'silindi'])
+        self.assertIsNone(ti.sil(liste, 'k1'))
 
     def test_suresi_dolan_metin_duser(self):
         k = dict(self.kayit(1), durum='yayinda')

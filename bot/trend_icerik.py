@@ -5,7 +5,7 @@ Akış:
      sosyal/trend-istek.json'a yazar. Bu dosyanın main'e gelmesi claude.ai rutinini uyandırır (push.paths_changed).
   2. Rutin (sosyal/trend-talimat.md) en çok EN_COK_SORU soru-cevap yazar; `kaydet` denetler, sosyal/trend-cikti.json olur.
   3. trend-icerik.yml çıktıyı main'deki kodla YENİDEN denetler ve `al` ile sosyal/trend-icerik.json'a ekler.
-     İlk ONAY_SAYISI metin 'taslak' kalır, kullanıcı onaylar; sonrakiler doğrudan 'yayinda' olur.
+     Metin 'taslak' olarak girer; ayrı bir Claude rutini denetler, yayınlar ya da siler (trend_denetci.py). Kullanıcı onayı yoktur.
   4. site_uret her derlemede `isle` ile yayındaki metinleri sayfanın "Kısa cevaplar" bölümüne koyar; süresi dolan düşer.
 
 Rutinin serbest metni siteye denetimsiz girmez: her cevap kaynaktan birebir bir alıntıya dayanır, cevaptaki her sayı o alıntıda
@@ -13,11 +13,9 @@ geçmelidir; bağlantı ve HTML yazılamaz.
 
   python bot/trend_icerik.py kaydet trend-is/cikti.json    # rutin
   python bot/trend_icerik.py al <cikti.json>                # iş akışı
-  python bot/trend_icerik.py karar yayinla|sil [konu]       # iş akışı (kullanıcının kararı)
-  python bot/trend_icerik.py bildir                         # iş akışı: onay bekleyen taslağı telefona yollar"""
+  python bot/trend_icerik.py sil <konu>                     # iş akışı: yayındaki ya da bekleyen metni kaldırır"""
 import html as html_
 import json
-import os
 import re
 import sys
 import urllib.request
@@ -31,8 +29,6 @@ ISTEK = ROOT / 'sosyal' / 'trend-istek.json'
 CIKTI = ROOT / 'sosyal' / 'trend-cikti.json'
 ICERIK = ROOT / 'sosyal' / 'trend-icerik.json'
 SITE = 'https://kpsstercihi.com/'
-ONAY_SAYFASI = 'https://github.com/enesfeched-maker/kamu-ilan-takip/actions/workflows/trend-icerik.yml'
-ONAY_SAYISI = 3
 EN_COK_SORU = 3
 EN_COK_SAYFA = 6                      # bir sayfada aynı anda duran en çok trend sorusu (yeniler kalır)
 SORU_BOY, CEVAP_BOY, ALINTI_BOY = (15, 90), (40, 400), (15, 800)
@@ -210,20 +206,17 @@ def denetle(cikti, istek, simdi):
 
 
 def ekle(kayitlar, kayit):
-    """Yeni kaydı listeye ekler. Aynı istek iki kez eklenmez. İlk ONAY_SAYISI metin kullanıcının onayını bekler."""
+    """Yeni kaydı listeye ekler. Aynı istek iki kez eklenmez. Metin denetçinin kararını bekler."""
     if any(k['istek'] == kayit['istek'] for k in kayitlar):
         return kayitlar
-    onayli = sum(k.get('onay') == 'kullanici' for k in kayitlar)
-    durum = 'atlandi' if not kayit['sorular'] else 'yayinda' if onayli >= ONAY_SAYISI else 'taslak'
-    return kayitlar + [{**kayit, 'durum': durum}]
+    return kayitlar + [{**kayit, 'durum': 'taslak' if kayit['sorular'] else 'atlandi'}]
 
 
-def karar_ver(kayitlar, karar, konu=None):
-    """En yeni taslağı (ya da konusu verileni) yayınlar ya da siler; konusu verilirse yayındaki metin de silinir. Yoksa None."""
-    durumlar = {'taslak', 'yayinda'} if karar == 'sil' and konu else {'taslak'}
+def sil(kayitlar, konu):
+    """Konunun en yeni bekleyen ya da yayındaki metnini kaldırır; yoksa None."""
     for k in reversed(kayitlar):
-        if k['durum'] in durumlar and (not konu or k['konu'] == konu):
-            k.update({'durum': 'yayinda', 'onay': 'kullanici'} if karar == 'yayinla' else {'durum': 'silindi'})
+        if k['durum'] in ('taslak', 'yayinda') and k['konu'] == konu:
+            k['durum'] = 'silindi'
             return k
     return None
 
@@ -289,12 +282,6 @@ def isle(docs, simdi, yol=ICERIK):
 
 
 # ---------------------------------------------------------------- komutlar
-def bildirim(k):
-    sorular = '\n\n'.join(f"{s['soru']}\n{s['cevap']}" for s in k['sorular'])
-    return {'title': f"Onayını bekleyen metin: {k['ad']}", 'click': ONAY_SAYFASI, 'dugme': 'Onay sayfası',
-            'message': f"Sayfa: {SITE}{k['sayfa']}\n\n{sorular}"}
-
-
 def main(arg):
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
@@ -314,26 +301,14 @@ def main(arg):
         _yaz(ICERIK, {'kayitlar': kayitlar})
         print(f"{kayitlar[-1]['konu']}: {kayitlar[-1]['durum']}")
         return 0
-    if len(arg) in (2, 3) and arg[0] == 'karar' and arg[1] in ('yayinla', 'sil'):
+    if len(arg) == 2 and arg[0] == 'sil':
         veri = _oku(ICERIK) or {'kayitlar': []}
-        k = karar_ver(veri['kayitlar'], arg[1], arg[2] if len(arg) == 3 else None)
+        k = sil(veri['kayitlar'], arg[1])
         if not k:
-            print('Onay bekleyen metin yok.')
+            print('Bu konuda bekleyen ya da yayında metin yok.')
             return 1
         _yaz(ICERIK, veri)
         print(f"{k['konu']}: {k['durum']}")
-        return 0
-    if arg == ['bildir']:
-        from kisisel_bildirim import kanal_adi, ntfy
-        veri, konu = _oku(ICERIK) or {'kayitlar': []}, kanal_adi(os.environ.get('NTFY_KONU'))
-        if not konu:
-            print('::warning::NTFY_KONU yok ya da geçersiz; bildirim gönderilmedi.')
-        for k in veri['kayitlar']:
-            if k['durum'] == 'taslak' and not k.get('bildirildi') and konu:
-                if ntfy(konu, bildirim(k)):
-                    k['bildirildi'] = simdi.isoformat(timespec='seconds')
-                    _yaz(ICERIK, veri)
-                    print(f"{k['konu']}: bildirim gitti")
         return 0
     print(__doc__)
     return 2

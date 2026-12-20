@@ -56,7 +56,6 @@ on:
       - 'bot/acilan_kadrolar.py'
       - 'bot/nitelik_sayfalari.py'
       - 'bot/trend_icerik.py'
-      - 'bot/kisisel_bildirim.py'   # trend_icerik içe alır
       - 'sosyal/trend-icerik.json'
       - 'bot/ilan_baglanti.py'
       - 'bot/ilan_bakis.py'
