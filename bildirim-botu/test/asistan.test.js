@@ -603,3 +603,9 @@ for (const s of ['lise mezunu iş', 'lise mezunuyum iş arıyorum', 'ön lisans 
     assert.ok(c.ilanlar.length > 0, JSON.stringify(c));
   });
 }
+
+test('20 Aralık: \"açık ilanlar neler\" kurum aramaz, \"nasıl başvurabilirim\" cevapsız kalmaz', () => {
+  const v = { ilanlar: ILANLAR, bilgi: BILGI, site: SITE };
+  assert.match(cevapla('Şu an açık ilanlar neler?', v, SIMDI).metin, /açık ilan var/);
+  for (const s of ['Nereden başvurabilirim', 'nasıl başvurabilirim?']) assert.equal(cevapla(s, v, SIMDI).tur, 'basvuru');
+});

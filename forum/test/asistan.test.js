@@ -91,3 +91,7 @@ test('ilanKayitlari: bellekte tutulur, hata olursa boş', async () => {
   const h = (await import('./yardim.js')).sahteFetch(async () => { throw new Error('ağ'); });
   try { assert.deepEqual(await ilanKayitlari({ SITE_URL: 'https://x.test/' }), []); } finally { h.geri(); ilanOnbellekTemizle(); }
 });
+
+test('puan türleri eksiksiz listelenir (20 Aralık: yalnız ilk 4 tür yazılıyordu)', () => {
+  assert.deepEqual(puanTurleri({ metin: 'KPSS P19, KPSS P24, KPSS P26, KPSS P27, KPSS P28 veya KPSS P41' }), ['P19', 'P24', 'P26', 'P27', 'P28', 'P41']);
+});
