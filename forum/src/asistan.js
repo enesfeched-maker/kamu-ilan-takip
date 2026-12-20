@@ -43,7 +43,7 @@ export function puanTurleri(ilan) {
     const n = Number(x[1]);
     if (n >= 1 && n <= 123) bulunan.add(`P${n}`);
   }
-  return [...bulunan].slice(0, 4);
+  return [...bulunan].slice(0, 20);   // 20 Aralık 2026: ilk 4 tür yazılıyor, aday kendi puan türünü listede göremiyordu
 }
 function puan(ilan) {
   const t = puanTurleri(ilan);

@@ -108,7 +108,7 @@ const ILAN_SOZ = new Set(['ilan', 'alim', 'acik', 'kontenjan', 'alinacak', 'alim
 const NOISE_ONEK = ['ilan', 'alim', 'basvur', 'mezun', 'hangi', 'kpss', 'puan', 'acik', 'kontenj', 'duyuru', 'bugun', 'yarin', 'hafta', 'biten',
   'bitiyor', 'bitecek', 'yaklas', 'sona', 'gunu', 'nerede', 'nereden', 'nereye', 'nasil', 'olabil', 'olur', 'varmi', 'ariyor', 'istiyor', 'bakiyor',
   'lazim', 'gerek', 'calis', 'zaman', 'yeni', 'cikti', 'cikar', 'cikac', 'guncel', 'listele', 'goster', 'yapabil', 'girebil', 'girer', 'olunur',
-  'sinav', 'sonuc', 'tercih', 'kadro', 'sartlar', 'sart'];
+  'sinav', 'sonuc', 'tercih', 'kadro', 'sartlar', 'sart', 'neler', 'nelerdir'];
 const NOISE_TAM = new Set(['isler', 'isim', 'kisi', 'personel', 'kamu', 'devlet', 'memuriyet', 'turkiye', 'ayrica', 'sadece', 'bunu', 'bana', 'lazim']);
 const KURUM_GENEL = new Set(['genel', 'mudurlugu', 'mudurluk', 'baskanligi', 'bakanligi', 'kurumu', 'belediye', 'belediyesi', 'universitesi', 'sehir',
   'hastanesi', 'daire', 'baskanlik', 'personel', 'kamu', 'turkiye', 'cumhuriyeti', 'ilan', 'alim']);
@@ -407,6 +407,12 @@ export function cevapla(soru, veri, simdi = new Date(), sayfa = '') {
     if (a.meslek) baglantilar.push({ ad: `${a.meslek.ad} sayfası`, url: a.meslek.u });
     return cevapNesnesi('puan', 'Puanın yeter mi sorusuna kesin bir şey söyleyemem, çünkü şartlar ilandan ilana değişiyor. “Bana uygun ilanlar” sayfasında puanını ve bölümünü girersen açık ilanlardan sana uyanları görürsün. Geçmişte hangi puanlarla yerleşildiğini ise taban puanları sayfasında bulabilirsin. Şartlarda her zaman resmî ilan metni esastır.',
       baglantilar, [], [ONERI_ILAN, ONERI_TABAN]);
+  }
+
+  // c2) "nereden / nasıl başvurabilirim" (20 Aralık 2026: "bilemiyorum" deniyordu); il, meslek ya da düzey varsa ilan aranır
+  if (/(nereden|nerden|nasil) basvur|basvuru(lar)? (nereden|nerden|nasil)/.test(a.katli) && !a.iller.length && !a.meslek && !a.duzey && !a.ekler.length) {
+    return cevapNesnesi('basvuru', 'Başvuru yolu ilandan ilana değişiyor: kimi Kariyer Kapısı’ndan, kimi İŞKUR’dan, kimi de kuruma şahsen yapılıyor. İlanın sayfasını açarsan başvuru tarihlerini ve yolunu orada bulursun. Şartlarda resmî ilan metni esastır.',
+      [ANA, SSS], [], [ONERI_ILAN, ONERI_PUAN]);
   }
 
   const sss = sssBul(a, veri.bilgi?.sss);
