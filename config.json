@@ -5901,7 +5901,6 @@
               "Lisenin Hasta ve Yaşlı Hizmetleri Alanı ve Dallarından mezun olmak.",
               "Erkek olmak.",
               "Vardiyalı çalışmasına engel bir durumu bulunmamak.",
-              "Vardiyalı çalışılır.",
               "Öncelikle hastabakıcılıkta görevlendirilir.",
               "Görev yeri: İzmir/Bornova."
             ]
@@ -5917,7 +5916,6 @@
               "Lisenin İmam Hatip Alanı ve Dallarından mezun olmak.",
               "Erkek olmak.",
               "Vardiyalı çalışmasına engel bir durumu bulunmamak.",
-              "Vardiyalı çalışılır.",
               "Öncelikle gassallıkta görevlendirilir.",
               "Görev yeri: İzmir/Bornova."
             ]
@@ -5933,7 +5931,6 @@
               "Lisenin Hasta ve Yaşlı Hizmetleri Alanı ve Dallarından mezun olmak.",
               "Kadın olmak.",
               "Vardiyalı çalışmasına engel bir durumu bulunmamak.",
-              "Vardiyalı çalışılır.",
               "Öncelikle hastabakıcılıkta görevlendirilir.",
               "Görev yeri: İzmir/Bornova."
             ]
@@ -5949,7 +5946,6 @@
               "Lisenin İmam Hatip Alanı ve Dallarından mezun olmak.",
               "Kadın olmak.",
               "Vardiyalı çalışmasına engel bir durumu bulunmamak.",
-              "Vardiyalı çalışılır.",
               "Öncelikle gassallıkta görevlendirilir.",
               "Görev yeri: İzmir/Bornova."
             ]
@@ -5964,7 +5960,6 @@
             "kosullar": [
               "Lise ve dengi okullardan mezun olmak.",
               "Vardiyalı çalışmasına engel bir durumu bulunmamak.",
-              "Vardiyalı çalışılır.",
               "Öncelikle temizlik işlerinde görevlendirilir.",
               "Görev yeri: İzmir/Bornova."
             ]
@@ -6225,6 +6220,90 @@
         "basvuru_notu": "",
         "ozet": "Pamukkale Üniversitesi, KPSS 2026/2 merkezî atamasıyla 24 sözleşmeli personel alacak. Tercihler 24 Aralık 2026 saat 23.59'a kadar ÖSYM'den yapılır.",
         "_not": "20 Aralık 2026 ilan denetimi: kadrolar ve koşullar KPSS 2026/2 tercih kılavuzundan yazıldı."
+      },
+      "https://kariyerkapisi.gov.tr/IlanDetay?i=5fb0c697-781e-4ea8-befb-3f041d6b9385": {
+        "yz_kadrolar": [
+          {
+            "unvan": "Rekabet Uzman Yardımcısı (Genel)",
+            "adet": 15,
+            "ogrenim": "lisans",
+            "puan_turu": "P19,P24,P26,P27,P28,P33,P38,P41",
+            "en_dusuk_puan": 80,
+            "il": "Ankara",
+            "kosullar": [
+              "İktisat, siyasal bilgiler, işletme, iktisadi ve idari bilimler fakültelerinden ya da işletme mühendisliği veya endüstri mühendisliği bölümlerinden mezun olmak.",
+              "Başvuranlar arasında en yüksek puanlı 300 kişi içinde olmak."
+            ]
+          },
+          {
+            "unvan": "Rekabet Uzman Yardımcısı (İktisat)",
+            "adet": 15,
+            "ogrenim": "lisans",
+            "puan_turu": "P1,P12,P13,P14,P15,P16",
+            "en_dusuk_puan": 80,
+            "il": "Ankara",
+            "kosullar": [
+              "İktisat, işletme, ekonometri, istatistik, istatistik ve bilgisayar, matematik ve bilgisayar ya da matematik mühendisliği bölümlerinden mezun olmak.",
+              "Başvuranlar arasında en yüksek puanlı 300 kişi içinde olmak."
+            ]
+          },
+          {
+            "unvan": "Rekabet Uzman Yardımcısı (Hukuk)",
+            "adet": 15,
+            "ogrenim": "lisans",
+            "puan_turu": "P4,P5,P6,P7",
+            "en_dusuk_puan": 80,
+            "il": "Ankara",
+            "kosullar": [
+              "Hukuk fakültesinden mezun olmak.",
+              "Başvuranlar arasında en yüksek puanlı 300 kişi içinde olmak."
+            ]
+          },
+          {
+            "unvan": "Rekabet Uzman Yardımcısı (Bilişim)",
+            "adet": 10,
+            "ogrenim": "lisans",
+            "puan_turu": "P1,P2",
+            "en_dusuk_puan": 80,
+            "il": "Ankara",
+            "kosullar": [
+              "Bilgisayar mühendisliği, adli bilişim mühendisliği, yazılım mühendisliği ya da yapay zekâ mühendisliği bölümlerinden mezun olmak.",
+              "Başvuranlar arasında en yüksek puanlı 200 kişi içinde olmak."
+            ]
+          }
+        ],
+        "kadro": "Toplam 55 kişi — 15 Rekabet Uzman Yardımcısı (Genel) • 15 Rekabet Uzman Yardımcısı (İktisat) • 15 Rekabet Uzman Yardımcısı (Hukuk) • 10 Rekabet Uzman Yardımcısı (Bilişim)",
+        "iller": [
+          "Ankara"
+        ],
+        "puan_turleri": [
+          "P1",
+          "P12",
+          "P13",
+          "P14",
+          "P15",
+          "P16",
+          "P19",
+          "P2",
+          "P24",
+          "P26",
+          "P27",
+          "P28",
+          "P33",
+          "P38",
+          "P4",
+          "P41",
+          "P5",
+          "P6",
+          "P7"
+        ],
+        "yz_ortak": [
+          "2025 veya 2026 KPSS puanı geçerlidir.",
+          "Sınavın yapıldığı yılın 1 Ocak günü 35 yaşını doldurmamış olmak.",
+          "Başvuru 7–21 Aralık 2026'da Kariyer Kapısı'ndan yapılır; yalnız bir kadroya başvurulabilir.",
+          "Yazılı sınav 23 Ocak 2027'de Ankara'da; yabancı dil (İngilizce) bölümünden en az 70 almak gerekir. Ardından sözlü sınav yapılır."
+        ],
+        "_not": "20 Aralık 2026 ilan denetimi: iktisat, hukuk ve bilişim kadrolarının KPSS puan türleri eksikti."
       }
     }
   }
