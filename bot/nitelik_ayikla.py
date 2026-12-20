@@ -104,7 +104,9 @@ def orta_nitelik_tanimlari(sayfalar):
                     sonuc[kod]['ad'].setdefault(anahtar, ad)
         elif DORT.match(satir) and sonraki and not sonraki[0].isdigit():
             kod = satir
-            sonuc.setdefault(kod, {'b': [], 'm': sonraki, 'ad': {}})
+            # 20 Aralık 2026: koşul metni birden çok satıra yayılabilir; yalnız ilk satır alınınca bölüm adları yarım kalıyordu.
+            son = next((j for j in range(i + 1, len(satirlar)) if DORT.match(satirlar[j])), len(satirlar))
+            sonuc.setdefault(kod, {'b': [], 'm': re.sub(r'(?<=\w)- (?=\w)', '-', ' '.join(satirlar[i + 1:son])), 'ad': {}})
     for deger in sonuc.values():
         deger['b'] = list(dict.fromkeys(deger['b']))
         deger['h'] = bool(re.search(r'herhangi bir', deger['m'], re.I))

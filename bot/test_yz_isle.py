@@ -41,12 +41,12 @@ class Alanlar(unittest.TestCase):
 
     def test_bolum_listesi_kesilmez(self):
         bolumler = ', '.join(f'Bölüm {n}' for n in range(40)) + ' lisans programlarının birinden mezun olmak.'
-        uzun_diger = 'Deneyim ' * 40
+        uzun_diger = 'Deneyim ' * 120
         a = yi.alanlar({'kadrolar': [{'unvan': 'Büro Personeli', 'adet': 1, 'kosullar': [bolumler, uzun_diger]}],
                              'okunabilirlik': 'iyi'}, {})
         kosullar = a['yz_kadrolar'][0]['kosullar']
         self.assertEqual(kosullar[0], bolumler)
-        self.assertLessEqual(len(kosullar[1]), 140)
+        self.assertLessEqual(len(kosullar[1]), 600)   # 20 Aralık 2026: 140'ta gerçek maddeler yarım kalıyordu
 
     def test_mantiksiz_deger_yazilmaz(self):
         yz = dict(YZ, son_basvuru_tarihi='2025-01-01', kadrolar=[{'unvan': 'Uzman', 'adet': 0, 'kosullar': []}])

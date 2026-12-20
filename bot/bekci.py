@@ -155,6 +155,14 @@ def site_oku():
         return None, type(hata).__name__
 
 
+def canli_bekleyen(veri, bugun):
+    """Sırada gerçekten gönderilebilecek ilan sayısı: süresi dolan ve yayından kalkan kayıt gecikme sayılmaz."""
+    kayitlar = {i['id']: i for i in veri.get('ilanlar') or []}
+    canli = set(veri.get('canli_kimlikler') or kayitlar)
+    return sum(1 for x in veri.get('telegram_bekleyen') or []
+               if x in canli and x in kayitlar and (kayitlar[x].get('son_tarih') or '9999') >= bugun)
+
+
 def depo_oku():
     """Depodaki ilanlar.json: (Telegram sırasındaki ilan sayısı, kaynak durumları); okunamazsa (None, None)."""
     try:
@@ -162,7 +170,7 @@ def depo_oku():
         req = urllib.request.Request(f'https://raw.githubusercontent.com/{depo}/main/docs/ilanlar.json', headers={'User-Agent': 'kpsstercihi-bekci/1.0'})
         with urllib.request.urlopen(req, timeout=60) as r:
             veri = json.loads(r.read().decode('utf-8-sig'))
-        return len(veri.get('telegram_bekleyen') or []), veri.get('kaynak_durumlari') or {}
+        return canli_bekleyen(veri, datetime.now(TR).date().isoformat()), veri.get('kaynak_durumlari') or {}
     except Exception:
         return None, None
 

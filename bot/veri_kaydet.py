@@ -2,6 +2,7 @@
 import json
 import os
 import subprocess
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -21,6 +22,19 @@ def merge_reminders(values, aliases):
         except (ValueError,TypeError):
             continue
     return sorted(result)
+
+
+def olu_bekleyeni_at(pending, kayitlar, yeni):
+    """Taramanın sıradan düşürdüğü ilan birleştirmede geri gelmesin (20 Aralık 2026: süresi dolmuş ve yayından kalkmış 8 ilan
+    sırada görünüyor, bekçi boşuna 'gönderim takıldı' diyordu). Yeni durumun hiç görmediği (araya giren taramanın eklediği) kayıt korunur."""
+    bugun, sirada = str(yeni.get('guncelleme') or '')[:10], set(yeni.get('telegram_bekleyen') or [])
+    canli, bilinen = set(yeni.get('canli_kimlikler') or []), {i['id'] for i in yeni.get('ilanlar') or []}
+    def olu(x):
+        kayit = kayitlar.get(x)
+        if kayit and not kayit.get('duyuru_turu') and kayit.get('son_tarih') and kayit['son_tarih'] < bugun:
+            return True
+        return bool(canli) and x not in sirada and x not in canli and (kayit is None or x in bilinen)
+    return {x for x in pending if not olu(x)}
 
 
 def merge_registry(a, b):
@@ -57,6 +71,7 @@ def merge_registry(a, b):
     sent.update(aliases[x] for x in list(sent) if x in aliases)
     pending = set().union(*(set(s.get('telegram_bekleyen',[])) for s in histories)) - sent
     pending={aliases.get(x,x) for x in pending}-sent
+    pending=olu_bekleyeni_at(pending, merged, sorted([a, b], key=lambda s: s.get('guncelleme') or '')[-1])
     # Telegram message_id kayıtları gönderim geçmişi gibidir: asla silinmez, her iki durumun birleşimi alınır.
     mesajlar={}
     for state in sorted([a, b], key=lambda s: s.get('guncelleme') or ''):
@@ -179,8 +194,10 @@ def main():
     state = json.loads(Path(PATH).read_text(encoding='utf-8'))
     git('config', 'user.name', 'ilan-bot')
     git('config', 'user.email', 'ilan-bot@users.noreply.github.com')
-    for _ in range(3):
-        git('fetch', 'origin', 'main')
+    for deneme in range(3):
+        if git('fetch', 'origin', 'main', check=deneme == 2).returncode:   # geçici ağ hatası taramayı düşürmesin
+            time.sleep(10)
+            continue
         remote = json.loads(git('show', 'origin/main:'+PATH, capture=True).stdout)
         state = merge_registry(remote, state)
         write(state)
