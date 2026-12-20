@@ -88,6 +88,15 @@
   "kisi": "Abin",
   "neden": "Bölüm listesinde Otomasyon, Elektrik, Elektrik-Elektronik ve Mekatronik var; programın listede ayrıca yazıp yazmadığını İŞKUR'dan kontrol et. Yaş sınırı 35 (ilan tarihi itibariyle), sınır durumunu doğrula."
  },
+ "Abin|sbb-cb745b6c339c5da885619156": {
+  "id": "sbb-cb745b6c339c5da885619156",
+  "kadrolar": [
+   "Koruma ve Güvenlik Görevlisi (Erkek)"
+  ],
+  "karar": "belki",
+  "kisi": "Abin",
+  "neden": "Herhangi bir ön lisans programı yetiyor, en az 60 P93 puanı isteniyor. Geçerli silahlı özel güvenlik kimlik kartı da şart; kartın olup olmadığını kontrol et."
+ },
  "csb-479818": {
   "gonderildi": "2026-12-17T16:52:46+00:00",
   "kadrolar": [
@@ -181,6 +190,13 @@
   ],
   "karar": "belki",
   "neden": "Bölüm listesinde İşletme, İktisat, Maliye var; bölüm adının ayrıca yazıp yazmadığını kuruma sor. KPSS P3 en az 70 isteniyor."
+ },
+ "sbb-cb745b6c339c5da885619156": {
+  "kadrolar": [
+   "Büro Personeli"
+  ],
+  "karar": "uygun",
+  "neden": "İlan İktisat, Siyasal Bilgiler, İşletme, İşletme ve Yönetim Bilimleri, İktisadi ve İdari Bilimler fakültelerinin lisans programlarından mezun olanları arıyor. En az 70 KPSS P3 puanı isteniyor."
  },
  "sbb-cbd88867be6ffe173dc04f94": {
   "gonderildi": "2026-12-17T16:52:46+00:00",

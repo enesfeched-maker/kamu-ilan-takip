@@ -15248,6 +15248,102 @@
    "duyuru_tipi": "yeni_ilan"
   }
  },
+ "sbb-1a48e05a28680fd52bcff652": {
+  "zaman": "2026-12-21T00:41:00+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "c3addfc15cf8cfca",
+  "baslik": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "ortaogretim"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Tren Teşkil İşçisi",
+     "adet": 57,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Meslek yüksekokulu programları: Elektrik Elektronik Teknolojisi, Elektrik, Elektronik, Makine, Mekatronik, Otomotiv Teknolojisi, Metalurji, Kaynak Teknolojisi, Raylı Sistemler Elektrik Elektronik Teknolojisi, Raylı Sistemler Makine Teknolojisi, Raylı Sistemler Teknolojisi, Raylı Sistemler İşletme, Dijital Fabrika Teknolojileri. Bu programlardan birinden mezun olmak gerekir.",
+      "Meslek lisesi: Elektrik Elektronik, Elektrik, Elektronik, Makine Teknolojisi, Mekatronik, Motorlu Araçlar Teknolojisi, Motor, Metal İşleri, Raylı Sistemler İşletme, Raylı Sistemler Mekatronik, Raylı Sistemler Elektrik Elektronik, Raylı Sistemler Makine Teknolojisi, Raylı Sistem Araçları. Bu programlardan birinden mezun olmak gerekir.",
+      "Yalnız erkek adaylar başvurabilir.",
+      "İlan tarihi itibarıyla 31 yaşından gün almamış olmak."
+     ]
+    },
+    {
+     "unvan": "İstasyon Operasyon İşçisi",
+     "adet": 20,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "İstanbul",
+     "kosullar": [
+      "Meslek yüksekokulu programları: Elektrik Elektronik Teknolojisi, Elektrik, Elektronik, Makine, Mekatronik, Otomotiv Teknolojisi, Metalurji, Kaynak Teknolojisi, Raylı Sistemler Elektrik Elektronik Teknolojisi, Raylı Sistemler Makine Teknolojisi, Raylı Sistemler Teknolojisi, Raylı Sistemler İşletme, Dijital Fabrika Teknolojileri, Kontrol ve Otomasyon Teknolojisi, Bilgisayar Programcılığı. Bu programlardan birinden mezun olmak gerekir.",
+      "Meslek lisesi: Elektrik Elektronik, Elektrik, Elektronik, Makine Teknolojisi, Mekatronik, Motorlu Araçlar Teknolojisi, Motor, Metal İşleri, Raylı Sistemler İşletme, Raylı Sistemler Mekatronik, Raylı Sistemler Elektrik Elektronik, Raylı Sistemler Makine Teknolojisi, Raylı Sistem Araçları, Endüstriyel Otomasyon Teknolojileri, Bilgisayar Programcılığı. Bu programlardan birinden mezun olmak gerekir.",
+      "Yalnız erkek adaylar başvurabilir.",
+      "İlan tarihi itibarıyla 31 yaşından gün almamış olmak.",
+      "İlan tarihinden önce İstanbul il sınırlarında ikamet etmek."
+     ]
+    }
+   ],
+   "toplam": 77,
+   "son_basvuru_tarihi": "2026-12-25",
+   "baslangic_tarihi": "2026-12-21",
+   "kpss_gerekli": false,
+   "iller": [
+    "İstanbul",
+    "Tekirdağ",
+    "Edirne",
+    "Kırklareli",
+    "Bursa",
+    "Yozgat",
+    "Kayseri",
+    "Kırıkkale",
+    "Manisa",
+    "İzmir",
+    "Sivas",
+    "Malatya",
+    "Batman",
+    "Diyarbakır",
+    "Bitlis",
+    "Elazığ",
+    "Hatay",
+    "Kahramanmaraş",
+    "Erzurum",
+    "Kars",
+    "Bilecik"
+   ],
+   "ortak_kosullar": [
+    "Başvuru İŞKUR e-şube üzerinden yapılır; adaylar noter huzurunda kurayla belirlenir (kura: 14 Ocak 2027, saat 10.00).",
+    "Uyuşturucu ve uyarıcı madde testi raporu ve sağlık kurulu raporu istenir.",
+    "Adaylar yalnız bir işgücü talebine başvurabilir.",
+    "Atanan işçi en az 5 yıl atandığı işyerinde çalışır."
+   ],
+   "ozet": "TCDD 57 tren teşkil işçisi ve 20 istasyon operasyon işçisi alacak. Başvurular 21–25 Aralık 2026'da İŞKUR üzerinden yapılır; adaylar kurayla belirlenir.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-1b5d1f3068575a269a3a23ad": {
   "zaman": "2026-10-30T13:14:13+03:00",
   "surum": 4,
@@ -19289,6 +19385,236 @@
    ]
   }
  },
+ "sbb-76bfd50bb5d04399520e8bb5": {
+  "zaman": "2026-12-21T00:41:00+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "6aaab512b21d934a",
+  "baslik": "KAPADOKYA ALAN BAŞKANLIĞI - 15 SÜREKLİ İŞÇİ ALACAK",
+  "farklar": [
+   [
+    "puan_turleri",
+    [
+     "P3",
+     "P9",
+     "P93",
+     "P94"
+    ],
+    [
+     "P3",
+     "P93",
+     "P94"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mimar (KPSS puanlı)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Mimarlık lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Mezuniyet tarihinden sonra mimarlık alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyim; SGK hizmet dökümüyle belgelenir.",
+      "Arazi ve şantiye şartlarında çalışmaya engel hali olmamak."
+     ]
+    },
+    {
+     "unvan": "Mimar (KPSS puanı aranmaz)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Mimarlık lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Mezuniyetten sonra mimarlık alanında en az beş yıllık (fiilî 1.800 gün) mesleki deneyim; SGK hizmet dökümüyle belgelenir.",
+      "Arazi ve şantiye şartlarında çalışmaya engel hali olmamak."
+     ]
+    },
+    {
+     "unvan": "Şehir Plancısı (KPSS puanlı)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Şehir ve Bölge Planlama lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Mezuniyet tarihinden sonra şehir ve bölge planlama alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyim; SGK hizmet dökümüyle belgelenir.",
+      "Arazi ve şantiye şartlarında çalışmaya engel hali olmamak."
+     ]
+    },
+    {
+     "unvan": "Şehir Plancısı (KPSS puanı aranmaz)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Şehir ve Bölge Planlama lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Mezuniyetten sonra şehir ve bölge planlama alanında en az beş yıllık (fiilî 1.800 gün) mesleki deneyim; SGK hizmet dökümüyle belgelenir.",
+      "Arazi ve şantiye şartlarında çalışmaya engel hali olmamak."
+     ]
+    },
+    {
+     "unvan": "İnşaat Mühendisi",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Nevşehir",
+     "kosullar": [
+      "İnşaat Mühendisliği lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Mezuniyet tarihinden sonra inşaat mühendisliği alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyim; SGK hizmet dökümüyle belgelenir.",
+      "Arazi ve şantiye şartlarında çalışmaya engel hali olmamak."
+     ]
+    },
+    {
+     "unvan": "Makine Mühendisi",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Makine Mühendisliği lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Mezuniyetten sonra makine mühendisliği alanında en az beş yıllık (fiilî 1.800 gün) mesleki deneyim; SGK hizmet dökümüyle belgelenir.",
+      "Arazi ve şantiye şartlarında çalışmaya engel hali olmamak."
+     ]
+    },
+    {
+     "unvan": "Avukat",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Hukuk Fakültesi lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Avukatlık ruhsatnamesine sahip olmak.",
+      "Mezuniyet tarihinden sonra avukatlık alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyim; SGK hizmet dökümüyle belgelenir."
+     ]
+    },
+    {
+     "unvan": "Büro Görevlisi",
+     "adet": 3,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Büro Yönetimi ve Yönetici Asistanlığı ön lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Şoför",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Son başvuru tarihi itibarıyla en az üç yıllık D sınıfı sürücü belgesine sahip olmak.",
+      "Vardiyalı çalışma sisteminde görev yapmasına engel durumu bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Aşçı)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "MEB onaylı Aşçılık Sertifikası, Aşçılık Ustalık Belgesi veya MYK onaylı Aşçılık Belgesine sahip olmak.",
+      "MEB onaylı Hijyen Eğitimi Belgesine sahip olmak.",
+      "Aşçılık ve yemek hizmetleri alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyime sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik Görevlisi)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Yardımcı hizmetler, temizlik veya yemekhane servisi alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyime sahip olmak.",
+      "MEB onaylı Hijyen Eğitimi Belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Koruma ve Güvenlik Görevlisi — Erkek",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Erkek olmak.",
+      "Özel Güvenlik ve Koruma ön lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Geçerli silahlı/silahsız Özel Güvenlik Görevlisi Kimlik Kartına sahip olmak.",
+      "En az 170 cm boyunda olmak; kilo, boyun son iki rakamının 13 kg eksiği ile 15 kg fazlası arasında olmak.",
+      "Koruma ve güvenlik alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyime sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Koruma ve Güvenlik Görevlisi — Kadın",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Nevşehir",
+     "kosullar": [
+      "Kadın olmak.",
+      "Özel Güvenlik ve Koruma ön lisans programından (veya YÖK'ce denkliği kabul edilen yurt dışı programdan) mezun olmak.",
+      "Geçerli silahlı/silahsız Özel Güvenlik Görevlisi Kimlik Kartına sahip olmak.",
+      "En az 160 cm boyunda olmak; kilo, boyun son iki rakamının 13 kg eksiği ile 15 kg fazlası arasında olmak.",
+      "Koruma ve güvenlik alanında en az üç yıllık (fiilî 1.080 gün) mesleki deneyime sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 15,
+   "son_basvuru_tarihi": "2027-01-11",
+   "baslangic_tarihi": "2026-12-28",
+   "kpss_gerekli": true,
+   "iller": [
+    "Nevşehir"
+   ],
+   "ortak_kosullar": [
+    "Son başvuru tarihi itibarıyla 35 yaşını doldurmamış olmak.",
+    "KPSS gerektiren pozisyonlarda 2026 KPSS (B) grubuna girmiş olmak: lisans P3, önlisans P93, lise P94.",
+    "Başvuru 28 Aralık 2026 – 11 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+    "KPSS puanlı pozisyonlarda pozisyon sayısının 4 katı aday sözlü sınava çağrılır.",
+    "Mimar, Şehir Plancısı ve Makine Mühendisi pozisyonlarının birinde KPSS puanı aranmaz."
+   ],
+   "ozet": "Kapadokya Alan Başkanlığı 15 sürekli işçi alacak: mimar, şehir plancısı, mühendis, avukat, büro, şoför, destek ve güvenlik. Başvurular 28 Aralık 2026 – 11 Ocak 2027'de Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
+  }
+ },
  "sbb-7a4ddf8d1b23e0487f702f6f": {
   "zaman": "2026-12-18T17:44:40+03:00",
   "surum": 4,
@@ -22829,6 +23155,208 @@
     "onlisans"
    ],
    "puan_turleri": []
+  }
+ },
+ "sbb-cb745b6c339c5da885619156": {
+  "zaman": "2026-12-21T00:41:00+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "eb9678af4c285a73",
+  "baslik": "DEVLET ARŞİVLERİ BAŞKANLIĞI - 30 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Arşiv Uzmanı",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İstanbul",
+     "kosullar": [
+      "Tarih Öğretmenliği veya Fars Dili ve Edebiyatı bölümünden mezun olmak (başka lisans bölümü kabul edilmez)."
+     ]
+    },
+    {
+     "unvan": "Büro Personeli",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İstanbul",
+     "kosullar": [
+      "En az dört yıllık eğitim veren İktisat, Siyasal Bilgiler, İşletme, İşletme ve Yönetim Bilimleri, İktisadi ve İdari Bilimler fakültelerinin lisans programlarından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Koruma ve Güvenlik Görevlisi — Erkek",
+     "adet": 4,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Herhangi bir ön lisans programından mezun olmak.",
+      "Geçerli, silahlı ibareli özel güvenlik görevlisi kimlik kartına sahip olmak.",
+      "Cinsiyeti erkek olmak."
+     ]
+    },
+    {
+     "unvan": "Koruma ve Güvenlik Görevlisi — Kadın",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Herhangi bir ön lisans programından mezun olmak.",
+      "Geçerli, silahlı ibareli özel güvenlik görevlisi kimlik kartına sahip olmak.",
+      "Cinsiyeti kadın olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (İnşaat)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "İnşaat, İnşaat Teknikerliği, İnşaat Teknolojisi ön lisans programlarının birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Ahşap)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının Ahşap Teknolojisi Alanı ve Dalları veya Mobilya ve İç Mekân Tasarımı Alanı ve Dallarından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Metal)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının Metal Teknolojisi Alanı ve Dallarından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Elektrik)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının Elektrik-Elektronik Teknolojisi Alanı ve Dallarından, Endüstriyel Otomasyon Teknolojileri Alanı - Endüstriyel Elektronik Dalından veya Endüstriyel Otomasyon Teknolojileri Alanı - Endüstriyel Kontrol Dalından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (İnşaat)",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının İnşaat Teknolojisi Alanı ve Dalları veya Ahşap Teknolojisi Alanı - Ahşap Yapı (Doğramacılık) Dalından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Tesisat)",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının Tesisat Teknolojisi ve İklimlendirme Alanı ve Dallarından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Aşçı) — Ankara",
+     "adet": 2,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Ankara",
+     "kosullar": [
+      "Aşçılık, Hazır Yemek ve Aşçılık, Mutfak Yönetimi, Yemek Pişirme Teknikleri, Gastronomi ve Mutfak Sanatları, Gemi Aşçılığı ön lisans programlarının birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Aşçı) — İstanbul",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Aşçılık, Hazır Yemek ve Aşçılık, Mutfak Yönetimi, Yemek Pişirme Teknikleri, Gastronomi ve Mutfak Sanatları, Gemi Aşçılığı ön lisans programlarının birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik)",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının herhangi bir alanından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Bahçıvan)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Ortaöğretim kurumlarının Bahçecilik Alanı ve Dalları, Tarım Teknolojileri Alanı ve Dalları veya Tarım Alanı ve Dallarından mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 30,
+   "son_basvuru_tarihi": "2026-12-31",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-21",
+   "kpss_gerekli": true,
+   "iller": [
+    "İstanbul",
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu sınavına girmiş olmak: lisans için P3, önlisans için P93, ortaöğretim için P94 puanı esas alınır.",
+    "Başvuru 21–31 Aralık 2026 arasında e-Devlet'teki Kariyer Kapısı Kamu İşe Alım hizmetinden yapılır.",
+    "Adaylar yalnız bir pozisyona ve bir ile başvurabilir.",
+    "Herhangi bir kamu kurumunda 4/B sözleşmeli personel olarak çalışmıyor olmak.",
+    "KPSS puanına göre pozisyon sayısının 3 katı aday sözlü sınava çağrılır."
+   ],
+   "ozet": "Devlet Arşivleri Başkanlığı İstanbul ve Ankara'da 30 sözleşmeli personel alacak. Başvurular 21–31 Aralık 2026'da Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
   }
  },
  "sbb-cbd88867be6ffe173dc04f94": {
