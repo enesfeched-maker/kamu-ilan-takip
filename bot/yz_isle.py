@@ -90,7 +90,7 @@ def _il(ad):
     return next((il for il in ILLER if kucuk(il) == a), None)
 
 
-def _kisa(m, sinir=140):
+def _kisa(m, sinir=600):
     m = ' '.join(str(m or '').split()).strip(' -•;')
     if not m or re.search(r'657 sayılı|48 ?(?:inci|\.) madde', m):
         return ''
@@ -99,8 +99,9 @@ def _kisa(m, sinir=140):
 
 def _kosul(m):
     """Kadro koşulu. Mezuniyet maddesindeki bölüm listesi kesilmez (20 Kasım 2026: Adli Tıp ilanında bölümler
-    140 karakterde 'vb.' ile kısaltılmıştı; aday kendi bölümünü göremiyordu)."""
-    return _kisa(m, 1500 if re.search(r'mezun', str(m or ''), re.I) else 140)
+    140 karakterde 'vb.' ile kısaltılmıştı; aday kendi bölümünü göremiyordu). 20 Aralık 2026: öteki maddeler ve kadro adları da
+    '…' ile yarım kalıyor, 5. maddeden sonrası atılıyordu; sınırlar yalnız bozuk çıktıya karşı tutulur."""
+    return _kisa(m, 1500 if re.search(r'mezun', str(m or ''), re.I) else 600)
 
 
 def alanlar(yz, item, simdi=None):
@@ -122,13 +123,13 @@ def alanlar(yz, item, simdi=None):
         sonuc['baslangic_zaman'] = f'{bas.isoformat()}T00:00:00+03:00'
     kadrolar = []
     for k in yz.get('kadrolar') or []:
-        unvan = _kisa(k.get('unvan'), 90)
+        unvan = _kisa(k.get('unvan'), 250)
         if not unvan:
             continue
         adet = k.get('adet') if isinstance(k.get('adet'), int) and 0 < k['adet'] < KADRO_SINIRI else None
         kadrolar.append({'unvan': unvan, 'adet': adet, 'ogrenim': k.get('ogrenim'),
                          'puan_turu': _puan_turu(k.get('puan_turu')) or None, 'en_dusuk_puan': k.get('en_dusuk_puan'),
-                         'il': _il(k.get('il')), 'kosullar': [m for m in map(_kosul, k.get('kosullar') or []) if m][:5]})
+                         'il': _il(k.get('il')), 'kosullar': [m for m in map(_kosul, k.get('kosullar') or []) if m][:15]})
     if kadrolar:
         sonuc['yz_kadrolar'] = kadrolar
         adetler = [k['adet'] for k in kadrolar]
@@ -136,7 +137,7 @@ def alanlar(yz, item, simdi=None):
             toplam = sum(adetler)
             sonuc['kadro'] = (f'{adetler[0]} {kadrolar[0]["unvan"]}' if len(kadrolar) == 1 else
                               f'Toplam {toplam} kişi — ' + ' • '.join(f'{k["adet"]} {k["unvan"]}' for k in kadrolar))
-    ortak = [m for m in map(_kisa, yz.get('ortak_kosullar') or []) if m][:5]
+    ortak = [m for m in map(_kisa, yz.get('ortak_kosullar') or []) if m][:15]
     if ortak:
         sonuc['yz_ortak'] = ortak
     ogrenim = [o for o in yz.get('ogrenim') or [] if o in ('lisans', 'onlisans', 'ortaogretim')]

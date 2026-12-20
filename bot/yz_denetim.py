@@ -34,9 +34,9 @@ belgede yoksa null ya da boş liste ver. Belge taranmış görüntü olabilir; g
 - kadrolar: her ayrı unvan/pozisyon bir satır. adet: asil kişi sayısı (yedek sayma).
   ogrenim: o kadronun düzeyi (lisans, onlisans, ortaogretim, ilkogretim). puan_turu: P3, P93, P94, KPSSP1, P48 gibi.
   en_dusuk_puan: yazıyorsa sayı. il: görev yeri ili.
-  kosullar: o kadroya ÖZGÜ şartlar, en çok 5 madde; bölüm/mezuniyet, sertifika, ehliyet, deneyim, yaş, boy-kilo gibi.
+  kosullar: o kadroya ÖZGÜ şartların TAMAMI (tercih sebepleri "Tercih sebebi: …" diye ayrı madde); bölüm/mezuniyet, sertifika, ehliyet, deneyim, yaş, boy-kilo gibi.
 - toplam: asil kişi toplamı.
-- ortak_kosullar: tüm kadrolar için geçerli, akılda tutulması gereken en çok 5 madde (yaş sınırı, KPSS yılı, belge,
+- ortak_kosullar: tüm kadrolar için geçerli, akılda tutulması gereken maddeler, en çok 10 (yaş sınırı, KPSS yılı, belge,
   mülakat/sınav usulü gibi).
 - Koşul maddeleri: her biri tek kısa cümle, en çok 100 karakter, sade Türkçe. "657 sayılı Kanunun 48. maddesindeki genel
   şartlar", "ilanda belirtilen", mevzuat numaraları ve tarih/sayı atıfları YAZMA. Emir kipi kullanma ("…mezun olmak" biçimi).

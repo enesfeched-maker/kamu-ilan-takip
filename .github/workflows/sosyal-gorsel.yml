@@ -101,15 +101,17 @@ jobs:
       - name: Paylaşım geçmişini kaydet
         if: always() && steps.uret.outputs.is != '0' && (github.event_name == 'schedule' || inputs.yayinla)
         run: |
-          python bot/sosyal_gorsel.py kaydet --cikti gorsel-cikti
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -f sosyal/gorsel-gecmis.json ] || exit 0
-          git add sosyal/gorsel-gecmis.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Hikâye/karusel paylaşım geçmişi (${{ steps.v.outputs.etiket }}) [skip ci]"
+          # 20 Aralık 2026: rebase çakışınca yarım kalıyor, beş deneme de düşüyordu; her denemede güncel geçmişin üstüne yeniden yazılır
           for i in 1 2 3 4 5; do
-            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main || { sleep 5; continue; }
+            python bot/sosyal_gorsel.py kaydet --cikti gorsel-cikti
+            [ -f sosyal/gorsel-gecmis.json ] || exit 0
+            git add sosyal/gorsel-gecmis.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Hikâye/karusel paylaşım geçmişi (${{ steps.v.outputs.etiket }}) [skip ci]"
+            git push -q origin HEAD:main && exit 0
             sleep 5
           done
           exit 1
