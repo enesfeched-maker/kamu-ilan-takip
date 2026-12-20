@@ -20,7 +20,7 @@ class IlanDenetimi20AralikTests(unittest.TestCase):
         cls.kayitlar = {k: v for k, v in elle.items() if v.get('_not', '').startswith(NOT)}
 
     def test_duzeltilen_kayitlarda_yarim_madde_ve_tekrar_ad_yok(self):
-        self.assertEqual(len(self.kayitlar), 35)
+        self.assertEqual(len(self.kayitlar), 36)
         for kimlik, v in self.kayitlar.items():
             kadrolar = v.get('yz_kadrolar') or []
             for m in [m for k in kadrolar for m in k['kosullar'] + [k['unvan']]] + (v.get('yz_ortak') or []) + [v.get('ozet') or '']:
