@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.ref_name }}   # dalın son hâli: sırada beklerken yazılan geçmişi görsün
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.12"

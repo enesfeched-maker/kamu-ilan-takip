@@ -28,7 +28,7 @@ Tarama 08:30 ve 15:30'da çalışır, ücretsizdir, yapay zekâ kullanmaz. Üç 
 
 - Günde en çok bir konu: bir sayfa ve bir video. Benzer sayfa varsa yenisi açılmaz, o güncellenir.
 - Başlık insanların arattığı sözle yazılır; sayılar yalnız resmî veriden gelir.
-- İlk üç günün taslaklarını kullanıcı onaylar.
+- Kullanıcıya onay sorulmaz; her metni yazandan ayrı bir Claude denetçisi okur ve karar verir (20 Aralık 2026).
 - Video 18:00 sırasına girer; konu yoksa oradaki düzen sürer.
 - Sunucu gerçek bir kişi değildir, konuşmaz, kısa tepki sahnelerinde görünür; yapay zekâ etiketi açık kalır.
 
@@ -37,10 +37,11 @@ Tarama 08:30 ve 15:30'da çalışır, ücretsizdir, yapay zekâ kullanmaz. Üç 
 1. `trend.yml` konuyu seçer, sitedeki sayfanın ve ilanların metnini `sosyal/trend-istek.json` dosyasına yazar.
 2. Bu dosya main'e gelince Claude rutini uyanır, `sosyal/trend-talimat.md` ile en çok üç soru-cevap yazar.
 3. `trend-icerik.yml` metni yeniden denetler (sayı, birebir alıntı, yasak sözler), `sosyal/trend-icerik.json` dosyasına ekler.
-4. İlk üç metin telefona bildirimle gelir ve onay bekler: Actions → "Trend metni" → yayinla / sil. Sonrakiler kendiliğinden yayınlanır.
+4. Denetçi rutini uyanır, `sosyal/trend-denetci-talimat.md` ile her soruyu güncel kaynakla karşılaştırır: yayınlar, düzeltir ya da siler.
+   Denetçi çalışmazsa metin yayınlanmaz; sonraki tarama yeniden gönderir, 30 saati geçerse bekçi haber verir.
 5. Metin, ilgili sayfanın "Kısa cevaplar" bölümünde durur; süresi dolunca kendiliğinden düşer.
 
-Yayındaki bir metni kaldırmak: aynı iş akışı, karar = sil, konu = kaydın konusu.
+Yayındaki bir metni kaldırmak: aynı iş akışı, islem = sil, konu = kaydın konusu.
 
 ## Sıra
 

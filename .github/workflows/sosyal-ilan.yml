@@ -31,6 +31,8 @@ jobs:
       izin: ${{ steps.k.outputs.izin }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # dalın son hâli: sırada beklerken yazılan geçmişi görsün
       - name: Saat kapısı
         id: k
         run: |
@@ -47,6 +49,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # dalın son hâli: sırada beklerken yazılan geçmişi görsün
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

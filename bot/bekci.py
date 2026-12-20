@@ -24,6 +24,7 @@ HATIRLATMA = timedelta(hours=6)
 YEREL_EN_GEC = timedelta(hours=12)       # bilgisayar gece kapalı olabilir; yarım günden uzun kesinti gerçek sorundur
 YEREL_KAYNAKLAR = {'sbb': 'SBB', 'csb': 'ÇŞB'}   # yalnız kullanıcının bilgisayarındaki yerel tarayıcıdan gelen kaynaklar
 GITHUB_KAYNAKLAR = {'kariyerkapisi': 'Kariyer Kapısı', 'iskur': 'İŞKUR'}   # GitHub taramasının kendi okuduğu kaynaklar
+TREND_EN_GEC = timedelta(hours=30)       # denetçinin bekleyen trend metnine karar vermesi (günde iki kez yeniden gönderilir)
 GITHUB_KAYNAK_EN_GEC = timedelta(hours=3)   # tarama 30 dk'da bir; 3 saat = yaklaşık 6 tarama üst üste okunamadı
 
 
@@ -67,7 +68,7 @@ def yerel_gecikenler(simdi, kaynak_durumlari):
     return geciken_kaynaklar(simdi, kaynak_durumlari, YEREL_KAYNAKLAR, YEREL_EN_GEC)
 
 
-def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_kontrol=None, kaynak_durumlari=None):
+def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_kontrol=None, kaynak_durumlari=None, trend=None):
     """{anahtar: 'insan okunur sorun'} — boşsa her şey yolunda. Saf işlev (testli)."""
     s = {}
     biten = [c for c in tarama if c.get('status') == 'completed' and c.get('conclusion') != 'cancelled']
@@ -112,6 +113,9 @@ def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_
     if okunamayan:
         s['kaynak_okunamiyor'] = (f'{" ve ".join(okunamayan)} ilanları 3 saatten uzun süredir okunamıyor; kaynak sitesi değişmiş '
                                   'ya da erişim engellenmiş olabilir. Yeni ilanlar kaçıyor olabilir.')
+    if any(k.get('durum') == 'taslak' and k['bitis'] >= simdi.astimezone(TR).date().isoformat() and simdi - zaman(k['istek']) > TREND_EN_GEC
+           for k in trend or []):
+        s['trend_denetim'] = 'Trend metni 30 saattir denetlenmedi; denetçi rutini çalışmıyor olabilir.'
     if bekleyen is not None and bekleyen >= 6:
         s['kuyruk'] = f'Telegram sırasında {bekleyen} ilan bekliyor (gönderim takılmış olabilir).'
     return s
@@ -163,6 +167,14 @@ def depo_oku():
         return None, None
 
 
+def trend_oku(yol=Path(__file__).resolve().parents[1] / 'sosyal' / 'trend-icerik.json'):
+    """Trend metinleri (bekçi depoyu indirerek çalışır); okunamazsa boş liste."""
+    try:
+        return json.loads(Path(yol).read_text(encoding='utf-8'))['kayitlar']
+    except Exception:
+        return []
+
+
 def ozet_metni(tr, guncelleme, bekleyen):
     """Günde iki kez giden 'her şey yolunda' satırı. Site okunamadıysa (guncelleme None) da metin kurulabilmeli:
     11 Kasım 2026'ya kadar bu satır site okunamadığında çöküyor, bekçi tam o anda uyarı atamıyordu."""
@@ -204,7 +216,7 @@ def ana():
     zk = calismalar('zaman-kontrol.yml', 3)
     guncelleme, site_hata = site_oku()
     bekleyen, kaynak_durumlari = depo_oku()
-    s = sorunlar(simdi, tarama, sosyal, guncelleme, site_hata, bekleyen, zk, kaynak_durumlari)
+    s = sorunlar(simdi, tarama, sosyal, guncelleme, site_hata, bekleyen, zk, kaynak_durumlari, trend_oku())
     tr = simdi.astimezone(TR)
     ozet_zamani = tr.hour in (9, 21) and tr.minute < 30
     ozet = ozet_metni(tr, guncelleme, bekleyen)

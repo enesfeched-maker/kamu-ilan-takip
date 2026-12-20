@@ -30,6 +30,8 @@ jobs:
       tanim: ${{ steps.s.outputs.tanim }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # dalın son hâli: sırada beklerken yazılan geçmişi görsün
       - name: Sıradakini seç
         id: s
         env:
@@ -52,6 +54,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # dalın son hâli: sırada beklerken yazılan geçmişi görsün
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

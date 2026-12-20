@@ -139,5 +139,16 @@ class Mesaj(unittest.TestCase):
         self.assertEqual(bekci.mesajlar({}, {'x': 'sorun'}, SIMDI, True, 'ozet')[0], ['🔴 sorun'])
 
 
+class TrendDenetimi(unittest.TestCase):
+    def sorun(self, saat, durum='taslak', bitis='2999-01-01'):
+        k = {'durum': durum, 'bitis': bitis, 'istek': (SIMDI - timedelta(hours=saat)).isoformat()}
+        return bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, trend=[k])
+
+    def test_30_saat_denetlenmeyen_metin_uyarir(self):
+        self.assertIn('trend_denetim', self.sorun(31))
+        for s in (self.sorun(5), self.sorun(90, 'yayinda'), self.sorun(90, bitis='2000-01-01')):
+            self.assertEqual(s, {})
+
+
 if __name__ == '__main__':
     unittest.main()
