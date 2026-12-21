@@ -136,26 +136,32 @@
    "bitis": "2026-12-24",
    "sorular": [
     {
-     "soru": "Devlet Hava Meydanları Apron Memuru alımı şartları nelerdir?",
-     "cevap": "Devlet Hava Meydanları İşletmesi 12 Apron Memuru alıyor. Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak gerekir. B sınıfı sürücü belgesi de istenir. Vardiyalı çalışılır.",
-     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=97f45197-86c1-4dad-9c4a-b6a11663a76a",
-     "alinti": "unvan: Apron Memuru, adet: 12, ogrenim: lisans, puan_turu: P3, kosullar: Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak. | B sınıfı sürücü belgesi sahibi olmak. | Vardiyalı çalışılır."
-    },
-    {
-     "soru": "Devlet Hava Meydanları Memur alımında hangi bölüm istiyor?",
-     "cevap": "Devlet Hava Meydanları İşletmesi 15 Memur alıyor. Herhangi bir lisans programından mezun olmak yeterlidir.",
-     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=97f45197-86c1-4dad-9c4a-b6a11663a76a",
-     "alinti": "unvan: Memur, adet: 15, ogrenim: lisans, puan_turu: P3, kosullar: Herhangi bir lisans programından mezun olmak."
-    },
-    {
      "soru": "Devlet Hava Meydanları personel alımı başvuru tarihi ne zaman?",
-     "cevap": "Başvurular 17 Aralık 2026 tarihinde başladı, 24 Aralık 2026 tarihinde sona eriyor.",
+     "cevap": "Bu alım KPSS-2026/2 ile ÖSYM merkezi yerleştirmesiyle yapılır. Başvuru süresi 17 Aralık 2026'da başladı, 24 Aralık 2026 saat 23.59'da bitiyor.",
      "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=97f45197-86c1-4dad-9c4a-b6a11663a76a",
-     "alinti": "baslangic_zaman: 2026-12-17T10:00:00+03:00 son_zaman: 2026-12-24T23:59:00+03:00 son_tarih: 2026-12-24"
+     "alinti": "baslik: DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU (KPSS-2026/2) ilan_turu: Sözleşmeli Personel İlanları baslangic_zaman: 2026-12-17T10:00:00+03:00 son_zaman: 2026-12-24T23:59:00+03:00"
     }
    ],
    "neden": "Personel alımı şartları aramasına, açık DHMİ ilanındaki Apron Memuru, Memur kadrosu ve başvuru tarihi ile cevap verildi.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "Devlet Hava Meydanları Apron Memuru alımı şartları nelerdir?",
+     "karar": "sil",
+     "neden": "Kadro sayısı ve bölüm şartları güncel ilan kaynağında yok; alıntı doğrulanamıyor."
+    },
+    {
+     "soru": "Devlet Hava Meydanları Memur alımında hangi bölüm istiyor?",
+     "karar": "sil",
+     "neden": "Memur kadrosunun sayısı ve şartı güncel ilan kaynağında yok; alıntı doğrulanamıyor."
+    },
+    {
+     "soru": "Devlet Hava Meydanları personel alımı başvuru tarihi ne zaman?",
+     "karar": "duzelt",
+     "neden": "İlan ÖSYM merkezi yerleştirme duyurusu; ayrı bir kurum başvurusu sanılmasın diye bu bilgi ve son saat eklendi."
+    }
+   ]
   }
  ]
 }
