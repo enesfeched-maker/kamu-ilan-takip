@@ -24,3 +24,8 @@ Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
 Bu hafta 21, önceki hafta 23 paylaşım var ama ikisinde de ölçülmüş video 0; eşik olan 6'nın altında, Instagram ölçümleri iki haftadır gelmiyor. Veri yetmediği için hiçbir sayısal ayar değiştirilmedi. Soru karnesinde değiştir işaretli cümle yok, listelere dokunulmadı.
 
 Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
+
+## 2026-12-21
+Bu hafta 23, önceki hafta 21 paylaşım var ama ikisinde de ölçülmüş video 0; eşik olan 6'nın altında, Instagram ölçümleri üç haftadır gelmiyor. Veri yetmediği için hiçbir sayısal ayar değiştirilmedi. Soru karnesinde değiştir işaretli cümle yok, listelere dokunulmadı.
+
+Ayar: `{"ilan_gunluk": 1, "son_gun_ufuk": 3, "ozet_en_az": 2}`
