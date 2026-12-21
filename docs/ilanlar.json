@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-21T23:17:18+03:00",
+ "guncelleme": "2026-12-22T00:08:26+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -56093,7 +56093,7 @@
    "donem": "( 21 Aralık - 5 Ocak)",
    "baslangic_zaman": "2026-12-21T00:00:00+03:00",
    "link": "https://kamuilan.sbb.gov.tr/",
-   "detay_guncelleme": "2026-12-21T10:44:50+03:00",
+   "detay_guncelleme": "2026-12-21T23:09:54+03:00",
    "belge_ozeti": "4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd",
    "kaynaklar": [
     {
@@ -62032,20 +62032,14 @@
   "iskur-1d01f57db805b137ffb4d6f3",
   "iskur-1d09c7889f53e4e2d5106458",
   "iskur-1e2acfa8ac4efdbef5d7ce28",
-  "iskur-26a99415af5dc2074036f1b9",
   "iskur-2f9f8af77c3f0f5f7eba9633",
   "iskur-3852728033cfa299390a619f",
   "iskur-3b3b365f913bb1ad6108c912",
-  "iskur-40b22935e450ea8eb8928a34",
-  "iskur-61c6334ab87620adf8a2b1ed",
   "iskur-8bdad6390d230c804ff68aec",
-  "iskur-8e0689129dbc99dd99f13697",
-  "iskur-96a7c5b65d58f9a995a6d4c6",
   "iskur-a0350c6aaee8a0f62a97ca3d",
   "iskur-bcab8840c8ff5def180da4d0",
   "iskur-c770464287f139b86ce9bfc2",
   "iskur-d62307f6a0191b81a18a7410",
-  "iskur-da0cb53d44e24e5475a1ac08",
   "iskur-f3c7382b30547d342cc01d0d",
   "iskur-f4c19420f4e0befc73e67f9b",
   "iskur-ffab6091b5ff1a990fb82b84",
@@ -62131,27 +62125,28 @@
  ],
  "kaynak_durumlari": {
   "sbb": {
-   "kontrol": "2026-12-21T23:05:20+03:00",
+   "kontrol": "2026-12-22T00:05:49+03:00",
    "ilan_sayisi": 123,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-21T19:39:09.627912+00:00",
+   "yerel_kontrol": "2026-12-21T20:40:48.422778+00:00",
    "calisma_yeri": "yerel"
   },
   "iskur": {
    "kontrol": "2026-12-21T23:06:12+03:00",
    "ilan_sayisi": 38,
-   "hata_sayisi": 0
+   "hata_sayisi": 1,
+   "son_deneme": "2026-12-22T00:05:51+03:00"
   },
   "csb": {
-   "kontrol": "2026-12-21T23:06:12+03:00",
+   "kontrol": "2026-12-22T00:05:51+03:00",
    "ilan_sayisi": 24,
    "hata_sayisi": 0,
-   "yerel_kontrol": "2026-12-21T19:39:12.477628+00:00",
+   "yerel_kontrol": "2026-12-21T20:40:51.232249+00:00",
    "calisma_yeri": "yerel"
   },
   "kariyerkapisi": {
-   "kontrol": "2026-12-21T23:05:20+03:00",
-   "ilan_sayisi": 58,
+   "kontrol": "2026-12-22T00:05:49+03:00",
+   "ilan_sayisi": 56,
    "hata_sayisi": 0
   }
  }
