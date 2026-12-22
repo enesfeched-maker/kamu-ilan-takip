@@ -4,12 +4,14 @@ Kod -> bölüm anlamı docs/puanlar/<düzey>-bolum.json'un en yeni dönem listes
 Bölüm adı bağlantıları puan_sayfalari'ndaki bölüm sayfalarıyla aynı slug kuralını kullanır; hedef dosya yoksa düz metin kalır.
 Kod son NITELIK_DONEM dönemde en az NITELIK_MIN_SATIR kadro satırında geçiyorsa ya da her bölüme açıksa ('*') ve ana içeriği ince_sayfa.MIN_KELIME
 kelimeye ulaşıyorsa dizine girer; diğerleri açık kalır ama noindex olur, ana sayfada listelenmez. Eski dönemin kadro satırı, kodun o dönemki
-bölüm adları bugünküyle aynıysa sayılır. Tamamı veriden hesaplanır; tahmin ya da sabit dolgu cümlesi yok."""
+bölüm adları bugünküyle aynıysa sayılır. Yeni çıkan tercih kılavuzunun kadroları ve kodun resmî anlamı docs/puanlar/acilan-<dönem>.json'dan gelir;
+o dönemin taban puanları açıklanınca kadro tablosu kalkar, anlam kalır. Tamamı veriden hesaplanır; tahmin ya da sabit dolgu cümlesi yok."""
 import json
 import shutil
 from datetime import datetime
 from pathlib import Path
 
+import acilan_kadrolar as ak
 import analiz_sayfalari as an
 import alim_sayfalari as al
 import ince_sayfa
@@ -21,6 +23,9 @@ NITELIK_MIN_SATIR = 3     # kod son NITELIK_DONEM dönemde bu kadar kadro satır
 NITELIK_DONEM = 3
 TABLO_DONEM = 4           # kadro tablosu son bu kadar yerleştirme dönemini kapsar
 SATIR_N = 150             # kadro tablosunda en çok satır
+ACILAN_N = 100            # yeni kılavuzun kadro tablosunda en çok satır; tamamı merkezi atama sayfasında
+ANLAM_SINIRI = 220        # resmî anlam bundan uzunsa girişte değil kısa cevapta yazılır
+BOLUM_ONCE = 20           # bu kadar bölüme kadar liste kadro tablosunun üstünde: telefonda tablo satırları karta dönüşür, altta kalan liste görülmez
 KAYNAK = 'Kaynak: ÖSYM KPSS tercih kılavuzu nitelik kodları ve yerleştirme sayısal bilgileri ({donem}). Yeni kılavuzda kodlar değişebilir.'
 KAYNAK_HUB = 'Kaynak: ÖSYM KPSS tercih kılavuzu nitelik kodları ve yerleştirme sayısal bilgileri.'
 REHBER ='rehber/kpss-nitelik-kodu-nasil-okunur/'
@@ -34,9 +39,16 @@ def _json(yol):
         return None
 
 
-def duzey_baglami(docs, duzey, veri):
+def acilan_verisi(docs):
+    """En yeni tercih kılavuzunun kadroları (acilan-<dönem>.json) ya da None."""
+    donem = ak.son_donem(docs)
+    return _json(Path(docs) / 'puanlar' / f'acilan-{donem}.json') if donem else None
+
+
+def duzey_baglami(docs, duzey, veri, acilan=None):
     """Bir düzeyin nitelik bilgileri: {'harita': {kod: liste}, 'donem': kılavuz dönemi, 'kullanim': {kod: {dönem: [satır]}},
-    'son': son puan dönemi, 'son_n': dizin için bakılan dönemler, 'adlar': kod -> sıralı bölüm anahtarları, 'gorunen': anahtar -> ad, 'slug': anahtar -> bölüm sayfası slug'ı}.
+    'son': son puan dönemi, 'son_n': dizin için bakılan dönemler, 'adlar': kod -> sıralı bölüm anahtarları, 'gorunen': anahtar -> ad, 'slug': anahtar -> bölüm sayfası slug'ı,
+    'anlam': kod -> resmî anlam, 'yeni': puanı henüz açıklanmamış kılavuz dönemi {'donem', 'nit', 'kadro': {kod: [kadro]}, 'veri'} ya da None}.
     bolum.json yoksa ya da nitelik listesi boşsa None."""
     bv = _json(Path(docs) / 'puanlar' / f'{duzey}-bolum.json')
     if not bv or not bv.get('nitelikler'):
@@ -80,15 +92,36 @@ def duzey_baglami(docs, duzey, veri):
     ozel, _, _ = ps.bolum_satirlari(veri, bv)
     secili = ps.bolum_slug_adlari(ozel)
     sl = ps.benzersiz_sluglar([gruplar[b]['ad'] for b in secili])
-    return {'harita': harita, 'donem': donem, 'kullanim': kullanim,
-            'son': puan_donemleri[-1] if puan_donemleri else None, 'son_n': puan_donemleri[-NITELIK_DONEM:], 'tablo_n': puan_donemleri[-TABLO_DONEM:],
+    son = puan_donemleri[-1] if puan_donemleri else None
+    anlam, yeni = {}, None
+    if acilan:
+        nit, d_ac = (acilan.get('nit') or {}).get(duzey) or {}, _donem_anahtar(acilan['donem'])
+        # kılavuz listesi acilan dosyasından yeniyse eski anlam yalnız bölümler aynı kaldıysa geçerlidir
+        anlam = {k: v['m'] for k, v in nit.items() if v.get('m') and k in harita
+                 and (d_ac > _donem_anahtar(donem) or bolum_adlari(v.get('b') or []) == bolum_adlari(harita[k]))}
+        if not son or d_ac > _donem_anahtar(son):
+            kadro = {}
+            for k in (acilan.get('kadrolar') or {}).get(duzey) or []:
+                for o in dict.fromkeys(k['o']):
+                    kadro.setdefault(o, []).append(k)
+            yeni = {'donem': acilan['donem'], 'nit': nit, 'kadro': kadro, 'veri': acilan}
+    return {'harita': harita, 'donem': donem, 'kullanim': kullanim, 'anlam': anlam, 'yeni': yeni,
+            'son': son, 'son_n': puan_donemleri[-NITELIK_DONEM:], 'tablo_n': puan_donemleri[-TABLO_DONEM:],
             'adlar': lambda liste: sorted(ps._liste_bolumleri(liste, kod_bolum, tum), key=ps._tr_anahtar),
             'gorunen': {b: ps.baslik_hali(g['ad']) for b, g in gruplar.items()},
             'slug': {b: sl[gruplar[b]['ad']] for b in secili}}
 
 
 def kod_bilgisi(kod, ctx):
-    liste = ctx['harita'][kod]
+    liste, yeni = ctx['harita'][kod], ctx['yeni']
+    acilan, degisti = [], False
+    if yeni:
+        acilan = sorted(yeni['kadro'].get(kod, []), key=lambda k: (-k['n'], ps._kucuk(k['u']), ps._kucuk(k['ku']), ps._kucuk(k['il'])))
+        yeni_liste = (yeni['nit'].get(kod) or {}).get('b') or []
+        # yeni kılavuz kodun kapsamını değiştirdiyse sayfa güncel bölümleri gösterir, eski kadroların önceki kapsama ait olduğunu yazar
+        degisti = bool(yeni_liste) and ('*' in yeni_liste, ctx['adlar'](yeni_liste)) != ('*' in liste, ctx['adlar'](liste))
+        if degisti:
+            liste = yeni_liste
     yildiz = '*' in liste
     kul = ctx['kullanim'].get(kod, {})
     son = kul.get(ctx['son'], []) if ctx['son'] else []
@@ -96,7 +129,8 @@ def kod_bilgisi(kod, ctx):
     tablo.sort(key=lambda x: (tuple(-v for v in _donem_anahtar(x[0])), x[1]['min'] if isinstance(x[1].get('min'), (int, float)) else 1e9,
                               str(x[1].get('kurum')), str(x[1].get('unvan'))))
     return {'yildiz': yildiz, 'adlar': [] if yildiz else ctx['adlar'](liste), 'kul': kul, 'son': son, 'tablo': tablo, 'tablo_n': ctx['tablo_n'],
-            'dizin': yildiz or sum(len(kul.get(d, [])) for d in ctx['son_n']) >= NITELIK_MIN_SATIR}
+            'anlam': ctx['anlam'].get(kod), 'yeni': yeni, 'acilan': acilan, 'degisti': degisti,
+            'dizin': yildiz or sum(len(kul.get(d, [])) for d in ctx['son_n']) + len(acilan) >= NITELIK_MIN_SATIR}
 
 
 def _aralik(donemler):
@@ -105,8 +139,18 @@ def _aralik(donemler):
 
 def sorular(kod, ad, bilgi):
     """Kısa cevaplar. Sayılar son TABLO_DONEM dönemin toplamıdır: dönem dönem tablosundaki tek dönemlik satırları tekrarlamaz."""
-    sc = [(f'{kod} nitelik kodu nedir?',
-           f'{ad} kadroları için ÖSYM kılavuzunda tanımlı nitelik kodudur; kadroya hangi bölüm mezunlarının başvurabileceğini belirler.')]
+    if not bilgi['anlam']:
+        sc = [(f'{kod} nitelik kodu nedir?',
+               f'{ad} kadroları için ÖSYM kılavuzunda tanımlı nitelik kodudur; kadroya hangi bölüm mezunlarının başvurabileceğini belirler.')]
+    elif len(bilgi['anlam']) > ANLAM_SINIRI:
+        sc = [(f'{kod} nitelik kodu nedir?', f'ÖSYM kılavuzunda {kod} kodunun karşılığı: {bilgi["anlam"]}')]
+    else:
+        sc = []   # kısa anlam girişte yazıyor: tekrarlanmaz
+    if len(bilgi['acilan']) > 1:
+        kurumlar = ak.topla(bilgi['acilan'], 'ku')
+        if len(kurumlar) > 1 and kurumlar[0][1] > kurumlar[1][1]:   # eşitlikte tek kurum öne çıkarılmaz
+            sc.append((f'{kod} nitelik kodu ile en çok hangi kurum alım yapıyor?',
+                       f'KPSS {donem_yaz(bilgi["yeni"]["donem"])} kılavuzunda bu kodla en çok kişi alan kurum: {ps._kurum(kurumlar[0][0])} ({tam(kurumlar[0][1])} kişi).'))
     rows = [r for _, r in bilgi['tablo']]
     if len({d for d, _ in bilgi['tablo']}) > 1:   # satırlar tek dönemdeyse sayılar 'Dönem dönem' tablosundaki o dönemin satırıyla aynı: tekrarlanmaz
         aralik = _aralik(bilgi['tablo_n'])
@@ -121,12 +165,41 @@ def sorular(kod, ad, bilgi):
     return sc
 
 
-def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme):
+def _acilan_girisi(bilgi, simdi):
+    """Girişin ikinci cümlesi: yeni kılavuzda bu kodla kaç kişilik kadro var, tercih sürüyorsa son gün."""
+    if not bilgi['yeni']:
+        return ''
+    donem = bilgi['yeni']['donem']
+    if not bilgi['acilan']:
+        return f' KPSS {donem_yaz(donem)}’de bu kodla kadro açılmadı.'
+    from rehberler import _tarih
+    durum, kayit = ak.donem_bilgisi(donem, simdi)
+    son = f' Tercihlerin son günü {_tarih(kayit[3])}.' if durum in ('yaklasan', 'suruyor') else ''
+    return f' KPSS {donem_yaz(donem)}’de bu kodla {tam(ak.kisi(bilgi["acilan"]))} kişilik kadro açıldı.{son}'
+
+
+def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme, simdi):
     """(canonical, html)."""
     import kurum_sayfasi as ks
     kok = '../../'
     adlar = bilgi['adlar']
-    if bilgi['yildiz']:
+
+    def kadro_html(unvan):
+        u = ' '.join(str(unvan or '').split())
+        g = esc(ps.baslik_hali(u)) if u else '—'
+        s = (sluglar.get(duzey) or {}).get(u) if u else None
+        return f'<a href="{kok}{ps.KLASOR}/{duzey}/{esc(s)}/">{g}</a>' if s and al.dosya_var(docs, ps.KLASOR, duzey, s) else g
+
+    def kurum_html(kurum):
+        g = esc(ps._kurum(kurum))
+        s = ks.kurum_slug(kurum) if kurum else ''
+        return f'<a href="{kok}kurum/{esc(s)}/">{g}</a>' if s and al.dosya_var(docs, 'kurum', s) else g
+
+    if bilgi['anlam'] and len(bilgi['anlam']) <= ANLAM_SINIRI:
+        giris = f'{kod} nitelik kodunun anlamı: {bilgi["anlam"]}'
+    elif bilgi['anlam'] and len(adlar) > 1:
+        giris = f'{kod} nitelik kodlu kadrolara {tam(len(adlar))} bölümden mezun olanlar başvurabilir; bölümlerin listesi aşağıda.'
+    elif bilgi['yildiz']:
         giris = f'{kod}, {ad.lower()} programlarının herhangi birinden mezun olanların başvurabildiği nitelik kodudur.'
     elif len(adlar) == 1:
         giris = f'{kod} nitelik kodlu kadrolara şu bölümden mezun olanlar başvurabilir.'
@@ -134,32 +207,36 @@ def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme)
         giris = f'{kod} nitelik kodlu kadrolara şu {tam(len(adlar))} bölümden mezun olanlar başvurabilir.'
     else:
         giris = f'{kod} nitelik kodu için kılavuzda bölüm kaydı yok.'
-    bolumler = ''
+    giris += _acilan_girisi(bilgi, simdi)
+    acilan_html = bolum_listesi = ''
+    if bilgi['acilan']:
+        yd, veri = bilgi['yeni']['donem'], bilgi['yeni']['veri']
+        atama = (f'<a href="{kok}{ak.klasor(yd)}/">KPSS {donem_yaz(yd)} kadrolarını puanına göre ara →</a>'
+                 if al.dosya_var(docs, ak.klasor(yd)) else '')
+        kisik = f'En çok kişi alınan ilk {ACILAN_N} kadro gösteriliyor. ' if len(bilgi['acilan']) > ACILAN_N else ''
+        acilan_html = al.bolum(f'KPSS {donem_yaz(yd)}: {kod} nitelik koduyla açılan kadrolar',
+                               _tablo(['Kadro (ünvan)', 'Kurum', 'İl', 'Kişi', 'Ek şart', 'Geçmiş taban'],
+                                      [[kadro_html(k['u']), kurum_html(k['ku']), esc(ak._yer(k)), tam(k['n']), esc(ak._sartlar(veri, k)), ak._taban(k)]
+                                       for k in bilgi['acilan'][:ACILAN_N]])
+                               + (f'<p class="kp-note">{kisik}{atama}</p>' if kisik or atama else ''))
     if adlar:
         def bolum_html(b):
             s = ctx['slug'].get(b)
             g = esc(ctx['gorunen'][b])
             return f'<a href="{kok}{ps.KLASOR}/{duzey}/bolumler/{esc(s)}/">{g}</a>' if s and al.dosya_var(docs, ps.KLASOR, duzey, 'bolumler', s) else g
-        bolumler += al.bolum('Başvurabilen bölümler', '<ul>' + ''.join(f'<li>{bolum_html(b)}</li>' for b in adlar) + '</ul>')
+        bolum_listesi = al.bolum('Başvurabilen bölümler', '<ul>' + ''.join(f'<li>{bolum_html(b)}</li>' for b in adlar) + '</ul>')
+    bolumler = bolum_listesi + acilan_html if len(adlar) <= BOLUM_ONCE else acilan_html + bolum_listesi
     tablo_rows, donem = bilgi['tablo'], ctx['son']
     if donem:
-        baslik = 'Bu kodlu kadrolar'   # dönem aralığı kısa cevapta ve tablonun Dönem sütununda
+        baslik = f'{kod} nitelik kodu ile alım yapan kurumlar'   # dönem aralığı kısa cevapta ve tablonun Dönem sütununda
         if tablo_rows:
-            def kadro_html(r):
-                u = ' '.join(str(r.get('unvan') or '').split())
-                g = esc(ps.baslik_hali(u)) if u else '—'
-                s = (sluglar.get(duzey) or {}).get(u) if u else None
-                return f'<a href="{kok}{ps.KLASOR}/{duzey}/{esc(s)}/">{g}</a>' if s and al.dosya_var(docs, ps.KLASOR, duzey, s) else g
-
-            def kurum_html(r):
-                g = esc(ps._kurum(r.get('kurum')))
-                s = ks.kurum_slug(r['kurum']) if r.get('kurum') else ''
-                return f'<a href="{kok}kurum/{esc(s)}/">{g}</a>' if s and al.dosya_var(docs, 'kurum', s) else g
             tablo = _tablo(['Kadro (ünvan)', 'Kurum', 'İl', 'Dönem', 'Kontenjan', 'Taban puan'],
-                           [[kadro_html(r), kurum_html(r), esc(ps._duzgun(r.get('il'))), esc(donem_yaz(d)), tam(r.get('kontenjan') or 0), ps._p(r.get('min'))]
+                           [[kadro_html(r.get('unvan')), kurum_html(r.get('kurum')), esc(ps._duzgun(r.get('il'))), esc(donem_yaz(d)), tam(r.get('kontenjan') or 0), ps._p(r.get('min'))]
                             for d, r in tablo_rows[:SATIR_N]])
             kisik = f'<p class="kp-note">En yeni dönemden başlayarak ilk {SATIR_N} kadro gösteriliyor.</p>' if len(tablo_rows) > SATIR_N else ''
-            bolumler += al.bolum(baslik, tablo + kisik)
+            eski = (f'<p>KPSS {donem_yaz(bilgi["yeni"]["donem"])} kılavuzunda bu kodun kapsamı değişti. Aşağıdaki kadrolar önceki kapsama göre açıldı.</p>'
+                    if bilgi['degisti'] else '')
+            bolumler += al.bolum(baslik, eski + tablo + kisik)
         else:
             bolumler += al.bolum(baslik, f'<p>{esc(_aralik(bilgi["tablo_n"]))} yerleştirmelerinde {esc(kod)} kodlu kadro yok.</p>')
     if bilgi['kul']:
@@ -171,12 +248,17 @@ def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme)
     bolumler += ps._soru_bolumu(sorular(kod, ad, bilgi))
     bolumler += al.bolum('Devamı', f'<p><a href="{kok}{REHBER}">Nitelik kodu nasıl okunur? →</a> · <a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p>')
     kaynak = KAYNAK.format(donem=donem_yaz(donem or ctx['donem']))
+    if bilgi['acilan']:
+        kaynak = f'{donem_yaz(bilgi["yeni"]["donem"])} kadroları ve kodun anlamı: ÖSYM KPSS-{donem_yaz(bilgi["yeni"]["donem"])} tercih kılavuzu. {kaynak}'
     alt = f'<p class="kp-note">{esc(kaynak)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p>'
-    h1 = f'{kod} Nitelik Kodu ile Alım Yapan Kurumlar'
+    h1 = f'{kod} Nitelik Kodu Nedir? Bölümler ve Kadrolar'   # aramaların çoğu kodun anlamını soruyor (Search Console, Aralık 2026)
     # dönem ifadesi kısa cevaplarla aynı: son TABLO_DONEM yerleştirmenin aralığı
     zaman = (f'{_aralik(bilgi["tablo_n"])} yerleştirmelerinde' if len(bilgi['tablo_n']) > 1
              else f'{donem_yaz(donem or ctx["donem"])} yerleştirmesinde')
     aciklama = f'{kod} nitelik kodu: hangi bölümler başvurabilir, {zaman} kaç kadro ve taban puanları.'
+    if bilgi['acilan']:
+        aciklama = (f'{kod} nitelik kodu nedir, hangi bölümler başvurabilir? KPSS {donem_yaz(bilgi["yeni"]["donem"])}’de açılan '
+                    f'{tam(ak.kisi(bilgi["acilan"]))} kişilik kadro ve geçmiş taban puanları.')
     kirinti = [('Ana sayfa', base), ('Nitelik kodları', base + KLASOR + '/'), (kod, f'{base}{KLASOR}/{ks_slug(kod)}/')]
     icerik = (al.hero(_crumbs(kok, [('Nitelik kodları', '../'), (kod, None)]), 'Nitelik kodu', h1, giris)
               + f'<main id="icerik" class="wrap kp-main">{bolumler}{alt}</main>')
@@ -188,8 +270,9 @@ def ks_slug(kod):
     return _ascii_slug(str(kod)) or 'kod'
 
 
-def hub_sayfasi(base, tablolar, guncelleme):
-    """tablolar: [(düzey adı, ön ek, dönem, [(kod, kapsam, kadro sayısı)])] — yalnız dizindeki kodlar."""
+def hub_sayfasi(base, tablolar, guncelleme, yeni_donem=None):
+    """tablolar: [(düzey adı, ön ek, dönem, [(kod, kapsam, kadro sayısı, yeni kılavuzda kişi)])] — yalnız dizindeki kodlar.
+    `yeni_donem` puanı henüz açıklanmamış kılavuz dönemi; yoksa o sütun yazılmaz."""
     kok = '../'
     baslik = 'KPSS Nitelik Kodları ve Alım Yapan Kurumlar'
     toplam = ', '.join(f'{ad.lower()} {tam(len(satirlar))}' for ad, _, _, satirlar in tablolar if satirlar)
@@ -198,8 +281,9 @@ def hub_sayfasi(base, tablolar, guncelleme):
     for ad, on, donem, satirlar in tablolar:
         if not satirlar:
             continue
-        govde += al.bolum(f'{ad} nitelik kodları ({on})', _tablo(['Kod', 'Kapsam', f'{donem_yaz(donem)} kadro sayısı'],
-                                                               [[f'<a href="{esc(ks_slug(k))}/">{esc(k)}</a>', esc(kap), tam(n)] for k, kap, n in satirlar]))
+        govde += al.bolum(f'{ad} nitelik kodları ({on})', _tablo(['Kod', 'Kapsam', f'{donem_yaz(donem)} kadro sayısı'] + ([f'{donem_yaz(yeni_donem)} kişi sayısı'] if yeni_donem else []),
+                                                               [[f'<a href="{esc(ks_slug(k))}/">{esc(k)}</a>', esc(kap), tam(n)] + ([tam(y)] if yeni_donem else [])
+                                                                for k, kap, n, y in satirlar]))
     govde += f'<section class="bolum"><p><a href="{kok}{REHBER}">Nitelik kodu nasıl okunur? →</a></p></section>'
     alt = f'<p class="kp-note">{esc(KAYNAK_HUB)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p>'
     aciklama = f'KPSS nitelik kodları: her kodun hangi bölümlere açık olduğu, kaç kadro açıldığı ve taban puanları. {toplam[0].upper() + toplam[1:]} kod.' if toplam else baslik
@@ -219,24 +303,27 @@ def yaz(docs, base, simdi=None, kodlar=None):
     veriler = an._veriler(docs)
     sluglar = an._slug_haritasi(veriler)
     guncelleme = an._tarih_yazi(simdi.date())
-    yazilan, tablolar, adresler = set(), [], []
+    acilan = acilan_verisi(docs)
+    yazilan, tablolar, adresler, yeni_donem = set(), [], [], None
     for duzey, ad, on in DUZEYLER:
         if duzey not in veriler:
             continue
-        ctx = duzey_baglami(docs, duzey, veriler[duzey][1])
+        ctx = duzey_baglami(docs, duzey, veriler[duzey][1], acilan)
         if not ctx:
             continue
+        if ctx['yeni']:
+            yeni_donem = ctx['yeni']['donem']
         satirlar = []
         for kod in sorted(ctx['harita'], key=lambda k: (len(k), k)):
             if kod in yazilan or (kodlar is not None and kod not in kodlar):
                 continue
             yazilan.add(kod)
             bilgi = kod_bilgisi(kod, ctx)
-            url, html = nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme)
+            url, html = nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme, simdi)
             if bilgi['dizin'] and ince_sayfa.ana_kelime_sayisi(html) < ince_sayfa.MIN_KELIME:
                 # ince sayfa kalkanı bunu zaten haritadan çıkarırdı: baştan noindex yazılır, ana sayfa listesine ve sayısına girmez
                 bilgi['dizin'] = False
-                url, html = nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme)
+                url, html = nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme, simdi)
             hedef = docs / KLASOR / ks_slug(kod) / 'index.html'
             hedef.parent.mkdir(parents=True, exist_ok=True)
             hedef.write_text(html, encoding='utf-8')
@@ -248,10 +335,10 @@ def yaz(docs, base, simdi=None, kodlar=None):
                     kapsam = ctx['gorunen'][bilgi['adlar'][0]]
                 else:
                     kapsam = f'{tam(len(bilgi["adlar"]))} bölüm' if bilgi['adlar'] else '—'
-                satirlar.append((kod, kapsam, len(bilgi['son'])))
+                satirlar.append((kod, kapsam, len(bilgi['son']), ak.kisi(bilgi['acilan'])))
         tablolar.append((ad, on, ctx['son'] or ctx['donem'], satirlar))
     if not tablolar:
         return []
-    url, html = hub_sayfasi(base, tablolar, guncelleme)
+    url, html = hub_sayfasi(base, tablolar, guncelleme, yeni_donem)
     (docs / KLASOR / 'index.html').write_text(html, encoding='utf-8')
     return [url] + adresler
