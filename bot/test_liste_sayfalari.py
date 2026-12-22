@@ -448,7 +448,7 @@ class NitelikTest(unittest.TestCase):
         s = gorunen(oku(self.docs, nit.KLASOR, '4001'))
         self.assertIn('4001, lisans programlarının herhangi birinden mezun olanların başvurabildiği nitelik kodudur.', s)
         self.assertNotIn('Başvurabilen bölümler', s)
-        self.assertIn('Bu kodlu kadrolar', s)
+        self.assertIn('4001 nitelik kodu ile alım yapan kurumlar', s)
         self.assertIn('4001 nitelik kodu: hangi bölümler başvurabilir, 2023/1–2026/1 yerleştirmelerinde kaç kadro ve taban puanları.',   # kısa cevaplarla aynı aralık
                       re.search(r'name="description" content="(.*?)"', oku(self.docs, nit.KLASOR, '4001')).group(1))
 
@@ -492,7 +492,7 @@ class NitelikTest(unittest.TestCase):
         # kısa cevaplar 4 dönemin toplamını verir (8 kadro, 14 kontenjan); dönem dönem tablosundaki tek dönem sayıları tekrarlanmaz
         self.assertIn('2023/1–2026/1 yerleştirmelerinde 4001 kodlu toplam 8 kadroda 14 kontenjan vardı; 8 kişi yerleşti.', s)
         self.assertIn('2023/1–2026/1 yerleştirmelerinde ortalama taban puan 59,00, en düşük 52,00.', s)
-        self.assertIn('Bu kodlu kadrolar', s)
+        self.assertIn('4001 nitelik kodu ile alım yapan kurumlar', s)
         self.assertEqual(s.count('2023/1–2026/1'), 2)   # yalnız iki kısa cevapta; başlıkta ve girişte tekrar yok
         faq = [v for v in jsonlar(oku(self.docs, nit.KLASOR, '4001')) if v['@type'] == 'FAQPage']
         self.assertEqual([q['name'] for q in faq[0]['mainEntity']],
@@ -530,6 +530,97 @@ class NitelikTest(unittest.TestCase):
             b = baslik(p.read_text(encoding='utf-8'))
             self.assertLessEqual(len(b), site_uret.TITLE_SINIRI, b)
             self.assertTrue(b.endswith(' | KPSS Tercihi'), b)
+
+
+class YeniKilavuzNitelikTest(unittest.TestCase):
+    """acilan-<dönem>.json varken nitelik kodu sayfası: resmî anlam, bu dönemin kadroları, kapsamı değişen kod."""
+    UZUN = 'Alfa Bölümü, Beta Bölümü ' + 'veya bunlara denk programlar, ' * 8 + 'lisans programlarının birinden mezun olmak.'
+
+    @staticmethod
+    def kadro(o, n=1, ku='ABC KURUMU', il='ANKARA', **ek):
+        return {'k': '1', 'ku': ku, 'is': 'MEMUR', 'u': 'MEMUR', 'il': il, 'ic': 'MERKEZ', 't': 'TAŞRA', 'n': n, 'o': o, 's': [], **ek}
+
+    def uret(self, donem='2026-2', simdi=datetime(2026, 12, 22, 12, tzinfo=TR), hazirla=None):
+        g = tempfile.TemporaryDirectory()
+        self.addCleanup(g.cleanup)
+        docs = docs_kur(g.name)
+        veri = {'donem': donem, 'sart': {'11': 'Arazide çalışmaya uygun olmak.'},
+                'kadrolar': {'lisans': [self.kadro(['4001'], 5, tb=['2026-1', 71.5], s=['11']), self.kadro(['4001'], 2, 'XYZ KURUMU', 'VAN'),
+                                        self.kadro(['4003']), self.kadro(['4003'], il='VAN'), self.kadro(['4004'])],
+                             'onlisans': [], 'ortaogretim': []},
+                'nit': {'lisans': {'4001': {'m': 'Herhangi bir lisans programından mezun olmak.', 'b': ['*']},
+                                   '4003': {'m': 'Alfa Bölümü veya Beta Bölümü lisans programından mezun olmak.', 'b': ['1', '2']},
+                                   '4004': {'m': self.UZUN, 'b': ['3', '2', '1']}}, 'onlisans': {}, 'ortaogretim': {}},
+                'bolum': {'lisans': {'1': 'ALFA BÖLÜMÜ', '2': 'BETA BÖLÜMÜ', '3': 'GAMA BÖLÜMÜ'}, 'onlisans': {}, 'ortaogretim': {}}}
+        (docs / 'puanlar' / f'acilan-{donem}.json').write_text(json.dumps(veri, ensure_ascii=False), encoding='utf-8')
+        if hazirla:
+            hazirla(docs)
+        with mock.patch.object(ince_sayfa, 'MIN_KELIME', 0):
+            urls = nit.yaz(docs, BASE, simdi)
+        return docs, urls
+
+    def test_giris_anlami_ve_kadroyu_soyler(self):
+        docs, _ = self.uret()
+        html = oku(docs, nit.KLASOR, '4001')
+        s = ana_metin(html)
+        self.assertEqual(baslik(html), '4001 Nitelik Kodu Nedir? Bölümler ve Kadrolar | KPSS Tercihi')
+        self.assertIn('4001 nitelik kodunun anlamı: Herhangi bir lisans programından mezun olmak. KPSS 2026/2’de bu kodla 7 kişilik kadro açıldı. '
+                      'Tercihlerin son günü 24 Aralık 2026.', s)
+        self.assertEqual(s.count('Herhangi bir lisans programından mezun olmak'), 1)   # girişteki anlam kısa cevapta tekrarlanmaz
+        self.assertIn('KPSS 2026/2: 4001 nitelik koduyla açılan kadrolar', s)
+        self.assertIn('Memur Abc Kurumu Ankara 5 Arazide çalışmaya uygun olmak 71,50 (2026/1)', s)
+        self.assertIn('KPSS 2026/2 kılavuzunda bu kodla en çok kişi alan kurum: Abc Kurumu (5 kişi).', s)
+        self.assertIn('KPSS 2026/2’de açılan 7 kişilik kadro', re.search(r'name="description" content="(.*?)"', html).group(1))
+        self.assertNotIn('merkezi-atama', html)   # hedef sayfa üretilmemişse bağlantı verilmez
+
+    def test_tercih_bitince_son_gun_yazilmaz(self):
+        docs, _ = self.uret(simdi=datetime(2026, 12, 25, 12, tzinfo=TR))
+        s = gorunen(oku(docs, nit.KLASOR, '4001'))
+        self.assertIn('7 kişilik kadro açıldı.', s)
+        self.assertNotIn('son günü', s)
+
+    def test_uzun_anlam_kisa_cevapta(self):
+        docs, _ = self.uret()
+        s = ana_metin(oku(docs, nit.KLASOR, '4004'))
+        self.assertIn('4004 nitelik kodlu kadrolara 3 bölümden mezun olanlar başvurabilir; bölümlerin listesi aşağıda.', s)
+        self.assertIn('ÖSYM kılavuzunda 4004 kodunun karşılığı: ' + self.UZUN, s)
+        self.assertNotIn('kapsamı değişti', s)   # aynı bölümler başka sırada yazılmış: değişiklik değil
+
+    def test_kapsami_degisen_kod(self):
+        docs, urls = self.uret()
+        s = ana_metin(oku(docs, nit.KLASOR, '4003'))
+        self.assertIn('Beta Bölümü', s.split('Başvurabilen bölümler')[1].split('KPSS 2026/2:')[0])   # güncel liste
+        self.assertIn('KPSS 2026/2 kılavuzunda bu kodun kapsamı değişti. Aşağıdaki kadrolar önceki kapsama göre açıldı.', s)
+        self.assertIn(BASE + 'nitelik-kodu/4003/', urls)   # 1 eski + 2 yeni satır: eşik 3
+
+    def test_acilmayan_kod_ve_hub(self):
+        docs, _ = self.uret()
+        self.assertIn('KPSS 2026/2’de bu kodla kadro açılmadı.', gorunen(oku(docs, nit.KLASOR, '4005')))
+        hub = gorunen(oku(docs, nit.KLASOR))
+        self.assertIn('2026/2 kişi sayısı', hub)
+        self.assertIn('4001 Tüm lisans bölümleri 5 7', hub)
+
+    def test_uzun_bolum_listesi_kadrolardan_sonra(self):
+        with mock.patch.object(nit, 'BOLUM_ONCE', 2):
+            docs, _ = self.uret()
+        s = ana_metin(oku(docs, nit.KLASOR, '4004'))
+        self.assertLess(s.index('KPSS 2026/2: 4004'), s.index('Başvurabilen bölümler'))
+
+    def test_puan_aciklaninca_kadro_kalkar_anlam_kalir(self):
+        def puan_ekle(docs):
+            yol = docs / 'puanlar' / 'lisans.json'
+            v = json.loads(yol.read_text(encoding='utf-8'))
+            v['donemler']['2026-2'] = [satir('MEMUR', 75.0, nit_=['4001'])]
+            yol.write_text(json.dumps(v, ensure_ascii=False), encoding='utf-8')
+            yol = docs / 'puanlar' / 'lisans-bolum.json'
+            v = json.loads(yol.read_text(encoding='utf-8'))
+            v['nitelikler']['2026-2'] = {'4001': ['*'], '4003': ['1'], '4004': ['1', '2', '3']}
+            yol.write_text(json.dumps(v, ensure_ascii=False), encoding='utf-8')
+        docs, _ = self.uret(hazirla=puan_ekle)
+        s = ana_metin(oku(docs, nit.KLASOR, '4001'))
+        self.assertIn('4001 nitelik kodunun anlamı: Herhangi bir lisans programından mezun olmak.', s)
+        self.assertNotIn('nitelik koduyla açılan kadrolar', s)
+        self.assertNotIn('Beta', ana_metin(oku(docs, nit.KLASOR, '4003')))   # anlam ile bölüm listesi uyuşmuyorsa anlam yazılmaz
 
 
 class PuanSartiSayfaTest(unittest.TestCase):
