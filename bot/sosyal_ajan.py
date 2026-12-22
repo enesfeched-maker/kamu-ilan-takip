@@ -110,11 +110,12 @@ def _fark(yeni, eski):
     return f' ({"+" if oran >= 0 else ""}{oran}%)'
 
 
-def rapor_metni(gecmis, simdi, not_=''):
-    """Son 7 gün ile önceki 7 günün karşılaştırması; ölçüm yoksa bunu açıkça yazar."""
+def rapor_metni(gecmis, simdi, not_='', buyume_=()):
+    """Son 7 gün ile önceki 7 günün karşılaştırması; ölçüm yoksa bunu açıkça yazar. buyume_: buyume.rapor_satirlari."""
     bu = donem(gecmis, simdi - timedelta(days=7), simdi)
     onceki = donem(gecmis, simdi - timedelta(days=14), simdi - timedelta(days=7))
-    s = ['KPSS Tercihi — haftalık sosyal medya özeti', f'{bu["paylasim"]} paylaşım (önceki hafta {onceki["paylasim"]})']
+    s = ['KPSS Tercihi — haftalık sosyal medya özeti', *buyume_, *([''] if buyume_ else []),
+         f'{bu["paylasim"]} paylaşım (önceki hafta {onceki["paylasim"]})']
     if not bu['olculen']:
         s.append('Bu haftanın paylaşımları için henüz Instagram ölçümü yok.')
     else:
@@ -129,7 +130,7 @@ def rapor_metni(gecmis, simdi, not_=''):
                      f'{iyi["ig"].get("views") or iyi["ig"].get("reach") or 0} izlenme')
     if not_:
         s += ['', 'Ajanın notu: ' + not_]
-    s.append('Ölçümler yalnız Instagram içindir; TikTok ve YouTube sayıları henüz okunmuyor.')
+    s.append('Biçim ölçümleri yalnız Instagram içindir.')
     return '\n'.join(s)
 
 
@@ -427,6 +428,7 @@ def soru_karnesi(gecmis, agirlik):
 
 # ---------------------------------------------------------------- Claude rutini: hazırla / kaydet
 def hazirla(simdi=None, klasor=None):
+    import buyume
     from sosyal_motor import GECMIS_YOLU, gecmis_oku, istatistik_oku
     from site_uret import TR
     simdi = (simdi or datetime.now(TR)).astimezone(TR)
@@ -437,7 +439,7 @@ def hazirla(simdi=None, klasor=None):
     durum = {'zaman': simdi.isoformat(timespec='seconds'),
              'bu_hafta': {k: v for k, v in donem(gecmis, simdi - timedelta(days=7), simdi).items() if k != 'en_iyi'},
              'onceki_hafta': {k: v for k, v in donem(gecmis, simdi - timedelta(days=14), simdi - timedelta(days=7)).items() if k != 'en_iyi'},
-             'agirliklar': agirlik, 'gecerli_ayar': ayar_oku(),
+             'buyume': buyume.oku(), 'agirliklar': agirlik, 'gecerli_ayar': ayar_oku(),
              'ayar_sinirlari': {ad: {'varsayilan': v[0], 'en_az': v[1], 'en_cok': v[2]} for ad, v in AYAR_SINIR.items()},
              'soru_turleri': list(SORU_TURLERI), 'soru_karnesi': soru_karnesi(gecmis, agirlik), 'son_30_gun': son}
     klasor = Path(klasor or IS_KLASORU)
@@ -493,7 +495,9 @@ if __name__ == '__main__':
     if komut == 'rapor':
         from sosyal_motor import gecmis_oku
         from site_uret import TR
-        _telegram(rapor_metni(gecmis_oku(), datetime.now(TR), son_not()))
+        import buyume
+        an = datetime.now(TR)
+        _telegram(rapor_metni(gecmis_oku(), an, son_not(), buyume.rapor_satirlari(an)))
     elif komut == 'yorum':
         yorumlari_bildir()
     elif komut == 'hazirla':

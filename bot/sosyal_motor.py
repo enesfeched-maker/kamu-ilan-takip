@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GECMIS_YOLU = ROOT / 'sosyal' / 'gecmis.json'
 TRENDS_RSS = 'https://trends.google.com/trending/rss?geo=TR'
 EN_COK_ILAN = 8
+GECMIS_EN_COK = 700   # kanca.TEKRAR_GUN en çok 120 gün geriye bakar; günde ~5 kayıt yazılır
 TEKRAR_GUN = {'kategori': 5, 'rehber': 12, 'buyuk': 30, 'haber': 3650}
 ETIKET_TABAN = ['#kpss', '#kamuilanları', '#memuralımı', '#personelalımı']
 TREND_KELIMELERI = ('kpss', 'memur', 'alım', 'alımı', 'atama', 'personel', 'işçi', 'öğretmen', 'polis', 'sağlık',
@@ -91,7 +92,7 @@ def istatistik_oku(yol):
 def gecmis_yaz(gecmis, kayit, yol=GECMIS_YOLU):
     yol = Path(yol)
     yol.parent.mkdir(parents=True, exist_ok=True)
-    gecmis = (gecmis + [kayit])[-200:]
+    gecmis = (gecmis + [kayit])[-GECMIS_EN_COK:]
     yol.write_text(json.dumps(gecmis, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 

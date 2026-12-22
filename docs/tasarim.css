@@ -133,6 +133,8 @@ body{font-size:16px;line-height:1.6;text-rendering:optimizeLegibility;-webkit-fo
 .kf-durt span{display:block;margin-top:2px;font-size:14px;color:var(--ink-2)}
 .kf-durt a{flex:none;display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:12px;background:var(--btn);color:var(--btn-ink);font-weight:650;font-size:14px;text-decoration:none}
 @media (max-width:560px){.kf-durt{flex-direction:column;align-items:stretch;text-align:left}.kf-durt a{justify-content:center}}
+.kf-kanal a{gap:8px}
+.kf-kanal svg{width:18px;height:18px;fill:currentColor;stroke:none}
 
 /* sayfa sonu: sıradaki ilan + benzerler */
 .kf-son{margin-top:44px}

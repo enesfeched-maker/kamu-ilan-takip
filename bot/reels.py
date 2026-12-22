@@ -812,7 +812,7 @@ def kimler_videosu(ilan, simdi, logo=None):
 
 
 # ---------------------------------------------------------------- b) meslek: aynı mesleğin açık ilanları
-MESLEK_EN_AZ_ILAN, MESLEK_EN_AZ_KADRO, MESLEK_TEKRAR_GUN = 3, 10, 7
+MESLEK_EN_AZ_ILAN, MESLEK_EN_AZ_KADRO, MESLEK_TEKRAR_GUN = 3, 10, 21
 MESLEK_SATIR_EN_COK = 5
 MESLEK_DEGIL = {'personel', 'sozlesmeli personel', 'memur', 'sozlesmeli memur', 'surekli isci', 'isci', 'uzman', 'sozlesmeli',
                 'surekli personel', 'gecici isci', 'kadrolu isci', 'engelli', 'engelli personel', 'eski hukumlu', 'terorzede',
@@ -975,14 +975,20 @@ def meslek_videosu(acik, simdi, logo=lambda i: None, gecmis=()):
 # ---------------------------------------------------------------- c) düzey: lise / önlisans / lisans mezunlarına ilanlar (geri sayım)
 DUZEY_SIRA = ('ortaogretim', 'onlisans', 'lisans')
 DUZEY_ETIKET = {'ortaogretim': ('LİSE', 'Lise'), 'onlisans': ('ÖNLİSANS', 'Önlisans'), 'lisans': ('LİSANS', 'Lisans')}
-DUZEY_EN_AZ_ILAN, DUZEY_GOSTER = 3, 6
+DUZEY_EN_AZ_ILAN, DUZEY_GOSTER, DUZEY_TEKRAR_GUN = 3, 6, 21
 
 
-def duzey_sec(acik, simdi):
-    """(düzey, ilanlar [en büyükten küçüğe]) ya da None. Düzeyler günden güne döner; ilk uygun (>= 3 açık ilan) seçilir."""
+def duzey_sec(acik, simdi, gecmis=()):
+    """(düzey, ilanlar [en büyükten küçüğe]) ya da None. Düzeyler günden güne döner; ilk uygun (>= 3 açık ilan) ve
+    DUZEY_TEKRAR_GUN içinde yapılmamış düzey seçilir (aynı başlığın tekrarı izlenmiyor: 1.069 -> 49 -> 39, Aralık 2026)."""
+    from sosyal_motor import _zaman
+    yakin = {(g.get('anahtar') or '').split(':')[1] for g in gecmis if (g.get('anahtar') or '').startswith('duzey:')
+             and (z := _zaman(g.get('zaman'))) and z > simdi - timedelta(days=DUZEY_TEKRAR_GUN)}
     bas = simdi.toordinal() % 3
     for n in range(3):
         d = DUZEY_SIRA[(bas + n) % 3]
+        if d in yakin:
+            continue
         uyan = [i for i in _kurumlu(acik) if d in (i.get('ogrenim') or [])]
         if len(uyan) >= DUZEY_EN_AZ_ILAN:
             uyan.sort(key=lambda i: (-(k.veri(i, None, simdi)['toplam'] or 0), i.get('id') or ''))
@@ -991,7 +997,7 @@ def duzey_sec(acik, simdi):
 
 
 def duzey_videosu(acik, simdi, logo=lambda i: None, gecmis=()):
-    sec = duzey_sec(acik, simdi)
+    sec = duzey_sec(acik, simdi, gecmis)
     if not sec:
         return None
     duzey, ilanlar = sec
@@ -1236,7 +1242,7 @@ def _yeni_konu(vakit, acik, simdi, logo, gecmis):
                 'satirlar': [_satir(i, simdi) for i in goster], 'etiketler': ['#kamuilanı', '#kpss', _etiket(g['anahtar'])],
                 'sahneler': sahneler}
     if vakit == 'sabah':
-        sec = duzey_sec(acik, simdi)
+        sec = duzey_sec(acik, simdi, gecmis)
         sahneler = duzey_videosu(acik, simdi, logo, gecmis) if sec else None
         if not sahneler:
             return None

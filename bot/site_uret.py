@@ -45,7 +45,7 @@ def ikonlar(kok):
             f'<link rel="manifest" href="{kok}manifest.webmanifest">')
 
 
-KABUK_SURUM = 11
+KABUK_SURUM = 12
 TG_DOLU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.1.4-1.1 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.4-1.6zM9 13.4l9.3-5.9c.4-.3.8-.1.5.2l-7.9 7.1-.3 3.4z"/></svg>'
 HAMBURGER_IKON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 # Mobil menü düğmesi: iç sayfaların kendi betiğine bağlı kalmasın diye üst barın hemen ardından çalışır.
@@ -59,6 +59,13 @@ def uygun_serit(kok):
     24 Kasım 2026: kullanıcı aracın menüde gizli kalmamasını istedi."""
     return (f'<a class="tb-uygun" href="{kok}nereye/" data-a="menu" data-a-x="Bana Uygun İlanlar (şerit)">Bana Uygun İlanlar'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>')
+
+
+# İlan sayfasında kanala tek içerik içi çağrı (22 Aralık 2026): ziyaretin çoğu ilan sayfasında bitiyor ve sayfada yalnız üst
+# çubuktaki küçük düğme vardı; siteden kanala tıklama 6 haftada haftalık 514'ten 69'a inmişti. Ölçüm: tikla_hedef 'telegram|ilan'.
+KANAL_KUTUSU = ('<aside class="kf-durt kf-kanal" aria-label="Telegram kanalı"><div class="kf-durt-yazi"><b>Yeni ilan çıkınca haberin olsun</b>'
+                '<span>Yeni kamu ilanlarını ve yaklaşan son günleri Telegram kanalında paylaşıyoruz. Ücretsiz.</span></div>'
+                f'<a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="ilan">{TG_DOLU}Kanala katıl</a></aside>')
 
 
 def ust_html(kok, aktif=''):
@@ -87,7 +94,7 @@ def ust_html(kok, aktif=''):
     bagla = ''.join(f'<a href="{h}" data-a="menu" data-a-x="{"Kayıtlı" if ad == "Kaydedilenler" else ad}"{sinif(ad, a)}>{ad}{ek(ad)}</a>' for ad, h, a in menu)
     return (f'<header class="tb" id="tb"><div class="tb-ic"><a class="tb-marka" href="{kok}" aria-label="KPSS Tercihi ana sayfa">'
             f'<img src="{kok}assets/logo-96.webp?v={LOGO_SURUM}" alt="" width="34" height="34"><span>KPSS Tercihi</span></a>'
-            f'<a class="tb-tg" href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="ust">{TG_DOLU}<span class="tam">Telegram\'a katıl</span><span class="kisa">Katıl</span></a>'
+            f'<a class="tb-tg" href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="ust">{TG_DOLU}<span class="tam">Telegram\'a katıl</span><span class="kisa">Telegram</span></a>'
             f'<button type="button" class="tb-ac" id="tb-ac" aria-expanded="false" aria-controls="tb-nav" aria-label="Menüyü aç">{HAMBURGER_IKON}</button>'
             f'<nav class="tb-nav" id="tb-nav" aria-label="Ana menü">{bagla}<span class="tb-ayrac" aria-hidden="true"></span>'
             f'<a class="tb-ikon" href="{kok}?profil=1" aria-label="Profil">{KISI_IKON}<span class="tb-etiket">Profil</span></a>'
@@ -222,7 +229,7 @@ def sayfa_basi(baslik, aciklama, canonical, kok, og_tur='website', ek_head='', o
 # ve ilan bağlantılarının üzerine gelince önceden yüklenmesi (Speculation Rules; yalnız prefetch, reklam sayfası önceden çalışmaz).
 # Kasım 2026 yeni tasarım: "okuma masası" katmanı (docs/tasarim.css) ve keşif betiği (docs/kesfet.js; benzer ilanlar,
 # sıradaki ilan, topluluk şeridi). Kök göreli: site alan adının kökünde yayımlanır; her sayfada en son yüklenir.
-TASARIM_SURUM = 11
+TASARIM_SURUM = 12
 TASARIM_HEAD = (f'<link rel="stylesheet" href="/tasarim.css?v={TASARIM_SURUM}">'
                 f'<script src="/kesfet.js?v={TASARIM_SURUM}" defer></script>')
 ORTAK_HEAD = ('<meta name="referrer" content="strict-origin-when-cross-origin">'
@@ -1046,7 +1053,7 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     rk2 = reklam_alani(REKLAM_SLOT_SAYFA, 'benzer-ustu') if dizinli and benzer_html else ''
     govde = (f'<main id="icerik" class="wrap"><article class="d-bas"><nav class="crumbs" aria-label="Konum"><a href="{kok}">Ana sayfa</a><span aria-hidden="true">/</span><a href="{kok}#ilanlar">İlanlar</a>{kurum_kirinti}</nav>'
              f'{hero_html(item, gorsel, kayit, simdi)}{kurum_ici_not}{duzeltme_kutusu}{kopya_ust}{cta}{kopya_alt}</article>'
-             f'<div class="d-ana"><section class="d-bolum">{sections}{bakis}</section><section class="d-bolum">{bolum}{diger}</section>{rk1}{tartisma}{rk2}{benzer_html}</div></main>')
+             f'<div class="d-ana"><section class="d-bolum">{sections}{bakis}</section>{KANAL_KUTUSU}<section class="d-bolum">{bolum}{diger}</section>{rk1}{tartisma}{rk2}{benzer_html}</div></main>')
     return key, (sayfa_basi(title, description, canonical, kok, 'article', og_gorsel, og_baslik=title)
                  + f'<body class="detail-page"><a class="skip" href="#icerik">İçeriğe geç</a>{ust_html(kok)}{govde}{alt_html(kok)}</body></html>')
 
