@@ -1,13 +1,26 @@
 {
  "okunamayan": [
-  "youtube",
-  "instagram",
-  "tiktok"
+  "instagram"
  ],
  "gunler": {
   "2026-12-22": {
    "telegram": 1466,
-   "grup": 48
+   "grup": 48,
+   "youtube": 224,
+   "tiktok": 581
+  }
+ },
+ "video": {
+  "gun": "2026-12-22",
+  "hafta": {
+   "adet": 23,
+   "ortanca": 918,
+   "zayif": 7
+  },
+  "onceki": {
+   "adet": 22,
+   "ortanca": 940,
+   "zayif": 9
   }
  }
 }
