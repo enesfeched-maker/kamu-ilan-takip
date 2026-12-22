@@ -10,7 +10,6 @@ Denetçi çalışmazsa taslak yayınlanmaz; sonraki tarama isteği yeniler, 30 s
   python bot/trend_denetci.py istek                     # iş akışı
   python bot/trend_denetci.py kaydet trend-is/karar.json # denetçi rutini
   python bot/trend_denetci.py al <karar.json>            # iş akışı"""
-import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -19,8 +18,14 @@ import trend_icerik as ti
 
 ISTEK = ti.ROOT / 'sosyal' / 'trend-denetim-istek.json'
 KARAR = ti.ROOT / 'sosyal' / 'trend-karar.json'
-ILANLAR = ti.ROOT / 'docs' / 'ilanlar.json'
 KARARLAR = {'yayinla', 'duzelt', 'sil'}
+
+
+def guncel_ilanlar(simdi):
+    """Yazarın kaynağıyla aynı ilanlar: elle girilen kadro ve koşullar uygulanmış, kopyalar birleşmiş, yalnız açık olanlar.
+    Ham ilanlar.json okununca bu alanlar boş geliyor, denetçi doğru cevapları 'kaynakta yok' diye siliyordu (20–22 Aralık 2026)."""
+    import sosyal_motor as m
+    return m.acik_ilanlar(m.ilanlari_yukle(), simdi)
 
 
 def bekleyenler(kayitlar, simdi):
@@ -122,7 +127,7 @@ def main(arg):
     simdi = datetime.now(TR)
     kayitlar = (ti._oku(ti.ICERIK) or {}).get('kayitlar') or []
     if arg == ['istek']:
-        istek = istek_hazirla(kayitlar, json.loads(ILANLAR.read_text(encoding='utf-8-sig'))['ilanlar'], simdi)
+        istek = istek_hazirla(kayitlar, guncel_ilanlar(simdi), simdi)
         if istek:
             ti._yaz(ISTEK, istek)
         print(f"Denetim bekleyen metin: {len(istek['metinler']) if istek else 0}")

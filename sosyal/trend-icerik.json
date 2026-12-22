@@ -204,6 +204,66 @@
      "neden": "İlk alıntıdaki sınav, mülakat ve tarih aralığı bilgisi güncel kaynakta yok; yalnız ilan türü ve son saat bırakıldı."
     }
    ]
+  },
+  {
+   "konu": "unvan:zabıta",
+   "ad": "zabıta alımı",
+   "sayfa": "meslek/zabita-memuru/",
+   "istek": "2026-12-23T00:40:00+03:00",
+   "tarih": "2026-12-23",
+   "bitis": "2027-01-08",
+   "sorular": [
+    {
+     "soru": "Zabıta alımında sözlü ve uygulamalı sınav var mı?",
+     "cevap": "Evet, Gerede Belediyesi ilanında sözlü ve uygulamalı sınav var. Sınav 15 Ocak 2027 saat 09:30'da yapılacak.",
+     "kaynak": "sbb-d1eb32dc9bfe5de170778384",
+     "alinti": "Sözlü ve uygulamalı sınav 15 Ocak 2027 saat 09:30'da yapılacaktır."
+    }
+   ],
+   "neden": "Sözlü sınav ve Bursa zabıta alımı aramalarına, sayfada doğrudan cevap olmadığı için yazıldı.",
+   "durum": "taslak"
+  },
+  {
+   "konu": "kurum:devlet hava meydanları",
+   "ad": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+   "sayfa": "kurum/devlet-hava-meydanlari-isletmesi-genel-mudurlugu/",
+   "istek": "2026-12-23T00:41:00+03:00",
+   "tarih": "2026-12-23",
+   "bitis": "2026-12-24",
+   "sorular": [
+    {
+     "soru": "Devlet Hava Meydanları Apron Memuru alımı şartları nelerdir?",
+     "cevap": "Devlet Hava Meydanları İşletmesi 12 Apron Memuru alıyor. Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak gerekir. B sınıfı sürücü belgesi de istenir. Vardiyalı çalışılır.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=97f45197-86c1-4dad-9c4a-b6a11663a76a",
+     "alinti": "unvan: Apron Memuru, adet: 12, ogrenim: lisans, puan_turu: P3, kosullar: Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak. | B sınıfı sürücü belgesi sahibi olmak. | Vardiyalı çalışılır."
+    },
+    {
+     "soru": "Devlet Hava Meydanları Memur alımında hangi bölüm istiyor?",
+     "cevap": "Devlet Hava Meydanları İşletmesi 15 Memur alıyor. Herhangi bir lisans programından mezun olmak yeterlidir.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=97f45197-86c1-4dad-9c4a-b6a11663a76a",
+     "alinti": "unvan: Memur, adet: 15, ogrenim: lisans, puan_turu: P3, kosullar: Herhangi bir lisans programından mezun olmak."
+    }
+   ],
+   "neden": "Personel alımı şartları aramasına, açık DHMİ ilanındaki Apron Memuru, Memur kadrosu ve başvuru tarihi ile cevap verildi.",
+   "durum": "taslak"
+  },
+  {
+   "konu": "kurum:nevşehir hacı bektaş veli üniversite",
+   "ad": "NEVŞEHİR HACI BEKTAŞ VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+   "sayfa": "kurum/nevsehir-haci-bektas-veli-universitesi/",
+   "istek": "2026-12-23T00:42:00+03:00",
+   "tarih": "2026-12-23",
+   "bitis": "2026-12-24",
+   "sorular": [
+    {
+     "soru": "Nevşehir Hacı Bektaş Veli Üniversitesi sözleşmeli personel alımında hangi kadrolar var?",
+     "cevap": "Toplam 34 kişi alınacak: 1 Kütüphaneci, 31 Destek Personeli ve 2 Teknisyen.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=68b4a31f-65fc-48cc-bd15-eef8ff700446",
+     "alinti": "Toplam 34 kişi — 1 Kütüphaneci • 31 Destek Personeli • 2 Teknisyen"
+    }
+   ],
+   "neden": "Personel alımı ve sözleşmeli personel aramalarına kurum sayfasında doğrudan cevap yoktu; ilan kaynağındaki kadro ve tercih bilgisiyle cevaplandı.",
+   "durum": "taslak"
   }
  ]
 }

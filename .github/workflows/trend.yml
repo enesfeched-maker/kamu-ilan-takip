@@ -34,7 +34,11 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install Pillow==11.3.0 beautifulsoup4==4.13.5 pypdf==6.0.0 pdfplumber==0.11.7
       - name: Tara
-        run: python bot/trend_tara.py --yaz --sec | tee -a "$GITHUB_STEP_SUMMARY"
+        # GitHub cron'u saatlerce gecikip gece yarısını geçerse yalnız ölçer; ertesi günün konusunu sabah taraması seçer.
+        run: |
+          SEC=--sec; SAAT=$(TZ=Europe/Istanbul date +%-H)
+          if [ "${{ github.event_name }}" = schedule ] && { [ "$SAAT" -lt 8 ] || [ "$SAAT" -ge 22 ]; }; then SEC=""; fi
+          python bot/trend_tara.py --yaz $SEC | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash   # pipefail: tarama düşerse adım da düşer
       # Denetçi çalışmadıysa bekleyen metin burada yeniden gönderilir (bekleyen yoksa dosya değişmez).
       - name: Bekleyen metni denetçiye yeniden yolla
