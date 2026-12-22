@@ -378,7 +378,7 @@
         A('tikla', { a: 'nereye_paylas', x: o.duzeyKod });
       } finally { kart.disabled = false; }
     };
-    const tg = h('a', 'btn btn-ikinci', 'Yeni ilanlar için Telegram’a katıl'); tg.href = 'https://t.me/kpsstercihi'; tg.target = '_blank'; tg.rel = 'noopener'; tg.dataset.a = 'telegram'; tg.dataset.aX = 'nereye';
+    const tg = h('a', 'btn btn-tg', 'Yeni ilanlar için Telegram’a katıl'); tg.href = 'https://t.me/kpsstercihi'; tg.target = '_blank'; tg.rel = 'noopener'; tg.dataset.a = 'telegram'; tg.dataset.aX = 'nereye';
     son.append(kart, tg);
     return son;
   }

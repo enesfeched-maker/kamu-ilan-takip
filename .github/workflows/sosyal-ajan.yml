@@ -1,6 +1,6 @@
 name: Sosyal medya ajanı
 
-# Her gün ~09:40 TR: Instagram ölçümlerini tazeler, yeni yorumları yöneticiye Telegram'dan bildirir; pazartesi haftalık
+# Her gün ~09:40 TR: üye/takipçi sayılarını kaydeder (bot/buyume.py -> sosyal/buyume.json), Instagram ölçümlerini tazeler, yeni yorumları yöneticiye Telegram'dan bildirir; pazartesi haftalık
 # özeti gönderir (bot/sosyal_ajan.py). Ayrıca Claude bulut rutininin (sosyal/ajan-talimat.md) gönderdiği sosyal-ajan-*
 # dallarını denetleyip yalnız sosyal/ayar.json ve sosyal/ajan-gunlugu.md dosyalarını main'e alır.
 on:
@@ -54,6 +54,26 @@ jobs:
         with:
           path: sosyal-yorum-durum.json
           key: sosyal-yorum-${{ github.run_id }}
+      - name: Üye ve takipçi sayılarını kaydet
+        continue-on-error: true
+        env:
+          IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}
+          IG_ERISIM_ANAHTARI: ${{ secrets.IG_ERISIM_ANAHTARI }}
+          YT_ISTEMCI_KIMLIGI: ${{ secrets.YT_ISTEMCI_KIMLIGI }}
+          YT_ISTEMCI_SIRRI: ${{ secrets.YT_ISTEMCI_SIRRI }}
+          YT_YENILEME_ANAHTARI: ${{ secrets.YT_YENILEME_ANAHTARI }}
+        run: |
+          python bot/buyume.py topla
+          git config user.name ilan-bot
+          git config user.email ilan-bot@users.noreply.github.com
+          git add sosyal/buyume.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Büyüme sayıları [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
+              sleep 5
+            done
+          fi
       - name: Haftalık özet
         env:
           IG_KULLANICI_ID: ${{ secrets.IG_KULLANICI_ID }}

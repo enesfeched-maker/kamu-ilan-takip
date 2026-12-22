@@ -88,6 +88,8 @@ on:
       - 'bot/siniflandir.py'
       - 'bot/site_paketi.py'
       - 'bot/sonuc_takip.py'
+      - 'bot/buyume.py'
+      - 'bot/sosyal_panel_topla.py'
       - 'bot/sosyal_ajan.py'
       - 'bot/sosyal_baglanti.py'
       - 'bot/sosyal_kalite.py'

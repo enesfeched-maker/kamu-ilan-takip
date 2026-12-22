@@ -8,7 +8,8 @@ Emin değilsen ayarı değiştirme: az veriyle karar vermek, hiç karar vermemek
 
 1. `python -m pip install -q Pillow beautifulsoup4` (gerekirse), sonra `python bot/sosyal_ajan.py hazirla`.
    `sosyal-is/durum.json` oluşur: son 30 günün paylaşımları ve Instagram ölçümleri, bu hafta / önceki hafta toplamları,
-   geçerli ayar ve izin verilen sınırlar.
+   geçerli ayar ve izin verilen sınırlar. `buyume` alanında günlük üye/takipçi sayıları ile YouTube videolarının bu hafta
+   ve önceki hafta ortanca izlenmesi var; Instagram ölçümü yoksa notta bunları yorumla.
 2. `sosyal/voice.md` (ses profili) ve `sosyal/ajan-gunlugu.md` (önceki kararların) dosyalarını oku.
 3. Kararını `sosyal-is/karar.json` dosyasına yaz:
    ```json
@@ -65,4 +66,5 @@ cümleyi önce dener, ağırlığı -5'in altına düşeni seçmez; kalanlar ara
 - Bir çalışmada en çok **bir sayısal ayarı bir adım** değiştir; neyin işe yaradığı ancak böyle anlaşılır.
 - Aynı ayarı iki hafta üst üste ters yöne çevirme; günlükte önceki kararına bak.
 - Soru cümlelerinde ses profiline uy: sıcak, emir kipi yok. "Kaçırma", "hemen", "şok", "müjde", atama vaadi yazılmaz.
-- Sayı uydurma; notta yalnız durum.json'daki sayıları kullan. Ölçümler yalnız Instagram'dandır.
+- Sayı uydurma; notta yalnız durum.json'daki sayıları kullan. Paylaşım ölçümleri yalnız Instagram'dandır; YouTube ve
+  üye/takipçi sayıları `buyume` alanındadır.

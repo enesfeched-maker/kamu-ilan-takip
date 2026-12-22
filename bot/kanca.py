@@ -8,11 +8,19 @@ Diziler (sırayla döner; verisi yetmeyen ya da yakında yapılan atlanır):
   puanla  Şu an açık ilanlarda en düşük puan şartı ("KPSS'de 85-90 şart değil")          -> docs/ilanlar.json yz_kadrolar
   atanan  ÖSYM son dönemde en düşük taban puanla atanılanlar ("Önlisansta 64,45 ile atanan var") -> docs/puanlar/<düzey>.json
   aralik  "70–75 puanla nereye atanılır?" (puan aralığındaki yerleşmeler)                     -> docs/puanlar/<düzey>.json
+  bolum   "Hukuk mezunu KPSS ile kaç puanla atanır?" (o bölümü arayan kadroların tabanları)    -> docs/puanlar/<düzey>[-bolum].json
+  il      "Ankara'da KPSS ile kaç puanla atanılır?" (o ildeki yerleşmeler, üç düzey birlikte)  -> docs/puanlar/<düzey>.json
+
+22 Aralık 2026 ölçümü: YouTube'da ilk kez anlatılan başlık aralık ayında ortanca 1.471, aynı başlığın tekrarı 77 izlendi;
+ilk üç dizinin toplam 13 başlığı olduğu için videoların çoğu tekrardı. Kural: aynı başlık aynı dönemin verisiyle
+TEKRAR_GUN dolmadan yapılmaz; günün iki videosunu yaklaşık 100 ayrı başlığı olan bölüm ve il dizileri taşır.
 
 Sayıların hepsi veriden; tahmin yok. Kadroların puan şartı yalnız her kadroda 1–100 arası sayı varsa kullanılır.
-Kullanım (önizleme): python bot/kanca.py puanla|atanan|aralik [--cikti klasör]"""
+Kullanım (önizleme): python bot/kanca.py puanla|atanan|aralik|bolum|il [--secim 'lisans:Hukuk' ya da ANKARA] [--cikti klasör]"""
 import argparse
+import json
 from datetime import timedelta
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import ImageDraw
@@ -23,8 +31,10 @@ from kart_tasarimlari import AYLAR, F
 from reels import ALT, SAG, SOL, Oge, Sahne, hap, panel, yazi
 
 ROOT = Path(__file__).resolve().parent.parent
-DIZILER = ('puanla', 'atanan', 'aralik')
-TEKRAR_GUN = {'puanla': 4, 'atanan': 9, 'aralik': 6}   # aynı dizi (aynı düzey/aralık) en erken bu kadar gün sonra
+DIZILER = ('puanla', 'atanan', 'aralik', 'bolum', 'il')
+SIRA = ('bolum', 'il', 'puanla', 'il', 'bolum', 'atanan', 'bolum', 'il', 'aralik')   # öğle ve akşam bu sırada ilerler
+TEKRAR_GUN = {'puanla': 14, 'atanan': 60, 'aralik': 60, 'bolum': 120, 'il': 120}   # aynı başlık, aynı dönem verisi
+YENI_DONEM_GUN = 21   # ÖSYM yeni dönemi açıklarsa aynı başlık yeni puanlarla bu kadar gün sonra yapılabilir
 PUANLA_EN_AZ, PUANLA_SINIR, PUANLA_GOSTER = 4, 70, 8   # en az 4 ilan, puan şartı <= 70, en çok 8 satır
 ATANAN_SATIR = 8
 ARALIK_EN_AZ, ARALIK_GOSTER = 6, 8
@@ -32,13 +42,36 @@ DUZEYLER = (('onlisans', 'Önlisans', 'ÖNLİSANSTA'), ('ortaogretim', 'Ortaöğ
 BULUNMA = {'onlisans': 'Önlisansta', 'ortaogretim': 'Lisede', 'lisans': 'Lisansta'}
 ARALIKLAR = (('lisans', 70), ('onlisans', 70), ('ortaogretim', 70), ('lisans', 65), ('onlisans', 65),
              ('lisans', 75), ('ortaogretim', 65), ('onlisans', 75), ('lisans', 60))
+BOLUM_EN_AZ, IL_EN_AZ, TABAN_GOSTER = 6, 8, 8
+MANSET_BOYLARI = [132, 116, 100, 88, 76, 66, 58, 52]
+# Herkesin bildiği adla bölümler, en çok kadrosu olandan başlayarak; iki düzey sırayla. Verisi yetmeyen atlanır.
+BOLUMLER = (
+    ('lisans', 'Kamu Yönetimi'), ('onlisans', 'Özel Güvenlik ve Koruma'), ('lisans', 'İşletme'), ('onlisans', 'Adalet'),
+    ('lisans', 'Hukuk'), ('onlisans', 'Muhasebe'), ('lisans', 'İktisat'), ('onlisans', 'Bilgisayar Programcılığı'),
+    ('lisans', 'Maliye'), ('onlisans', 'Elektrik'), ('lisans', 'Çalışma Ekonomisi'), ('onlisans', 'Aşçılık'),
+    ('lisans', 'Elektrik-Elektronik Mühendisliği'), ('onlisans', 'Tapu ve Kadastro'), ('lisans', 'Uluslararası İlişkiler'),
+    ('onlisans', 'Büro Yönetimi'), ('lisans', 'Makine Mühendisliği'), ('onlisans', 'Makine'),
+    ('lisans', 'Bilgisayar Mühendisliği'), ('onlisans', 'Sosyal Güvenlik'), ('lisans', 'İnşaat Mühendisliği'), ('onlisans', 'İnşaat'),
+    ('lisans', 'Matematik'), ('onlisans', 'Harita ve Kadastro'), ('lisans', 'Ekonometri'), ('onlisans', 'Maliye'),
+    ('lisans', 'İstatistik'), ('onlisans', 'İlk ve Acil Yardım'), ('lisans', 'Yönetim Bilişim Sistemleri'), ('onlisans', 'Mekatronik'),
+    ('lisans', 'Lojistik Yönetimi'), ('onlisans', 'Raylı Sistemler İşletmeciliği'), ('lisans', 'Mimarlık'), ('onlisans', 'Sosyal Hizmetler'),
+    ('lisans', 'Hemşirelik'), ('onlisans', 'Elektronik Haberleşme Teknolojisi'), ('lisans', 'Endüstri Mühendisliği'), ('onlisans', 'İşletme Yönetimi'),
+    ('lisans', 'Uluslararası Ticaret'), ('onlisans', 'Radyoloji'), ('lisans', 'Çevre Mühendisliği'), ('onlisans', 'Otomotiv'),
+    ('lisans', 'Veteriner'), ('onlisans', 'Raylı Sistemler Makine Teknolojisi'), ('lisans', 'Sosyal Hizmet'), ('lisans', 'Fizik'),
+    ('lisans', 'Elektronik ve Haberleşme Mühendisliği'), ('lisans', 'Yazılım Mühendisliği'), ('lisans', 'Jeoloji Mühendisliği'),
+    ('lisans', 'Sigortacılık'), ('lisans', 'Bankacılık ve Finans'), ('lisans', 'İnsan Kaynakları Yönetimi'), ('lisans', 'Kimya Mühendisliği'),
+    ('lisans', 'Maden Mühendisliği'), ('lisans', 'Meteoroloji Mühendisliği'), ('lisans', 'Şehir ve Bölge Planlama'),
+    ('lisans', 'Bilgi ve Belge Yönetimi'), ('lisans', 'Acil Yardım ve Afet Yönetimi'),
+)
 PALETLER = ('kagit', 'bordo')   # onaylı sıra; yeşil yok
 SORULAR = {
     'puanla': ['Puanın ve mezuniyetin ne? Yorumlara yaz 👇', 'Sen kaç puanla başvuracaksın? 👇'],
     'atanan': ['Senin puanın bu listeye yetiyor mu? 👇', 'Listede seni şaşırtan bir kadro oldu mu? 👇'],
     'aralik': ['Senin puanın bu aralıkta mı? 👇', 'Hangi kadroyu tercih ederdin? 👇'],
+    'bolum': ['Sen hangi bölümden mezunsun, puanın kaç? 👇', 'Bu kadrolardan hangisini tercih ederdin? 👇'],
+    'il': ['Sen hangi ilde çalışmak istersin? 👇', 'Bu ilde hangi kadroyu tercih ederdin? 👇'],
 }
-KAPANIS = 'Tüm ilanlar ve taban puanları kpsstercihi.com\'da 💛\nTakipte kal: yeni ilan çıkınca ilk sen gör.'
+KAPANIS = 'Tüm ilanlar ve taban puanları kpsstercihi.com\'da 💛\nYeni ilanlar Telegram kanalında: t.me/kpsstercihi'
 
 
 # ---------------------------------------------------------------- veri
@@ -148,8 +181,14 @@ def _bitis(i):
 
 
 def _puan_kayitlari(docs, duzey):
+    docs = Path(docs or ROOT / 'docs')
+    return _puan_oku(docs, duzey, _damga(docs, f'{duzey}.json'))
+
+
+@lru_cache(maxsize=6)
+def _puan_oku(docs, duzey, damga):   # başlık seçimi aynı dosyaları onlarca kez sorar
     from sosyal_motor import _puan_verisi
-    return _puan_verisi(Path(docs or ROOT / 'docs'), duzey)
+    return _puan_verisi(docs, duzey)
 
 
 def _yer(r):
@@ -225,56 +264,229 @@ def aralik_konusu(acik, simdi, docs=None, secim=None):
             'sahneler': sahneler}
 
 
+# ---------------------------------------------------------------- bölüm ve il dizileri (22 Aralık 2026)
+def _damga(docs, *adlar):
+    """Veri dosyalarının değişim zamanı: önbellek eski dönemin verisini tutmasın."""
+    return tuple((docs / 'puanlar' / a).stat().st_mtime_ns if (docs / 'puanlar' / a).exists() else 0 for a in adlar)
+
+
+@lru_cache(maxsize=4)
+def _bolum_verisi(docs, duzey, damga):
+    """({sade bölüm adı: [(dönem, satır)]}, dönemler) — sitedeki bölüm sayfalarıyla aynı eşleştirme."""
+    import puan_sayfalari as ps
+    if not all(damga):
+        return {}, []
+    oku = lambda ad: json.loads((docs / 'puanlar' / ad).read_text(encoding='utf-8'))
+    bolum = oku(f'{duzey}-bolum.json')
+    ozel, _, donemler = ps.bolum_satirlari(oku(f'{duzey}.json'), bolum)
+    sonuc = {}
+    for anahtar, o in ps.bolum_gruplari(bolum).items():
+        for ad in o['ad'].split(' / '):   # 'İŞLETME / İŞLETMECİLİK': iki ad da bulunabilsin
+            sonuc.setdefault(_sade(ad), ozel.get(anahtar, []))
+    return sonuc, donemler
+
+
+def _sade(ad):
+    from puan_sayfalari import _kucuk
+    return ' '.join(_kucuk(ad).replace('-', ' ').split()).replace('elektrik ve elektronik', 'elektrik elektronik')
+
+
+def _puanli(r):
+    return isinstance(r.get('min'), (int, float)) and r['min'] > 0 and r.get('unvan')
+
+
+def _yayili(satirlar, n=TABAN_GOSTER):
+    """Yeterli ünvan varsa her ünvandan, yoksa her ünvan + yerden en düşük taban; en düşükten en yükseğe eşit aralıkla n tanesi."""
+    sirali = sorted(satirlar, key=lambda r: (r['min'], r.get('kod') or ''))
+    for anahtar in (lambda r: r['unvan'], lambda r: (r['unvan'], _yer(r), r.get('_duzey'))):
+        tekil = {}
+        for r in sirali:
+            tekil.setdefault(anahtar(r), r)
+        liste = list(tekil.values())
+        if len(liste) >= n:
+            break
+    if len(liste) <= n:
+        return liste
+    return [liste[round(m * (len(liste) - 1) / (n - 1))] for m in range(n)]
+
+
+def _taban_videosu(seri, param, donem, donem_ad, hap_yazi, manset, baslik, giris, alt_yazi, liste, liste_basligi, satir_alt, etiketler, simdi):
+    """bölüm ve il dizilerinin ortak kurgusu: kapakta soru ve en düşük taban, ardından kadrolar."""
+    import haftalik
+    R = reels.R
+    o = [Oge(hap(hap_yazi, R.panel, R.yazi, 40, cizgi=R.vurgu), SOL, 400, 0.0, 'buyu')]
+    kat = reels.sigan_yazi(manset, MANSET_BOYLARI, SAG - SOL, 2, R.yazi)
+    o.append(Oge(kat, SOL, 530, 0.1, 'sol'))
+    y = 530 + kat.height + 16
+    for n, s in enumerate(('KAÇ PUANLA', 'ATANILIR?' if seri == 'il' else 'ATANIR?')):
+        kat = reels.sigan_yazi(s, [116, 100], SAG - SOL, 1, R.vurgu)
+        o.append(Oge(kat, SOL, y, 0.2 + 0.08 * n, 'sol'))
+        y += kat.height + 6
+    o.append(Oge(yazi('En düşük taban puan', 48, R.yazi), SOL, y + 36, 0.35, 'sol'))
+    o.append(Oge(yazi(puan_yaz(liste[0]['min']), 220, R.vurgu), SOL, y + 96, 0.45, 'yukari'))
+    o.append(Oge(yazi(alt_yazi, 44, R.soluk, genislik=SAG - SOL, satir=2), SOL, y + 370, 0.6))
+    satirlar = [_satir(haftalik.basliga(r['unvan']), satir_alt(r), puan_yaz(r['min']), 'taban') for r in liste]
+    sahneler = [Sahne(3.0, o)] + _liste_sahneleri(satirlar, liste_basligi, f'Kaynak: ÖSYM KPSS {donem_ad} sayısal bilgiler')
+    sahneler.append(reels.kapanis_sahnesi('Puanına göre tüm liste sitede'))
+    return {'tur': 'kanca', 'seri': seri, 'muzik': 'sabah', 'anahtar': f'{_onek(seri, param)}{donem}:{simdi.date()}',
+            'ilanlar': [], 'baslik': baslik, 'giris': giris,
+            'satirlar': [f'• {haftalik.basliga(r["unvan"])}, {satir_alt(r)}: {puan_yaz(r["min"])}' for r in liste[:6]],
+            'etiketler': etiketler, 'sorular': SORULAR[seri], 'kapanis': KAPANIS, 'sahneler': sahneler}
+
+
+def bolum_konusu(acik, simdi, docs=None, secim=None):
+    """secim: (düzey, bölüm adı). Son dönemde yeterli kadro yoksa önceki dönemler eklenir (en çok son 4)."""
+    from puan_sayfalari import donem_yaz
+    duzey, ad = secim or BOLUMLER[0]
+    docs = Path(docs or ROOT / 'docs')
+    veri, donemler = _bolum_verisi(docs, duzey, _damga(docs, f'{duzey}.json', f'{duzey}-bolum.json'))
+    satirlar = [(d, r) for d, r in veri.get(_sade(ad), []) if _puanli(r)]
+    for n in range(1, len(donemler) + 1):
+        pencere = donemler[-n:]
+        secilen = [r for d, r in satirlar if d in pencere]
+        liste = _yayili(secilen)
+        if len(liste) >= BOLUM_EN_AZ:
+            break
+    else:
+        return None
+    dy = donem_yaz(pencere[-1]) if n == 1 else f'{donem_yaz(pencere[0])}–{donem_yaz(pencere[-1])}'
+    onlisans = duzey == 'onlisans'
+    kisi = f'{"Önlisans " if onlisans else ""}{ad} mezunu'
+    kadro = sum(r.get('kontenjan') or 0 for r in secilen)
+    return _taban_videosu(
+        'bolum', (duzey, ad), donemler[-1], dy, f'KPSS {dy} · {"ÖNLİSANS" if onlisans else "LİSANS"}', k.tr_buyuk(f'{ad} mezunu'),
+        f'{kisi} KPSS ile kaç puanla atanır? ({dy})',
+        f'📊 KPSS {dy} yerleştirmesinde {ad} bölümünü arayan {kadro} kadro vardı. En düşük taban puan '
+        f'{puan_yaz(liste[0]["min"])}. Kadrolardan bazıları:',
+        f'Bölümünü arayan {kadro} kadro', liste, 'KADROLAR VE TABANLAR', _yer,
+        ['#kpss', '#tabanpuan', '#' + ''.join(_sade(ad).split())], simdi)
+
+
+SERT = 'fstkçşhp'
+
+
+def bulunma(il):
+    """'ANKARA' -> "Ankara'da", 'ARTVİN' -> "Artvin'de", 'SİVAS' -> "Sivas'ta"."""
+    import haftalik
+    ad = haftalik.basliga(il)
+    kucuk = _sade(il)
+    unlu = [h for h in kucuk if h in 'aıoueiöü'][-1]
+    return f"{ad}'{'t' if kucuk[-1] in SERT else 'd'}{'a' if unlu in 'aıou' else 'e'}"
+
+
+def il_kayitlari(docs=None):
+    """({il: [satır + _duzey]}, dönem): üç düzeyin son dönemi. Düzeylerin son dönemi ayrıysa yalnız en yenisi alınır."""
+    veri = {kod: _puan_kayitlari(docs, kod) for kod, _, _ in DUZEYLER}
+    donem = max((d for d, _ in veri.values() if d), default=None)
+    iller = {}
+    for kod, ad, _ in DUZEYLER:
+        if veri[kod][0] == donem:
+            for r in veri[kod][1]:
+                if r.get('il') and _puanli(r):
+                    iller.setdefault(r['il'], []).append({**r, '_duzey': ad})
+    return iller, donem
+
+
+def il_sirasi(docs=None):
+    """Videosu yapılabilecek iller, en çok yerleşmesi olandan başlayarak."""
+    iller, _ = il_kayitlari(docs)
+    return sorted((i for i, l in iller.items() if len(_yayili(l)) >= IL_EN_AZ), key=lambda i: (-len(iller[i]), i))
+
+
+def il_konusu(acik, simdi, docs=None, il=None):
+    import haftalik
+    from puan_sayfalari import donem_yaz
+    iller, donem = il_kayitlari(docs)
+    il = il or next(iter(il_sirasi(docs)), None)
+    liste = _yayili(iller.get(il) or [])
+    if len(liste) < IL_EN_AZ:
+        return None
+    dy, yer = donem_yaz(donem), bulunma(il)
+    kadro = sum(r.get('kontenjan') or 0 for r in iller[il])
+    return _taban_videosu(
+        'il', il, donem, dy, f'KPSS {dy} · ÖSYM SONUÇLARI', k.tr_buyuk(yer),
+        f'{yer} KPSS ile kaç puanla atanılır? ({dy})',
+        f'📊 KPSS {dy} yerleştirmesinde {yer} {kadro} kadro vardı. En düşük taban puan {puan_yaz(liste[0]["min"])}. '
+        f'Kadrolardan bazıları:',
+        f'{yer} {kadro} kadro · lise, önlisans, lisans', liste, 'KADROLAR VE TABANLAR',
+        lambda r: f'{r["_duzey"]} · {haftalik._kisa(r.get("kurum"))}',
+        ['#kpss', '#tabanpuan', '#' + ''.join(_sade(il).split())], simdi)
+
+
 # ---------------------------------------------------------------- seçim
-def _yakin(gecmis, onek, simdi, gun):
+def _yakin(gecmis, dizi, param, simdi, donem=None):
+    """Bu başlık yakında yapıldı mı? donem verilirse yeni ÖSYM dönemi başlığı YENI_DONEM_GUN sonra yeniden açar."""
     from sosyal_motor import _zaman
-    sinir = simdi - timedelta(days=gun)
-    return any((g.get('anahtar') or '').startswith(onek) and (z := _zaman(g.get('zaman'))) and z > sinir for g in gecmis)
+    for g in gecmis:
+        anahtar = g.get('anahtar') or ''
+        z = _zaman(g.get('zaman')) if anahtar.startswith(_onek(dizi, param)) else None
+        if z:
+            ayni_veri = donem is None or f':{donem}:' in anahtar
+            if z > simdi - timedelta(days=TEKRAR_GUN[dizi] if ayni_veri else YENI_DONEM_GUN):
+                return True
+    return False
 
 
-def adaylar(simdi, vakit):
-    """(dizi, parametre) sırası: günden güne ve öğle/akşam arasında döner, aynı gün iki vakit aynı diziyi açmaz."""
-    bas = (simdi.toordinal() * 2 + (1 if vakit == 'aksam' else 0)) % len(DIZILER)
-    sonuc = []
-    for n in range(len(DIZILER)):
-        dizi = DIZILER[(bas + n) % len(DIZILER)]
+def adaylar(simdi, vakit, docs=None):
+    """(dizi, parametre) sırası: SIRA'da öğle/akşam adımıyla ilerler; bölüm ve il en çok kadrosu olandan başlar."""
+    bas = (simdi.toordinal() * 2 + (1 if vakit == 'aksam' else 0)) % len(SIRA)
+    gun = simdi.toordinal()
+    for dizi in dict.fromkeys(SIRA[bas:] + SIRA[:bas]):
         if dizi == 'puanla':
-            sonuc.append(('puanla', None))
+            secenekler = (None,)
         elif dizi == 'atanan':
-            b = simdi.toordinal() % len(DUZEYLER)
-            sonuc += [('atanan', DUZEYLER[(b + m) % len(DUZEYLER)][0]) for m in range(len(DUZEYLER))]
+            b = gun % len(DUZEYLER)
+            secenekler = [d[0] for d in DUZEYLER[b:] + DUZEYLER[:b]]
+        elif dizi == 'aralik':
+            b = gun % len(ARALIKLAR)
+            secenekler = ARALIKLAR[b:] + ARALIKLAR[:b]
+        elif dizi == 'bolum':
+            secenekler = BOLUMLER
         else:
-            b = simdi.toordinal() % len(ARALIKLAR)
-            sonuc += [('aralik', ARALIKLAR[(b + m) % len(ARALIKLAR)]) for m in range(len(ARALIKLAR))]
-    return sonuc
+            secenekler = il_sirasi(docs)
+        for param in secenekler:
+            yield dizi, param
 
 
 def _onek(dizi, param):
     if dizi == 'puanla':
         return 'kanca:puanla:'
-    if dizi == 'atanan':
-        return f'kanca:atanan:{param}:'
-    return f'kanca:aralik:{param[0]}:{param[1]}:'
+    if isinstance(param, tuple):
+        return f'kanca:{dizi}:{param[0]}:{param[1]}:'
+    return f'kanca:{dizi}:{param}:'
+
+
+def _son_donem(docs, dizi, param):
+    """Başlığın dayandığı ÖSYM dönemi; puanla dizisi açık ilanlardan kurulduğu için dönemi yok."""
+    if dizi == 'puanla':
+        return None
+    if dizi == 'il':
+        return max((d for d in (_puan_kayitlari(docs, kod)[0] for kod, _, _ in DUZEYLER) if d), default=None)
+    return _puan_kayitlari(docs, param if dizi == 'atanan' else param[0])[0]
+
+
+KURUCU = {'puanla': lambda acik, simdi, docs, param: puanla_konusu(acik, simdi, docs), 'atanan': atanan_konusu,
+          'aralik': aralik_konusu, 'bolum': bolum_konusu, 'il': il_konusu}
 
 
 def konu(vakit, acik, simdi, gecmis=(), docs=None):
     """Bu vaktin kancalı videosu (sosyal_motor.sablon_uret biçiminde konu) ya da None (veri yok / hepsi yakında yapıldı).
-    Aynı gün yapılmış dizi ve TEKRAR_GUN içinde yapılmış düzey/aralık atlanır."""
-    gecmis = list(gecmis)
-    bugun = {(g.get('anahtar') or '').split(':')[1] for g in gecmis
-             if (g.get('anahtar') or '').startswith('kanca:') and str(g.get('zaman', ''))[:10] == simdi.date().isoformat()}
+    Aynı gün yapılmış dizi ve TEKRAR_GUN içinde yapılmış başlık atlanır."""
+    gecmis = [g for g in gecmis if (g.get('anahtar') or '').startswith('kanca:')]
+    bugun = {g['anahtar'].split(':')[1] for g in gecmis if str(g.get('zaman', ''))[:10] == simdi.date().isoformat()}
     palet = PALETLER[(simdi.toordinal() + (1 if vakit == 'aksam' else 0)) % len(PALETLER)]
     reels.palet_sec(palet)
-    for dizi, param in adaylar(simdi, vakit):
-        if dizi in bugun or _yakin(gecmis, _onek(dizi, param), simdi, TEKRAR_GUN[dizi]):
+    donemler = {}
+    for dizi, param in adaylar(simdi, vakit, docs):
+        if dizi in bugun:
+            continue
+        kaynak = (dizi, param[0] if isinstance(param, tuple) else param if dizi == 'atanan' else None)
+        if kaynak not in donemler:
+            donemler[kaynak] = _son_donem(docs, dizi, param)
+        if _yakin(gecmis, dizi, param, simdi, donemler[kaynak]):
             continue
         try:
-            if dizi == 'puanla':
-                sonuc = puanla_konusu(acik, simdi, docs)
-            elif dizi == 'atanan':
-                sonuc = atanan_konusu(acik, simdi, docs, param)
-            else:
-                sonuc = aralik_konusu(acik, simdi, docs, param)
+            sonuc = KURUCU[dizi](acik, simdi, docs, param)
         except Exception as hata:   # bir dizinin beklenmedik verisi diğerlerini durdurmaz
             print(f'::warning::Kanca dizisi kurulamadı ({dizi} {param}): {hata}')
             continue
@@ -291,13 +503,17 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('dizi', choices=DIZILER)
     p.add_argument('--cikti', default='kanca-onizleme')
+    p.add_argument('--secim', help="atanan: düzey, aralik: 'lisans:70', bolum: 'lisans:Hukuk', il: ANKARA")
     p.add_argument('--video', action='store_true')
     a = p.parse_args()
     simdi = datetime.now(TR)
     acik = sm.acik_ilanlar(sm.ilanlari_yukle(), simdi)
     reels.palet_sec('kagit')
-    c = {'puanla': lambda: puanla_konusu(acik, simdi), 'atanan': lambda: atanan_konusu(acik, simdi),
-         'aralik': lambda: aralik_konusu(acik, simdi)}[a.dizi]()
+    secim = a.secim
+    if secim and a.dizi in ('aralik', 'bolum'):
+        duzey, deger = secim.split(':', 1)
+        secim = (duzey, int(deger) if a.dizi == 'aralik' else deger)
+    c = KURUCU[a.dizi](acik, simdi, None, secim)
     if not c:
         raise SystemExit('Veri yetersiz.')
     cikti = Path(a.cikti)

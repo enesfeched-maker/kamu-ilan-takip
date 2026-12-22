@@ -378,7 +378,7 @@ class YeniBicimTest(unittest.TestCase):
         self.assertIsNone(yas('yaş şartı aranmaz'))
         self.assertIsNone(reels.yas_sarti({}))
 
-    def test_meslek_gruplama_ve_yedi_gun_atlama(self):
+    def test_meslek_gruplama_ve_yakin_tekrari_atlama(self):
         acik = [zabita(0), zabita(1, adet=7), zabita(2), ilan('x', 9, 'Toplam 40 kişi — 40 Memur', ref=YENI),
                 ilan('k1', 9, 'Toplam 30 kişi — 30 Mühendis', ref=YENI), ilan('k2', 9, 'Toplam 3 kişi — 3 Mühendis', ref=YENI)]
         g = reels.meslek_grubu_sec(acik, YENI)
@@ -388,9 +388,9 @@ class YeniBicimTest(unittest.TestCase):
         self.assertEqual((anahtar, sorted(kimlikler)), ('zabita memuru', ['zabita0', 'zabita1', 'zabita2']))
         self.assertEqual(len(sahneler), 1 + 1 + 1 + 1)   # kapak, liste, en büyüğü, kapanış
         self.kapak_dolu(sahneler)
-        dun = [{'anahtar': 'meslek:zabita memuru', 'zaman': (YENI - timedelta(days=6)).isoformat(timespec='seconds')}]
-        self.assertIsNone(reels.meslek_sec(acik, YENI, dun))            # 7 gün dolmadı; başka uygun meslek yok
-        eski = [{'anahtar': 'meslek:zabita memuru', 'zaman': (YENI - timedelta(days=8)).isoformat(timespec='seconds')}]
+        dun = [{'anahtar': 'meslek:zabita memuru', 'zaman': (YENI - timedelta(days=20)).isoformat(timespec='seconds')}]
+        self.assertIsNone(reels.meslek_sec(acik, YENI, dun))            # 21 gün dolmadı; başka uygun meslek yok
+        eski = [{'anahtar': 'meslek:zabita memuru', 'zaman': (YENI - timedelta(days=22)).isoformat(timespec='seconds')}]
         self.assertEqual(reels.meslek_sec(acik, YENI, eski)[1], 'zabita memuru')
         acik += [ilan(f'm{n}', 9, 'Toplam 6 kişi — 6 Mühendis', ref=YENI) for n in range(2)]   # mühendis: 4 ilan, 45 kadro
         self.assertEqual(reels.meslek_sec(acik, YENI, dun)[1], 'muhendis')
@@ -434,6 +434,8 @@ class YeniBicimTest(unittest.TestCase):
         self.assertEqual((len(sahneler), [s.sure for s in sahneler[1:-1]]), (1 + 6 + 1, [1.5] * 6))
         self.kapak_dolu(sahneler)
         # düzeyi 3'ten az olan atlanır; hiçbiri yoksa None
+        dun = [{'anahtar': f'duzey:lisans:{YENI.date()}', 'zaman': (YENI - timedelta(days=5)).isoformat()}]
+        self.assertIsNone(reels.duzey_sec(ilanlar('lisans', 8, YENI), YENI, dun))   # aynı düzey 21 gün dolmadan yok
         self.assertEqual(reels.duzey_sec(ilanlar('onlisans', 3, YENI) + ilanlar('lisans', 2, YENI), YENI)[0], 'onlisans')
         self.assertIsNone(reels.duzey_videosu(ilanlar('lisans', 2, YENI) + ilanlar('onlisans', 2, YENI), YENI))
         # kadro sayısı bilinmeyen ilanda kadro adı büyük yazılır

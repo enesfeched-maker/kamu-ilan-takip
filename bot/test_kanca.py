@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 import kanca
 import reels
@@ -88,6 +89,50 @@ class PuanDizileri(unittest.TestCase):
         ikinci = kanca.konu('aksam', acik, SIMDI.replace(hour=21), gecmis, self.docs)
         self.assertNotEqual(ilk['seri'], ikinci['seri'])
         self.assertIn(ilk['palet'], reels.PALET_SIRASI)
+
+    def bolum_dosyasi(self, kayitlar):
+        puan_dosyasi(self.docs, 'lisans', [dict(x, nit=['4']) for x in kayitlar], '2026-1')
+        (self.docs / 'puanlar' / 'lisans-bolum.json').write_text(json.dumps(
+            {'bolumler': {'1': 'HUKUK'}, 'nitelikler': {'2026-1': {'4': ['1']}}}), encoding='utf-8')
+
+    def test_bolum_ve_il_videosu(self):
+        self.bolum_dosyasi([kayit(n, 70 + n) for n in range(10)])
+        b = kanca.bolum_konusu([], SIMDI, self.docs, ('lisans', 'Hukuk'))
+        self.assertEqual(b['baslik'], 'Hukuk mezunu KPSS ile kaç puanla atanır? (2026/1)')
+        self.assertIn('10 kadro', b['giris'])
+        self.assertIsNone(kanca.bolum_konusu([], SIMDI, self.docs, ('lisans', 'Fizik')))
+        i = kanca.il_konusu([], SIMDI, self.docs, 'ANKARA')
+        self.assertEqual(i['baslik'], "Ankara'da KPSS ile kaç puanla atanılır? (2026/1)")
+        self.assertIn('70', i['satirlar'][0])
+
+    def test_il_eki(self):
+        for il, beklenen in (('SİVAS', "Sivas'ta"), ('ARTVİN', "Artvin'de"), ('IĞDIR', "Iğdır'da"), ('GAZİANTEP', "Gaziantep'te")):
+            self.assertEqual(kanca.bulunma(il), beklenen)
+
+    def test_ayni_baslik_ayni_veriyle_tekrar_etmez_yeni_donemde_acilir(self):
+        eski = [{'anahtar': 'kanca:bolum:lisans:Hukuk:2026-1:2026-10-10', 'zaman': (SIMDI - timedelta(days=53)).isoformat()}]
+        self.assertTrue(kanca._yakin(eski, 'bolum', ('lisans', 'Hukuk'), SIMDI, '2026-1'))
+        self.assertFalse(kanca._yakin(eski, 'bolum', ('lisans', 'Hukuk'), SIMDI, '2026-2'))
+        self.assertFalse(kanca._yakin(eski, 'bolum', ('lisans', 'Maliye'), SIMDI, '2026-1'))
+        self.assertFalse(kanca._yakin(eski, 'bolum', ('lisans', 'Hukuk'), SIMDI + timedelta(days=80), '2026-1'))
+
+    def test_gercek_veride_otuz_gun_baslik_tekrari_yok(self):
+        gecmis, basliklar = [], []
+        with mock.patch.object(kanca, '_taban_videosu', lambda seri, param, donem, *a: {
+                'anahtar': f'{kanca._onek(seri, param)}{donem}:x', 'baslik': a[3]}), \
+                mock.patch.dict(kanca.KURUCU, {d: lambda *a: None for d in ('puanla', 'atanan', 'aralik')}):
+            for g in range(30):
+                for vakit, saat in (('sabah', 12), ('aksam', 21)):
+                    an = SIMDI.replace(hour=saat) + timedelta(days=g)
+                    k = kanca.konu(vakit, [], an, gecmis)
+                    gecmis.append({'anahtar': k['anahtar'], 'zaman': an.isoformat()})
+                    basliklar.append(k['baslik'])
+        self.assertEqual(len(set(basliklar)), 60)
+
+    def test_bolum_adlari_kapakta_kesilmez(self):
+        for _, ad in kanca.BOLUMLER:
+            satirlar, _ = kanca.k.sigdir(reels._OLC, kanca.k.tr_buyuk(f'{ad} mezunu'), True, kanca.MANSET_BOYLARI, reels.GEN, 2)
+            self.assertFalse(satirlar[-1].endswith('…'), ad)
 
     def test_hic_veri_yoksa_none(self):
         self.assertIsNone(kanca.konu('sabah', [], SIMDI, [], self.docs))

@@ -321,6 +321,7 @@ def _kisa(kurum):
     s = re.sub(r'^T\.\s?C\.\s*', '', (kurum or '').strip(), flags=re.I)
     s = basliga(sosyal_tasarim.kisa_kurum(s))
     s = re.sub(r'\s+Genel Müdürlüğü$', '', s)
+    s = re.sub(r'(?<!\w)A\.\s?ş\.?(?!\w)', 'A.Ş.', s)
     for kis in KISALTMALAR:
         s = re.sub(rf'(?<!\w){re.escape(basliga(kis))}(?!\w)', kis, s)
     return s

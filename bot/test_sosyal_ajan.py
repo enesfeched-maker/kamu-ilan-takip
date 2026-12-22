@@ -70,7 +70,7 @@ class RaporTest(unittest.TestCase):
         self.assertIn('İzlenme: 700 (+100%)', m)
         self.assertIn('Biçime göre medyan izlenme: Tek ilan 300 (2 video), Son gün 100 (1 video)', m)
         self.assertIn('Ajanın notu: Tek ilan videoları daha çok izlendi.', m)
-        self.assertIn('yalnız Instagram', m)
+        self.assertIn('yalnız Instagram için', m)
 
     def test_olcum_yoksa_acikca_yazar(self):
         m = sa.rapor_metni([paylasim(1, 'ilan')], SIMDI)
