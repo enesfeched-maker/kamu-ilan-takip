@@ -68,10 +68,10 @@ SORULAR = {
     'puanla': ['Puanın ve mezuniyetin ne? Yorumlara yaz 👇', 'Sen kaç puanla başvuracaksın? 👇'],
     'atanan': ['Senin puanın bu listeye yetiyor mu? 👇', 'Listede seni şaşırtan bir kadro oldu mu? 👇'],
     'aralik': ['Senin puanın bu aralıkta mı? 👇', 'Hangi kadroyu tercih ederdin? 👇'],
-    'bolum': ['Sen hangi bölümden mezunsun? Sıradaki video senin bölümün olsun 👇', 'Bu bölümden mezun musun, puanın kaç? 👇'],
-    'il': ['Sen hangi ilde çalışmak istersin? Sıradaki video orası olsun 👇', 'Bu ilde hangi kadroyu tercih ederdin? 👇'],
+    'bolum': ['Sen hangi bölümden mezunsun, puanın kaç? 👇', 'Bu kadrolardan hangisini tercih ederdin? 👇'],
+    'il': ['Sen hangi ilde çalışmak istersin? 👇', 'Bu ilde hangi kadroyu tercih ederdin? 👇'],
 }
-KAPANIS = 'Tüm ilanlar ve taban puanları kpsstercihi.com\'da 💛\nTakipte kal: yeni ilan çıkınca ilk sen gör.'
+KAPANIS = 'Tüm ilanlar ve taban puanları kpsstercihi.com\'da 💛\nYeni ilanlar Telegram kanalında: t.me/kpsstercihi'
 
 
 # ---------------------------------------------------------------- veri
