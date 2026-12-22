@@ -1,8 +1,8 @@
-import json
 import re
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 import trend_denetci as td
 import trend_icerik as ti
@@ -39,6 +39,14 @@ class Istek(unittest.TestCase):
         def kapali(yol):
             raise OSError('kapalı')
         self.assertIsNone(td.istek_hazirla([kayit()], [ILAN], SIMDI, kapali))
+
+
+class Kaynak(unittest.TestCase):
+    def test_denetci_yazarla_ayni_ilanlari_gorur(self):
+        """trend_tara ile aynı yükleme: ham ilanlar.json'da elle girilen kadro ve koşullar yoktur."""
+        with mock.patch('sosyal_motor.ilanlari_yukle', return_value=['ham']), \
+                mock.patch('sosyal_motor.acik_ilanlar', side_effect=lambda i, z: [(i[0], z)]):
+            self.assertEqual(td.guncel_ilanlar(SIMDI), [('ham', SIMDI)])
 
 
 class Karar(unittest.TestCase):
