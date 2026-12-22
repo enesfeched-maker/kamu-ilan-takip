@@ -1,5 +1,5 @@
 /* KPSS Tercihi — site asistanı (Kasım 2026).
-   Sayfa açılışında yalnız sağ alttaki "Soru sor" düğmesi çizilir (stili bu dosyada, ~1 KB). Panel ve docs/asistan.css ilk açılışta yüklenir.
+   Sayfa açılışında yalnız "Soru sor" düğmesi çizilir (stili bu dosyada, ~1 KB). Panel ve docs/asistan.css ilk açılışta yüklenir.
    Sunucu: bildirim-botu Worker'ı, POST /asistan/sor {soru, sayfa} -> {metin, baglantilar, ilanlar, oneriler, kid};
    kid varsa cevabın altında "İşine yaradı mı?" sorulur ve POST /asistan/geri {kid, deger: 1|-1} gider.
    Güvenlik: sunucudan gelen her şey textContent ile yazılır; bağlantılar yalnız https://kpsstercihi.com/ ve https://t.me/ ile başlıyorsa çizilir.
@@ -33,16 +33,16 @@
     + '.as-ac:focus-visible{outline:3px solid #F99D1B;outline-offset:3px}'
     + '.as-ac svg{width:20px;height:20px;fill:none;stroke:#F99D1B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}'
     + ':root[data-theme=dark] .as-ac svg{stroke:currentColor}'
+    /* ilan ve form sayfalarında düğme yüzmez: başvuru düğmesinin ve form alanlarının üstüne biniyordu (23 Aralık 2026) */
+    + '.as-ac.as-yerinde{position:static;display:flex;margin:32px auto 24px;box-shadow:none}'
     + '.as-ac[hidden],body.fr-konusmada .as-ac{display:none}'
     /* alt bilgi bağlantıları düğmenin altında kalmasın: koyu alt bilginin içinde boşluk (sayfanın en sonunda, kayma yaratmaz) */
-    + '.ab::after{content:"";display:block;height:64px}'
-    /* forumun telefondaki "Sorulara git" düğmesi görünürken simgeye küçül ve onun üstüne çık */
-    + '@media (max-width:760px){body:has(.fr-yuzen:not([hidden])) .as-ac{bottom:calc(max(16px,calc(env(safe-area-inset-bottom,0px) + 12px)) + 56px);width:48px;padding:0}'
-    + 'body:has(.fr-yuzen:not([hidden])) .as-ac span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}'
+    + 'body:not(:has(.as-yerinde)) .ab::after{content:"";display:block;height:64px}'
     + 'body:has(#compare-bar:not([hidden])) .as-ac{bottom:calc(max(16px,calc(env(safe-area-inset-bottom,0px) + 12px)) + 84px)}'
     + '@media (prefers-reduced-motion:reduce){.as-ac{transition:none}}'
     + '@media print{.as-ac{display:none!important}}';
 
+  var YERINDE = /^\/(?:ilan|nereye|puanlar|bolum|kpss-[^\/]*merkezi-atama)\//;
   var betik = d.currentScript;
   var CSS_ADRES = betik && betik.src ? betik.src.replace(/asistan\.js(\?[^#]*)?(#.*)?$/, 'asistan.css$1') : '/asistan.css';
 
@@ -145,7 +145,9 @@
     buton.innerHTML = I_SOHBET + '<span>Soru sor</span>';
     buton.addEventListener('click', ac);
     ['pointerenter', 'touchstart', 'focus'].forEach(function (o) { buton.addEventListener(o, function () { cssYukle(); }, { passive: true, once: true }); });
-    d.body.appendChild(buton);
+    var alt = YERINDE.test(location.pathname) && d.querySelector('footer.ab');
+    if (alt) { buton.classList.add('as-yerinde'); buton.lastChild.textContent = 'Asistana sor'; buton.setAttribute('aria-label', 'Asistana sor: KPSS Tercihi asistanı'); alt.parentNode.insertBefore(buton, alt); }
+    else d.body.appendChild(buton);
   }
 
   /* ---------- panel ---------- */

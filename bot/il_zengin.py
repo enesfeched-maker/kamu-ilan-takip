@@ -169,6 +169,7 @@ def bolum_tablosu(il, il_duzeyleri, ortak, kok, docs):
 def gecmis_listesi(il, gecmis, sayfali, kok):
     """Başvurusu biten ilanlar (meslek_sayfalari.gecmis_kayitlari): il birebir eşleşir."""
     import meslek_sayfalari as ms
+    import site_uret as su
     benim = [k for k in gecmis or [] if k.get('il') == il]
     satir = []
     for k in benim[:GECMIS_N]:
@@ -176,6 +177,7 @@ def gecmis_listesi(il, gecmis, sayfali, kok):
         if sayfali is not None and k['key'] in sayfali:
             ad = f'<a href="{kok}ilan/{esc(k["key"])}/">{ad}</a>'
         unvan = ', '.join(dict.fromkeys(ps.baslik_hali(u.split(' — ')[0]) for u in k.get('unvanlar') or [] if u))
+        unvan = su._YAZIM_RE.sub(lambda m: su.YAZIM[m.group()], unvan)   # 'Tüba Uzmanı' -> 'TÜBA Uzmanı'
         satir.append([ad, esc(ps._kes(unvan, 90) if unvan else '—'), esc(ms._tarih(k['son_tarih']))])
     return (_tablo(['Kurum', 'Kadrolar', 'Son başvuru'], satir), len(benim)) if satir else ('', 0)
 

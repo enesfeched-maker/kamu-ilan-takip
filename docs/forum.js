@@ -1260,7 +1260,7 @@
       return yukle();
     });
     canliTut(yukle);
-    yuzenDugme(kap);
+    ctaBagla();
     yukle();
   }
   var ctaSayi = 0;
@@ -1276,18 +1276,10 @@
     setTimeout(function () { var x = t.querySelector('.fr-yazici textarea'); if (x) x.focus({ preventScroll: true }); }, 450);
     iz('forum_cta');
   }
-  function yuzenDugme(kap) {
+  /* 23 Aralık 2026: telefondaki yüzen "Sorulara git" düğmesi kaldırıldı (başvuru düğmesinin üstüne biniyordu); sayfadaki düğme kaldı. */
+  function ctaBagla() {
     document.querySelectorAll('a.fr-cta').forEach(function (a) { a.addEventListener('click', konusmayaGit); });
-    var b = el('<button type="button" class="fr-yuzen" hidden aria-label="Sorulara git">' + ikon(SOHBET) + '<span data-fr-cta>Soru sor</span></button>');
-    b.onclick = konusmayaGit;
-    document.body.appendChild(b);
     ctaGuncelle(ctaSayi);
-    if (!('IntersectionObserver' in window)) return;
-    var g = { t: false, c: true }, cta = document.querySelector('a.fr-cta');
-    function karar() { b.hidden = g.t || g.c; }
-    new IntersectionObserver(function (x) { g.t = x[0].isIntersecting; karar(); }, { rootMargin: '0px 0px -30% 0px' }).observe(kap);
-    if (cta) new IntersectionObserver(function (x) { g.c = x[0].isIntersecting || x[0].boundingClientRect.top > 0; karar(); }).observe(cta);
-    else g.c = false;
   }
 
   /* ---------- bildirimler: zil + menüdeki Forum bağlantısında sayı ---------- */

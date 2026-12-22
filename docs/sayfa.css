@@ -294,6 +294,7 @@ th.sayi{background:var(--surface-2);color:var(--muted);font-size:12px;letter-spa
   .bolum-bas h2,.d-bolum h2{font-size:17.5px}
   .d-bas{padding-top:18px}
   .d-cta .btn{flex:1 1 100%}
+  .d-cta #kaydet-btn,.d-cta .fr-cta{flex:1 1 calc(50% - 5px);padding-inline:12px}
   .senin{padding:18px 16px}
   .ktablo thead{display:none}
   .ktablo,.ktablo tbody,.ktablo tr,.ktablo td{display:block;width:100%}

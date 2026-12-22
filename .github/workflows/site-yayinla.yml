@@ -13,6 +13,9 @@ on:
       - 'docs/portal.css'
       - 'docs/bugun.css'
       - 'docs/sayfa.css'
+      - 'docs/asistan.js'
+      - 'docs/forum.js'
+      - 'docs/forum.css'
       - 'docs/rehber.css'
       - 'bot/rehberler.py'
       - 'bot/puan_turleri.py'
@@ -40,6 +43,7 @@ on:
       # Tüm sayfa üreticileri ve onların içe aldığı modüller (18 Kasım 2026: yalnız birkaçı listedeydi, değişiklikleri yayına çıkmıyordu)
       - 'bot/akademik_sayfasi.py'
       - 'bot/basvuru_penceresi.py'
+      - 'bot/basvuru_yolu.py'
       - 'bot/bekci.py'
       - 'bot/belge_alanlari.py'
       - 'bot/bilgi_sayfalari.py'

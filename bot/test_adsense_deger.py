@@ -69,8 +69,8 @@ class AdsenseDegerTest(unittest.TestCase):
             for yol in ('analiz/', 'kurum/', 'iletisim/'):
                 self.assertIn(f'<a href="{kok}{yol}">', t, dosya)
 
-    def test_dizinlenmez_akademik_ve_yedi_gun(self):
-        self.assertEqual(site_uret.ESKI_ILAN_GUN, 0)
+    def test_kapanan_ilan_altmis_gun_dizinde(self):
+        self.assertEqual(site_uret.ESKI_ILAN_GUN, 60)   # AdSense onayından sonra (23 Aralık 2026 kullanıcı kararı)
 
 
 if __name__ == '__main__':

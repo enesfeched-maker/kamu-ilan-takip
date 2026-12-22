@@ -49,9 +49,14 @@ class Icerik(unittest.TestCase):
         acik = {'kadro': '2 Memur', 'son_tarih': (SIMDI + timedelta(days=5)).date().isoformat()}
         self.assertFalse(site_uret.dizinlenmez(acik, SIMDI))
         self.assertTrue(site_uret.dizinlenmez(dict(acik, duyuru_turu='İptal'), SIMDI))
-        self.assertTrue(site_uret.dizinlenmez(dict(acik, son_tarih='2026-08-01'), SIMDI))
-        self.assertTrue(site_uret.dizinlenmez(dict(acik, son_tarih='2026-10-15'), SIMDI))   # süresi geçen ilan hemen dizinden çıkar
-        self.assertTrue(site_uret.dizinlenmez(dict(acik, son_tarih='2026-10-01'), SIMDI))   # 7 günden eski
+        def kapali(gun, **alan):
+            return dict(acik, son_tarih=(SIMDI - timedelta(days=gun)).date().isoformat(), **alan)
+        sart = [{'kadro': 'Memur', 'metin': 'KPSS P3'}]
+        self.assertFalse(site_uret.dizinlenmez(kapali(5, sartlar=sart), SIMDI))   # kapanan ilan 60 gün dizinde kalır
+        self.assertFalse(site_uret.dizinlenmez(kapali(58, sartlar=sart), SIMDI))
+        self.assertTrue(site_uret.dizinlenmez(kapali(63, sartlar=sart), SIMDI))
+        self.assertTrue(site_uret.dizinlenmez(kapali(5), SIMDI))   # kapanmış ve ayrıntısı yok: işe yaramaz
+        self.assertTrue(site_uret.dizinlenmez(kapali(5, sartlar=sart, iptal_edildi=True), SIMDI))
         self.assertTrue(site_uret.dizinlenmez(dict(acik, kategori='akademik'), SIMDI))   # akademik ilan dizinlenmez
         self.assertTrue(site_uret.dizinlenmez({'son_tarih': acik['son_tarih']}, SIMDI))   # hiç içerik yok
 

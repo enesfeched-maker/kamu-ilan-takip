@@ -239,7 +239,7 @@ def sayfa(base, veri, docs, simdi):
     b += al.bolum('Tercih yapmadan önce', f'<p><a href="{kok}rehber/kpss-tercih/">KPSS tercihi nasıl yapılır?</a> · <a href="{kok}rehber/kpss-tercih-listesi-nasil-siralanir/">Tercih listesi nasıl sıralanır?</a> · '
                   f'<a href="{kok}puanlar/">Önceki dönemlerin tercih robotu</a> · <a href="{kok}nitelik-kodu/">Nitelik kodları</a></p>')
     b += f'<p class="kp-note">{esc(KAYNAK.format(d=ad))} Tercihten önce kadronun şartlarını kılavuzdan kontrol et. Güncelleme: {esc(an._tarih_yazi(simdi.date()))}</p>'
-    aciklama = (f'KPSS {ad} tercih robotu: puanını ve bölümünü yaz, {tam(toplam)} merkezi atama kadrosunu kurum, il, şart ve geçmiş taban puanıyla gör.')
+    aciklama = (f'KPSS {ad} tercih robotu: puanını ve bölümünü yaz, {tam(toplam)} kişilik merkezi atama kadrosunu kurum, il, şart ve geçmiş taban puanıyla gör.')
     icerik = (f'<link rel="stylesheet" href="{kok}puanlar/puanlar.css?v={CSS_SURUM}">'
               + al.hero(_crumbs(kok, [(f'KPSS {ad} merkezi atama', None)]), f'KPSS {ad} tercih', baslik, giris)
               + f'<main id="icerik" class="wrap kp-main">{b}</main>'

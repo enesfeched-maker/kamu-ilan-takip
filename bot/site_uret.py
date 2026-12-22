@@ -18,12 +18,12 @@ TR = timezone(timedelta(hours=3))
 KART_GENISLIK = 720
 LOGO_BOYUT = 128
 EN_COK_LOGO_INDIRME = 150
-CSS_SURUM = 27
+CSS_SURUM = 28
 LOGO_SURUM = 2
 ACIK_ZEMIN, KOYU_ZEMIN = '#F6F6F1', '#0D0E0C'
-FORUM_SURUM = 20   # docs/forum.js + docs/forum.css önbellek sürümü
+FORUM_SURUM = 21   # docs/forum.js + docs/forum.css önbellek sürümü
 HESAP_SURUM = 6   # docs/hesap.js (üst çubuktaki hesap girişi) önbellek sürümü
-ASISTAN_SURUM = 2   # docs/asistan.js + docs/asistan.css (sağ alttaki 'Soru sor' asistanı) önbellek sürümü
+ASISTAN_SURUM = 3   # docs/asistan.js + docs/asistan.css ('Soru sor' asistanı) önbellek sürümü
 ANALIZ_SURUM = 3  # docs/a.js (çerezsiz ziyaret istatistiği) önbellek sürümü
 # <head> içinde, theme-color etiketinden sonra: kit-theme (elle seçim) > sistem koyu tercihi > gece 20:00-07:00 koyu > açık.
 TEMA_BETIGI = ('<script>try{var r=document.documentElement,O=window.kitOto=function(){try{if(matchMedia("(prefers-color-scheme: dark)").matches)return!0}catch(e){}var h=new Date().getHours();return h>=20||h<7},K=window.kitKoyu=function(){var s,o=O();try{s=JSON.parse(localStorage.getItem("kit-theme"))}catch(e){}if(s&&typeof s==="object"&&s.a===o&&(s.t==="dark"||s.t==="light"))return s.t==="dark";if(s!=null)try{localStorage.removeItem("kit-theme")}catch(e){}return o},U=function(){if(window.kitTemaUygula)return window.kitTemaUygula();var d=K(),m=document.querySelector("meta[name=theme-color]");r.dataset.theme=d?"dark":"light";if(m)m.content=d?"' + KOYU_ZEMIN + '":"' + ACIK_ZEMIN + '"},C=function(){if((K()?"dark":"light")!==r.dataset.theme)U()};U();setInterval(C,3e5);try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",C)}catch(e){}}catch(e){document.documentElement.dataset.theme="light"}</script>')
@@ -764,15 +764,25 @@ def _ilan_basligi(kurum, manset, yil):
     """Sınıra sığan en zengin 'Kurum Meslek Alımı Yıl' biçimi; meslek adı başlıktan asla düşmez."""
     def ek(m):
         return '' if re.search(r'(?i)al[ıi]m|ilan|s[ıi]nav|duyuru|temin', m) else ' Alımı'
-    kisa_k, kisa_m = _kisa_kurum_adi(kurum), _kisa_manset(manset)
+    from siniflandir import kucuk
+    manset = re.sub(r'\s+—\s+(Erkek|Kadın)(?:\s*\(([^()]*)\))?$', lambda m: f' ({m.group(1)}{", " + m.group(2) if m.group(2) else ""})', manset)   # 'Memuru — Erkek Alımı' okunmuyordu
+    kisa_k = _kisa_kurum_adi(kurum)
+    cekirdek = re.sub(r'\s+(?:Bakanlığı|Kurumu)$', '', kisa_k)
+    m = re.match(r'(?:\d[\d.]*\s+)?', manset)
+    sade = manset
+    if ' ' in cekirdek and kucuk(manset[m.end():]).startswith(kucuk(cekirdek) + ' '):   # sığmayınca 'Kültür ve Turizm Kültür ve Turizm Uzman Yardımcısı' oluyordu; tek sözcükte silinmez ('Sağlık Memuru' ünvandır)
+        sade = m.group() + manset[m.end() + len(cekirdek):].strip()
+    kisa_m = re.sub(r'\s+—\s+(Erkek|Kadın)$', r' (\1)', _kisa_manset(sade))   # 'Memuru — Erkek, Memuru — Kadın' virgülden bölününce
+    while kisa_m.count('(') > kisa_m.count(')') and kisa_m.rfind('(') > 0:   # 'İtfaiye Eri (İtfaiyecilik, …)' virgülden kesilince parantez açık kalıyordu
+        kisa_m = kisa_m[:kisa_m.rfind('(')].strip()
     parantezsiz = re.sub(r'\s*\([^)]*\)', '', kisa_m).strip() or kisa_m
-    adaylar = [(kurum, manset), (kisa_k, manset), (kisa_k, kisa_m), (kisa_k, parantezsiz)]
+    adaylar = [(kurum, manset)] + ([(kisa_k, manset)] if cekirdek != kisa_k or sade == manset else []) + [(kisa_k, sade), (kisa_k, kisa_m), (kisa_k, parantezsiz)]
     for y in (yil, ''):
         for k, m in adaylar:
             baslik = f'{k} {m}{ek(m)}{y}'
             if len(baslik) <= TITLE_SINIRI:
                 return baslik
-    meslek = _sonu_temiz_kes(parantezsiz, 34)
+    meslek = _sonu_temiz_kes(re.sub(r'\b(Uzmanı|Mühendisi|Personeli|Görevlisi|Memuru)\s+ve\s.*', r'\1', parantezsiz), 34)
     meslek += ek(meslek)
     return f'{_sonu_temiz_kes(kisa_k, TITLE_SINIRI - len(meslek) - 1)} {meslek}'.strip()
 
@@ -871,12 +881,12 @@ def yapisal_veri(item, canonical, end, alanlar, kayit, gorsel, simdi, is_ilani, 
 
 
 ULKE_GENELI_IL = 10   # bir ilanda bundan çok il varsa jobLocation yalnız ülkedir
-ESKI_ILAN_GUN = 0   # son başvurusu bu kadar gün önce geçen ilan sayfası arama dizininden çıkar (sayfa açık kalır); 9 Kasım 2026'dan beri süresi biter bitmez
+ESKI_ILAN_GUN = 60   # son başvurusu bu kadar gün önce geçen ilan sayfası arama dizininden çıkar (sayfa açık kalır). 9 Kasım–23 Aralık 2026 arasında 0'dı (AdSense onayı için)
 
 
 def dizinlenmez(item, simdi=None):
     """1 Kasım 2026 (AdSense ikinci ret): arama motoruna yalnız işe yarar ilan sayfaları gösterilir.
-    noindex: iptal/düzeltme duyurusu, akademik ilan, son başvurusu ESKI_ILAN_GUN'den önce geçmiş ilan,
+    noindex: iptal/düzeltme duyurusu, akademik ilan, son başvurusu ESKI_ILAN_GUN'den önce geçmiş ilan, kapanmış ve kadro/şart ayrıntısı olmayan ilan,
     kadro/şart/özet hiç okunamamış kayıt. Sayfalar açık kalır; yalnız dizinden ve site haritasından çıkar."""
     simdi = (simdi or datetime.now(TR)).astimezone(TR)
     if item.get('duyuru_turu') or item.get('iptal_edildi'):
@@ -887,8 +897,31 @@ def dizinlenmez(item, simdi=None):
     son = _bitis(item)
     if son and son < simdi - timedelta(days=ESKI_ILAN_GUN):
         return True
+    if son and son < simdi and not any(item.get(a) for a in ('kadro_detay', 'sartlar', 'yz_kadrolar')):
+        return True   # kapanan ilan yalnız kadro ve şart ayrıntısıyla işe yarar (sonuç bekleyen, benzer ilan arayan aday)
     icerik = ('kadro', 'ozet', 'sartlar', 'kadro_detay', 'duyuru_cumlesi', 'basvuru_notu', 'belge_kopyasi')
     return not any(item.get(a) for a in icerik)
+
+
+def _sonuc_duyurusu(key):
+    """Kurumun yayımladığı sonuç duyurusu (docs/sonuclar.json, en yenisi) ya da None."""
+    yol = ROOT / 'docs' / 'sonuclar.json'
+    try:
+        kayitlar = json.loads(yol.read_text(encoding='utf-8')).get('sonuclar') or []
+    except (OSError, ValueError):
+        return None
+    uyan = [s for s in kayitlar if s.get('key') == key and str(s.get('adres') or '').startswith('https://')]
+    return max(uyan, key=lambda s: str(s.get('ilk_gorulme') or '')) if uyan else None
+
+
+def _kapandi_notu(item, key, kapali, kok='../../'):
+    """Başvurusu biten ilanda sıradaki adım: varsa sonuç duyurusu, yoksa sonuçlar sayfası (bittiği üst kartta yazıyor)."""
+    if not kapali or item.get('iptal_edildi') or item.get('duyuru_turu'):
+        return ''
+    s = _sonuc_duyurusu(key)
+    sonuc = (f'<a class="yazi-link" href="{esc(s["adres"])}" target="_blank" rel="noopener noreferrer">Sonuç duyurusunu aç ↗</a>' if s
+             else f'<a class="yazi-link" href="{kok}sonuclar/">Sınav sonuçları →</a>')
+    return f'<p class="not kapandi-not">{sonuc}</p>'
 
 
 def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=None):
@@ -1019,14 +1052,24 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     document = document_url(item)
     csb_eki = None if document else _silinen_csb_eki(item, simdi)
     target = document or csb_eki or item['link']
-    button = 'İlan belgesini aç (PDF) ↗' if document else f'İlan belgesini aç ({"PDF" if csb_eki.lower().endswith(".pdf") else "Word"}) ↗' if csb_eki else 'Resmî ilana git · Başvur ↗' if acik_ilan else 'Resmî duyuruyu aç ↗' if item.get('duyuru_turu') else 'Resmî ilanı aç ↗'
+    # 23 Aralık 2026: başvuru açıkken ana düğme yapılacak işi söyler (ÖSYM'den tercih yap…); resmî ilan/belge ikinci düğmedir.
+    from basvuru_yolu import basvuru_yolu
+    basladi = not item.get('baslangic_zaman') or datetime.fromisoformat(item['baslangic_zaman']).astimezone(TR) <= simdi
+    yol = basvuru_yolu(item) if acik_ilan and not (kayit or {}).get('kurum_ici') else None
+    basvur = yol if yol and yol['url'] and basladi else None
+    button = 'İlan belgesini aç (PDF) ↗' if document else f'İlan belgesini aç ({"PDF" if csb_eki.lower().endswith(".pdf") else "Word"}) ↗' if csb_eki else 'Resmî ilana git · Başvur ↗' if acik_ilan and basladi and not yol else 'Resmî duyuruyu aç ↗' if item.get('duyuru_turu') else 'Resmî ilanı aç ↗'
     if document:
         diger += f'<p class="muted">{esc(item.get("belge_aciklamasi"))}</p>'
     kurum_ici_not = '<p class="not kopya-not"><strong>Kurum içi yeterlik sınavı;</strong> açıktan başvuruya açık değil.</p>' if (kayit or {}).get('kurum_ici') else ''
     kayit_id = esc(item.get('id') or key)
     ikincil_veri = f' data-ikincil="{esc(",".join((kopya or {}).get("ikincil_idler") or []))}"' if (kopya or {}).get('ikincil_idler') else ''
     from kurum_sayfasi import BOOKMARK
-    cta = (f'<div class="d-cta"><a class="btn btn-ana btn-buyuk" href="{esc(target)}" target="_blank" rel="noopener noreferrer" data-a="resmi_ilan" data-a-h="{esc(key)}">{button}</a>'
+    dugmeler = [(target, button, 'ilan')]
+    if basvur:
+        dugmeler = [(basvur['url'], f'{basvur["yazi"]} ↗', 'basvur')] + ([] if basvur['url'] == target else dugmeler)
+    cta = ('<div class="d-cta">' + ''.join(
+               f'<a class="btn {"btn-ikinci" if n else "btn-ana"} btn-buyuk" href="{esc(adres)}" target="_blank" rel="noopener noreferrer" data-a="resmi_ilan" data-a-h="{esc(key)}" data-a-x="{tur}">{esc(yazi)}</a>'
+               for n, (adres, yazi, tur) in enumerate(dugmeler)) +
            f'<button type="button" class="btn btn-ikinci btn-buyuk" id="kaydet-btn" data-kaydet="{kayit_id}"{ikincil_veri} data-ad="{esc(h1)}" aria-pressed="false">{BOOKMARK}<span data-yazi>Kaydet</span></button>'
            f'<a class="btn btn-ikinci btn-buyuk fr-cta" href="#tartisma" data-a="forum_cta">{SOHBET_IKON}<span data-fr-cta>Soru sor</span></a></div>')
     benzer_html = ''
@@ -1052,7 +1095,7 @@ def detail_page(item, gorsel=None, kayit=None, benzer=None, simdi=None, kopya=No
     rk1 = reklam_alani(REKLAM_SLOT_SAYFA, 'kadro-alti') if dizinli else ''
     rk2 = reklam_alani(REKLAM_SLOT_SAYFA, 'benzer-ustu') if dizinli and benzer_html else ''
     govde = (f'<main id="icerik" class="wrap"><article class="d-bas"><nav class="crumbs" aria-label="Konum"><a href="{kok}">Ana sayfa</a><span aria-hidden="true">/</span><a href="{kok}#ilanlar">İlanlar</a>{kurum_kirinti}</nav>'
-             f'{hero_html(item, gorsel, kayit, simdi)}{kurum_ici_not}{duzeltme_kutusu}{kopya_ust}{cta}{kopya_alt}</article>'
+             f'{hero_html(item, gorsel, kayit, simdi)}{kurum_ici_not}{duzeltme_kutusu}{kopya_ust}{_kapandi_notu(item, key, kapali)}{cta}{kopya_alt}</article>'
              f'<div class="d-ana"><section class="d-bolum">{sections}{bakis}</section>{KANAL_KUTUSU}<section class="d-bolum">{bolum}{diger}</section>{rk1}{tartisma}{rk2}{benzer_html}</div></main>')
     return key, (sayfa_basi(title, description, canonical, kok, 'article', og_gorsel, og_baslik=title)
                  + f'<body class="detail-page"><a class="skip" href="#icerik">İçeriğe geç</a>{ust_html(kok)}{govde}{alt_html(kok)}</body></html>')
@@ -1114,6 +1157,11 @@ def kucuk_ad(metin):
 
 AKRONIMLER = {'BDDK', 'SPK', 'SEDDK', 'İETT', 'TGA', 'VHKİ', 'TKGM', 'GSB', 'TTK', 'MSB', 'MEB', 'SGK', 'DSİ', 'TÜBİTAK', 'TÜİK', 'AFAD', 'DMKA', 'TİBU', 'EGO', 'İSKİ', 'TRT', 'KPSS', 'ALES', 'YDS'}
 
+# Baş harfe çevrilince bozulan ve Türkçede başka anlamı olmayan kısaltmalar: kaynak küçük yazmış olsa da düzeltilir (23 Aralık 2026).
+YAZIM = {'Ösym': 'ÖSYM', 'Tcdd': 'TCDD', 'Tüba': 'TÜBA', 'Tika': 'TİKA', 'Segbis': 'SEGBİS', 'Sbf': 'SBF', 'İibf': 'İİBF', 'Iibf': 'İİBF', 'Ales': 'ALES', 'Yds': 'YDS',
+         'Cbs': 'CBS', 'Tmy': 'TMY', 'Devops': 'DevOps', 'Iı': 'II', 'Iıı': 'III', 'Iv': 'IV', 'Vı': 'VI', 'Vıı': 'VII', 'Vııı': 'VIII', 'Ix': 'IX', '(Kg)': '(KG)'}
+_YAZIM_RE = re.compile(r'\(Kg\)|(?<![\w’\'])(?:' + '|'.join(sorted((k for k in YAZIM if k[0] != '('), key=len, reverse=True)) + r')(?!\w)')
+
 
 def _duzgun(metin):
     """portal.js proper(): Türkçe kurallarıyla küçült, kelime başlarını büyüt."""
@@ -1128,6 +1176,7 @@ def _duzgun(metin):
         kat = lambda s: s.replace('I', 'ı').replace('İ', 'i').lower()
         harita = {kat(w): w for w in ilk}
         sonuc = re.sub(r'[\wçğıöşüÇĞİÖŞÜ]+', lambda m: harita.get(kat(m.group()), m.group()), sonuc)
+    sonuc = re.sub(r'\bT\.c\b', 'T.C', _YAZIM_RE.sub(lambda m: YAZIM[m.group()], sonuc))
     return re.sub(r'\b4/b\b', '4/B', re.sub(r'\bkpss\b', 'KPSS', sonuc, flags=re.I), flags=re.I)
 
 
@@ -1576,6 +1625,8 @@ def main():
         if (sayfa_kopya or {}).get('rol') not in ('ikincil', 'duzeltme') and not dizinlenmez(item):   # kopya/düzeltme ve zayıf sayfa haritaya girmez
             urls.append(BASE + 'ilan/' + key + '/')
             degisim[urls[-1]] = max(str(item.get(a) or '')[:10] for a in ('ilk_gorulme', 'detay_guncelleme', 'guncelleme'))
+            if str(item.get('son_tarih') or '9') < datetime.now(TR).date().isoformat():
+                degisim[urls[-1]] = max(degisim[urls[-1]], str(item['son_tarih'])[:10])   # kapanınca sayfa değişti: Google yeniden okusun
         else:
             haritada_olmayan.add(key)   # ana sayfadaki statik ilan satırlarına da girmez
         count += 1
@@ -1689,7 +1740,7 @@ def main():
         print(f'Uyarı: puan şartı verisi hazırlanamadı: {hata}')
     try:
         import alim_sayfalari   # kamu personel alımı liste sayfaları (/kamu-personel-alimi/): düzey, KPSS şartı ve ilan türüne göre açık ilanlar
-        urls += alim_sayfalari.yaz(docs, BASE, gorunen, sayfa_anahtarlari, haritada_olmayan, datetime.now(TR))
+        urls += alim_sayfalari.yaz(docs, BASE, gorunen, sayfa_anahtarlari, None, datetime.now(TR))   # noindex sayfalar da sayılır: ana sayfa 84, burası 81 diyordu
     except Exception as hata:
         print(f'Uyarı: kamu personel alımı sayfaları üretilemedi: {hata}')
     try:
