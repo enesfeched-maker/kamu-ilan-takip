@@ -5,18 +5,9 @@ Telegram kanalına (@kpsstercihi) ve GitHub Pages sitesine yayınlayan bot. Ama�
 fayda + reklam/sponsor geliri. Sohbet dili Türkçe; kod adları Türkçe.
 
 ## Çalışma düzeni
-- Orkestra şefi: Opus (planlar, karar verir, entegre eder, kendi diff'ini kontrol eder).
-- `.claude/agents/isci.md` (Sonnet, düşük efor): dar kapsamlı kodlama/ayrıştırma işleri.
-- `.claude/agents/denetci.md` (Opus, orta efor): işçi çıktısını inceler, düzeltme listesi verir.
-- Ajanları yalnız büyük/tekrarlı işlerde kullan; küçük işleri doğrudan yap (token tasarrufu).
-- Her özellik ayrı dal + PR; kullanıcı main'e kendisi birleştirir.
+- Her özellik ayrı dal + PR; testler geçince Claude main'e kendisi birleştirir.
 - Push öncesi: `python -m unittest discover -s bot -p 'test_*.py'` hepsi geçmeli.
 - Dosyaların çoğu CRLF satır sonlu; düzenlerken satır sonlarını koru, ilgisiz satır değiştirme.
-
-## Bağlam ve model düzeni (geliştirme oturumları; yz_claude ilan okuma rutini hariç)
-- Oturum `claude --model sonnet --advisor opus` ile açılır: ana oturum Sonnet, danışman Opus.
-- Tüm kod tabanı aramaları ve testler Haiku alt ajanlarına bırakılır: `search` (tarama), `grep` (çağrı konumları), `audit` (denetim + test, kendi worktree'inde). Ana bağlam sade kalır.
-- Hızlı, kesin küçük seçimler (araç seçme, yol seçme, yeniden deneme) danışmana sorulmadan verilir.
 
 ## Mimari
 - `bot/ilan_bot.py`: ana akış. Kariyer Kapısı RSS + ayrıntı API, İŞKUR, SBB → `docs/ilanlar.json`.
@@ -66,7 +57,6 @@ Bakım takvimi: tarayıcı GitHub anahtarı ~30 Aralık 2026 yenilenir; zamanlay
 - Kapsam: kullanıcının gördüğü her metin, istisnasız.
 - Her kelimeyi kontrol et. Kaynağı işe göre seç (Google/YouTube otomatik tamamlama, Türkçe sıklık listesi vb.).
   İnsanların kelimeyi bildiğini varsayma, emin ol. En çok bilinen ve aranan biçimi kullan; cümleler kısa ve sade.
-- Tasarruf kuralı bu kontrolde geçmez.
 - İstisna: ilandaki resmî adlar (kadro ünvanı, bölüm adı, şart) değişmez; gerekirse yanına sade açıklama eklenir.
 - Kanıt: PR açıklamasına 2–3 satır.
 
