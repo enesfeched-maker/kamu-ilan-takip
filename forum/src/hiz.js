@@ -97,6 +97,14 @@ export async function denemeYaz(env, sinir, anahtar, simdi, rastgele = Math.rand
   await env.DB.prepare('INSERT INTO giris_denemeleri (tur, anahtar, olusma) VALUES (?, ?, ?)').bind(sinir.tur, anahtar, simdi).run();
   if (rastgele < 0.01) await denemeTemizle(env, simdi);   // Worker'da zamanlayıcı yok: yazmaların ~%1'inde fırsat temizliği
 }
+// "Başvurdum" yazımı (üye olmayan): bağlantı başına saatte 40, aynı ilana saatte 8 (aynı bağlantıyı paylaşan ev/iş yeri payı). Tek satır iki sınırı da besler.
+export const BASVURU_SINIRI = { tur: 'basvuru_ip', en_cok: 40, ilana: 8, pencere: 3600 };
+export async function basvuruSinirda(env, ip, ilanId, simdi) {
+  const s = await env.DB.prepare(
+    'SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN anahtar = ? THEN 1 ELSE 0 END), 0) AS ilana FROM giris_denemeleri WHERE tur = ? AND anahtar >= ? AND anahtar < ? AND olusma > ?',
+  ).bind(`${ip}:${ilanId}`, BASVURU_SINIRI.tur, `${ip}:`, `${ip};`, simdi - BASVURU_SINIRI.pencere).first();
+  return (s?.n || 0) >= BASVURU_SINIRI.en_cok || (s?.ilana || 0) >= BASVURU_SINIRI.ilana;
+}
 export const cokDeneme = () => hataYanit(429, 'Çok fazla deneme yaptın. Biraz sonra tekrar dene.');
 // Anonim başvuru yazımı için en iyi çaba bellek içi sınır (izolat başına).
 const kovalar = new Map();

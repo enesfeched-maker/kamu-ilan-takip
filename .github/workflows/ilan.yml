@@ -72,13 +72,16 @@ jobs:
             ~/venv-bot/bin/python -m pip install Pillow==11.3.0 beautifulsoup4==4.13.5 pypdf==6.0.0 pdfplumber==0.11.7
           fi
           echo "$HOME/venv-bot/bin" >> "$GITHUB_PATH"
+      # Düşen test her şeyi durdurur: tarama, site üretimi/yayını ve Telegram (sonraki adımlar bu adımın sonucuna bakar).
+      - name: Testleri koş
+        id: testler
+        run: python -m unittest discover -s bot -p 'test_*.py'
       - name: Botu çalıştır
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DUYUR_MEVCUT: ${{ inputs.duyur_mevcut }}
         run: |
-          python -m unittest discover -s bot -p 'test_*.py'
           python - <<'PY'
           import json, os, sys, urllib.parse, urllib.request
           try:
@@ -111,7 +114,7 @@ jobs:
         run: python bot/veri_kaydet.py
       - name: İlan sayfalarını oluştur
         id: portal
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.testler.outcome == 'success' }}
         run: |
           python -m unittest discover -s bot -p 'test_site_uret.py'
           python -m unittest discover -s bot -p 'test_liste_verisi.py'

@@ -4,7 +4,7 @@ class Element {
   get parentElement(){if(!this._pe){this._pe=new Element();}return this._pe;}
   append(...nodes){this.children.push(...nodes);} prepend(...nodes){this.children.unshift(...nodes);}
   replaceChildren(...nodes){this.children=nodes;}
-  setAttribute(k,v){this.attrs[k]=v;} removeAttribute(){}
+  setAttribute(k,v){this.attrs[k]=v;} getAttribute(k){return k in this.attrs?this.attrs[k]:null;} removeAttribute(){}
   querySelectorAll(){return this._qs||[];} querySelector(){return(this._qs||[])[0]||null;}
   replaceWith(){} remove(){} insertBefore(){} insertAdjacentElement(){} contains(){return false;}
   addEventListener(tip,f){(this._ev=this._ev||{})[tip]=(this._ev[tip]||[]).concat(f);} dispatch(tip,e={}){for(const f of (this._ev&&this._ev[tip])||[])f(e);} showModal(){this.open=true;} close(){this.open=false;} scrollIntoView(){} click(){} focus(){} select(){}
@@ -120,7 +120,7 @@ const popData={ok:true,json:async()=>({guncelleme:nowIso,gun:7,ilanlar:{[k(26)]:
 // kategori ağacı: tür etiketinden üst kategori; seçim listeyi süzer
 assert.equal(run("katOf({ilan_turu:'Sözleşmeli Personel İlanları'})"),'sozlesmeli');assert.equal(run("katOf({ilan_turu:'İşçi'})"),'isci');assert.equal(run("katOf({ilan_turu:'Kamu Personeli'})"),'memur');assert.equal(run("katOf({ilan_turu:'Askeri Personel'})"),'diger');assert.equal(run("katOf({ilan_turu:'',kategori:'akademik'})"),'akademik');
 assert.match(text(get('kategoriler')),/Tüm İlanlar4/);assert.match(text(get('kategoriler')),/Memur1/);assert.match(text(get('kategoriler')),/Sözleşmeli Personel1/);
-run("F={...defaultF(),kat:'memur'};render()");assert.equal(satirSay(get('cards')),1,'kategori süzgeci');assert.equal(get('liste-ad').textContent,'Memur');run("F=defaultF();render()");assert.equal(get('liste-ad').textContent,'Kamu Personel İlanları');
+run("F={...defaultF(),kat:'memur'};render()");assert.equal(satirSay(get('cards')),1,'kategori süzgeci');assert.equal(get('liste-ad').textContent,'Memur');run("F=defaultF();render()");assert.equal(get('liste-ad').textContent,'Kamu Personel Alımları');
 // URL eşitleme: İlanlar'dayken yazılır, başka sekmede temizlenir
 run("F={...defaultF(),il:['Ankara'],ogr:'onlisans'};render()");assert.match(ctx.__replaced,/\?il=ankara&ogr=onlisans$/);
 run("showTab('takvim')");assert.equal(ctx.__replaced,'/','filters cleared from URL on other tabs');
@@ -193,7 +193,7 @@ assert.match(b2,/Yalnız profilime uygun/);
 assert.equal(run("uygun(liste[0],profil)"),'tam');assert.equal(run("uygun(liste[1],profil)"),false,'il mismatch');assert.equal(run("uygun(liste[2],profil)"),false,'il mismatch (onlisans listing in Ankara)');
 assert.equal(run("uygun({...liste[0],ogrenim:['onlisans'],puan_turleri:[]},profil)"),'alt','lower level listing');assert.equal(run("uygun({...liste[0],ogrenim:['lisans']},{...profil,ogrenim:'onlisans'})"),false,'higher level listing excluded');assert.equal(run("uygun({...liste[1],il:'Türkiye Geneli',iller:[]},profil)"),'tam','nationwide matches every il');assert.equal(run("uygun({...liste[1],il:'',iller:[]},profil)"),'tam');
 // puan türü ilanda varsa ve kullanıcınınkiyle uyuşmuyorsa sinyal gizlenir
-assert.equal(run("sinyalOf({...liste[0],puan_turleri:['P93']})"),null);assert.match(text(run("sinyalOf({...liste[0],taban_ref:{lisans:{medyan:92.15,n:9}}})")),/Puanın, benzer kadroların taban medyanından 10,0 puan düşük/);
+assert.equal(run("sinyalOf({...liste[0],puan_turleri:['P93']})"),null);assert.match(text(run("sinyalOf({...liste[0],taban_ref:{lisans:{medyan:92.15,n:9}}})")),/Puanın, benzer kadroların ortalama taban puanından 10,0 puan düşük/);
 // kayıtlı son ziyaret doğrulaması
 assert.equal(run("validVisit('2999-01-01T00:00:00Z')"),null,'future visit rejected');assert.equal(run("validVisit('x')"),null);assert.ok(run("validVisit('2026-10-02T05:00:00.000Z')")>0);
 // Tüm Türkiye
@@ -309,7 +309,7 @@ const vp=(o,t)=>Z.run(`validProfile({v:1,ogrenim:'${o}',puan_turu:${JSON.stringi
 assert.equal(vp('lisans','P94'),'P3');assert.equal(vp('onlisans','P3'),'P93');assert.equal(vp('lisans','P999'),'P3');assert.equal(vp('lisans','P25'),'P25');assert.equal(vp('ortaogretim','P93'),'P94');
 // sinyal: puan türü düzeyin taban tablosuyla aynı değilse gösterilmez
 Z.run(`profil=validProfile(${JSON.stringify({...lisAnk,puan_turu:'P25'})})`);assert.equal(Z.run("sinyalOf({...listeTum[0],puan_turleri:[],taban_ref:{lisans:{medyan:70,n:9}}})"),null);
-Z.run(`profil=validProfile(${JSON.stringify(lisAnk)})`);assert.match(text(Z.run("sinyalOf({...listeTum[0],puan_turleri:[],taban_ref:{lisans:{medyan:80,n:9}}})")),/Puanın, benzer kadroların taban medyanından 4,5 puan düşük/);assert.match(text(Z.run("sinyalOf({...listeTum[0],puan_turleri:[],taban_ref:{lisans:{medyan:80,n:9}}})")),/4,5 puan geride/);
+Z.run(`profil=validProfile(${JSON.stringify(lisAnk)})`);assert.match(text(Z.run("sinyalOf({...listeTum[0],puan_turleri:[],taban_ref:{lisans:{medyan:80,n:9}}})")),/Puanın, benzer kadroların ortalama taban puanından 4,5 puan düşük/);assert.match(text(Z.run("sinyalOf({...listeTum[0],puan_turleri:[],taban_ref:{lisans:{medyan:80,n:9}}})")),/4,5 puan geride/);
 // 11) puan gösterimi
 assert.equal(Z.run("puanTr(75.5)"),'75,5');assert.equal(Z.run("puanTr(75)"),'75');assert.equal(Z.run("puanTr(75.47987)"),'75,47987');assert.equal(Z.run("puanTr(82.15)"),'82,15');
 // 9) + 8) + 12) form
@@ -318,7 +318,7 @@ F1.run("globalThis.__nd=0;{const _n=notify;notify=function(t){if($('profil-dialo
 F1.get('p-hata').hidden=true;const btn=v=>F1.get('p-ogrenim')._qs.find(b=>b.dataset.v===v);
 F1.run('openProfile()');
 assert.equal(F1.get('p-puan').disabled,true,'düzey seçilmeden puan alanı kapalı');assert.equal(F1.get('p-tur').children.length,0,'düzey seçilmeden P3 önseçili değil');
-F1.run('saveProfile()');assert.equal(F1.get('p-hata').hidden,false);assert.match(F1.get('p-hata').textContent,/Önce öğrenim düzeyini seç/);assert.equal(F1.run('profil'),null);
+F1.run('saveProfile()');assert.equal(F1.get('p-hata').hidden,false);assert.match(F1.get('p-hata').textContent,/Önce mezuniyetini seç/);assert.equal(F1.run('profil'),null);
 btn('onlisans').onclick();
 assert.equal(F1.get('p-puan').disabled,false);assert.deepEqual(F1.get('p-tur').children.map(o=>o.value),['P93'],'Önlisans: tek varsayılan');assert.equal(F1.get('p-tur-a').children.length,0,'Önlisans için P1–P48 yok');
 btn('lisans').onclick();assert.deepEqual(F1.get('p-tur').children.map(o=>o.value),['P3','A'],'Lisans: P3 + Diğer');assert.equal(F1.get('p-tur-a').children.length,48);assert.equal(F1.get('p-tur-a').hidden,true);
@@ -389,10 +389,10 @@ assert.match(sayfaYap(sd,PR('lisans',{iller:['Burdur']})),/Görev yeri Burdur se
 assert.match(sayfaYap(sd,PR('lisans',{iller:['Ankara']})),/seçtiğin illerin dışında/);
 assert.match(sayfaYap({...sd,il:'',iller:''},PR('lisans')),/Görev yeri: ülke geneli \/ ilanda belirtilmemiş/);
 assert.match(sayfaYap({...sd,ogr:'',pt:'P3'},PR('onlisans')),/İlan Lisans düzeyi arıyor; senin düzeyin: Önlisans/,'puan türünden çıkan düzey');
-assert.match(sayfaYap({...sd,ogr:'',pt:''},PR('lisans')),/İlanda öğrenim düzeyi belirtilmemiş/);
+assert.match(sayfaYap({...sd,ogr:'',pt:''},PR('lisans')),/İlanda mezuniyet şartı belirtilmemiş/);
 assert.match(sayfaYap({...sd,kurumIci:'1'},PR('lisans')),/Kurum içi yeterlik sınavı/);
 assert.match(sayfaYap({...sd,pt:'P3',ref:JSON.stringify({lisans:{medyan:80,n:9}})},PR('lisans',{puan_turu:'P25'})),/P3 puanı arıyor; puan türün P25/);
-assert.doesNotMatch(sayfaYap({...sd,pt:'',ref:JSON.stringify({lisans:{medyan:80,n:9}})},PR('lisans',{puan_turu:'P25'})),/medyan/,'P25 profiline P3 medyanı gösterilmez');
-assert.match(sayfaYap({...sd,ref:JSON.stringify({lisans:{medyan:80,n:9}})},PR('lisans')),/Puanın, benzer kadroların taban medyanından 4,5 puan düşük/);
+assert.doesNotMatch(sayfaYap({...sd,pt:'',ref:JSON.stringify({lisans:{medyan:80,n:9}})},PR('lisans',{puan_turu:'P25'})),/ortalama taban/,'P25 profiline P3 medyanı gösterilmez');
+assert.match(sayfaYap({...sd,ref:JSON.stringify({lisans:{medyan:80,n:9}})},PR('lisans')),/Puanın, benzer kadroların ortalama taban puanından 4,5 puan düşük/);
 console.log('portal checks passed: timeline groups, manşet, kategori ağacı, query sync + popstate, sidebar filters, liste-based tür/kategori, profile match, pagination, Takvim, Kayıtlı groups, compare only on Kayıtlı, folded ics, validated saved ids, ?profil=1, ?q=.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

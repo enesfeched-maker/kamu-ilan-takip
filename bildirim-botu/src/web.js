@@ -3,6 +3,10 @@
 import { bugunIstanbul, sureDoldu } from './eslestir.js';
 
 const IZINLI_ORIGINLER = /^(https:\/\/kpsstercihi\.com|http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?)$/;
+// Abonelik yazımı sınırları: D1 yazma kotası hesap genelinde ortaktır (forum, analiz). IP sınırı izolat belleğinde, günlük toplam meta tablosunda.
+const ABONE_IP_MAX = 5;
+const ABONE_IP_PENCERE_MS = 60000;
+export const ABONE_GUNLUK_MAX = 1000;
 const DUZEYLER = ['ortaogretim', 'onlisans', 'lisans'];
 const GOVDE_MAX = 4096;
 const ENDPOINT_MAX = 600;
@@ -125,6 +129,32 @@ export async function pushGonder(env, endpoint, fetchFn, simdi = new Date()) {
   }
 }
 
+// ---------------------------------------------------------------- hız sınırı
+
+const ipler = new Map(); // ip -> {t, n}
+export function aboneSiniriSifirla() { ipler.clear(); }
+function ipAsti(ip, ms) {
+  const k = ipler.get(ip);
+  if (!k || ms - k.t >= ABONE_IP_PENCERE_MS) {
+    if (ipler.size > 5000) ipler.clear();
+    ipler.set(ip, { t: ms, n: 1 });
+    return false;
+  }
+  k.n++;
+  return k.n > ABONE_IP_MAX;
+}
+
+// Günün yazılan abonelik sayısını bir artırır; sınır dolduysa yazmadan false döner.
+async function gunlukHak(env, simdi) {
+  const gun = simdi.toISOString().slice(0, 10);
+  const r = await env.DB.prepare("SELECT deger FROM meta WHERE anahtar = 'web_abone_gun'").first();
+  const [g, n] = String(r?.deger || '').split('|');
+  const sayi = g === gun ? Number(n) || 0 : 0;
+  if (sayi >= ABONE_GUNLUK_MAX) return false;
+  await env.DB.prepare("INSERT OR REPLACE INTO meta (anahtar, deger) VALUES ('web_abone_gun', ?)").bind(`${gun}|${sayi + 1}`).run();
+  return true;
+}
+
 // ---------------------------------------------------------------- HTTP uçları
 
 function corsBasliklari(origin) {
@@ -168,6 +198,7 @@ export async function webIstek(request, env) {
   const v = g.veri;
   try {
     if (ad === '/web/abone') {
+      if (!origin) return hata(403, 'köken izinli değil', origin); // tarayıcı bu istekte Origin'i her zaman yollar
       const ab = v.abonelik;
       if (!ab || typeof ab !== 'object' || !endpointGecerli(ab.endpoint)) return hata(400, 'geçersiz endpoint', origin);
       const keys = ab.keys && typeof ab.keys === 'object' ? ab.keys : {};
@@ -178,11 +209,19 @@ export async function webIstek(request, env) {
       if (typeof bolum !== 'string' || bolum.trim().length > BOLUM_MAX) return hata(400, 'geçersiz bölüm', origin);
       const puan = v.puan === undefined ? null : v.puan;
       if (puan !== null && (typeof puan !== 'number' || !Number.isFinite(puan) || puan < 1 || puan > 100)) return hata(400, 'geçersiz puan', origin);
+      const p256dh = keys.p256dh ?? null, auth = keys.auth ?? null, simdi = new Date();
+      const eski = await env.DB.prepare('SELECT p256dh, auth, duzey, bolum, puan, aktif FROM web_aboneler WHERE endpoint = ?').bind(ab.endpoint).first();
+      if (eski && eski.aktif === 1 && eski.p256dh === p256dh && eski.auth === auth && eski.duzey === v.duzey && eski.bolum === bolum.trim() && eski.puan === puan) {
+        return yanit({ tamam: true }, 200, origin); // aynı kayıt: yazma yok
+      }
+      if (ipAsti(request.headers.get('CF-Connecting-IP') || '?', simdi.getTime()) || !(await gunlukHak(env, simdi))) {
+        return hata(429, 'Çok fazla istek; biraz sonra tekrar dene.', origin);
+      }
       await env.DB.prepare(
         `INSERT INTO web_aboneler (endpoint, p256dh, auth, duzey, bolum, puan, olusturma, aktif) VALUES (?, ?, ?, ?, ?, ?, ?, 1)
          ON CONFLICT(endpoint) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth, duzey = excluded.duzey,
            bolum = excluded.bolum, puan = excluded.puan, aktif = 1`,
-      ).bind(ab.endpoint, keys.p256dh ?? null, keys.auth ?? null, v.duzey, bolum.trim(), puan, new Date().toISOString()).run();
+      ).bind(ab.endpoint, p256dh, auth, v.duzey, bolum.trim(), puan, simdi.toISOString()).run();
       return yanit({ tamam: true }, 200, origin);
     }
     if (!endpointGecerli(v.endpoint)) return hata(400, 'geçersiz endpoint', origin);

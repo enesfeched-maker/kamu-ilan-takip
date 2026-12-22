@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { webIstek, webUygunMu, bolumKelimeleri, katla, endpointGecerli, jwtOnbellekTemizle } from '../src/web.js';
+import { webIstek, webUygunMu, bolumKelimeleri, katla, endpointGecerli, jwtOnbellekTemizle, aboneSiniriSifirla, ABONE_GUNLUK_MAX } from '../src/web.js';
 import { cronCalistir } from '../src/bildirim.js';
 import worker from '../src/index.js';
 import { sahteDB, hepsi, say } from './sahte-c.js';
@@ -21,7 +21,7 @@ async function vapidAnahtarlari() {
 }
 
 const istek = (yol, govde, ek = {}) => new Request('https://w.test' + yol, {
-  method: 'POST', headers: { 'Content-Type': 'application/json', ...(ek.baslik || {}) }, body: typeof govde === 'string' ? govde : JSON.stringify(govde),
+  method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://kpsstercihi.com', ...(ek.baslik || {}) }, body: typeof govde === 'string' ? govde : JSON.stringify(govde),
 });
 const abone = (ek = {}) => ({ abonelik: { endpoint: EP, keys: { p256dh: 'BPabc-_123', auth: 'au-th_1' } }, duzey: 'lisans', bolum: 'Hukuk', puan: 70, ...ek });
 
@@ -51,6 +51,27 @@ test('rota: bozuk endpoint, düzey, puan, bölüm uzunluğu ve büyük gövde re
   assert.equal(await durum(istek('/web/bilinmeyen', {})), 404);
   assert.equal(await durum(istek('/web/sil', { endpoint: 'ftp://x' })), 400);
   assert.equal(say(raw, 'SELECT COUNT(*) AS n FROM web_aboneler').n, 0);
+});
+
+test('rota: abonelik yağmuru IP ve günlük sınıra takılır; değişmeyen kayıt yazılmaz; kökensiz istek reddedilir', async () => {
+  aboneSiniriSifirla();
+  const { DB, raw, sayac } = sahteDB();
+  const env = { DB };
+  const yolla = async (n, ip) => (await webIstek(istek('/web/abone', abone({ abonelik: { endpoint: `${EP}${n}` } }), { baslik: { 'CF-Connecting-IP': ip } }), env)).status;
+  for (let i = 0; i < 5; i++) assert.equal(await yolla(i, '203.0.113.1'), 200);
+  assert.equal(await yolla(5, '203.0.113.1'), 429);
+  const once = sayac.sql;
+  assert.equal(await yolla(0, '203.0.113.1'), 200);
+  assert.equal(sayac.sql - once, 1); // yalnız okuma
+  assert.equal(await yolla(5, '203.0.113.2'), 200);
+  raw.prepare("UPDATE meta SET deger = ? WHERE anahtar = 'web_abone_gun'").run(`${new Date().toISOString().slice(0, 10)}|${ABONE_GUNLUK_MAX}`);
+  assert.equal(await yolla(6, '203.0.113.3'), 429);
+  raw.prepare("UPDATE meta SET deger = ? WHERE anahtar = 'web_abone_gun'").run(`2026-01-01|${ABONE_GUNLUK_MAX}`);
+  assert.equal(await yolla(6, '203.0.113.3'), 200); // yeni gün
+  assert.equal(say(raw, 'SELECT COUNT(*) AS n FROM web_aboneler').n, 7);
+  const kokensiz = new Request('https://w.test/web/abone', { method: 'POST', body: JSON.stringify(abone()) });
+  assert.equal((await webIstek(kokensiz, env)).status, 403);
+  aboneSiniriSifirla();
 });
 
 test('rota: CORS izinli/izinsiz köken, OPTIONS ön kontrol, GET reddi', async () => {

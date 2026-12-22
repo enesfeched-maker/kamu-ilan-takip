@@ -1249,7 +1249,7 @@
     function gonder(g, ust) {
       var istek = ust && baslikId
         ? api('/baslik/' + baslikId + '/yanit', { yontem: 'POST', govde: { govde: g, ust_id: ust } })
-        : api('/ilan/' + encodeURIComponent(ilan) + '/yanit', { yontem: 'POST', govde: { govde: g, ilan_baslik: ad } });
+        : api('/ilan/' + encodeURIComponent(ilan) + '/yanit', { yontem: 'POST', govde: { govde: g } });
       return istek.then(function () { iz('forum_yanit', 'ilan'); return yukle(); });
     }
     yaziciBagla(kap, 'ilan-' + ilan, gonder);

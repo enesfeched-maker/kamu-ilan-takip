@@ -43,6 +43,14 @@ AYLAR = {
 }
 
 
+def _kucuk(s):
+    """Uzunluğu değiştirmeden küçültür, ı/i ayrımını kaldırır: "KASIM", "Kasım" ve "KASİM" aynı olur."""
+    return s.replace("İ", "i").replace("I", "i").lower().replace("ı", "i")
+
+
+AY_NO = {_kucuk(ad): no for ad, no in AYLAR.items()}
+
+
 def simdi():
     return datetime.now(TR)
 
@@ -64,13 +72,12 @@ def duz_metin(s):
 
 def tarih_bul(metin):
     """Metindeki son başvuru tarihini bulur (23 Ocak 2026 veya 23.01.2026)."""
-    kucuk = metin.lower()
-    i = kucuk.find("son başvuru")
+    i = _kucuk(metin).find("son başvuru")
     if i < 0:
         return None  # Başlıktaki yayın/başlangıç tarihini son tarih sanma.
     parca = metin[i:]
     for m in re.finditer(r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(\d{4})", parca):
-        ay = AYLAR.get(m.group(2).lower())
+        ay = AY_NO.get(_kucuk(m.group(2)))
         if ay:
             try:
                 return date(int(m.group(3)), ay, int(m.group(1))).isoformat()
@@ -1526,7 +1533,7 @@ def acil_kaydet():
     veri['telegram_bekleyen'] = sorted(set(d['bekleyen']) - gonderilen)
     veri['telegram_mesajlari'] = dict(sorted({**veri.get('telegram_mesajlari', {}), **d['mesajlar']}.items()))
     veri['telegram_duyuru_yanitlari'] = dict(sorted({**veri.get('telegram_duyuru_yanitlari', {}), **d['yanitlar']}.items()))
-    for anahtar in ('telegram_toplu_hatirlatma_gunu', 'telegram_aksam_gunu'):
+    for anahtar in ('telegram_toplu_hatirlatma_gunu', 'telegram_aksam_gunu', 'telegram_son_ilan'):
         if d.get(anahtar):
             veri[anahtar] = d[anahtar]
     veri['telegram_yayin_surumu'] = d['surum']
@@ -1894,6 +1901,8 @@ def _ana():
             yanit_kaydet(yanitlar, karar, i, simdi().date().isoformat())
             giden_ilan += 1
             son_ilan = simdi().isoformat(timespec='seconds')
+            if _ACIL:
+                _ACIL['telegram_son_ilan'] = son_ilan
             if orijinal is not None and duyuru_turu_iptal_mi(i) and karar['tam']:
                 orijinal['iptal_edildi'] = i['id']  # kısmi (tek kadro) iptallerde ilan açık kalır
             adet += 1
@@ -1936,6 +1945,8 @@ def _ana():
         adet += 1
         giden_ilan += 1
         son_ilan = simdi().isoformat(timespec='seconds')
+        if _ACIL:
+            _ACIL['telegram_son_ilan'] = son_ilan
         print(f"Telegram'a ilan gönderildi: {i['baslik']}")
         time.sleep(3.2)
     if ilk_calisma and not a.duyur_mevcut:
