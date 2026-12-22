@@ -214,14 +214,22 @@
    "bitis": "2027-01-08",
    "sorular": [
     {
-     "soru": "Zabıta alımında sözlü ve uygulamalı sınav var mı?",
-     "cevap": "Evet, Gerede Belediyesi ilanında sözlü ve uygulamalı sınav var. Sınav 15 Ocak 2027 saat 09:30'da yapılacak.",
+     "soru": "Gerede Belediyesi zabıta alımında sözlü ve uygulamalı sınav var mı?",
+     "cevap": "Evet. Gerede Belediyesi'nin zabıta memuru alımında sözlü ve uygulamalı sınav var. Sınav 15 Ocak 2027 saat 09.30'da yapılacak.",
      "kaynak": "sbb-d1eb32dc9bfe5de170778384",
      "alinti": "Sözlü ve uygulamalı sınav 15 Ocak 2027 saat 09:30'da yapılacaktır."
     }
    ],
    "neden": "Sözlü sınav ve Bursa zabıta alımı aramalarına, sayfada doğrudan cevap olmadığı için yazıldı.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "Zabıta alımında sözlü ve uygulamalı sınav var mı?",
+     "karar": "duzelt",
+     "neden": "Genel soruya tek bir belediyenin ilanıyla cevap verilmişti; soruya kurum adı eklendi."
+    }
+   ]
   },
   {
    "konu": "kurum:devlet hava meydanları",
@@ -233,9 +241,9 @@
    "sorular": [
     {
      "soru": "Devlet Hava Meydanları Apron Memuru alımı şartları nelerdir?",
-     "cevap": "Devlet Hava Meydanları İşletmesi 12 Apron Memuru alıyor. Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak gerekir. B sınıfı sürücü belgesi de istenir. Vardiyalı çalışılır.",
+     "cevap": "KPSS P3 puanıyla 12 Apron Memuru alınıyor. Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak gerekir. B sınıfı sürücü belgesi istenir. Renk körlüğü, ileri derecede işitme ya da görme kaybı, epilepsi ve kekemelik olmamalı. Vardiyalı çalışılır.",
      "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=97f45197-86c1-4dad-9c4a-b6a11663a76a",
-     "alinti": "unvan: Apron Memuru, adet: 12, ogrenim: lisans, puan_turu: P3, kosullar: Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak. | B sınıfı sürücü belgesi sahibi olmak. | Vardiyalı çalışılır."
+     "alinti": "unvan: Apron Memuru, adet: 12, ogrenim: lisans, puan_turu: P3, kosullar: Havacılık Yönetimi, Havacılık işletmeciliği, Havacılık, Sivil Hava İşletmeciliği, Sivil Havacılık İşletmeciliği veya Sivil Hava Ulaştırma İşletmeciliği lisans programlarının birinden mezun olmak. | B sınıfı sürücü belgesi sahibi olmak. | Vardiyalı çalışılır. | Sağlık kurulu raporu gerekir: renk körlüğü, ileri derecede işitme ya da görme kaybı, epilepsi ve kekemelik olmamalı."
     },
     {
      "soru": "Devlet Hava Meydanları Memur alımında hangi bölüm istiyor?",
@@ -245,7 +253,20 @@
     }
    ],
    "neden": "Personel alımı şartları aramasına, açık DHMİ ilanındaki Apron Memuru, Memur kadrosu ve başvuru tarihi ile cevap verildi.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "Devlet Hava Meydanları Apron Memuru alımı şartları nelerdir?",
+     "karar": "duzelt",
+     "neden": "Şartlar eksikti; kaynakta yazan sağlık raporu şartı ve puan türü eklendi."
+    },
+    {
+     "soru": "Devlet Hava Meydanları Memur alımında hangi bölüm istiyor?",
+     "karar": "yayinla",
+     "neden": "Cevap kaynaktaki Memur kadrosu şartıyla birebir uyuyor ve sayfada yok."
+    }
+   ]
   },
   {
    "konu": "kurum:nevşehir hacı bektaş veli üniversite",
@@ -257,13 +278,21 @@
    "sorular": [
     {
      "soru": "Nevşehir Hacı Bektaş Veli Üniversitesi sözleşmeli personel alımında hangi kadrolar var?",
-     "cevap": "Toplam 34 kişi alınacak: 1 Kütüphaneci, 31 Destek Personeli ve 2 Teknisyen.",
+     "cevap": "1 Kütüphaneci (lisans, P3), 31 Destek Personeli ve 2 Teknisyen (lise, P94) alınacak. Destek Personeli için lise ya da dengi okul mezunu olmak yeter; öncelikle temizlik işlerinde çalışır. Teknisyen için lisenin elektrik-elektronik ya da endüstriyel otomasyon alanlarından mezun olmak gerekir.",
      "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=68b4a31f-65fc-48cc-bd15-eef8ff700446",
-     "alinti": "Toplam 34 kişi — 1 Kütüphaneci • 31 Destek Personeli • 2 Teknisyen"
+     "alinti": "unvan: Kütüphaneci, adet: 1, ogrenim: lisans, puan_turu: P3, il: Nevşehir, kosullar: Bilgi ve Belge Yönetimi, Dokümantasyon ve Enformasyon, Arşivcilik, Kütüphanecilik, Kütüphanecilik ve Bilgi Çalışmaları lisans programlarının birinden mezun olmak. | unvan: Destek Personeli, adet: 31, ogrenim: ortaogretim, puan_turu: P94, il: Nevşehir, kosullar: Lise ve dengi okullardan mezun olmak. | Öncelikle temizlik işlerinde görevlendirilir. | unvan: Teknisyen, adet: 2, ogrenim: ortaogretim, puan_turu: P94, il: Nevşehir, kosullar: Lisenin Elektrik-Elektronik Teknolojisi Alanı ve Dallarından, Endüstriyel Otomasyon Teknolojileri Alanı - Endüstriyel Elektronik Dalından veya Endüstriyel Otomasyon Teknolojileri Alanı - Endüstriyel Kontrol Dalından mezun olmak."
     }
    ],
    "neden": "Personel alımı ve sözleşmeli personel aramalarına kurum sayfasında doğrudan cevap yoktu; ilan kaynağındaki kadro ve tercih bilgisiyle cevaplandı.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "Nevşehir Hacı Bektaş Veli Üniversitesi sözleşmeli personel alımında hangi kadrolar var?",
+     "karar": "duzelt",
+     "neden": "Kadro adları sayfada zaten vardı; yeni bilgi olsun diye öğrenim düzeyi, puan türü ve şartlar eklendi."
+    }
+   ]
   }
  ]
 }
