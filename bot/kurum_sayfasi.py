@@ -40,8 +40,10 @@ def kurum_adi(k):
     """Görünen kurum adı: Türkçe düzgün yazım, 've/ile/veya' küçük, parantezli kısaltmalar (SEDDK) büyük."""
     s = _su()._duzgun(k)
     for kis in re.findall(r'\(([A-ZÇĞİÖŞÜ0-9]{2,8})\)', k or ''):
+        if kurum_anahtari(kis) in IL_ANAHTAR:   # 'KADIKÖY (İSTANBUL) BELEDİYE BAŞKANLIĞI': il adı kısaltma değildir
+            continue
         s = re.sub(r'\(' + re.escape(_su()._duzgun(kis)) + r'\)', f'({kis})', s)
-    s = re.sub(r'^T\.c\.\s*(\S)', lambda m: 'T.C. ' + ('İ' if m.group(1) == 'i' else m.group(1).upper()), s)   # "T.c.devlet" -> "T.C. Devlet"
+    s = re.sub(r'^T\.[cC]\.\s*(\S)', lambda m: 'T.C. ' + ('İ' if m.group(1) == 'i' else m.group(1).upper()), s)   # "T.c.devlet" -> "T.C. Devlet"
     return re.sub(r'\bA\.[sş]\.?(?=\s|$)', 'A.Ş.', s)   # "A.ş" -> "A.Ş." (anonim şirket eki)
 
 
@@ -173,6 +175,8 @@ def temiz_baslik(i):
     """Başlıktan baştaki kurum adı (ve kurum adı kekemesi) atılır."""
     b = ' '.join(str(i.get('baslik') or '').split())
     kurum = str(i.get('kurum') or '')
+    if not re.match(r'T\.\s*C\.', kurum):   # 'T.C. Sağlık Bakanlığı Taşra…': kurum adı yine baştaymış gibi atılsın
+        b = re.sub(r'^T\.\s*C\.\s*(?=\S)', '', b)
     kisa = re.sub(r'\s+(rektörlüğü|başkanlığı|genel müdürlüğü)$', '', kucuk(kurum))
     for hedef in (kucuk(kurum), kisa):
         if not hedef:
@@ -223,6 +227,9 @@ def kisa_manset(adlar, sinir=MANSET_SINIRI):
     """(manşet, gösterilen kadro sayısı). En kalabalık üç kadro yan yana; sınırı aşarsa önce ortak ad bir kez yazılır
     ('Uzman Personel (Mühendislik), Uzman Personel (İİBF)' -> 'Uzman Personel (Mühendislik, İİBF)'), o da sığmazsa
     iki, sonra tek kadro gösterilir (kalanı '+N' rozetinde)."""
+    sirali = [re.fullmatch(r'(.*\D)\s+\d{1,2}', a.strip()) for a in adlar]
+    if len(adlar) > 1 and all(sirali) and len({m.group(1) for m in sirali}) == 1:   # 'Alan Uzmanı 1, Alan Uzmanı 4, Alan Uzmanı 2 +1' -> 'Alan Uzmanı'
+        return sirali[0].group(1), len(adlar)
     for adet in (3, 2, 1):
         secili = adlar[:adet]
         metin = ', '.join(secili)
@@ -608,7 +615,6 @@ def kurum_hub_sayfasi(girdiler, simdi=None):
         harf = ad.strip()[:1]
         harf = 'İ' if harf == 'i' else harf.upper() if harf != 'ı' else 'I'
         gruplar.setdefault(harf if harf.isalpha() else '#', []).append((ad, slug, acik, toplam))
-    toplam_acik = sum(g[2] for g in girdiler)
     bolumler = ''
     for harf in sorted(gruplar, key=lambda h: _tr_sira(h)):
         satirlar = ''.join(
@@ -616,9 +622,9 @@ def kurum_hub_sayfasi(girdiler, simdi=None):
             for ad, slug, acik, toplam in gruplar[harf])
         bolumler += f'<section class="bolum"><div class="bolum-bas"><h2>{esc(harf)}</h2></div><ul>{satirlar}</ul></section>'
     baslik = 'Kurumlar: kamu ilanı yayımlayan kurumlar'
-    aciklama = (f'Kamu ilanı yayımlayan {len(girdiler)} kurumun personel alım ilanları ve KPSS yerleştirme geçmişi; '
-                f'şu an {toplam_acik} başvurusu açık ilan var. Kurumlar ada göre sıralı.')
-    giris = (f'{len(girdiler)} kurumun sayfası var; bu kurumlarda şu an {toplam_acik} başvurusu açık ilan bulunuyor. '
+    aciklama = (f'Kamu ilanı yayımlayan {len(girdiler)} kurumun personel alım ilanları ve KPSS yerleştirme geçmişi. '
+                'Kurumlar ada göre sıralı.')
+    giris = (f'{len(girdiler)} kurumun sayfası var. '
              'Kurum adına tıklayınca ilanlarını ve varsa geçmiş KPSS yerleştirme sonuçlarını görürsün.')
     canonical = su.BASE + 'kurum/'
     icerik = (f'<section class="kp-hero"><div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="{kok}">Ana sayfa</a><span aria-hidden="true">/</span><span>Kurumlar</span></nav>'

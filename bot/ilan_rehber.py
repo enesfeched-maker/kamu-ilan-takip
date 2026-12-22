@@ -162,8 +162,14 @@ def sorular(item, ad, toplam=None, simdi=None):
         if sartlar:
             parca.append(f'Öne çıkan şartlar: {", ".join(sartlar[:4])}.')
         sonuc.append((f'{ad} için kimler başvurabilir?', ' '.join(parca)))
-    kanal = basvuru_kanali(item)
-    if kanal == 'iskur':
+    from basvuru_yolu import basvuru_yolu
+    yol = basvuru_yolu(item) or {}
+    kanal = basvuru_kanali(item) if yol.get('tur') in (None, 'iskur', 'kariyer') else None
+    if yol.get('tur') == 'elden':
+        sonuc.append((f'{ad} başvurusu nereden yapılır?', 'Şahsen.' if yol['yer'] == 'Şahsen' else f'{yol["yer"]} ile.'))
+    elif yol and not kanal:
+        sonuc.append((f'{ad} başvurusu nereden yapılır?', f'{yol["yer"]} üzerinden.'))
+    elif kanal == 'iskur':
         sonuc.append((f'{ad} başvurusu nereden yapılır?', 'İŞKUR üzerinden (İŞKUR hesabı ya da hizmet merkezleri).'))
     elif kanal == 'kariyer':
         sonuc.append((f'{ad} başvurusu nereden yapılır?', 'e-Devlet şifresiyle Kariyer Kapısı üzerinden.'))

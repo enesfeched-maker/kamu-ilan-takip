@@ -282,10 +282,10 @@ def meslek_sayfasi(base, slug, ad, acik, gecmis, puanlar, simdi, sayfali=None, d
     return canonical, html, dizin
 
 
-def hub_sayfasi(base, ozetler, simdi):
-    """ozetler: [(slug, ad, açık ilan sayısı, geçmiş ilan sayısı)]."""
+def hub_sayfasi(base, ozetler, simdi, toplam=None):
+    """ozetler: [(slug, ad, açık ilan sayısı, geçmiş ilan sayısı)]; toplam: tekil açık ilan (bir ilan birden çok mesleğe girer, toplanmaz)."""
     kok = '../'
-    toplam = sum(o[2] for o in ozetler)
+    toplam = sum(o[2] for o in ozetler) if toplam is None else toplam
     satirlar = ''.join(f'<li><a href="{esc(s)}/">{esc(ad)} alımı</a> — ' + (f'{tam(a)} açık ilan' if a else 'şu an açık ilan yok') + '</li>' for s, ad, a, _ in ozetler)
     giris = (f'{tam(len(ozetler))} meslek için başvurusu açık kamu ilanları, başvurusu biten ilanlar ve KPSS taban puanları. '
              f'{_tarih(simdi.date().isoformat())} itibarıyla bu mesleklerde {tam(toplam)} açık ilan var.')
@@ -307,7 +307,7 @@ def yaz(docs, base, ilanlar=None, sayfali=None, noindex=None, simdi=None, ham=No
     if ilanlar:
         adaylar = si.sec(ilanlar, {k.get('key') for k in ilanlar} if sayfali is None else sayfali, noindex or set(), simdi, en_cok=len(ilanlar))
     gecmis_tum = gecmis_kayitlari(ham, simdi, kopyalar) if ham else []
-    adresler, ozetler, dolu = [], [], []
+    adresler, ozetler, dolu, tekil = [], [], [], set()
     for slug, ad, desen in MESLEKLER:
         acik, gecmis, puanlar = _uyan(desen, adaylar), _uyan(desen, gecmis_tum), puan_ozetleri(docs, desen)
         url, html, dizin = meslek_sayfasi(base, slug, ad, acik, gecmis, puanlar, simdi, sayfali, docs)
@@ -315,12 +315,13 @@ def yaz(docs, base, ilanlar=None, sayfali=None, noindex=None, simdi=None, ham=No
         hedef.parent.mkdir(parents=True, exist_ok=True)
         hedef.write_text(html, encoding='utf-8')
         ozetler.append((slug, ad, len(acik), len(gecmis)))
+        tekil |= {k.get('key') for k in acik}
         if acik or gecmis or puanlar:          # boş sayfa aramada önerilmez
             dolu.append([slug, ad])
         if dizin:
             adresler.append(url)
             ps._degisim_yaz(url, acik)
-    url, html = hub_sayfasi(base, ozetler, simdi)
+    url, html = hub_sayfasi(base, ozetler, simdi, len(tekil))
     (docs / KLASOR / 'index.html').write_text(html, encoding='utf-8')
     (docs / KLASOR / DIZIN).write_text(json.dumps(dolu, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     return [url] + adresler

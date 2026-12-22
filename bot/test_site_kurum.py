@@ -330,6 +330,8 @@ class YeniBicimTests(unittest.TestCase):
         kapali = detail_page(ilan(2, 'A Belediyesi', son_tarih='2026-01-01'), None, None, None, SIMDI)[1]
         self.assertIn('Resmî ilanı aç ↗', kapali)
         self.assertNotIn('Resmî ilana git', kapali)
+        self.assertIn('kapandi-not', kapali)
+        self.assertNotIn('kapandi-not', h)
         yakinda = detail_page(ilan(3, 'A Belediyesi', baslangic_zaman='2026-10-20T09:00:00+03:00'), None, None, None, SIMDI)[1]
         self.assertIn('Başvuru 20 Ekim’de açılıyor', yakinda)
         aralik = detail_page(ilan(4, 'A Belediyesi', baslangic_zaman='2026-12-21T09:00:00+03:00', son_tarih='2026-12-23'), None, None, None, SIMDI)[1]

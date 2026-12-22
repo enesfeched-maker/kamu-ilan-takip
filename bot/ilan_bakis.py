@@ -159,8 +159,9 @@ def bilgiler(item, toplam=None, simdi=None):
                  if not re.search(r'\b(?:yds|ydt|yökdil|toefl|ielts)|yabancı dil', re.split(r'[.;]', metin[max(0, m.start() - 60):m.start()])[-1])), None)
     if puan and not item.get('basvuru_puani_belirtilmemis'):
         sonuc.append(('En düşük puan', puan.group(1) or puan.group(2)))
+    from basvuru_yolu import basvuru_yolu
     from ilan_rehber import basvuru_kanali
-    kanal = {'iskur': 'İŞKUR', 'kariyer': 'Kariyer Kapısı'}.get(basvuru_kanali(item))
+    kanal = (basvuru_yolu(item) or {}).get('yer') or {'iskur': 'İŞKUR', 'kariyer': 'Kariyer Kapısı'}.get(basvuru_kanali(item))
     if kanal:
         sonuc.append(('Başvuru yeri', kanal))
     return sonuc

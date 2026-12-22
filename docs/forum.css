@@ -34,10 +34,10 @@
 .fr-ac>summary:hover{color:var(--fr-ink)}
 
 /* ---------- düğmeler: varsayılan, üstünde, odak, basılı, seçili, devre dışı ---------- */
-.fr-eylem,.fr-cip,.fr-basvurdum,.fr-gonder,.fr-anket-s,.fr-kapat,.fr-yuzen{transition:transform var(--fr-hiz),opacity var(--fr-hiz)}
-.fr-eylem:focus-visible,.fr-cip:focus-visible,.fr-basvurdum:focus-visible,.fr-gonder:focus-visible,.fr-anket-s:focus-visible,.fr-kapat:focus-visible,.fr-yuzen:focus-visible,
+.fr-eylem,.fr-cip,.fr-basvurdum,.fr-gonder,.fr-anket-s,.fr-kapat{transition:transform var(--fr-hiz),opacity var(--fr-hiz)}
+.fr-eylem:focus-visible,.fr-cip:focus-visible,.fr-basvurdum:focus-visible,.fr-gonder:focus-visible,.fr-anket-s:focus-visible,.fr-kapat:focus-visible,
 .fr-ac>summary:focus-visible,.fr-ben>summary:focus-visible,.fr-satir:focus-visible,.fr-sekmeler a:focus-visible{outline:2px solid var(--fr-odak);outline-offset:2px;transition:none}
-.fr-eylem:active,.fr-cip:active,.fr-basvurdum:active,.fr-gonder:active,.fr-anket-s:active,.fr-yuzen:active{transform:scale(.97)}
+.fr-eylem:active,.fr-cip:active,.fr-basvurdum:active,.fr-gonder:active,.fr-anket-s:active{transform:scale(.97)}
 .fr-eylem:disabled,.fr-gonder:disabled,.fr-basvurdum:disabled{background:var(--fr-zemin-2);color:var(--fr-silik);cursor:not-allowed;transform:none}
 .fr-eylem{border:0;border-radius:var(--fr-r-kucuk);background:none;padding:var(--fr-1) var(--fr-2);color:var(--fr-soluk);font:inherit;font-size:13px;font-weight:550;cursor:pointer}
 .fr-eylem:hover{background:var(--fr-zemin-2);color:var(--fr-ink)}
@@ -111,13 +111,6 @@ img.fr-av,svg.fr-av{box-sizing:border-box;max-width:none;padding:0;object-fit:co
 .fr-puan input{width:112px}
 .fr-puan select:focus-visible,.fr-puan input:focus-visible{outline:2px solid var(--fr-odak);border-color:transparent}
 .fr-cta svg{width:18px;height:18px}
-.fr-yuzen{display:none}
-@media (max-width:760px){
-  .fr-yuzen{position:fixed;right:var(--fr-4);bottom:var(--fr-4);z-index:35;display:inline-flex;align-items:center;gap:var(--fr-2);height:44px;padding:0 var(--fr-4) 0 var(--fr-3);border:0;border-radius:var(--fr-hap);background:var(--fr-dugme);color:var(--fr-dugme-yazi);font:inherit;font-size:15px;font-weight:600;box-shadow:var(--fr-golge);cursor:pointer}
-  .fr-yuzen[hidden]{display:none}
-  .fr-yuzen svg{width:18px;height:18px}
-  .d-cta .fr-cta{display:none}
-}
 
 /* ---------- forum sayfası ---------- */
 .fr-kok{max-width:760px;margin-top:var(--fr-2)}
@@ -214,6 +207,6 @@ body.fr-konusmada .fr-toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){
   .fr-yeni .fr-govde{animation:none}
-  .fr-eylem,.fr-cip,.fr-basvurdum,.fr-gonder,.fr-anket-s,.fr-kapat,.fr-yuzen,.fr-ac>summary::after,.fr-toast{transition:none}
+  .fr-eylem,.fr-cip,.fr-basvurdum,.fr-gonder,.fr-anket-s,.fr-kapat,.fr-ac>summary::after,.fr-toast{transition:none}
   .fr-toast{animation:none}
 }

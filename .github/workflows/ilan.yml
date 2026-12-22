@@ -9,6 +9,10 @@ on:
         description: Mevcut ilanları da Telegram'a gönder
         type: boolean
         default: false
+      google_hepsi:
+        description: Açık ilanların hepsini Google'a bildir (ilk kurulum)
+        type: boolean
+        default: false
   push:
     branches: [main]
     # Yerel tarayıcının veri aktarımları ayrı bir tam tarama başlatmaz;
@@ -155,6 +159,19 @@ jobs:
         if: ${{ !cancelled() && (steps.deployment.outcome == 'success' || steps.deployment2.outcome == 'success') }}
         continue-on-error: true
         run: python bot/indexnow.py "$RUNNER_TEMP/eski-sitemap.xml"
+      # Yeni ve değişen açık ilanlar Google'a (yalnız iş ilanı etiketli sayfalar). Gizli değer tanımlı değilse atlanır.
+      - name: Yeni ilanları Google'a bildir
+        if: ${{ !cancelled() && (steps.deployment.outcome == 'success' || steps.deployment2.outcome == 'success') }}
+        continue-on-error: true
+        env:
+          GOOGLE_INDEX_ANAHTARI: ${{ secrets.GOOGLE_INDEX_ANAHTARI }}
+          GOOGLE_HEPSI: ${{ inputs.google_hepsi }}
+        run: |
+          if [ "$GOOGLE_HEPSI" = "true" ]; then
+            python bot/google_bildir.py --hepsi
+          else
+            python bot/google_bildir.py "$RUNNER_TEMP/eski-sitemap.xml"
+          fi
       - name: Yayımlanan ilanları Telegram'a gönder
         id: telegram
         if: ${{ !cancelled() && (steps.deployment.outcome == 'success' || steps.deployment2.outcome == 'success') }}
