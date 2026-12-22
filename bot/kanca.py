@@ -181,8 +181,14 @@ def _bitis(i):
 
 
 def _puan_kayitlari(docs, duzey):
+    docs = Path(docs or ROOT / 'docs')
+    return _puan_oku(docs, duzey, _damga(docs, f'{duzey}.json'))
+
+
+@lru_cache(maxsize=6)
+def _puan_oku(docs, duzey, damga):   # başlık seçimi aynı dosyaları onlarca kez sorar
     from sosyal_motor import _puan_verisi
-    return _puan_verisi(Path(docs or ROOT / 'docs'), duzey)
+    return _puan_verisi(docs, duzey)
 
 
 def _yer(r):
