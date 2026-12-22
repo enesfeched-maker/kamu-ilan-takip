@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-22T06:51:30.604135+00:00",
+ "guncelleme": "2026-12-22T07:25:42.069423+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-22T06:54:53.241433+00:00",
-   "hata_sayisi": 1,
+   "kontrol": "2026-12-22T07:25:55.106034+00:00",
+   "hata_sayisi": 0,
    "ilanlar": [
     {
      "id": "sbb-200fca093af150cbe074f71d",
@@ -194,6 +194,36 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-98464bde7bf5044ed244e34f",
+     "baslik": "KAFKAS ÜNİVERSİTESİ - KAFKAS ÜNİVERSİTESİ DÜZELTME İLANI",
+     "kurum": "KAFKAS ÜNİVERSİTESİ",
+     "kadro": "KAFKAS ÜNİVERSİTESİ DÜZELTME İLANI",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-28",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 22 Aralık - 28 Aralık)",
+     "baslangic_zaman": "2026-12-22T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-22T10:25:47+03:00",
+     "belge_ozeti": "28829e5617b782aa1fcdba58b26c8d11e2ab9c43e9e4145eadb94bdc4530fe92",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "duyuru_turu": "Düzeltme / süre değişikliği",
+     "ozet": "KAFKAS ÜNİVERSİTESİ DÜZELTME İLANI. Son başvuru: 28.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/28829e5617b782aa1fcdba58b26c8d11e2ab9c43e9e4145eadb94bdc4530fe92.pdf",
+     "belge_sha256": "28829e5617b782aa1fcdba58b26c8d11e2ab9c43e9e4145eadb94bdc4530fe92",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "duyuru_cumlesi": ""
+    },
+    {
      "id": "sbb-9cdf401adfc863e460838078",
      "baslik": "MERSİN ÜNİVERSİTESİ - İPTAL İLANI",
      "kurum": "MERSİN ÜNİVERSİTESİ",
@@ -373,6 +403,54 @@
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6,
      "duyuru_cumlesi": "İPTAL İLANI 10/12/2026 tarihli ve 33456 sayılı Resmi Gazete’de yayımlanan Mühendislik ve Mimarlık Fakültesi Makine Mühendisliği Bölümü Makine Teorisi ve Dinamiği Ana Bilim Dalı Doçent kadrosu ilanımız iptal edilmiştir."
+    },
+    {
+     "id": "sbb-b6e78385cfb5eaca91bd6ce7",
+     "baslik": "VAKIFLAR GENEL MÜDÜRLÜĞÜ - 8 MÜFETTİŞ YARDIMCISI ALACAK",
+     "kurum": "VAKIFLAR GENEL MÜDÜRLÜĞÜ",
+     "kadro": "8 MÜFETTİŞ YARDIMCISI ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2027-01-15",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 28 Aralık - 15 Ocak)",
+     "baslangic_zaman": "2026-12-28T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-22T10:25:49+03:00",
+     "belge_ozeti": "7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "8 MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 15.01.2027. 2- GİRİŞ SINAVI BAŞVURUSU 2.1. Adaylar başvurularını 28/12/2026 Pazartesi günü saat 08.3 0’dan 15/01/2027 Cuma günü saat 23.59’a kadar e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) internet adresi üzerinde n gerçekleştirecektir. İlanda belirtilen şartlara uygun olmayan başvurular ile süresi içerisinde yapılma yan başvurular dikkate alınmayacaktır. Şahsen, posta yoluyla veya diğer şekillerde yapılan sınav başvuruları kabul edilmeyecektir. 2.2. Adayların “Giriş Sınavına Başvuru Şartları” kısmında belirtilen ve başvurunun tamamlanması için istenen bilgi ve belgeleri sistem üzerinden kaydetmeleri gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "b) Üniversitelerin en az dört yıllık lisans eğitimi veren hukuk, siyasal bilgiler, iktisat, işletme, iktisadî ve idarî bilimler fakültelerinden veya bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilmiş yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından mezun olmak,"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "c) Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından 2025 ve 2026 yıllarında yapılan Kamu Personeli Seçme Sınavlarının (KPSS A Grubu) birinden KPSSP48 puan türünde en az 80 (seksen) puan almış olmak,"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "ç) Son başvuru tarihi itibarıyla son beş yıl içinde ÖSYM tarafından gerçekleştirilen Yabancı Dil Bilgisi Seviye Tespit Sınavından (YDS/e-YDS) Almanca, Arapça, Fransızca veya İngilizce dillerinin herhangi birinden en az 50 (elli) puan (E seviyesinde) almış olmak veya ÖSYM tarafından eşdeğerliği kabul edilen uluslararası yabancı dil sınavlarından bu puana eşdeğer puan almış olmak (Uluslararası Yabancı Dil Sınavları Eşdeğerlilikleri Dokümanında belirtilen belgelere sahip adayların başvurularının değerlendirilmeye alınabilmesi için Kariyer Kapısına yapılan başvurusu sırasında “Yabancı Dil Sınavı Beyan Bilgileriniz” alanına ilgili dokümanı mutlaka yüklemeleri gerekmektedir.),"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "d) Giriş sınavının yapıldığı yılın ocak ayının birinci günü iti barıyla 35 (otuz beş) yaşını doldurmamış olmak (01.01.1992 ve daha sonra doğanlar başvurabilecektir),"
+      }
+     ],
+     "basvuru_notu": "Başvuru için gerekli tüm bilgi ve belgeler elektronik ort amda (Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr) gönderilecek olup bizzat veya posta yoluyla yapılan, başvuru şartlarını taşımayan, eksik, yanlış ev rakla yapılan başvurular işleme alınmayacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3.pdf",
+     "belge_sha256": "7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P48"
+     ]
     },
     {
      "id": "sbb-464fd3b38fd0d415e5ff4bb7",
@@ -731,6 +809,50 @@
      ]
     },
     {
+     "id": "sbb-b09da8593c950d4a3707f17f",
+     "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ - 1 ARAŞTIRMA GÖREVLİSİ ALACAK",
+     "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
+     "kadro": "1 ARAŞTIRMA GÖREVLİSİ ALACAK",
+     "ilan_turu": "Araştırma Görevlisi",
+     "son_tarih": "2027-01-05",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 5 Ocak)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-22T09:52:44+03:00",
+     "belge_ozeti": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 ARAŞTIRMA GÖREVLİSİ alımı. Son başvuru: 05.01.2027. Adaylar, Üniversitemizin https://akds.erbakan.edu.tr adresinden elektronik ortamda başvurularını yaptıktan sonra alacakları “Öğretim Elemanı Başvuru Formu” ve aşağıda istenilen belgeler ile birlikte ilgili birimlere şahsen veya posta yolu i le başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1- Araştırma görevlisi kadrosuna başvurabilmek için giriş sınavının yapıldığı yılın ocak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olma k gerekir. Devlet yükseköğretim kurumlarının araştırma görevlisi kadrolarına başvurularda tezli yüksek lisans, doktora veya sanatta yeterlik eğitimi öğrencisi olmak şartı aranır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "3- Öğretim görevlisi kadrosuna başvuracak adaylarda en az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak şartı aranır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1- Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, ilgili yöne tmeliğin 7 nci maddenin dördüncü ve beşinci fıkraları kapsamındaki öğretim görevlisi kadrolarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz."
+      }
+     ],
+     "basvuru_notu": "İLAN TAKVİMİ Başvuruda bulunacak adayların ilanın Resmî Gazete’de yayımlandı ğı tarihten itibaren son başvuru tarihine kadar istenen belgeler ile birlikte ilgili birimlere, Rektörlük kadroları için Personel Daire Başkanlığı’na şahsen veya posta yoluyla başvurmaları gerekmektedir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13.pdf",
+     "belge_sha256": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
      "id": "sbb-1a48e05a28680fd52bcff652",
      "baslik": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SüREKLİ İŞÇİ ALACAK",
      "kurum": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
@@ -899,50 +1021,6 @@
      "belge_ogrenim": [
       "onlisans",
       "ortaogretim"
-     ]
-    },
-    {
-     "id": "sbb-b09da8593c950d4a3707f17f",
-     "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ - 1 ARAŞTIRMA GÖREVLİSİ ALACAK",
-     "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
-     "kadro": "1 ARAŞTIRMA GÖREVLİSİ ALACAK",
-     "ilan_turu": "Araştırma Görevlisi",
-     "son_tarih": "2027-01-05",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 5 Ocak)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-22T09:52:44+03:00",
-     "belge_ozeti": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 ARAŞTIRMA GÖREVLİSİ alımı. Son başvuru: 05.01.2027. Adaylar, Üniversitemizin https://akds.erbakan.edu.tr adresinden elektronik ortamda başvurularını yaptıktan sonra alacakları “Öğretim Elemanı Başvuru Formu” ve aşağıda istenilen belgeler ile birlikte ilgili birimlere şahsen veya posta yolu i le başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1- Araştırma görevlisi kadrosuna başvurabilmek için giriş sınavının yapıldığı yılın ocak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olma k gerekir. Devlet yükseköğretim kurumlarının araştırma görevlisi kadrolarına başvurularda tezli yüksek lisans, doktora veya sanatta yeterlik eğitimi öğrencisi olmak şartı aranır."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "3- Öğretim görevlisi kadrosuna başvuracak adaylarda en az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak şartı aranır."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1- Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, ilgili yöne tmeliğin 7 nci maddenin dördüncü ve beşinci fıkraları kapsamındaki öğretim görevlisi kadrolarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz."
-      }
-     ],
-     "basvuru_notu": "İLAN TAKVİMİ Başvuruda bulunacak adayların ilanın Resmî Gazete’de yayımlandı ğı tarihten itibaren son başvuru tarihine kadar istenen belgeler ile birlikte ilgili birimlere, Rektörlük kadroları için Personel Daire Başkanlığı’na şahsen veya posta yoluyla başvurmaları gerekmektedir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13.pdf",
-     "belge_sha256": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
      ]
     },
     {
@@ -5363,7 +5441,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-22T06:54:56.329736+00:00",
+   "kontrol": "2026-12-22T07:25:57.836029+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
