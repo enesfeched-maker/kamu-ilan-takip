@@ -5,9 +5,9 @@ import { oturumUret, oturumCoz, geciciUret, geciciTgKimligi, geciciGoogleKimligi
 import { kayit, girisSifre, girisGoogle, sifreSifirla, benSifre, benKurtarmaKodu, benProfil, benProfilKayitli, benProfilKaydet, benKayitliKaydet, benHesapSil, girisAyari, girisAyariYaniti } from './kayit.js';
 import { epostaKod, epostaDogrula, sifirlaEposta, benEposta } from './eposta.js';
 import { epostaMaskele } from './epostabicim.js';
-import { baslikHizi, yanitHizi, ipSiniri } from './hiz.js';
+import { baslikHizi, yanitHizi, ipSiniri, ipAnahtari, basvuruSinirda, denemeYaz, cokDeneme, BASVURU_SINIRI } from './hiz.js';
 import { asistanYaniti } from './asistan.js';
-import { ilanKaydiGetir } from './ilan.js';
+import { ilanKaydiGetir, ilanSayfasi } from './ilan.js';
 import { yanitBildirimi, anmaBildirimi, takipBildirimi } from './bildirim.js';
 import { ozelKonusmalar, ozelKonusma, ozelYeni, ozelGonder, ozelMesajSil, ozelEngelle, engellenenler, ozelSikayet, yonetimOzelSikayetler, ozelOkunmamis } from './ozel.js';
 import { takipDegistir, takipMi, benTakipler } from './takip.js';
@@ -75,6 +75,9 @@ function corsEkle(yanit, origin, izinli) {
 
 const bekle = (ctx, p) => { const s = Promise.resolve(p).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(s); };
 
+// Bozuk yüzde kodlaması 500 değil, boş (geçersiz) kimlik sayılır.
+const coz = (s) => { try { return decodeURIComponent(s); } catch { return ''; } };
+
 // ---------- yönlendirme ----------
 async function yonlendir(request, env, ctx) {
   const url = new URL(request.url);
@@ -113,7 +116,7 @@ async function yonlendir(request, env, ctx) {
     if ((m = yol.match(/^\/baslik\/(\d+)$/))) return onb(() => baslikGetir(request, env, url, Number(m[1])));
     if ((m = yol.match(/^\/baslik\/(\d+)\/yeni$/))) return onbellekli(url, ctx, anonim, () => yeniYanitlar(request, env, url, Number(m[1])), YENI_ONBELLEK_SN);
     if ((m = yol.match(/^\/uye\/([^/]+)$/))) return onb(() => uyeKartiYaniti(request, env, url, m[1]));
-    if ((m = yol.match(/^\/ilan\/([^/]+)$/))) return onb(() => ilanGetir(request, env, url, decodeURIComponent(m[1])));
+    if ((m = yol.match(/^\/ilan\/([^/]+)$/))) return onb(() => ilanGetir(request, env, url, coz(m[1])));
     return hataYanit(404, 'Bulunamadı.');
   }
 
@@ -151,10 +154,10 @@ async function yonlendir(request, env, ctx) {
     if ((m = yol.match(/^\/baslik\/(\d+)\/yanit$/))) return yanitYaz(request, env, ctx, Number(m[1]));
     if ((m = yol.match(/^\/baslik\/(\d+)\/anket$/))) return anketOyla(request, env, Number(m[1]));
     if ((m = yol.match(/^\/baslik\/(\d+)\/faydali$/))) return baslikFaydaliDegistir(request, env, Number(m[1]));
-    if ((m = yol.match(/^\/ilan\/([^/]+)\/yanit$/))) return ilanYanitYaz(request, env, ctx, decodeURIComponent(m[1]));
+    if ((m = yol.match(/^\/ilan\/([^/]+)\/yanit$/))) return ilanYanitYaz(request, env, ctx, coz(m[1]));
     if ((m = yol.match(/^\/yanit\/(\d+)\/faydali$/))) return faydaliDegistir(request, env, Number(m[1]));
     if ((m = yol.match(/^\/yanit\/(\d+)\/sikayet$/))) return sikayetEt(request, env, Number(m[1]));
-    if ((m = yol.match(/^\/basvuru\/([^/]+)$/))) return basvuruYaz(request, env, decodeURIComponent(m[1]));
+    if ((m = yol.match(/^\/basvuru\/([^/]+)$/))) return basvuruYaz(request, env, coz(m[1]));
     if (yol === '/yonetim/baslik') return yonetimBaslik(request, env);
     if (yol === '/yonetim/gizle') return yonetimGizle(request, env);
     if (yol === '/yonetim/engelle') return yonetimEngelle(request, env);
@@ -167,7 +170,7 @@ async function yonlendir(request, env, ctx) {
   if (yontem === 'DELETE' && (m = yol.match(/^\/arac\/ozel\/(\d+)$/))) return aracOzelSil(request, env, Number(m[1]));
   if (yontem === 'DELETE' && (m = yol.match(/^\/ozel\/mesaj\/(\d+)$/))) return ozelMesajSil(request, env, Number(m[1]));
   if (yontem === 'DELETE' && (m = yol.match(/^\/yanit\/(\d+)$/))) return yanitSil(request, env, Number(m[1]));
-  if (yontem === 'DELETE' && (m = yol.match(/^\/basvuru\/([^/]+)$/))) return basvuruSil(request, env, new URL(request.url), decodeURIComponent(m[1]));
+  if (yontem === 'DELETE' && (m = yol.match(/^\/basvuru\/([^/]+)$/))) return basvuruSil(request, env, new URL(request.url), coz(m[1]));
   return hataYanit(405, 'Yöntem desteklenmiyor.');
 }
 
@@ -688,12 +691,12 @@ async function ilanYanitYaz(request, env, ctx, ilanId) {
   let ad = null;
   if (!b) {
     if (kayit && kayit.baslik) ad = tekSatir(kayit.baslik).slice(0, 160);
-    else {
-      const a = metinDenetle(tekSatir(g.ilan_baslik), 8, 160, 'İlan başlığı');
-      if (a.hata) return a.hata;
-      ad = a.temiz;
+    else {   // başlık istemciden alınmaz: "sistem" adına uydurma ilan başlığı açılamasın
+      const s = await ilanSayfasi(env, ilanId);
+      if (s.durum === 'yok') return hataYanit(404, 'Bu ilan sitede bulunamadı.');
+      if (s.durum === 'hata' || s.baslik.length < 8) return hataYanit(503, 'İlan şu an doğrulanamadı. Biraz sonra tekrar dene.');
+      ad = tekSatir(s.baslik).slice(0, 160);
     }
-    if (ad.length < 8) return hataYanit(400, 'İlan başlığı en az 8 karakter olmalı.');
   }
   const sinir = await yanitHizi(env, uye, simdi());
   if (sinir) return hataYanit(sinir.durum, sinir.hata);
@@ -823,6 +826,16 @@ async function basvuruYaz(request, env, ilanId) {
       return hataYanit(400, 'Puan türü (P3 gibi) ve 40-100 arası puan gerekli.');
     }
     tur = g.puan_turu; puan = Math.round(p * 100) / 100;
+  }
+  const eski = await env.DB.prepare('SELECT puan_turu, puan FROM basvurular WHERE ilan_id = ? AND kimlik = ?').bind(ilanId, kimlik).first();
+  if (eski && (tur === null || (eski.puan_turu === tur && eski.puan === puan))) {   // değişen bir şey yok: yazma da yok
+    return jsonYanit({ tamam: true, basvuru: await basvuruOzeti(env, ilanId, kimlik) });
+  }
+  if (!eski && !(await ilanKaydiGetir(env, ilanId)) && (await ilanSayfasi(env, ilanId)).durum === 'yok') return hataYanit(404, 'Bu ilan sitede bulunamadı.');
+  if (kimlik === g.kimlik) {   // üye değil: kimliği istemci uydurabilir, bağlantı başına kalıcı sınır
+    const ip = await ipAnahtari(request);
+    if (await basvuruSinirda(env, ip, ilanId, simdi())) return cokDeneme();
+    await denemeYaz(env, BASVURU_SINIRI, `${ip}:${ilanId}`, simdi());
   }
   await env.DB.prepare(
     `INSERT INTO basvurular (ilan_id, kimlik, puan_turu, puan, olusma) VALUES (?, ?, ?, ?, ?)

@@ -56,6 +56,36 @@ class Gonder(unittest.TestCase):
         self.assertEqual(sum(m['title'].startswith('Abin için · ⚠️') for m in giden), 1)
 
 
+class Sifre(unittest.TestCase):
+    def test_sifreli_dosya_acilir_iceriği_gorunmez_yanlis_anahtar_hata_verir(self):
+        import json, os, tempfile
+        from pathlib import Path
+        from unittest import mock
+        from cryptography.hazmat.primitives import serialization as s
+        from cryptography.hazmat.primitives.asymmetric import rsa
+
+        def cift():
+            g = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+            return (g.private_bytes(s.Encoding.PEM, s.PrivateFormat.PKCS8, s.NoEncryption()).decode(),
+                    g.public_key().public_bytes(s.Encoding.PEM, s.PublicFormat.SubjectPublicKeyInfo))
+        gizli, acik = cift()
+        veri = {'Abin|' + KK: {'karar': 'belki', 'neden': 'şart', 'kisi': 'Abin', 'gonderildi': 't'}}
+        with tempfile.TemporaryDirectory() as k:
+            yol = Path(k) / 'kisisel.enc'
+            yol.write_text(json.dumps(kb.sifrele(veri, acik)), encoding='utf-8')
+            self.assertNotIn('Abin', yol.read_text(encoding='utf-8'))
+            with mock.patch.dict(os.environ, KISISEL_ANAHTAR=gizli):
+                self.assertEqual(kb.durum_oku(yol), veri)
+            self.assertEqual(kb.durum_oku(Path(k) / 'yok'), {})
+            with mock.patch.dict(os.environ, KISISEL_ANAHTAR=cift()[0]), self.assertRaises(Exception):
+                kb.durum_oku(yol)
+            with mock.patch.dict(os.environ, KISISEL_ANAHTAR=''), self.assertRaises(SystemExit):
+                kb.durum_oku(yol)
+
+    def test_depoda_sifresiz_karar_dosyasi_yok(self):
+        self.assertFalse((kb.ROOT / 'denetim' / 'kisisel.json').exists())
+
+
 class KanalAdi(unittest.TestCase):
     def test_gorunmez_karakter_ve_adres_atilir(self):
         import kisisel_bildirim as kb

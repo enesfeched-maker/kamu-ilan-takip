@@ -56,11 +56,19 @@ export async function telegramImzala(token, alanlar) {
   return hex(await hmacSha256(await sha256(token), satir));
 }
 
+// Testler ağa çıkmaz. Sitede sayfası olan ilanlar: UUID ve csb-12345; başka her adres 404.
+export const ILAN_SAYFA_BASLIGI = 'Deneme kurumu 2026 sözleşmeli personel alımı';
+const ilanSayfasi = (url) => (url === `${SITE}ilan/${UUID}/` || url === `${SITE}ilan/csb-12345/`
+  ? new Response(`<html><head><title>${ILAN_SAYFA_BASLIGI}</title></head></html>`) : null);
+globalThis.fetch = async (url) => ilanSayfasi(String(url)) || new Response('yok', { status: 404 });
+
 // globalThis.fetch'i geçici değiştir
 export function sahteFetch(isleyici) {
   const eski = globalThis.fetch;
   const cagrilar = [];
-  globalThis.fetch = async (url, secenek) => { cagrilar.push({ url: String(url), secenek }); return isleyici(String(url), secenek); };
+  globalThis.fetch = async (url, secenek) => {
+    const sayfa = ilanSayfasi(String(url)); if (sayfa) return sayfa;
+    cagrilar.push({ url: String(url), secenek }); return isleyici(String(url), secenek); };
   return { cagrilar, geri: () => { globalThis.fetch = eski; } };
 }
 

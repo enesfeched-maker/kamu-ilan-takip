@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ortam, cagir, uyeGirisi, zamaniGeriAl, kayitEskit, telegramImzala, ilanSiteFetch, sahteFetch, ORNEK_ILAN, UUID } from './yardim.js';
+import { ortam, cagir, uyeGirisi, zamaniGeriAl, kayitEskit, telegramImzala, ilanSiteFetch, sahteFetch, ORNEK_ILAN, ILAN_SAYFA_BASLIGI, UUID } from './yardim.js';
 
 const YONETICI = { 'X-Yonetici': 'yonetici-anahtar' };
 const BASLIK = { kategori: 'puan', baslik: 'P3 puanıyla tercih nasıl olur?', govde: 'Merhaba, bu yıl P3 puanıyla hangi kurumlar mantıklı olur?' };
@@ -189,17 +189,17 @@ test('ilan: tembel başlık + asistan yanıtı + /ilan ve /ozet', async () => {
   } finally { f.geri(); }
 });
 
-test('ilan: kayıt yoksa istemci başlığı kullanılır ve denetlenir', async () => {
+test('ilan: listede yoksa başlık sayfadan alınır, istemcinin yazdığı ad kullanılmaz; sayfası da yoksa 404', async () => {
   const env = ortam();
   const f = ilanSiteFetch([]);
   try {
     const u = await eskiUye(env, 'Soran2');
     const yol = '/ilan/csb-12345/yanit';
-    assert.equal((await cagir(env, 'POST', yol, { token: u.token, govde: { govde: 'merhaba ilan' } })).durum, 400); // başlık yok
-    assert.equal((await cagir(env, 'POST', yol, { token: u.token, govde: { govde: 'merhaba ilan', ilan_baslik: 'Bak https://evil.com/ çok güzel ilan' } })).durum, 422);
-    const ok = await cagir(env, 'POST', yol, { token: u.token, govde: { govde: 'merhaba ilan', ilan_baslik: '  Temiz   bir ilan başlığı  ' } });
+    assert.equal((await cagir(env, 'POST', '/ilan/csb-99999/yanit', { token: u.token, govde: { govde: 'merhaba ilan', ilan_baslik: 'Uydurma bir ilan başlığı' } })).durum, 404);
+    assert.equal(env.DB.ham.prepare("SELECT COUNT(*) AS n FROM basliklar WHERE ilan_id = 'csb-99999'").get().n, 0);
+    const ok = await cagir(env, 'POST', yol, { token: u.token, govde: { govde: 'merhaba ilan', ilan_baslik: 'Uydurma bir ilan başlığı' } });
     assert.equal(ok.durum, 201); assert.equal(ok.json.yanitlar.length, 1);
-    assert.equal(env.DB.ham.prepare("SELECT baslik FROM basliklar WHERE ilan_id = 'csb-12345'").get().baslik, 'Temiz bir ilan başlığı');
+    assert.equal(env.DB.ham.prepare("SELECT baslik FROM basliklar WHERE ilan_id = 'csb-12345'").get().baslik, ILAN_SAYFA_BASLIGI);
   } finally { f.geri(); }
 });
 
@@ -238,11 +238,12 @@ test('şikayet: kişi başı bir, 3 şikayette otomatik gizlenir ve sayaç düş
 });
 
 // ---------- başvuru ----------
+const IP = (n) => ({ 'CF-Connecting-IP': `203.0.113.${n}` });
 const KIM = (n) => `cihaz-${String(n).padStart(12, '0')}`;
 test('başvuru: upsert, 5 puan eşiği, tek tek satır sızmaz, sıra', async () => {
   const env = ortam();
   const yol = `/basvuru/${UUID}`;
-  const p = (n, puan, tur = 'P3') => cagir(env, 'POST', yol, { govde: { kimlik: KIM(n), puan_turu: tur, puan } });
+  const p = (n, puan, tur = 'P3') => cagir(env, 'POST', yol, { basliklar: IP(n), govde: { kimlik: KIM(n), puan_turu: tur, puan } });
   assert.equal((await cagir(env, 'POST', yol, { govde: { kimlik: KIM(0) } })).json.basvuru.sayi, 1);
   assert.equal((await cagir(env, 'POST', yol, { govde: { kimlik: KIM(0) } })).json.basvuru.sayi, 1); // upsert
   for (const [n, puan] of [[1, 70], [2, 75.5], [3, 80], [4, 85]]) {
@@ -272,8 +273,8 @@ test('başvuru: upsert, 5 puan eşiği, tek tek satır sızmaz, sıra', async ()
 test('başvuru: en yaygın puan türü hesaplanır; doğrulamalar', async () => {
   const env = ortam();
   const yol = `/basvuru/${UUID}`;
-  for (let i = 0; i < 6; i++) await cagir(env, 'POST', yol, { govde: { kimlik: KIM(i), puan_turu: 'P93', puan: 60 + i } });
-  for (let i = 10; i < 13; i++) await cagir(env, 'POST', yol, { govde: { kimlik: KIM(i), puan_turu: 'P3', puan: 70 } });
+  for (let i = 0; i < 6; i++) await cagir(env, 'POST', yol, { basliklar: IP(i), govde: { kimlik: KIM(i), puan_turu: 'P93', puan: 60 + i } });
+  for (let i = 10; i < 13; i++) await cagir(env, 'POST', yol, { basliklar: IP(i), govde: { kimlik: KIM(i), puan_turu: 'P3', puan: 70 } });
   const g = (await cagir(env, 'GET', `/ilan/${UUID}`)).json.basvuru;
   assert.equal(g.puan.puan_turu, 'P93'); assert.equal(g.puan.adet, 6); assert.equal(g.sayi, 9);
   const kotu = (govde) => cagir(env, 'POST', yol, { govde });
@@ -288,6 +289,19 @@ test('başvuru: en yaygın puan türü hesaplanır; doğrulamalar', async () => 
   const u = await eskiUye(env, 'Basvuran');
   await cagir(env, 'POST', yol, { token: u.token, govde: { puan_turu: 'P3', puan: 71 } });
   assert.ok(env.DB.ham.prepare('SELECT 1 FROM basvurular WHERE kimlik = ?').get(`u${u.id}`));
+});
+
+test('başvuru: aynı bağlantı uydurma kimliklerle sayıyı şişiremez; olmayan ilan ve bozuk adres reddedilir', async () => {
+  const env = ortam();
+  const yaz = (n, ek = {}, ilan = UUID) => cagir(env, 'POST', `/basvuru/${ilan}`, { basliklar: IP(9), govde: { kimlik: KIM(n), ...ek } });
+  for (let i = 0; i < 8; i++) assert.equal((await yaz(i)).durum, 200);
+  assert.equal((await yaz(8)).durum, 429);
+  assert.equal((await yaz(0)).durum, 200);   // değişmeyen kayıt sınıra takılmaz ve yazılmaz
+  assert.equal((await yaz(20, {}, 'csb-12345')).durum, 200);   // başka ilan ayrı sayılır
+  assert.equal((await cagir(env, 'POST', `/basvuru/${UUID}`, { basliklar: IP(10), govde: { kimlik: KIM(8) } })).json.basvuru.sayi, 9);
+  assert.equal((await yaz(21, {}, 'csb-99999')).durum, 404);
+  assert.equal(env.DB.ham.prepare('SELECT COUNT(*) AS n FROM basvurular').get().n, 10);
+  for (const [y, a] of [['GET', '/ilan/%E0%A4%A'], ['POST', '/basvuru/%zz']]) assert.equal((await cagir(env, y, a, y === 'POST' ? { govde: {} } : {})).durum, 400);
 });
 
 // ---------- yönetim ----------

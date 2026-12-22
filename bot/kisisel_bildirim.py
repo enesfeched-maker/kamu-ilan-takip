@@ -1,8 +1,8 @@
 """Site sahibine kişisel "bu ilana başvurabilirsin" bildirimi.
 
 Claude okuma rutini (bot/yz_claude_talimat.md, adım 3a) yeni okuduğu ilanları, rutin isteminde yazan kişisel profile
-göre değerlendirir ve uygun/belki kararlarını `isle` ile denetim/kisisel.json'a ekler. Profil depoda DURMAZ (depo
-herkese açık); dosyada yalnız ilan kimliği, karar ve ilanın şartını anlatan kısa gerekçe bulunur.
+göre değerlendirir ve uygun/belki kararlarını `isle` ile denetim/kisisel.enc'e yazar. Depo herkese açık olduğu için dosya
+ŞİFRELİDİR: herkes bot/kisisel_acik.pem ile şifreleyebilir, yalnız KISISEL_ANAHTAR (GitHub sırrı) ile açılır. Profil depoda durmaz.
 .github/workflows/yz-okuma-al.yml dalları birleştirirken `birlestir`, ardından `gonder` çalıştırır: gönderilmemiş
 kayıtlar ntfy.sh'ta NTFY_KONU (gizli kanal adı, GitHub sırrı) kanalına telefon bildirimi olarak gider ve `gonderildi` işaretlenir.
 
@@ -10,6 +10,7 @@ kayıtlar ntfy.sh'ta NTFY_KONU (gizli kanal adı, GitHub sırrı) kanalına tele
   python bot/kisisel_bildirim.py birlestir <dal-kopyası.json> # iş akışı: daldaki kayıtları main'e katar
   python bot/kisisel_bildirim.py gonder                       # iş akışı: bekleyenleri ntfy'ye yollar
 """
+import base64
 import json
 import os
 import re
@@ -20,7 +21,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOSYA = ROOT / 'denetim' / 'kisisel.json'
+DOSYA = ROOT / 'denetim' / 'kisisel.enc'
+ACIK_ANAHTAR = ROOT / 'bot' / 'kisisel_acik.pem'
+BIRIKIM = ROOT / 'yz-is' / 'kisisel-birikim.json'   # aynı oturumda ikinci `isle` ilkini silmesin (yz-is depoya girmez)
 ILANLAR = ROOT / 'docs' / 'ilanlar.json'
 SITE = 'https://kpsstercihi.com/'
 KARARLAR = {'uygun', 'belki'}
@@ -39,6 +42,46 @@ def _oku(yol, varsayilan):
 def _yaz(yol, veri):
     Path(yol).parent.mkdir(parents=True, exist_ok=True)
     Path(yol).write_text(json.dumps(veri, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+
+
+def _dolgu():
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+    return padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
+
+
+def sifrele(veri, acik_pem):
+    from cryptography.fernet import Fernet
+    from cryptography.hazmat.primitives.serialization import load_pem_public_key
+    anahtar = Fernet.generate_key()
+    return {'v': 1, 'anahtar': base64.b64encode(load_pem_public_key(acik_pem).encrypt(anahtar, _dolgu())).decode(),
+            'veri': Fernet(anahtar).encrypt(json.dumps(veri, ensure_ascii=False, sort_keys=True).encode()).decode()}
+
+
+def coz(kutu, gizli_pem):
+    from cryptography.fernet import Fernet
+    from cryptography.hazmat.primitives.serialization import load_pem_private_key
+    anahtar = load_pem_private_key(gizli_pem, None).decrypt(base64.b64decode(kutu['anahtar']), _dolgu())
+    return json.loads(Fernet(anahtar).decrypt(kutu['veri'].encode()))
+
+
+def _gizli():
+    ham = os.environ.get('KISISEL_ANAHTAR', '').strip()
+    if not ham:
+        raise SystemExit('KISISEL_ANAHTAR sırrı yok; kişisel kararlar açılamadı.')
+    return ham.encode()
+
+
+def durum_oku(yol):
+    """Şifreli dosyayı açar. Dosya yoksa boş; var ama açılamıyorsa HATA verir (boş sayılsa her bildirim yeniden giderdi)."""
+    if not Path(yol).exists():
+        return {}
+    veri = json.loads(Path(yol).read_text(encoding='utf-8'))
+    return coz(veri, _gizli()) if 'veri' in veri and 'anahtar' in veri else veri   # şifresiz: 22 Aralık 2026 öncesi dal
+
+
+def durum_yaz(yol, veri):
+    _yaz(yol, sifrele(veri, ACIK_ANAHTAR.read_bytes()))
 
 
 def temiz_kayit(k):
@@ -150,22 +193,29 @@ def main(arg):
     if not arg:
         print(__doc__)
         return 2
-    mevcut = _oku(DOSYA, {})
-    if arg[0] == 'isle' and len(arg) == 2:
+    if arg[0] == 'isle' and len(arg) == 2:   # rutin dosyayı açamaz; yalnız kendi kararlarını yazar, main'de birleştirilir
+        mevcut = _oku(BIRIKIM, {})
         sonuc = isle(_oku(arg[1], []), mevcut)
         print(f'{len(sonuc) - len(mevcut)} yeni kişisel karar eklendi.')
-        _yaz(DOSYA, sonuc)
+        if sonuc != mevcut:
+            _yaz(BIRIKIM, sonuc)
+            durum_yaz(DOSYA, sonuc)
     elif arg[0] == 'birlestir' and len(arg) == 2:
-        _yaz(DOSYA, birlestir(mevcut, _oku(arg[1], {})))
+        mevcut = durum_oku(DOSYA)
+        sonuc = birlestir(mevcut, durum_oku(arg[1]))
+        if sonuc != mevcut:   # her şifreleme farklı çıktı verir; değişmeyen durum yeniden yazılmaz
+            durum_yaz(DOSYA, sonuc)
     elif arg[0] == 'gonder':
         konu = kanal_adi(os.environ.get('NTFY_KONU'))
         if not konu:
             print('::warning::NTFY_KONU yok ya da geçersiz (yalnız harf, rakam, - ve _ olmalı); kişisel bildirim gönderilmedi.')
             return 0
+        mevcut = durum_oku(DOSYA)
         ilanlar = _oku(ILANLAR, {}).get('ilanlar', [])
         sayi = gonder(mevcut, ilanlar, lambda m: ntfy(konu, m))
         print(f'{sayi} kişisel bildirim gönderildi.')
-        _yaz(DOSYA, mevcut)
+        if sayi:
+            durum_yaz(DOSYA, mevcut)
     else:
         print(__doc__)
         return 2

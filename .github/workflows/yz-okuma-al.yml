@@ -6,7 +6,7 @@ name: Claude ilan okumasını al
 on:
   push:
     branches: [yz-okuma, "yz-okuma-*"]
-    paths: [denetim/yz.json, denetim/kisisel.json]
+    paths: [denetim/yz.json, denetim/kisisel.enc]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,10 @@ jobs:
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: "3.12"
+      - run: python -m pip install -q cryptography==48.0.0   # kişisel kararlar şifreli tutulur
       - name: Birleştir ve main'e kaydet
+        env:
+          KISISEL_ANAHTAR: ${{ secrets.KISISEL_ANAHTAR }}
         run: |
           git config user.name ilan-bot
           git config user.email ilan-bot@users.noreply.github.com
@@ -50,12 +53,12 @@ jobs:
           yol.write_text(json.dumps(birlestir(eski, yeni), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
           PY
               # Kişisel uygunluk kararları (bot/kisisel_bildirim.py): main'deki gönderildi bilgisi korunur.
-              if git show "origin/$dal:denetim/kisisel.json" > "$RUNNER_TEMP/kisisel.json" 2>/dev/null; then
-                python bot/kisisel_bildirim.py birlestir "$RUNNER_TEMP/kisisel.json"
+              if git show "origin/$dal:denetim/kisisel.enc" > "$RUNNER_TEMP/kisisel.gelen" 2>/dev/null || git show "origin/$dal:denetim/kisisel.json" > "$RUNNER_TEMP/kisisel.gelen" 2>/dev/null; then
+                python bot/kisisel_bildirim.py birlestir "$RUNNER_TEMP/kisisel.gelen"
               fi
             done
             git add denetim/yz.json
-            [ -f denetim/kisisel.json ] && git add denetim/kisisel.json
+            [ -f denetim/kisisel.enc ] && git add denetim/kisisel.enc
             if git diff --cached --quiet; then
               echo "Yeni okuma yok."
             else
@@ -70,10 +73,11 @@ jobs:
       - name: Kişisel bildirimleri gönder
         env:
           NTFY_KONU: ${{ secrets.NTFY_KONU }}
+          KISISEL_ANAHTAR: ${{ secrets.KISISEL_ANAHTAR }}
         run: |
-          [ -f denetim/kisisel.json ] || { echo "Kişisel karar yok."; exit 0; }
+          [ -f denetim/kisisel.enc ] || { echo "Kişisel karar yok."; exit 0; }
           python bot/kisisel_bildirim.py gonder
-          git add denetim/kisisel.json
+          git add denetim/kisisel.enc
           git diff --cached --quiet && exit 0
           git commit -q -m "Kişisel bildirim gönderildi [skip ci]"
           for deneme in 1 2 3; do

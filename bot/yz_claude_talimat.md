@@ -31,15 +31,16 @@ doğru** yazmak. Hız değil doğruluk önemli. Belgede açıkça yazmayan hiçb
      "neden": "Bölüm şartı yok, lisans mezunu ve bilgisayar sertifikası yeterli; en az 70 puan isteniyor."}]
    ```
    `neden` en çok 2 kısa cümle ve yalnız İLANIN şartını anlatır; profildeki kişisel bilgileri (puan, yaş, bölüm adı,
-   doğum tarihi) YAZMA, çünkü depo herkese açık. `belki` ise neyin kontrol edilmesi gerektiğini yaz (ör. "Bölüm
-   listesinde İşletme var, senin bölümün ayrıca yazmıyor; kuruma sor."). Dosya `denetim/kisisel.json`'a eklenir,
-   telefona (ntfy) iş akışı gönderir.
-4. Değişiklik varsa yalnız `denetim/yz.json` (ve 3a çalıştıysa `denetim/kisisel.json`) dosyasını bu çalışmaya özel YENİ bir dala gönder. Komutları ayrı ayrı
+   doğum tarihi) YAZMA. `belki` ise neyin kontrol edilmesi gerektiğini yaz (ör. "Bölüm
+   listesinde İşletme var, senin bölümün ayrıca yazmıyor; kuruma sor."). Komut kararları şifreleyip
+   `denetim/kisisel.enc` dosyasına yazar, telefona (ntfy) iş akışı gönderir. Depo herkese açık: `yz-is/kisisel.json`'u ya da
+   kararların kendisini commit etme, commit mesajına yazma.
+4. Değişiklik varsa yalnız `denetim/yz.json` (ve 3a çalıştıysa `denetim/kisisel.enc`) dosyasını bu çalışmaya özel YENİ bir dala gönder. Komutları ayrı ayrı
    çalıştır, dal adındaki zamanı bir kez belirleyip hepsinde aynısını kullan (ör. `yz-okuma-20261030-1405`):
    ```
    git checkout -b yz-okuma-YYYYAAGG-SSDD
    git add denetim/yz.json
-   git add denetim/kisisel.json   # yalnız 3a bu dosyayı oluşturduysa
+   git add denetim/kisisel.enc   # yalnız 3a bu dosyayı oluşturduysa
    git commit -m "Claude ilan okuması"
    git push origin yz-okuma-YYYYAAGG-SSDD
    ```

@@ -195,6 +195,25 @@ class MesajKaydiTesti(Dugum):
         self.assertEqual(merge_registry(b, a)['telegram_mesajlari'], {'x': 1, 'y': 2, 'z': 3})
         self.assertEqual(merge_registry({'ilanlar': []}, {'ilanlar': []})['telegram_mesajlari'], {})
 
+    def test_merge_registry_son_ilan_saatini_korur(self):
+        """22 Aralık 2026: anahtar birleştirmede düşüyor, iki ilan arasındaki bekleme hiç uygulanmıyordu."""
+        import ilan_bot
+        from datetime import datetime, timedelta
+        simdi = datetime(2026, 12, 21, 16, 0, tzinfo=ilan_bot.TR)
+        yeni, eski = ((simdi - timedelta(minutes=m)).isoformat() for m in (20, 90))
+        for x, y in ((yeni, eski), (eski, yeni), (None, yeni)):
+            m = merge_registry({'ilanlar': [], 'telegram_son_ilan': x}, {'ilanlar': [], 'telegram_son_ilan': y})
+            self.assertEqual(m['telegram_son_ilan'], yeni)
+            self.assertEqual(ilan_bot.ilan_hakki({}, simdi, m['telegram_son_ilan'], 3), 0)
+        self.assertIsNone(merge_registry({'ilanlar': []}, {'ilanlar': []})['telegram_son_ilan'])
+
+    def test_buyuk_harfli_son_basvuru_tarihi(self):
+        import ilan_bot
+        for metin, beklenen in (('SON BAŞVURU 15 KASIM 2026', '2026-11-15'), ('SON BAŞVURU: 3 EKİM 2026', '2026-10-03'),
+                                ('İLAN İÇİN SON BAŞVURU 1 ARALIK 2026', '2026-12-01'), ('Son başvuru 9 Şubat 2027', '2027-02-09'),
+                                ('YAYIN 15 KASIM 2026', None)):
+            self.assertEqual(ilan_bot.tarih_bul(metin), beklenen, metin)
+
     def test_merge_registry_iptal_isaretini_kaybetmez(self):
         eski = {'guncelleme': '2026-10-05T10:00:00+03:00', 'ilanlar': [{'id': 'a', 'iptal_edildi': 'csb-1'}]}
         yeni = {'guncelleme': '2026-10-05T11:00:00+03:00', 'ilanlar': [{'id': 'a'}]}
