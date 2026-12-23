@@ -449,7 +449,7 @@ class NitelikTest(unittest.TestCase):
         self.assertIn('4001, lisans programlarının herhangi birinden mezun olanların başvurabildiği nitelik kodudur.', s)
         self.assertNotIn('Başvurabilen bölümler', s)
         self.assertIn('4001 nitelik kodu ile alım yapan kurumlar', s)
-        self.assertIn('4001 nitelik kodu: hangi bölümler başvurabilir, 2023/1–2026/1 yerleştirmelerinde kaç kadro ve taban puanları.',   # kısa cevaplarla aynı aralık
+        self.assertIn('4001 nitelik kodu nedir? Herhangi bir lisans mezunu başvurabilir. 2026/1 en düşük taban puanı 58,00.',   # kısa cevaplarla aynı aralık
                       re.search(r'name="description" content="(.*?)"', oku(self.docs, nit.KLASOR, '4001')).group(1))
 
     def test_tam_bolum_listesi(self):
@@ -529,7 +529,18 @@ class NitelikTest(unittest.TestCase):
         for p in Path(self.docs, nit.KLASOR).rglob('index.html'):
             b = baslik(p.read_text(encoding='utf-8'))
             self.assertLessEqual(len(b), site_uret.TITLE_SINIRI, b)
-            self.assertTrue(b.endswith(' | KPSS Tercihi'), b)
+            if b.startswith('KPSS'):
+                self.assertTrue(b.endswith(' | KPSS Tercihi'), b)   # uzun cevap sığsın diye kod sayfasında site adı düşebilir
+
+    def test_baslik_ve_aciklama_cevabi_yazar(self):
+        s = oku(self.docs, nit.KLASOR, '4004')
+        self.assertEqual(baslik(s), '4004 Nitelik Kodu: Alfa Bölümü, Beta Bölümü, Gama Bölümü')
+        self.assertIn('4004 nitelik kodu nedir? Alfa Bölümü, Beta Bölümü veya Gama Bölümü mezunları başvurabilir. 2026/1 en düşük taban puanı', s)
+        ctx = {'gorunen': {1: 'Metal Teknolojisi', 2: 'Metal Teknolojisi — Kaynakçılık', 3: 'Tarım — Seracılık', 4: 'Kimya / Kimya Bölümü'}}
+        self.assertEqual(nit.bolum_ozeti({'adlar': [1, 2, 3, 4], 'anlam': 'Kimya, Metal Teknolojisi Alanı ve Dalları'}, ctx),
+                         ['Kimya', 'Metal Teknolojisi', 'Seracılık'])
+        self.assertEqual(nit._sigan(['Kimya', 'Çok Uzun Bölüm Adı'], 16, ' +{} Bölüm', 2), 'Kimya +1 Bölüm')
+        self.assertEqual(nit._ara_buyuk('Mütercim-tercümanlık (ingilizce)'), 'Mütercim-Tercümanlık (İngilizce)')
 
 
 class YeniKilavuzNitelikTest(unittest.TestCase):
@@ -563,14 +574,14 @@ class YeniKilavuzNitelikTest(unittest.TestCase):
         docs, _ = self.uret()
         html = oku(docs, nit.KLASOR, '4001')
         s = ana_metin(html)
-        self.assertEqual(baslik(html), '4001 Nitelik Kodu Nedir? Bölümler ve Kadrolar | KPSS Tercihi')
+        self.assertEqual(baslik(html), '4001 Nitelik Kodu: Herhangi Bir Lisans Mezunu | KPSS Tercihi')
         self.assertIn('4001 nitelik kodunun anlamı: Herhangi bir lisans programından mezun olmak. KPSS 2026/2’de bu kodla 7 kişilik kadro açıldı. '
                       'Tercihlerin son günü 24 Aralık 2026.', s)
         self.assertEqual(s.count('Herhangi bir lisans programından mezun olmak'), 1)   # girişteki anlam kısa cevapta tekrarlanmaz
         self.assertIn('KPSS 2026/2: 4001 nitelik koduyla açılan kadrolar', s)
         self.assertIn('Memur Abc Kurumu Ankara 5 Arazide çalışmaya uygun olmak 71,50 (2026/1)', s)
         self.assertIn('KPSS 2026/2 kılavuzunda bu kodla en çok kişi alan kurum: Abc Kurumu (5 kişi).', s)
-        self.assertIn('KPSS 2026/2’de açılan 7 kişilik kadro', re.search(r'name="description" content="(.*?)"', html).group(1))
+        self.assertIn('KPSS 2026/2’de 7 kişilik kadro açıldı', re.search(r'name="description" content="(.*?)"', html).group(1))
         self.assertNotIn('merkezi-atama', html)   # hedef sayfa üretilmemişse bağlantı verilmez
 
     def test_tercih_bitince_son_gun_yazilmaz(self):
