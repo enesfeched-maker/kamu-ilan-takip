@@ -289,6 +289,32 @@ class BolumSayfalariTest(unittest.TestCase):
         self.assertIn('BreadcrumbList', self.sayfa('hemsirelik'))
         self.assertIn('<a href="../">Bölümler</a>', self.sayfa('hemsirelik'))
 
+    def test_ayni_kadrolu_bolumler_tek_sayfada(self):
+        """Kopya sayfa üretilmez: en çok tıklanan adres kalır, diğerleri ona yönlenir; bütün bölüm adları sayfada yazar."""
+        self.kur({'2026-1': [('a', 70.0 + i) for i in range(10)] + [('b', 50.0 + i) for i in range(10)]},
+                 {'2026-1': {'a': ['1', '2', '3'], 'b': ['3400']}},
+                 {'1': 'TARIM', '2': 'TARIM — SERACILIK', '3': 'BAHÇECİLİK', '3400': 'DİYETİSYENLİK'})
+        ilk = next(p.name for p in (self.k / 'bolumler').iterdir() if p.is_dir() and 'http-equiv="refresh"' not in self.sayfa(p.name) and p.name != 'diyetisyenlik')
+        self.assertEqual(ilk, 'tarim')   # kayıtta tıklaması/gösterimi olmayan 'lisans/…' adları: en kısa ad
+        h = self.sayfa('tarim')
+        self.assertIn('Aynı kadrolara başvurabilen diğer bölümler', h)
+        self.assertIn('<p>Bahçecilik, Tarım (Seracılık)</p>', h)
+        for eski in ('tarim-seracilik', 'bahcecilik'):
+            y = self.sayfa(eski)
+            self.assertIn(f'<meta http-equiv="refresh" content="0;url={BASE}kpss-taban-puanlari/lisans/bolumler/tarim/">', y)
+            self.assertIn('Bu sayfa yeni adresine taşındı', y)
+            self.assertNotIn(BASE + f'kpss-taban-puanlari/lisans/bolumler/{eski}/', self.urls)
+        dizin = (self.k / 'bolumler' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<a href="tarim/">Bahçecilik</a>', dizin)   # her bölüm listede, bağlantı doğrudan ana sayfaya
+        self.assertNotIn('Aynı kadrolara başvurabilen', self.sayfa('diyetisyenlik'))
+
+    def test_en_cok_tiklanan_adres_kalir_baslik_alan_adini_yazar(self):
+        g = ps.bolum_gruplari({'bolumler': {'1': 'BAHÇECİLİK', '2': 'BAHÇECİLİK — ÇİÇEK DÜZENLEME'}})
+        r = [('2026-1', {'min': 70.0}) for _ in range(10)]
+        m = ps.bolum_sayfalari({b: r for b in g}, g, 'ortaogretim')   # kayıt: çiçek düzenleme 344, bahçecilik 239
+        self.assertEqual({a for _, a in m.values()}, {ps._kucuk('BAHÇECİLİK — ÇİÇEK DÜZENLEME')})
+        self.assertEqual(ps._ad_listesi(['Tarım — Seracılık', 'Kimya', 'Tarım — Bağcılık']), 'Kimya, Tarım (Bağcılık, Seracılık)')
+
     def test_turkce_alfabe_sirasi(self):
         self.assertEqual(sorted(['Zeytin', 'Çay', 'Cam', 'İnci', 'Irmak', 'Şeker', 'Sera', 'Ödev', 'Oda'], key=ps._tr_anahtar),
                          ['Cam', 'Çay', 'Irmak', 'İnci', 'Oda', 'Ödev', 'Sera', 'Şeker', 'Zeytin'])

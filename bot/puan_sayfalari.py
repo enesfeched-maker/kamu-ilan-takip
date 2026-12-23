@@ -612,6 +612,36 @@ def bolum_slug_adlari(ozel):
     return [b for b, l in ozel.items() if sum(1 for _, r in l if isinstance(r.get('min'), (int, float))) >= MIN_BOLUM_SATIR]
 
 
+def bolum_sayfalari(ozel, gruplar, duzey_slug):
+    """{bölüm: (kendi slug'ı, ana bölüm)}. Aynı kadroları kabul eden bölümler tek sayfada toplanır (23 Aralık 2026: 537 sayfanın
+    499'u birbirinin kopyasıydı). Ana sayfa Google'da en çok tıklanan adrestir (bolum_oncelik.json: tıklama × 100 + gösterim);
+    kayıt yoksa en kısa ad. Diğer adresler oraya yönlenir."""
+    secili = bolum_slug_adlari(ozel)
+    sl = benzersiz_sluglar([gruplar[b]['ad'] for b in secili])
+    slug = {b: sl[gruplar[b]['ad']] for b in secili}
+    try:
+        oncelik = json.loads((Path(__file__).parent / 'bolum_oncelik.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        oncelik = {}
+    kume = {}
+    for b in secili:
+        kume.setdefault(frozenset(id(r) for _, r in ozel[b]), []).append(b)
+    ana = {}
+    for uyeler in kume.values():
+        ilk = min(uyeler, key=lambda b: (-oncelik.get(f'{duzey_slug}/{slug[b]}', 0), len(b), _tr_anahtar(b)))
+        ana.update(dict.fromkeys(uyeler, ilk))
+    return {b: (slug[b], ana[b]) for b in secili}
+
+
+def _ad_listesi(adlar):
+    """'Tarım — Seracılık', 'Tarım — Bağcılık' -> 'Tarım (Bağcılık, Seracılık)': lise alanının adı her dalda tekrarlanmaz."""
+    alan = {}
+    for ad in sorted(adlar, key=_tr_anahtar):
+        a, _, dal = ad.partition(' — ')
+        alan.setdefault(a, []).append(dal)
+    return ', '.join(a + (f' ({", ".join(d for d in dallar if d)})' if any(dallar) else '') for a, dallar in alan.items())
+
+
 def _bolum_cta(kok, duzey_slug, ad):
     from urllib.parse import quote
     href = f'{kok}nereye/?d={duzey_slug}&b={quote(ad, safe="")}'
@@ -631,8 +661,9 @@ def bolum_basligi(ad, duzey_ad, kullanilan=()):
     return next((b for b in adaylar if len(b) <= sinir and b not in kullanilan), f'{ad} KPSS kadroları')
 
 
-def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_sayi, donemler, dizin=True, baslik=None):
-    """satirlar: [(dönem, satır)] — bu bölümü özel olarak kabul eden kadrolar; acik_sayi: aynı dönemlerde tüm bölümlere açık kadro sayısı."""
+def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_sayi, donemler, dizin=True, baslik=None, ortak=()):
+    """satirlar: [(dönem, satır)] — bu bölümü özel olarak kabul eden kadrolar; acik_sayi: aynı dönemlerde tüm bölümlere açık kadro sayısı;
+    ortak: aynı kadroları kabul ettiği için bu sayfada toplanan diğer bölümler."""
     ad = baslik_hali(bolum_ad)
     dz = duzey_ad.lower()
     puanli = [(d, r) for d, r in satirlar if isinstance(r.get('min'), (int, float))]
@@ -682,7 +713,9 @@ def bolum_sayfasi(base, duzey_slug, duzey_ad, bolum_ad, slug, satirlar, acik_say
         tespit.append(f'Bu kadroların {tam(bos)} tanesine ilgili dönemde yerleşen olmadı; bunların puanı yoktur ve aşağıdaki dökümde yer almaz.')
     if acik_sayi:
         tespit.append(f'Ayrıca bu dönemlerde {tam(acik_sayi)} kadro tüm {dz} bölümlerine açıktı.')
-    tespit_h = '<section class="bolum">' + ''.join(f'<p>{esc(c)}</p>' for c in tespit) + '</section>'
+    ortak_h = (f'<section class="bolum"><h2>Aynı kadrolara başvurabilen diğer bölümler</h2><p>{esc(_ad_listesi(baslik_hali(o) for o in ortak))}</p></section>'
+               if ortak else '')
+    tespit_h = ortak_h + '<section class="bolum">' + ''.join(f'<p>{esc(c)}</p>' for c in tespit) + '</section>'
     # kadro kadro döküm
     rows = sorted(puanli, key=lambda x: (-_donem_anahtar(x[0])[0], -_donem_anahtar(x[0])[1], -x[1]['min'], str(x[1].get('kurum'))))
     dokum = _tablo(['Dönem', 'Kurum', 'İl', 'Kadro', 'Kontenjan', 'Taban puan'],
@@ -740,25 +773,33 @@ def _bolum_uret(docs, base, slug, ad, veri, adresler, basliklar=None):
     if not secili:
         return 0
     import ince_sayfa
-    sluglar = benzersiz_sluglar([gruplar[b]['ad'] for b in secili])
+    from site_uret import yonlendirme_sayfasi
+    sayfalar = bolum_sayfalari(ozel, gruplar, slug)
     liste, yeni = [], []
     for b in sorted(secili, key=_tr_anahtar):
-        bolum_ad, s = gruplar[b]['ad'], sluglar[gruplar[b]['ad']]
+        bolum_ad, (s, ana) = gruplar[b]['ad'], sayfalar[b]
         satirlar = ozel[b]
+        puanli = [r['min'] for _, r in satirlar if isinstance(r.get('min'), (int, float))]
+        liste.append((bolum_ad, sayfalar[ana][0], len(satirlar), min(puanli)))
+        if ana != b:
+            _yaz(docs, f'{slug}/bolumler/{s}', yonlendirme_sayfasi(f'{base}{KLASOR}/{slug}/bolumler/{sayfalar[ana][0]}/', 'Bu sayfa'))
+            continue
+        uyeler = [o for o in sayfalar if sayfalar[o][1] == b]
+        # dalların hepsi buradaysa başlıkta tek dal değil alanın adı yazar ('İnşaat Teknolojisi'); adres değişmez
+        goster = next((o for o in uyeler if o == b.split(' — ')[0]), b)
+        bolum_ad, ortak = gruplar[goster]['ad'], [gruplar[o]['ad'] for o in uyeler if o != goster]
         ozel_idler = {id(r) for _, r in satirlar}
         acik_n = sum(1 for _, r in acik if id(r) not in ozel_idler)
         baslik = bolum_basligi(baslik_hali(bolum_ad), ad, basliklar)
         basliklar.add(baslik)
-        url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler, baslik=baslik)
+        url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler, baslik=baslik, ortak=ortak)
         # ince sayfa kalkanıyla aynı kelime ölçüsü: eşiğin altındaysa noindex yazılır ve site haritasına girmez
         dizin = ince_sayfa.ana_kelime_sayisi(h) >= ince_sayfa.MIN_KELIME
         if not dizin:
-            url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler, dizin=False, baslik=baslik)
+            url, h = bolum_sayfasi(base, slug, ad, bolum_ad, s, satirlar, acik_n, donemler, dizin=False, baslik=baslik, ortak=ortak)
         _yaz(docs, f'{slug}/bolumler/{s}', h)
         if dizin:
             yeni.append(url)
-        puanli = [r['min'] for _, r in satirlar if isinstance(r.get('min'), (int, float))]
-        liste.append((bolum_ad, s, len(satirlar), min(puanli)))
     url, h = bolum_dizin_sayfasi(base, slug, ad, liste, donemler)
     _yaz(docs, f'{slug}/bolumler', h)
     adresler.extend([url] + yeni)
