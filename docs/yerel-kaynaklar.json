@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-23T08:13:17.482665+00:00",
+ "guncelleme": "2026-12-23T08:44:16.086486+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-23T08:13:30.089204+00:00",
+   "kontrol": "2026-12-23T08:44:34.540759+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -730,7 +730,7 @@
      "donem": "( 21 Aralık - 25 Aralık)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-22T23:20:16+03:00",
+     "detay_guncelleme": "2026-12-23T11:44:21+03:00",
      "belge_ozeti": "6ba0556f2f81f3523e3ebba6969ed8f71e4510d908844f795be8e41b658b782a",
      "kaynaklar": [
       {
@@ -777,7 +777,7 @@
      "donem": "( 21 Aralık - 25 Aralık)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-22T23:20:24+03:00",
+     "detay_guncelleme": "2026-12-23T11:44:28+03:00",
      "belge_ozeti": "e82ced2ec33e9879f1aca8de19f5ff70e3a316e1328ce7a44fd3fa4a982a548e",
      "kaynaklar": [
       {
@@ -5193,9 +5193,143 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-23T08:13:32.957873+00:00",
+   "kontrol": "2026-12-23T08:44:46.656004+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
+    {
+     "id": "csb-480010",
+     "baslik": "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+     "kurum": "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
+     "kadro": "12 Mühendis",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-02-05",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/tekirdag-buyuksehir-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-480010",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/tekirdag-buyuksehir-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-480010"
+      }
+     ],
+     "yayim_tarihi": "2026-12-23",
+     "detay_guncelleme": "2026-12-23T11:44:40+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Tekirdağ Büyükşehir Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanunu’na tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 05.02.2027.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "23-12-2026-TEK-RDA-B-Y-K-EH-R-BELED-YES-LAN-METN-20261223113202.DOCX",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/12/23-12-2026-TEK-RDA-B-Y-K-EH-R-BELED-YES-LAN-METN-20261223113202.DOCX"
+      }
+     ],
+     "sartlar": [
+      {
+       "kadro": "Mühendis · 4 kadro",
+       "metin": "KPSS P3 puan türünden en az 70 puan. Hizmet sınıfı TH, 6. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin elektrik mühendisliği programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Mühendis · 4 kadro",
+       "metin": "KPSS P3 puan türünden en az 70 puan. Hizmet sınıfı TH, 7. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin makine mühendisliği programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Mühendis · 4 kadro",
+       "metin": "KPSS P3 puan türünden en az 70 puan. Hizmet sınıfı TH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin inşaat mühendisliği programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      }
+     ],
+     "basvuru_notu": "Başvuru 1 Şubat 2027 – 5 Şubat 2027 arasında; şahsen. Sözlü sınav 1 Mart 2027 saat 09.00.",
+     "baslangic_zaman": "2027-02-01T00:00:00+03:00"
+    },
+    {
+     "id": "csb-480009",
+     "baslik": "PAZARYOLU BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+     "kurum": "PAZARYOLU BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 Şehir Plancısı",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-02-03",
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/erzurum-ili-pazaryolu-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-480009",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/erzurum-ili-pazaryolu-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-480009"
+      }
+     ],
+     "yayim_tarihi": "2026-12-23",
+     "detay_guncelleme": "2026-12-23T11:44:43+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Erzurum ili Pazaryolu Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alımı yapılacaktır. Son başvuru: 03.02.2027.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "23-12-2026-PAZARYOLU-BELED-YE-BA-KANLI-INA-LK-DEFA-ATANMAK-ZERE-MEMUR-ALIM-LANI-20261223112935.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/12/23-12-2026-PAZARYOLU-BELED-YE-BA-KANLI-INA-LK-DEFA-ATANMAK-ZERE-MEMUR-ALIM-LANI-20261223112935.docx"
+      }
+     ],
+     "yer": "Erzurum",
+     "sartlar": [
+      {
+       "kadro": "Şehir Plancısı · 1 kadro",
+       "metin": "KPSS P3 puan türünden en az 70 puan. Hizmet sınıfı TH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin şehir ve bölge planlama programından mezun olmak. İngilizce YDS’de en az (D) düzeyde puan almış olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
+      }
+     ],
+     "basvuru_notu": "Başvuru 1 Şubat 2027 – 3 Şubat 2027 arasında; e-postayla (iletisim@pazaryolu.bel.tr) ya da şahsen/postayla. Sözlü sınav 23 Şubat 2027 saat 10.00.",
+     "baslangic_zaman": "2027-02-01T00:00:00+03:00"
+    },
+    {
+     "id": "csb-480008",
+     "baslik": "SARAYKENT BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIM İLANI",
+     "kurum": "SARAYKENT BELEDİYE BAŞKANLIĞI",
+     "kadro": "5 İtfaiye Eri",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": null,
+     "kaynak": "ÇŞB Yerel Yönetimler",
+     "kaynak_turu": "csb",
+     "link": "https://yerelyonetimler.csb.gov.tr/yozgat-ili-saraykent-belediye-baskanligina-ilk-defa-atanmak-uzere-itfaiye-eri-alim-ilani-duyuru-480008",
+     "kaynaklar": [
+      {
+       "ad": "ÇŞB Yerel Yönetimler",
+       "link": "https://yerelyonetimler.csb.gov.tr/yozgat-ili-saraykent-belediye-baskanligina-ilk-defa-atanmak-uzere-itfaiye-eri-alim-ilani-duyuru-480008"
+      }
+     ],
+     "yayim_tarihi": "2026-12-23",
+     "detay_guncelleme": "2026-12-23T11:44:46+03:00",
+     "csb_detay_surumu": 5,
+     "ozet": "Yozgat ili Saraykent Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye İtfaiye Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla itfaiye eri alımı yapılacaktır.",
+     "belgeler": [
+      {
+       "ad": "pusula-rne-i-20261123102107.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
+      },
+      {
+       "ad": "23-12-2026-SARAYKENT-BELED-YE-BA-KANLI-INA-LK-DEFA-ATANMAK-ZERE-TFA-YE-ER-ALIM-LANI-20261223112740.docx",
+       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/12/23-12-2026-SARAYKENT-BELED-YE-BA-KANLI-INA-LK-DEFA-ATANMAK-ZERE-TFA-YE-ER-ALIM-LANI-20261223112740.docx"
+      }
+     ],
+     "yer": "Yozgat",
+     "sartlar": [
+      {
+       "kadro": "İtfaiye Eri · 2 kadro",
+       "metin": "KPSS P3 puan türünden en az 55 puan. Hizmet sınıfı GİH, 10. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin siyaset bilimi ve kamu yönetimi, çalışma ekonomisi, çalışma ekonomisi ve endüstri ilişkileri programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak. Cinsiyet: Erkek."
+      },
+      {
+       "kadro": "İtfaiye Eri · 3 kadro",
+       "metin": "KPSS P93 puan türünden en az 60 puan. Hizmet sınıfı GİH, 10. derece. Öğrenim: Önlisans mezunu. Ön lisans düzeyinde eğitim veren fakültelerin harita ve kadastro, adalet veya sivil savunma ve itfaiyecilik programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak. Cinsiyet: Erkek."
+      },
+      {
+       "kadro": "Tüm kadrolar için",
+       "metin": "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak. Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boyun 1 metreden fazla kısmı ile kilo arasında en fazla 10 kg fark olmalı (ölçüm aç karnına, soyunuk ve çıplak ayakla)."
+      }
+     ],
+     "basvuru_notu": "Sözlü ve uygulamalı sınav 16 Şubat 2027 saat 09.00."
+    },
     {
      "id": "csb-480000",
      "baslik": "PAZAR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
@@ -6169,116 +6303,6 @@
      ],
      "basvuru_notu": "Başvuru 21 Aralık 2026 – 25 Aralık 2026 arasında; e-postayla (insankaynaklari@akseki.bel.tr) ya da şahsen/postayla. Sözlü sınav 25 Ocak 2027 saat 10.00.",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00"
-    },
-    {
-     "id": "csb-478729",
-     "baslik": "GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
-     "kurum": "GÜNDOĞMUŞ BELEDİYE BAŞKANLIĞI",
-     "kadro": "Toplam 4 kişi — 1 Mühendis • 1 Mimar • 1 Muhasebeci • 1 Memur",
-     "ilan_turu": "Memur",
-     "son_tarih": "2027-01-05",
-     "kaynak": "ÇŞB Yerel Yönetimler",
-     "kaynak_turu": "csb",
-     "link": "https://yerelyonetimler.csb.gov.tr/antalya-ili-gundogmus-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478729",
-     "kaynaklar": [
-      {
-       "ad": "ÇŞB Yerel Yönetimler",
-       "link": "https://yerelyonetimler.csb.gov.tr/antalya-ili-gundogmus-belediye-baskanligina-ilk-defa-atanmak-uzere-memur-alim-ilani-duyuru-478729"
-      }
-     ],
-     "yayim_tarihi": "2026-11-04",
-     "detay_guncelleme": "2026-12-23T08:28:14+03:00",
-     "csb_detay_surumu": 5,
-     "ozet": "Antalya ili Gündoğmuş Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 05.01.2027.",
-     "belgeler": [
-      {
-       "ad": "pusula-rne-i-20261123102107.docx",
-       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
-      },
-      {
-       "ad": "04-11-2026-G-ndo-mu-Belediyesi-lk-Defa-Atanmak-zere-Memur-Al-m-lan-20261104115157.docx",
-       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/04-11-2026-G-ndo-mu-Belediyesi-lk-Defa-Atanmak-zere-Memur-Al-m-lan-20261104115157.docx"
-      }
-     ],
-     "yer": "Antalya",
-     "sartlar": [
-      {
-       "kadro": "Mühendis · 1 kadro",
-       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı TH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin inşaat mühendisliği programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
-      },
-      {
-       "kadro": "Mimar · 1 kadro",
-       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı TH, 8. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin mimarlık programından mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
-      },
-      {
-       "kadro": "Muhasebeci · 1 kadro",
-       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı GİH, 7. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin maliye, işletme, muhasebe ve finansal yönetim, ekonomi ve finans, muhasebe ve finans yönetimi programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
-      },
-      {
-       "kadro": "Memur · 1 kadro",
-       "metin": "KPSS P3 puan türünden en az 60 puan. Hizmet sınıfı GİH, 7. derece. Öğrenim: Lisans mezunu. Lisans düzeyinde eğitim veren fakültelerin kamu yönetimi, siyaset bilimi ve kamu yönetimi, yerel yönetimler, uluslararası ilişkiler, çalışma ekonomisi ve endüstri ilişkileri programlarının birinden mezun olmak. En az (B) sınıfı sürücü belgesine sahip olmak."
-      }
-     ],
-     "basvuru_notu": "Başvuru 21 Aralık 2026 – 5 Ocak 2027 arasında; e-postayla (belediye@gundogmus.bel.tr) ya da şahsen/postayla. Sözlü sınav 21 Ocak 2027 saat 10.00.",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00"
-    },
-    {
-     "id": "csb-478688",
-     "baslik": "ARDAHAN İLİ POSOF İLÇESİ SÖZLEŞMELİ PERSONEL ALIMI İPTAL İLANI",
-     "kurum": "",
-     "kadro": "",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": null,
-     "kaynak": "ÇŞB Yerel Yönetimler",
-     "kaynak_turu": "csb",
-     "link": "https://yerelyonetimler.csb.gov.tr/ardahan-ili-posof-ilcesi-sozlesmeli-personel-alimi-iptal-ilani-duyuru-478688",
-     "kaynaklar": [
-      {
-       "ad": "ÇŞB Yerel Yönetimler",
-       "link": "https://yerelyonetimler.csb.gov.tr/ardahan-ili-posof-ilcesi-sozlesmeli-personel-alimi-iptal-ilani-duyuru-478688"
-      }
-     ],
-     "yayim_tarihi": "2026-11-02",
-     "detay_guncelleme": "2026-12-23T10:09:16+03:00",
-     "csb_detay_surumu": 5,
-     "ozet": "Ardahan İli Posof Belediyesinin 30.10.2026 tarihli ve 7982 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel alım ilanı iptal edilmiştir",
-     "belgeler": [
-      {
-       "ad": "pusula-rne-i-20261123102107.docx",
-       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
-      }
-     ],
-     "yer": "Ardahan",
-     "duyuru_turu": "İptal duyurusu"
-    },
-    {
-     "id": "csb-478574",
-     "baslik": "MALATYA İLİ DOĞANYOL BELEDİYESİNİN SÖZLEŞMELİ PERSONEL ALIM İPTAL İLANI",
-     "kurum": "",
-     "kadro": "",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": null,
-     "kaynak": "ÇŞB Yerel Yönetimler",
-     "kaynak_turu": "csb",
-     "link": "https://yerelyonetimler.csb.gov.tr/malatya-ili-doganyol-belediyesinin-sozlesmeli-personel-alim-iptal-ilani-duyuru-478574",
-     "kaynaklar": [
-      {
-       "ad": "ÇŞB Yerel Yönetimler",
-       "link": "https://yerelyonetimler.csb.gov.tr/malatya-ili-doganyol-belediyesinin-sozlesmeli-personel-alim-iptal-ilani-duyuru-478574"
-      }
-     ],
-     "yayim_tarihi": "2026-10-26",
-     "detay_guncelleme": "2026-12-23T08:28:16+03:00",
-     "csb_detay_surumu": 5,
-     "ozet": "Doğanyol Belediyesinin 21/10/2026 tarihli ve 2676 sayılı yazısına istinaden ilk defa atanmak üzere sözleşmeli personel alım ilanı iptal edilmiştir.",
-     "belgeler": [
-      {
-       "ad": "pusula-rne-i-20261123102107.docx",
-       "link": "https://webdosya.csb.gov.tr/v2/yerelyonetimler/2026/11/pusula-rne-i-20261123102107.docx"
-      }
-     ],
-     "yer": "Malatya",
-     "duyuru_turu": "İptal duyurusu"
     }
    ]
   }
