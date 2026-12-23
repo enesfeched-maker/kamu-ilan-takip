@@ -75,7 +75,11 @@ class IlanSemasiTest(unittest.TestCase):
     def test_is_ilani_etiketi_yalniz_tek_unvanda(self):
         for kadro, detay, tek in (('5 Uzman', [], True), ('5 Uzman • 2 Şoför', [], False), ('5 Mühendis — Erkek • 3 Mühendis — Kadın', [], True), ('2 Restoratör 1 • 4 Restoratör 2', [], True),
                                   ('8 Sözleşmeli Bilişim Personeli', [{'unvan': 'Ağ Uzmanı'}, {'unvan': 'Yazılım Uzmanı'}], False), ('1 Sözleşmeli Bilişim Personeli', [], True),
-                                  ('273 Sözleşmeli Personel', [], False), ('', [], True)):
+                                  ('273 Sözleşmeli Personel', [], False), ('', [], True),
+                                  ('10 Vergi Müfettiş Yardımcısı (Hukuk) • 5 Vergi Müfettiş Yardımcısı (Mühendislik)', [], True), ('1 Gemi Adamı (Bursa) • 1 Gemi Adamı (Giresun)', [], True),
+                                  ('3 Restoratör-1 (Muğla) • 3 Restoratör-2 (Ankara)', [], True), ('1 Mühendis (İnşaat) • 1 Mühendis (Harita)', [], False),
+                                  ('2 Destek Personeli (Temizlik) • 1 Destek Personeli (Şoför)', [], False), ('2 Sağlık Teknikeri (Diyaliz) • 1 Sağlık Teknikeri (Ağız Diş Sağlığı)', [], False),
+                                  ('1 Mühendis (İnşaat)', [], True)):
             item = self.item(kadro=kadro, kadro_detay=detay)
             self.assertEqual(su.tek_unvanli(item), tek, kadro)
             ld = su.yapisal_veri(item, su.BASE + 'ilan/x/', datetime(2099, 1, 1, tzinfo=TR), {'manset': 'Uzman'}, {}, {}, SIMDI, True)

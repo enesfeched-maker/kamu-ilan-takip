@@ -830,17 +830,27 @@ def sayfa_ld(tur, base, canonical, baslik, aciklama, **ek):
 
 
 _GENEL_KADRO = re.compile(r'(?:Sözleşmeli )?(?:Bilişim )?Personel(?:i)?|Sözleşmeli Mühendis')
+# Bu adlarda parantez içi ayrı bir iştir: 'Destek Personeli (Temizlik)' ile '(Şoför)', 'Mühendis (İnşaat)' ile '(Harita)'
+_AYRI_IS = re.compile(r'(?i).*(?:(?:destek|büro|sözleşmeli|bilişim|teknik|hizmet|sağlık) personeli?|mühendis|tekniker(?:i)?|teknisyen(?:i)?|öğretim (?:üyesi|görevlisi|elemanı)|işçi(?:si)?)')
 
 
 def tek_unvanli(item):
     """Google iş ilanı etiketini tek işlik sayfalar için ister: birden çok ünvan arayan ilanda etiket yazılmaz (23 Aralık 2026).
-    Cinsiyet ('— Erkek') ve sıra numarası ('Restoratör 2') ayrı ünvan sayılmaz; ünvanı okunamayan ilan olduğu gibi kalır."""
+    Cinsiyet, sıra numarası, il ve mezuniyet bölümü ayrı ünvan sayılmaz ('Vergi Müfettiş Yardımcısı (Hukuk)' ile '(Mühendislik)' tek iştir);
+    ünvanı okunamayan ilan olduğu gibi kalır."""
     import kurum_sayfasi as ks
-    adlar = {ks.kucuk(re.sub(r'(?:\s+—\s+(?:Erkek|Kadın)\b.*|[\s-]+\d{1,2})$', '', ad).strip()) for _, ad in ks.kadrolar(item)}
-    if len(adlar) > 1:
+    kadro = ks.kadrolar(item)
+
+    def yalin(ad, parantez):
+        ad = re.sub(r'\s+—\s+(?:Erkek|Kadın)\b.*$', '', ad)
+        if parantez:
+            ad = re.sub(r'\s*\(.*$', '', ad)
+        return ks.kucuk(re.sub(r'[\s-]+\d{1,2}$', '', ad).strip())
+    adlar = {yalin(ad, True) for _, ad in kadro}
+    if len(adlar) > 1 or (adlar and _AYRI_IS.fullmatch(next(iter(adlar))) and len({yalin(ad, False) for _, ad in kadro}) > 1):
         return False
-    if any(_GENEL_KADRO.fullmatch(ad) for _, ad in ks.kadrolar(item)):   # 'Sözleşmeli Bilişim Personeli': asıl ünvanlar kadro ayrıntısında
-        return len(item.get('kadro_detay') or []) == 1 or ks.kadrolar(item)[0][0] == 1
+    if any(_GENEL_KADRO.fullmatch(ad) for _, ad in kadro):   # 'Sözleşmeli Bilişim Personeli': asıl ünvanlar kadro ayrıntısında
+        return len(item.get('kadro_detay') or []) == 1 or kadro[0][0] == 1
     return True
 
 def yapisal_veri(item, canonical, end, alanlar, kayit, gorsel, simdi, is_ilani, ad=None):
