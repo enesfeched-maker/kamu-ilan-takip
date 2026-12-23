@@ -829,8 +829,22 @@ def sayfa_ld(tur, base, canonical, baslik, aciklama, **ek):
                 {'@type': 'ListItem', 'position': 2, 'name': baslik, 'item': canonical}]}))
 
 
+_GENEL_KADRO = re.compile(r'(?:Sözleşmeli )?(?:Bilişim )?Personel(?:i)?|Sözleşmeli Mühendis')
+
+
+def tek_unvanli(item):
+    """Google iş ilanı etiketini tek işlik sayfalar için ister: birden çok ünvan arayan ilanda etiket yazılmaz (23 Aralık 2026).
+    Cinsiyet ('— Erkek') ve sıra numarası ('Restoratör 2') ayrı ünvan sayılmaz; ünvanı okunamayan ilan olduğu gibi kalır."""
+    import kurum_sayfasi as ks
+    adlar = {ks.kucuk(re.sub(r'(?:\s+—\s+(?:Erkek|Kadın)\b.*|[\s-]+\d{1,2})$', '', ad).strip()) for _, ad in ks.kadrolar(item)}
+    if len(adlar) > 1:
+        return False
+    if any(_GENEL_KADRO.fullmatch(ad) for _, ad in ks.kadrolar(item)):   # 'Sözleşmeli Bilişim Personeli': asıl ünvanlar kadro ayrıntısında
+        return len(item.get('kadro_detay') or []) == 1 or ks.kadrolar(item)[0][0] == 1
+    return True
+
 def yapisal_veri(item, canonical, end, alanlar, kayit, gorsel, simdi, is_ilani, ad=None):
-    """Kırıntı (BreadcrumbList) her ilanda; JobPosting yalnız başvurusu açık, son tarihi belli, esas kayıtta (Google İş İlanları).
+    """Kırıntı (BreadcrumbList) her ilanda; JobPosting yalnız başvurusu açık, son tarihi belli, tek ünvanlı esas kayıtta (Google İş İlanları).
     Süresi dolan ilan sayfası her derlemede yeniden yazıldığı için JobPosting kendiliğinden kalkar.
     ad: kırıntının son adımı (arama başlığı); verilmezse kaynaktaki ilan başlığı."""
     import kurum_sayfasi as ks
@@ -842,7 +856,7 @@ def yapisal_veri(item, canonical, end, alanlar, kayit, gorsel, simdi, is_ilani, 
         kirinti.append({'@type': 'ListItem', 'position': 2, 'name': kurum, 'item': BASE + 'kurum/' + slug + '/'})
     kirinti.append({'@type': 'ListItem', 'position': len(kirinti) + 1, 'name': ad or item.get('baslik') or 'İlan', 'item': canonical})
     sonuc = _ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': kirinti})
-    if not (is_ilani and kurum and end and end > simdi):
+    if not (is_ilani and kurum and end and end > simdi and tek_unvanli(item)):
         return sonuc
     metin = [item.get('kadro'), item.get('ozet'), item.get('basvuru_notu')]
     metin += [f'{s.get("kadro")}: {s.get("metin")}' for s in item.get('sartlar') or [] if isinstance(s, dict) and s.get('metin')][:5]
