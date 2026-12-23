@@ -235,8 +235,9 @@ def alim_sayfasi(base, grup, liste, veriler, dizinli, guncelleme, yil):
     bolumler += bolum('Diğer ilan grupları', (f'<p>{link_satiri}</p>' if link_satiri else '') + ekler)
     kaynak = KAYNAK + (' ' + KAYNAK_PUAN if duzey and duzey in veriler else '')
     alt = f'<p class="kp-note">{esc(kaynak)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p>'
-    aciklama = (f'{h1}: şu an {tam(len(liste))} açık ilan, en yakın son başvuru {si._tarih_yazi(liste[0]["son_tarih"])}.'
-                if liste else f'{h1}: şu an bu gruba uygun açık ilan yok.')
+    konu = h1.split(':')[0]
+    aciklama = (f'{konu}: şu an {tam(len(liste))} açık ilan var, en yakın son başvuru {si._tarih_yazi(liste[0]["son_tarih"])}. Kadrolar, şartlar ve başvuru bağlantıları.'
+                if liste else f'{konu}: şu an bu gruba uygun açık ilan yok.')
     kirinti = [('Ana sayfa', base), ('Kamu personel alımı', base + KLASOR + '/')] + ([] if hub else [(etiket, f'{base}{KLASOR}/{slug}/')])
     kir_html = _crumbs(kok, [('Kamu personel alımı', None)] if hub else [('Kamu personel alımı', '../'), (etiket, None)])
     icerik = hero(kir_html, 'Kamu personel alımı', h1, giris) + f'<main id="icerik" class="wrap kp-main">{bolumler}{alt}</main>'

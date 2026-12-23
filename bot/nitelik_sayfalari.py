@@ -215,12 +215,20 @@ def arama_metni(kod, duzey, bilgi, ctx):
     import site_uret as su
     adlar = [] if bilgi['yildiz'] else bolum_ozeti(bilgi, ctx)
     on = f'{kod} Nitelik Kodu: '
-    cevap = HERKES[duzey] if bilgi['yildiz'] else _sigan(adlar, su.TITLE_SINIRI - len(on), ' +{} Bölüm', len(adlar))
-    baslik = on + cevap if cevap else f'{kod} Nitelik Kodu Nedir? Bölümler ve Kadrolar'
+    puan = ps._puanlar(bilgi['son'], 'min')
+    # Anlamı Google kendi özetinde veriyor; tıklatan, orada olmayan bilgidir: açılan kontenjan ya da taban puan (Search Console, 23 Aralık 2026)
+    kisi = ak.kisi(bilgi['acilan']) if bilgi['acilan'] else 0
+    fazla = f', {tam(kisi)} Kontenjan' if kisi else f', Taban Puanı {sayi(min(puan))}' if puan else ''
+    baslik = f'{kod} Nitelik Kodu Nedir? Bölümler ve Kadrolar'
+    for kuyruk, ek in ((fazla, ' +{} Bölüm'), (fazla, ' +{}'), ('', ' +{} Bölüm')):
+        yer = su.TITLE_SINIRI - len(on) - len(kuyruk)
+        cevap = HERKES[duzey] if bilgi['yildiz'] else _sigan(adlar, yer, ek, len(adlar))
+        if cevap and len(cevap) <= yer:
+            baslik = on + cevap + kuyruk
+            break
     son = []
     if bilgi['acilan']:
         son.append(f' KPSS {donem_yaz(bilgi["yeni"]["donem"])}’de {tam(ak.kisi(bilgi["acilan"]))} kişilik kadro açıldı.')
-    puan = ps._puanlar(bilgi['son'], 'min')
     if puan:
         son.append(f' {donem_yaz(ctx["son"])} en düşük taban puanı {sayi(min(puan))}.')
     if bilgi['yildiz']:

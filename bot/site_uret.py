@@ -200,7 +200,13 @@ def kisa_baslik(baslik):
 
 
 def kisa_aciklama(aciklama):
-    return aciklama if len(aciklama) <= ACIKLAMA_SINIRI else _sozcukte_kes(aciklama, ACIKLAMA_SINIRI - 1) + '…'
+    """Sınırı aşan açıklama son tam cümlede biter; yeterince uzun tam cümle yoksa sözcükte kesilip '…' alır."""
+    if len(aciklama) <= ACIKLAMA_SINIRI:
+        return aciklama
+    sonlar = [m.end() for m in re.finditer(r'[a-zçğıöşü0-9)%]{2}[.!?](?=\s+[A-ZÇĞİÖŞÜ“])', aciklama[:ACIKLAMA_SINIRI + 2]) if m.end() <= ACIKLAMA_SINIRI]
+    if sonlar and sonlar[-1] >= 80:
+        return aciklama[:sonlar[-1]]
+    return _sozcukte_kes(aciklama, ACIKLAMA_SINIRI - 1) + '…'
 
 
 def varsayilan_gorsel(ek_head):
@@ -823,6 +829,8 @@ def _arama_metinleri(item, alanlar, end, kayit, yedek):
     pt = (kayit or {}).get('puan_turleri') or liste_verisi.puan_turleri(item)
     if pt:
         parcalar.append('KPSS: ' + ', '.join(pt[:3]))
+    elif (kayit or {}).get('kpss') == 'kpsssiz':
+        parcalar.append('KPSS şartı yok')
     aciklama = '. '.join(parcalar) + '. Kadrolar, şartlar ve resmî başvuru bağlantısı.'
     return f'{baslik} | KPSS Tercihi', (aciklama if len(aciklama) <= 300 else aciklama[:297].rsplit(' ', 1)[0] + '…')
 

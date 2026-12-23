@@ -193,7 +193,7 @@ def _sayfa(base, yol, derinlik, baslik, aciklama, kirinti, icerik, dizin=True):
     su = _su()
     kok = '../' * derinlik
     canonical = base + KLASOR + '/' + yol
-    aciklama = _kes(aciklama)
+    aciklama = _su().kisa_aciklama(aciklama)
     ek = (f'<meta property="og:url" content="{esc(canonical)}">' + _kirinti_json(base, kirinti) + (_veri_seti_json(base, canonical, aciklama) if not yol else '')
           + ('' if dizin else '<meta name="robots" content="noindex,follow">'))
     govde = (su.sayfa_basi(baslik, aciklama, esc(canonical), kok, ek_head=ek)
@@ -333,18 +333,29 @@ def kurum_bolumu(ad, donemler):
             + _tablo(['Kurum', 'Kadro sayısı', 'Toplam kontenjan', 'En düşük puan'], satir) + '</section>')
 
 
+def kadro_basligi(ad, duzey_ad, son, oz, ilk_yil, son_yil, guncel=True):
+    """Arama başlığı cevabı taşır: son dönemin en düşük–en yüksek puanı. Sığmazsa önce dönem, sonra 'KPSS' düşer; düzey hiç düşmez.
+    guncel=False: kadro son yerleştirmede yoksa puan dönemi yazılmadan verilmez."""
+    adaylar = []
+    if oz['min'] is not None:
+        aralik = _p(oz['min']) + (f'–{_p(oz["max"])}' if oz['max'] is not None and oz['max'] != oz['min'] else '')
+        adaylar = [(f'KPSS {ad} Taban Puanları {donem_yaz(son)} ({duzey_ad}): {aralik}', True),
+                   (f'KPSS {ad} Taban Puanları ({duzey_ad}): {aralik}', guncel),
+                   (f'{ad} Taban Puanları {donem_yaz(son)} ({duzey_ad}): {aralik}', True),
+                   (f'{ad} Taban Puanları ({duzey_ad}): {aralik}', guncel),
+                   (f'{ad} Taban Puanları ({duzey_ad}): {_p(oz["min"])}', guncel)]
+    # Uzun unvanda başlık sondan kesilince '(Lisans)' / '(Önlisans)' düşüyor, iki sayfa aynı başlığı alıyordu.
+    adaylar += [(f'KPSS {ad} Taban Puanları ({duzey_ad}) — {ilk_yil}–{son_yil}', True), (f'KPSS {ad} Taban Puanları ({duzey_ad})', True)]
+    return next((b for b, uygun in adaylar if uygun and len(b) <= _su().TITLE_SINIRI), f'{ad} Taban Puanları ({duzey_ad})')
+
+
 def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, son_yil, acik=None, son_yerlestirme=None):
     """donemler: {dönem: [satır]}; acik: bu unvanla başvurusu açık ilan kayıtları; son_yerlestirme: düzeyin verideki en son dönemi."""
     sirali = sorted(donemler, key=_donem_anahtar)
     son = sirali[-1]
     oz = _ozet(donemler[son])
     ad = baslik_hali(unvan)
-    baslik = f'KPSS {ad} Taban Puanları ({duzey_ad}) — {ilk_yil}–{son_yil}'
-    if len(baslik) > _su().TITLE_SINIRI:
-        # Uzun unvanda başlık sondan kesilince '(Lisans)' / '(Önlisans)' düşüyor, iki sayfa aynı başlığı alıyordu.
-        baslik = f'KPSS {ad} Taban Puanları ({duzey_ad})'
-    if len(baslik) > _su().TITLE_SINIRI:
-        baslik = f'{ad} Taban Puanları ({duzey_ad})'
+    baslik = kadro_basligi(ad, duzey_ad, son, oz, ilk_yil, son_yil, son_yerlestirme in (None, son))
     cumle = (f'{donem_yaz(son)} döneminde {tam(oz["kadro"])} kadroya {tam(oz["yerlesen"])} kişi yerleşti')
     if oz['min'] is not None:
         cumle += f'; en düşük puan {_p(oz["min"])}, en yüksek {_p(oz["max"])}'
@@ -355,9 +366,9 @@ def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, so
     diger = next((baslik_hali(e) for e, y in UNVAN_ES.items() if y == unvan), None)
     if diger:
         ozet_p += f' Kadro tablolarında “{diger}” diye de yazılır.'
-    aciklama = f'{ad} ({duzey_ad}) KPSS taban puanları: {cumle}'
-    if len(aciklama) + 30 <= 160:
-        aciklama += f' {len(sirali)} dönem karşılaştırması.'
+    aciklama = f'{duzey_ad} {ad} kaç puanla atanır? {cumle}'
+    if len(aciklama) + 32 <= 160:
+        aciklama += ' Kurum, il ve dönem tablosu.'
     kok = '../../../'
     kir = [('KPSS Taban Puanları', '../../'), (duzey_ad, '../'), (ad, None)]
     ozet_satir = []

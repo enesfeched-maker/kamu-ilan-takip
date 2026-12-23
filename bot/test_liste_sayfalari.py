@@ -534,7 +534,7 @@ class NitelikTest(unittest.TestCase):
 
     def test_baslik_ve_aciklama_cevabi_yazar(self):
         s = oku(self.docs, nit.KLASOR, '4004')
-        self.assertEqual(baslik(s), '4004 Nitelik Kodu: Alfa Bölümü, Beta Bölümü, Gama Bölümü')
+        self.assertEqual(baslik(s), '4004 Nitelik Kodu: Alfa Bölümü +2 Bölüm, Taban Puanı 80,00')
         self.assertIn('4004 nitelik kodu nedir? Alfa Bölümü, Beta Bölümü veya Gama Bölümü mezunları başvurabilir. 2026/1 en düşük taban puanı', s)
         ctx = {'gorunen': {1: 'Metal Teknolojisi', 2: 'Metal Teknolojisi — Kaynakçılık', 3: 'Tarım — Seracılık', 4: 'Kimya / Kimya Bölümü'}}
         self.assertEqual(nit.bolum_ozeti({'adlar': [1, 2, 3, 4], 'anlam': 'Kimya, Metal Teknolojisi Alanı ve Dalları'}, ctx),
@@ -574,7 +574,7 @@ class YeniKilavuzNitelikTest(unittest.TestCase):
         docs, _ = self.uret()
         html = oku(docs, nit.KLASOR, '4001')
         s = ana_metin(html)
-        self.assertEqual(baslik(html), '4001 Nitelik Kodu: Herhangi Bir Lisans Mezunu | KPSS Tercihi')
+        self.assertEqual(baslik(html), '4001 Nitelik Kodu: Herhangi Bir Lisans Mezunu, 7 Kontenjan')
         self.assertIn('4001 nitelik kodunun anlamı: Herhangi bir lisans programından mezun olmak. KPSS 2026/2’de bu kodla 7 kişilik kadro açıldı. '
                       'Tercihlerin son günü 24 Aralık 2026.', s)
         self.assertEqual(s.count('Herhangi bir lisans programından mezun olmak'), 1)   # girişteki anlam kısa cevapta tekrarlanmaz
@@ -795,7 +795,7 @@ class EntegrasyonTest(unittest.TestCase):
                 for p in (docs / klasor).rglob('index.html'):
                     b = baslik(p.read_text(encoding='utf-8'))
                     self.assertLessEqual(len(b), site_uret.TITLE_SINIRI, b)
-                    self.assertTrue(b.endswith(' | KPSS Tercihi'), b)
+                    self.assertTrue(b.endswith(' | KPSS Tercihi') or len(b + ' | KPSS Tercihi') > site_uret.TITLE_SINIRI, b)   # site adı yalnız sığmayınca düşer
                     for v in jsonlar(p.read_text(encoding='utf-8')):
                         self.assertIn(v['@type'], ('FAQPage', 'BreadcrumbList'))
 

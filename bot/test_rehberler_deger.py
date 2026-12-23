@@ -186,7 +186,7 @@ class Sayfalar(unittest.TestCase):
         self.assertIn('KPSS ile iş başvurusu nasıl yapılır?', h)
         self.assertIn('"@type": "FAQPage"', h)
         self.assertIn('"@type": "Article"', h)
-        self.assertIn('<title>KPSS ile iş başvurusu ve Kariyer Kapısı girişi | KPSS Tercihi</title>', h)   # 62 sınırında kesilmez
+        self.assertIn('<title>KPSS ile ÖSYM ve e-Devlet’ten iş başvurusu nasıl yapılır?</title>', h)   # 62 sınırında kesilmez
         self.assertNotIn('Kısa cevaplar', oku('belediye-memur-alimi'))   # tanımsız yazıda bölüm yok
         for sorular in rehberler.KISA_CEVAPLAR.values():
             for s, c in sorular:

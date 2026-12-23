@@ -5,7 +5,7 @@ gösterim alan sayfalar zabıta ilanlarıydı). Meslek sayfasının adresi hiç 
 Tamamı veriden üretilir: eşleşme unvan metniyle birebirdir, benzerlik ya da tahmin yok."""
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import puan_sayfalari as ps
@@ -204,7 +204,7 @@ def _sayfa(base, yol, baslik, aciklama, kirinti, icerik, dizin=True):
     canonical = base + KLASOR + '/' + yol
     ek = (f'<meta property="og:url" content="{esc(canonical)}">' + _kirinti_json(base, kirinti)
           + ('' if dizin else '<meta name="robots" content="noindex,follow">'))
-    html = (su.sayfa_basi(baslik + ' | KPSS Tercihi', ps._kes(aciklama), esc(canonical), kok, ek_head=ek)
+    html = (su.sayfa_basi(baslik + ' | KPSS Tercihi', su.kisa_aciklama(aciklama), esc(canonical), kok, ek_head=ek)
             + f'<body class="kurum-page"><a class="skip" href="#icerik">İçeriğe geç</a>{su.ust_html(kok)}{icerik}{su.alt_html(kok)}</body></html>')
     return canonical, html
 
@@ -217,6 +217,35 @@ def _hero(kirinti_html, baslik, giris):
 def _bolum(baslik, govde, sayi_=None):
     rozet = f' <span class="sayi">{sayi_}</span>' if sayi_ is not None else ''
     return f'<section class="bolum"><div class="bolum-bas"><h2>{esc(baslik)}{rozet}</h2></div>{govde}</section>'
+
+
+def arama_metni(ad, acik, gecmis, simdi, genel=False):
+    """(başlık, açıklama): aramaların çoğu 'ne zaman' diye soruyor; açıklama açık ilanları son başvuru günüyle sayar (23 Aralık 2026)."""
+    import site_uret as su
+    ilanlar = 'Açık İlanlar' if acik else 'Son İlanlar'
+    baslik = f'{ad} Alımı {simdi.year}: {ilanlar}'
+    for son in (f'{ilanlar}, Yaş Sınırı' if genel else f'{ilanlar} ve Tarihler', ilanlar):
+        aday = f'{ad} Alımı {simdi.year} Ne Zaman? {son}'
+        if len(aday) <= su.TITLE_SINIRI:
+            baslik = aday
+            break
+    adk = ps._kucuk(ad)
+    if not acik:
+        son = f' Son ilanın başvurusu {_tarih(gecmis[0]["son_tarih"])} günü bitti.' if gecmis else ''
+        return baslik, f'{ad} alımı ne zaman? Şu an başvurusu açık {adk} ilanı yok.{son} Yeni ilan çıkınca bu sayfaya eklenir.'
+    bas = f'{ad} alımı ne zaman? Şu an {tam(len(acik))} açık ilan var'
+    parca, gorulen = [], set()
+    yakin = (simdi + timedelta(days=2)).date().isoformat()   # arama sonucu birkaç gün eski kalabilir: bugün yarın biten ilan sona yazılır
+    for k in sorted(acik, key=lambda k: ((k.get('son_tarih') or '') < yakin, k.get('son_tarih') or '9999')):
+        kurum, tarih = k.get('kurum'), k.get('son_tarih')
+        if not kurum or not tarih or kurum in gorulen:
+            continue
+        gorulen.add(kurum)
+        yeni = f'{su._kisa_kurum_adi(kurum)} ({_tarih(tarih).rsplit(" ", 1)[0]})'
+        if len(bas + '; son başvuru: ' + ', '.join(parca + [yeni])) + 1 > su.ACIKLAMA_SINIRI:
+            break
+        parca.append(yeni)
+    return baslik, bas + (f'; son başvuru: {", ".join(parca)}.' if parca else '.')
 
 
 def meslek_sayfasi(base, slug, ad, acik, gecmis, puanlar, simdi, sayfali=None, docs=None):
@@ -269,11 +298,7 @@ def meslek_sayfasi(base, slug, ad, acik, gecmis, puanlar, simdi, sayfali=None, d
               f'<a href="{kok}">Tüm açık ilanlar</a></p>'
               '<p><a href="https://t.me/kpsstercihi" target="_blank" rel="noopener" data-a="telegram" data-a-x="meslek">'
               f'Yeni {esc(adk)} ilanlarını Telegram kanalında duyuruyoruz →</a></p></section>')
-    baslik = (f'{ad} Alımı {yil}: Ne Zaman, Yaş Sınırı, KPSS Puanı' if genel
-              else f'{ad} Alımı {yil}: Açık İlanlar ve Başvuru Tarihleri')
-    aciklama = f'{ad} alımı {yil}: ' + giris.replace(' İlanlar resmî kaynaklardan derlenir; yeni ilan çıktığında bu sayfaya eklenir.', '')
-    if puanlar:
-        aciklama += ' KPSS taban puanları ve başvurusu biten ilanlar.'
+    baslik, aciklama = arama_metni(ad, acik, gecmis, simdi, bool(genel))
     kir = [('Meslekler', '../'), (ad, None)]
     icerik = _hero(_crumbs(kok, kir), f'{ad} alımı {yil}', giris) + f'<main id="icerik" class="wrap kp-main">{govde}</main>'
     kirinti = [('Ana sayfa', base), ('Meslekler', base + KLASOR + '/'), (ad, f'{base}{KLASOR}/{slug}/')]
