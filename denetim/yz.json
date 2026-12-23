@@ -2429,6 +2429,191 @@
    ]
   }
  },
+ "csb-480008": {
+  "zaman": "2026-12-23T12:13:49+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "f5aba2a98e8a7f33",
+  "baslik": "SARAYKENT BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE İTFAİYE ERİ ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "İtfaiye Eri (Lisans)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 55,
+     "il": "Yozgat",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin siyaset bilimi ve kamu yönetimi, çalışma ekonomisi, çalışma ekonomisi ve endüstri ilişkileri programından mezun olmak.",
+      "Erkek olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "İtfaiye Eri (Önlisans)",
+     "adet": 3,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Yozgat",
+     "kosullar": [
+      "Ön lisans düzeyinde eğitim veren fakültelerin harita ve kadastro, adalet veya sivil savunma ve itfaiyecilik programlarının birinden mezun olmak.",
+      "Erkek olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 5,
+   "son_basvuru_tarihi": "2027-02-03",
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": true,
+   "iller": [
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak.",
+    "Boy: erkeklerde en az 1,67 m; boy-kilo farkı en çok 10 kg.",
+    "Başvuru şahsen, Saraykent Belediyesi Fen İşleri Müdürlüğü'ne yapılır.",
+    "Sözlü ve uygulamalı sınav 16 Şubat 2027'de yapılacak."
+   ],
+   "ozet": "Yozgat Saraykent Belediyesi 5 erkek itfaiye eri alacak (2 lisans, 3 önlisans). Başvurular 1–3 Şubat 2027'de belediyeye şahsen yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93"
+   ]
+  }
+ },
+ "csb-480009": {
+  "zaman": "2026-12-23T12:13:49+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "8f4070d9b3ae59b6",
+  "baslik": "PAZARYOLU BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Şehir Plancısı",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Erzurum",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin şehir ve bölge planlama programından mezun olmak.",
+      "İngilizce YDS'de en az (D) düzeyde puan almış olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-02-03",
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": true,
+   "iller": [
+    "Erzurum"
+   ],
+   "ortak_kosullar": [
+    "Başvuru: iletisim@pazaryolu.bel.tr adresine e-posta ile ya da şahsen/iadeli taahhütlü postayla Pazaryolu Belediyesi Yazı İşleri Müdürlüğü'ne.",
+    "Sözlü sınav 23 Şubat 2027'de yapılacak."
+   ],
+   "ozet": "Erzurum Pazaryolu Belediyesi 1 şehir plancısı memur alacak. Başvurular 1–3 Şubat 2027'de e-posta veya şahsen/posta ile yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
+ "csb-480010": {
+  "zaman": "2026-12-23T12:13:49+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "14dd04645304fc37",
+  "baslik": "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis (Elektrik)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Tekirdağ",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin elektrik mühendisliği programından mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Makine)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Tekirdağ",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin makine mühendisliği programından mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (İnşaat)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Tekirdağ",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin inşaat mühendisliği programından mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 12,
+   "son_basvuru_tarihi": "2027-02-05",
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": true,
+   "iller": [
+    "Tekirdağ"
+   ],
+   "ortak_kosullar": [
+    "Başvuru yalnız elektronik ortamda, e-Devlet veya Kariyer Kapısı üzerinden yapılır.",
+    "Her aday yalnız bir kadroya başvurabilir.",
+    "Sözlü sınav 1–3 Mart 2027'de yapılacak."
+   ],
+   "ozet": "Tekirdağ Büyükşehir Belediyesi 4 elektrik, 4 makine ve 4 inşaat olmak üzere 12 mühendis alacak. Başvurular 1–5 Şubat 2027'de Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=01a31fb6-9c44-4e45-9d17-f47f7ed2e8bd": {
   "zaman": "2026-11-27T21:10:44+03:00",
   "surum": 4,
