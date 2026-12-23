@@ -7,6 +7,7 @@ kelimeye ulaşıyorsa dizine girer; diğerleri açık kalır ama noindex olur, a
 bölüm adları bugünküyle aynıysa sayılır. Yeni çıkan tercih kılavuzunun kadroları ve kodun resmî anlamı docs/puanlar/acilan-<dönem>.json'dan gelir;
 o dönemin taban puanları açıklanınca kadro tablosu kalkar, anlam kalır. Tamamı veriden hesaplanır; tahmin ya da sabit dolgu cümlesi yok."""
 import json
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -43,6 +44,11 @@ def acilan_verisi(docs):
     """En yeni tercih kılavuzunun kadroları (acilan-<dönem>.json) ya da None."""
     donem = ak.son_donem(docs)
     return _json(Path(docs) / 'puanlar' / f'acilan-{donem}.json') if donem else None
+
+
+def _ara_buyuk(ad):
+    """'Mütercim-tercümanlık (almanca)' -> 'Mütercim-Tercümanlık (Almanca)'."""
+    return re.sub(r'(?<=[-(])[a-zçğıöşü]', lambda m: {'i': 'İ', 'ı': 'I'}.get(m.group(), m.group().upper()), ad).replace('(Dkk)', '(DKK)')
 
 
 def duzey_baglami(docs, duzey, veri, acilan=None):
@@ -108,7 +114,7 @@ def duzey_baglami(docs, duzey, veri, acilan=None):
     return {'harita': harita, 'donem': donem, 'kullanim': kullanim, 'anlam': anlam, 'yeni': yeni,
             'son': son, 'son_n': puan_donemleri[-NITELIK_DONEM:], 'tablo_n': puan_donemleri[-TABLO_DONEM:],
             'adlar': lambda liste: sorted(ps._liste_bolumleri(liste, kod_bolum, tum), key=ps._tr_anahtar),
-            'gorunen': {b: ps.baslik_hali(g['ad']) for b, g in gruplar.items()},
+            'gorunen': {b: _ara_buyuk(ps.baslik_hali(g['ad'])) for b, g in gruplar.items()},
             'slug': {b: sl[gruplar[b]['ad']] for b in secili}}
 
 
@@ -176,6 +182,57 @@ def _acilan_girisi(bilgi, simdi):
     durum, kayit = ak.donem_bilgisi(donem, simdi)
     son = f' Tercihlerin son günü {_tarih(kayit[3])}.' if durum in ('yaklasan', 'suruyor') else ''
     return f' KPSS {donem_yaz(donem)}’de bu kodla {tam(ak.kisi(bilgi["acilan"]))} kişilik kadro açıldı.{son}'
+
+
+HERKES = {'lisans': 'Herhangi Bir Lisans Mezunu', 'onlisans': 'Herhangi Bir Önlisans Mezunu', 'ortaogretim': 'Herhangi Bir Lise Mezunu'}
+
+
+def bolum_ozeti(bilgi, ctx):
+    """Aramada yazılacak bölüm adları, en tanınanı önce: resmî anlamdaki sıra, yoksa en kısa ad. Lise alanının dalları tek ad sayılır."""
+    adlar = [ctx['gorunen'][b].split(' / ')[0] for b in bilgi['adlar']]
+    alanlar = {a for a in adlar if ' — ' not in a}
+    adlar = list(dict.fromkeys(a if ' — ' not in a else a.split(' — ')[0] if a.split(' — ')[0] in alanlar else a.split(' — ')[1] for a in adlar))
+    anlam = ps._kucuk(bilgi['anlam'] or '')
+
+    def sira(a):
+        yer = anlam.find(ps._kucuk(a))
+        return (yer if yer >= 0 else len(anlam), len(a), ps._tr_anahtar(a))
+    return sorted(adlar, key=sira)
+
+
+def _sigan(adlar, sinir, ek, toplam):
+    """Sınıra sığdığı kadar ad ve kalanların sayısı; ilk ad sığmıyorsa ''."""
+    ek = ek or ' ve diğer {} bölümün'
+    for n in range(len(adlar), 0, -1):
+        metin = ', '.join(adlar[:n]) + (ek.format(toplam - n).replace('diğer 1 ', 'bir diğer ') if n < toplam else '')
+        if len(metin) <= sinir:
+            return metin
+    return ''
+
+
+def arama_metni(kod, duzey, bilgi, ctx):
+    """(başlık, açıklama): aramada kodun anlamı, açılan kadro ve son taban puan doğrudan görünsün (23 Aralık 2026:
+    'Nedir?' başlığı 8. sırada 25.600 gösterimde yalnız 149 tıklama almıştı)."""
+    import site_uret as su
+    adlar = [] if bilgi['yildiz'] else bolum_ozeti(bilgi, ctx)
+    on = f'{kod} Nitelik Kodu: '
+    cevap = HERKES[duzey] if bilgi['yildiz'] else _sigan(adlar, su.TITLE_SINIRI - len(on), ' +{} Bölüm', len(adlar))
+    baslik = on + cevap if cevap else f'{kod} Nitelik Kodu Nedir? Bölümler ve Kadrolar'
+    son = []
+    if bilgi['acilan']:
+        son.append(f' KPSS {donem_yaz(bilgi["yeni"]["donem"])}’de {tam(ak.kisi(bilgi["acilan"]))} kişilik kadro açıldı.')
+    puan = ps._puanlar(bilgi['son'], 'min')
+    if puan:
+        son.append(f' {donem_yaz(ctx["son"])} en düşük taban puanı {sayi(min(puan))}.')
+    if bilgi['yildiz']:
+        return baslik, f'{kod} nitelik kodu nedir? {HERKES[duzey].capitalize()} başvurabilir.{"".join(son)}'
+    for bas, ek in ((f'{kod} nitelik kodu nedir? ', son), (f'{kod} nitelik kodu: ', son), (f'{kod} nitelik kodu: ', son[:1])):
+        sinir = su.ACIKLAMA_SINIRI - len(bas) - len(' mezunları başvurabilir.') - len(''.join(ek))
+        tum = ' veya '.join([', '.join(adlar[:-1]), adlar[-1]] if len(adlar) > 1 else adlar)
+        kim = tum if adlar and len(tum) <= sinir else _sigan(adlar[:-1], sinir, '', len(adlar))
+        if kim:
+            return baslik, f'{bas}{kim} mezunları başvurabilir.{"".join(ek)}'
+    return baslik, f'{kod} nitelik kodu nedir, hangi bölümler başvurabilir?{"".join(son)}'
 
 
 def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme, simdi):
@@ -252,17 +309,11 @@ def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme,
         kaynak = f'{donem_yaz(bilgi["yeni"]["donem"])} kadroları ve kodun anlamı: ÖSYM KPSS-{donem_yaz(bilgi["yeni"]["donem"])} tercih kılavuzu. {kaynak}'
     alt = f'<p class="kp-note">{esc(kaynak)} Hazırlayan: KPSS Tercihi Editörlüğü. Güncelleme: {esc(guncelleme)}</p>'
     h1 = f'{kod} Nitelik Kodu Nedir? Bölümler ve Kadrolar'   # aramaların çoğu kodun anlamını soruyor (Search Console, Aralık 2026)
-    # dönem ifadesi kısa cevaplarla aynı: son TABLO_DONEM yerleştirmenin aralığı
-    zaman = (f'{_aralik(bilgi["tablo_n"])} yerleştirmelerinde' if len(bilgi['tablo_n']) > 1
-             else f'{donem_yaz(donem or ctx["donem"])} yerleştirmesinde')
-    aciklama = f'{kod} nitelik kodu: hangi bölümler başvurabilir, {zaman} kaç kadro ve taban puanları.'
-    if bilgi['acilan']:
-        aciklama = (f'{kod} nitelik kodu nedir, hangi bölümler başvurabilir? KPSS {donem_yaz(bilgi["yeni"]["donem"])}’de açılan '
-                    f'{tam(ak.kisi(bilgi["acilan"]))} kişilik kadro ve geçmiş taban puanları.')
+    baslik, aciklama = arama_metni(kod, duzey, bilgi, ctx)
     kirinti = [('Ana sayfa', base), ('Nitelik kodları', base + KLASOR + '/'), (kod, f'{base}{KLASOR}/{ks_slug(kod)}/')]
     icerik = (al.hero(_crumbs(kok, [('Nitelik kodları', '../'), (kod, None)]), 'Nitelik kodu', h1, giris)
               + f'<main id="icerik" class="wrap kp-main">{bolumler}{alt}</main>')
-    return al.sayfa(base, KLASOR, ks_slug(kod) + '/', h1, aciklama, kirinti, icerik, dizin=bilgi['dizin'])
+    return al.sayfa(base, KLASOR, ks_slug(kod) + '/', baslik, aciklama, kirinti, icerik, dizin=bilgi['dizin'])
 
 
 def ks_slug(kod):
