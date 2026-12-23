@@ -4,7 +4,7 @@ Kullanım: python bot/tek_paylasim.py paylasim/<ad>.json   (tek-paylasim.yml, ya
 JSON: {"foto": "paylasim/x.png", "metin": "", "dugmeler": [[["Yazı", "https://..."], ...], ...]}
 Video için "foto" yerine: "video": "paylasim/x.mp4", "kapak": "paylasim/x.jpg", "boyut": [genişlik, yükseklik, saniye]
 Anket için ek alan: "anket": {"soru": "...", "secenekler": ["Evet", "Hayır"]} (görselin altına yanıt olarak gider; oy değiştirilebilir)
-Sabitlemek için: "sabitle": true (ikinci bildirim gitmez). Yalnız sabitlemek için tanım: {"sabitle_mesaj": 752}. Kaldırmak için: python bot/tek_paylasim.py --sabit-kaldir <mesajda geçen metin>
+Sabitlemek için: "sabitle": true (ikinci bildirim gitmez). Yalnız sabitlemek için tanım: {"sabitle_mesaj": 752}. Yayındaki düğmeleri değiştirmek için: {"dugme_guncelle": {"798": [[["Yazı", "https://..."]]]}}. Kaldırmak için: python bot/tek_paylasim.py --sabit-kaldir <mesajda geçen metin>
 """
 import json
 import os
@@ -120,10 +120,21 @@ def sabit_kaldir(parca):
     return True
 
 
+def dugme_guncelle(mesajlar):
+    """Yayındaki gönderilerin yalnız düğmelerini değiştirir; metin ve görsel aynı kalır, bildirim gitmez."""
+    for mesaj_id, satirlar in mesajlar.items():
+        klavye = [[_dugme(d) for d in satir] for satir in _ikili(satirlar)]
+        telegram('editMessageReplyMarkup', json.dumps({'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'message_id': int(mesaj_id),
+                                                       'reply_markup': {'inline_keyboard': klavye}}, ensure_ascii=False).encode(), 'application/json')
+        print('Düğmeler güncellendi, mesaj:', mesaj_id)
+
+
 def main(yol):
     tanim = json.loads((ROOT / yol).read_text(encoding='utf-8'))
     if tanim.get('sabitle_mesaj'):   # zaten gönderilmiş mesaj: yeniden gönderilmez
         return sabitle(tanim['sabitle_mesaj'])
+    if tanim.get('dugme_guncelle'):
+        return dugme_guncelle(tanim['dugme_guncelle'])
     if tanim.get('video'):
         hazirla, yontem = govde_hazirla, 'sendVideo'
     else:

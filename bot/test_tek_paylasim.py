@@ -48,6 +48,12 @@ class SabitTesti(unittest.TestCase):
         c = self._kos(lambda: tek_paylasim.main('paylasim/tercih-2026-2-sabitle.json'))
         self.assertEqual([(y, g['message_id']) for y, g in c], [('pinChatMessage', 752)])
 
+    def test_yayindaki_gonderinin_yalniz_dugmeleri_degisir(self):
+        c = self._kos(lambda: tek_paylasim.main('paylasim/dugme-guncelle-23-aralik.json'))
+        self.assertEqual({y for y, _ in c}, {'editMessageReplyMarkup'})
+        self.assertEqual(c[0][1]['message_id'], 798)
+        self.assertNotIn('t.me/share', json.dumps(c))
+
     def test_yalniz_kendi_sabiti_kaldirilir(self):
         kaldir = lambda: tek_paylasim.sabit_kaldir('kpss-2026-2')
         self.assertEqual(self._kos(kaldir, {'message_id': 5, 'text': 'x/kpss-2026-2-merkezi'})[-1][1]['message_id'], 5)

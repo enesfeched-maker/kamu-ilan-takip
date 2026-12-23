@@ -387,16 +387,6 @@ def utm_ekle(url, site_url, ortam='kanal'):
     return govde + ('&' if '?' in govde else '?') + 'utm_source=telegram&utm_medium=' + ortam + kare + parca
 
 
-PAYLAS_METNI = 'Bu kamu ilanı sana uygun olabilir. Yeni ilanlar Telegram kanalında: t.me/kpsstercihi'
-
-
-def paylas_adresi(ilan_linki, site_url):
-    """Telegram'ın sohbet seçtiren paylaşma penceresi: ilan bağlantısı + kanalın adresi. Üyenin kanala yeni üye getirmesinin
-    en kısa yolu (22 Aralık 2026); gelen ziyaret analizde utm_medium=paylas ile ayrılır."""
-    return 'https://t.me/share/url?' + urllib.parse.urlencode(
-        {'url': utm_ekle(ilan_linki, site_url, 'paylas'), 'text': PAYLAS_METNI}, quote_via=urllib.parse.quote)
-
-
 def ilan_dugmesi(item, bugun=None):
     """19 Ekim 2026: yeni ilan düğmesi son günü söyler, dikkat çeker."""
     bugun = bugun or simdi().date()
@@ -445,8 +435,6 @@ def telegram_gonder(token, chat_id, metin, ilan_linki="", site_url="", foto=None
             ek.append({"text": "🌐 Tüm ilanlar", "url": utm_ekle(site_url, site_url)})
         dugmeler += [ek[n:n + 2] for n in range(0, len(ek), 2)]
     elif site_url:
-        if ilan_linki:
-            dugmeler.append([{"text": "📤 Arkadaşına gönder", "url": paylas_adresi(ilan_linki, site_url)}])
         dugmeler.append([{"text": "🌐 Tüm kamu ilanları", "url": utm_ekle(site_url, site_url)}])
     if dugmeler:
         alanlar["reply_markup"] = json.dumps({"inline_keyboard": dugmeler}, ensure_ascii=False)
