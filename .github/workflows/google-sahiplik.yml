@@ -1,13 +1,14 @@
-name: Google sahipliği
+name: Google sahipliği ve ilan bildirimi
 # Elle çalışır: servis hesabını kpsstercihi.com'un sahibi yapar (Indexing API için; ayrıntı bot/google_bildir.py).
+# canli: yayındaki açık ilanların hepsini Google'a bildirir (günlük kota 200).
 # 1) dosya: docs/ altına konacak doğrulama dosyasının adını yazar. 2) sahiplik: dosya yayına girince Google'a okutur.
 on:
   workflow_dispatch:
     inputs:
       adim:
-        description: Önce dosya, dosya yayına girince sahiplik
+        description: Önce dosya, dosya yayına girince sahiplik; canli = açık ilanları bildir
         type: choice
-        options: [dosya, sahiplik]
+        options: [dosya, sahiplik, canli]
         default: dosya
 permissions:
   contents: read
