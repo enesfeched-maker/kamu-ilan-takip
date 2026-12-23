@@ -4,7 +4,9 @@ Google bu yolu yalnız iş ilanı (JobPosting) etiketi taşıyan sayfalara açar
 Anahtar: GOOGLE_INDEX_ANAHTARI ortam değişkeni (servis hesabının JSON anahtarı, GitHub gizli değeri). Yoksa sessizce atlanır.
 Kullanım: python bot/google_bildir.py <eski-sitemap.xml>   → yeni ve tarihi değişen ilanlar
           python bot/google_bildir.py --hepsi              → başvurusu açık bütün ilanlar (ilk kurulum)
-Bu adım işi asla düşürmez.
+          python bot/google_bildir.py --dosya | --sahiplik → servis hesabını sitenin sahibi yapar (google-sahiplik.yml, elle)
+İlk iki kullanım işi asla düşürmez. Sahiplik neden böyle: Search Console servis hesabını 'E-posta bulunamadı' diye eklemiyor
+(Google'ın Nisan 2026'dan beri bilinen hatası); hesap kendini docs/google….html dosyasıyla doğrular. O dosya silinirse sahiplik düşer.
 """
 import base64
 import json
@@ -22,6 +24,9 @@ ILAN = 'https://kpsstercihi.com/ilan/'
 BELIRTEC = 'https://oauth2.googleapis.com/token'
 UC = 'https://indexing.googleapis.com/v3/urlNotifications:publish'
 KAPSAM = 'https://www.googleapis.com/auth/indexing'
+DOGRULAMA = 'https://www.googleapis.com/siteVerification/v1/'
+DOGRULAMA_KAPSAMI = 'https://www.googleapis.com/auth/siteverification'
+SITE = {'type': 'SITE', 'identifier': 'https://kpsstercihi.com/'}
 EN_COK = 100   # günlük kota 200: tek çalışma hepsini bitirmesin
 
 
@@ -52,20 +57,20 @@ def _b64(veri):
     return base64.urlsafe_b64encode(veri).rstrip(b'=').decode()
 
 
-def imzali_istek(hesap, simdi=None):
+def imzali_istek(hesap, simdi=None, kapsam=KAPSAM):
     """Servis hesabı anahtarıyla imzalanmış kısa ömürlü JWT."""
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding
     simdi = int(simdi or time.time())
     govde = '.'.join(_b64(json.dumps(p, separators=(',', ':')).encode()) for p in (
         {'alg': 'RS256', 'typ': 'JWT'},
-        {'iss': hesap['client_email'], 'scope': KAPSAM, 'aud': BELIRTEC, 'iat': simdi, 'exp': simdi + 3600}))
+        {'iss': hesap['client_email'], 'scope': kapsam, 'aud': BELIRTEC, 'iat': simdi, 'exp': simdi + 3600}))
     anahtar = serialization.load_pem_private_key(hesap['private_key'].encode(), password=None)
     return govde + '.' + _b64(anahtar.sign(govde.encode(), padding.PKCS1v15(), hashes.SHA256()))
 
 
-def belirtec_al(hesap, ac=urllib.request.urlopen):
-    veri = urllib.parse.urlencode({'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': imzali_istek(hesap)}).encode()
+def belirtec_al(hesap, ac=urllib.request.urlopen, kapsam=KAPSAM):
+    veri = urllib.parse.urlencode({'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': imzali_istek(hesap, kapsam=kapsam)}).encode()
     with ac(urllib.request.Request(BELIRTEC, data=veri), timeout=30) as yanit:
         return json.load(yanit)['access_token']
 
@@ -86,7 +91,47 @@ def gonder(liste, belirtec, ac=urllib.request.urlopen):
     return tamam
 
 
+def _dogrulama(yol, govde, belirtec, ac):
+    istek = urllib.request.Request(DOGRULAMA + yol, data=json.dumps(govde).encode(),
+                                   headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + belirtec})
+    with ac(istek, timeout=30) as yanit:
+        return json.load(yanit)
+
+
+def dogrulama_dosyasi(belirtec, ac=urllib.request.urlopen):
+    """Siteye konacak dosyanın adı (google….html). Gizli değildir, herkese açık yayımlanır."""
+    return _dogrulama('token', {'site': SITE, 'verificationMethod': 'FILE'}, belirtec, ac)['token']
+
+
+def sahip_ol(belirtec, ac=urllib.request.urlopen):
+    """Google yayındaki dosyayı okur ve servis hesabını sahip yapar; sahip sayısı döner."""
+    return len(_dogrulama('webResource?verificationMethod=FILE', {'site': SITE}, belirtec, ac).get('owners') or [])
+
+
+def sahiplik(adim):
+    """Elle çalışan kurulum adımı: hata gizlenmez, iş kırmızı biter. Anahtar içeriği yazılmaz."""
+    ham = os.environ.get('GOOGLE_INDEX_ANAHTARI')
+    if not ham:
+        sys.exit('GOOGLE_INDEX_ANAHTARI tanımlı değil.')
+    try:
+        belirtec = belirtec_al(json.loads(ham), kapsam=DOGRULAMA_KAPSAMI)
+        if adim == '--dosya':
+            print('Doğrulama dosyası:', dogrulama_dosyasi(belirtec))
+        else:
+            print('Servis hesabı sitenin sahibi. Toplam sahip:', sahip_ol(belirtec))
+    except urllib.error.HTTPError as hata:
+        try:
+            neden = json.load(hata)['error']['message']
+        except Exception:  # noqa: BLE001
+            neden = ''
+        sys.exit(f'Google reddetti (HTTP {hata.code}): {neden}')
+    except Exception as hata:  # noqa: BLE001
+        sys.exit(f'Sahiplik adımı yapılamadı ({type(hata).__name__}). Gizli değere JSON dosyasının tamamı yapıştırılmış olmalı.')
+
+
 def main(argv):
+    if argv and argv[0] in ('--dosya', '--sahiplik'):
+        return sahiplik(argv[0])
     try:
         ham = os.environ.get('GOOGLE_INDEX_ANAHTARI')
         if not ham:

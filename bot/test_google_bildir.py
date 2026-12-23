@@ -48,6 +48,24 @@ class GoogleBildir(unittest.TestCase):
                 g.main(['--hepsi'])
             self.assertNotIn('gizli', cikti.getvalue())
 
+    def test_sahiplik_adimlari(self):
+        istekler = []
+
+        def ac(istek, timeout):
+            istekler.append((istek.full_url, json.loads(istek.data)))
+            return io.BytesIO(json.dumps({'token': 'google123.html', 'owners': ['a', 'b']}).encode())
+        self.assertEqual(g.dogrulama_dosyasi('b', ac), 'google123.html')
+        self.assertEqual(g.sahip_ol('b', ac), 2)
+        self.assertEqual(istekler[0], (g.DOGRULAMA + 'token', {'site': g.SITE, 'verificationMethod': 'FILE'}))
+        self.assertTrue(istekler[1][0].endswith('webResource?verificationMethod=FILE'))
+
+    def test_sahiplik_hatasi_gorunur_ama_anahtar_yazilmaz(self):
+        for deger in ('', '{bozuk-gizli'):
+            with patch.dict(os.environ, {'GOOGLE_INDEX_ANAHTARI': deger}), self.assertRaises(SystemExit) as c:
+                g.main(['--dosya'])
+            self.assertNotIn('gizli-', str(c.exception.code))
+            self.assertNotIn('bozuk', str(c.exception.code))
+
     def test_imza_dogrulanir(self):
         try:
             from cryptography.hazmat.primitives import hashes, serialization
