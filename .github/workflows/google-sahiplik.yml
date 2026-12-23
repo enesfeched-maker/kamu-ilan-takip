@@ -1,0 +1,30 @@
+name: Google sahipliği
+# Elle çalışır: servis hesabını kpsstercihi.com'un sahibi yapar (Indexing API için; ayrıntı bot/google_bildir.py).
+# 1) dosya: docs/ altına konacak doğrulama dosyasının adını yazar. 2) sahiplik: dosya yayına girince Google'a okutur.
+on:
+  workflow_dispatch:
+    inputs:
+      adim:
+        description: Önce dosya, dosya yayına girince sahiplik
+        type: choice
+        options: [dosya, sahiplik]
+        default: dosya
+permissions:
+  contents: read
+jobs:
+  sahiplik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: bot/google_bildir.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install cryptography==46.0.3
+      - env:
+          GOOGLE_INDEX_ANAHTARI: ${{ secrets.GOOGLE_INDEX_ANAHTARI }}
+          ADIM: ${{ inputs.adim }}
+        run: python bot/google_bildir.py "--$ADIM"
