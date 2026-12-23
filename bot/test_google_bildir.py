@@ -66,6 +66,11 @@ class GoogleBildir(unittest.TestCase):
             self.assertNotIn('gizli-', str(c.exception.code))
             self.assertNotIn('bozuk', str(c.exception.code))
 
+    def test_dogrulama_dosyasi_yerinde(self):
+        """Silinirse servis hesabının sahipliği ve Google'a bildirim düşer."""
+        ad = 'google2f53c9cbfc768ecb.html'
+        self.assertEqual((g.KOK / ad).read_text(encoding='utf-8').strip(), 'google-site-verification: ' + ad)
+
     def test_imza_dogrulanir(self):
         try:
             from cryptography.hazmat.primitives import hashes, serialization

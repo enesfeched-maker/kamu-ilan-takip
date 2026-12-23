@@ -7,6 +7,7 @@ on:
       - 'docs/puanlar/**'
       - 'docs/bolum/**'
       - 'docs/nereye/**'   # 24 Kasım 2026: /nereye/ aracı değişince yayına çıkmıyordu
+      - 'docs/google*.html'   # Search Console sahiplik dosyası (bot/google_bildir.py)
       - 'docs/sw.js'
       - 'docs/index.html'
       - 'docs/portal.js'
