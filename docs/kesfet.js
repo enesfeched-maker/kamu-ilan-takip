@@ -494,8 +494,18 @@
     var f = katla(ad), hedef = null;
     d.querySelectorAll('.kk').forEach(function (k) { var s = k.querySelector('.kk-bas strong'); if (!hedef && s && katla(s.textContent) === f) hedef = k; });
     if (!hedef) { var kb = d.getElementById('kadrolar'); if (kb) kb.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (hedef.tagName === 'DETAILS') hedef.open = true;
     hedef.scrollIntoView({ behavior: 'smooth', block: 'center' });
     hedef.classList.remove('kf-parla'); void hedef.offsetWidth; hedef.classList.add('kf-parla');
+  }
+
+  /* Seçilen mezuniyetin kadroları üste gelir; düzeyi bilinmeyenler ortada, diğerleri sonda kalır (her grubun kendi sırası korunur). */
+  function kadroSirala(duzey) {
+    d.querySelectorAll('.kk-liste').forEach(function (l) {
+      function puan(k) { var o = k.dataset.og; return !o ? 1 : o.split(' ').indexOf(duzey) >= 0 ? 0 : 2; }
+      Array.prototype.slice.call(l.children).map(function (k, n) { return [puan(k), n, k]; })
+        .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (x) { l.append(x[2]); });
+    });
   }
 
   function uygunKutu(key, c) {
@@ -525,6 +535,7 @@
       cipler.querySelectorAll('.kf-cip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.o === duzey)); });
       bolumSonuc.replaceChildren();
       if (!duzey) { sonuc.textContent = 'Mezuniyetini seç, hemen söyleyelim.'; sonuc.className = 'kf-uygun-sonuc'; alan.hidden = true; return; }
+      kadroSirala(duzey);
       if (ogr.indexOf(duzey) < 0) {
         sonuc.className = 'kf-uygun-sonuc hayir';
         sonuc.textContent = 'Bu ilan yalnız ' + ogr.map(function (o) { return OGRENIM_AD[o]; }).join(' ve ') + ' mezunlarını alıyor.';

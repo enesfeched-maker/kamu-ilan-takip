@@ -62,6 +62,7 @@ body{font-size:16px;line-height:1.6;text-rendering:optimizeLegibility;-webkit-fo
 .dh{border-radius:24px}
 .dh h1{font-weight:720;letter-spacing:-.035em}
 .kk{border-radius:16px;padding:16px 18px}
+summary.kk-bas{margin:-16px -18px;padding:11px 18px}
 .kk-bas strong{font-size:16.5px;letter-spacing:-.01em}
 .kk li,.d-bolum p,.sb li{font-size:15.5px;line-height:1.68}
 .d-bolum p{max-width:68ch}

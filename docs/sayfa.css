@@ -336,6 +336,13 @@ th.sayi{background:var(--surface-2);color:var(--muted);font-size:12px;letter-spa
 .kk ul{margin:10px 0 0;padding-left:20px;color:var(--ink-2);font-size:14.5px;line-height:1.5}
 .kk li{margin:4px 0}
 .kk-alt{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink)}
+.kk-og{flex:none;font-size:12.5px;color:var(--muted)}
+summary.kk-bas{align-items:center;min-height:44px;margin:-14px -16px;padding:10px 16px;cursor:pointer;list-style:none}summary.kk-bas::-webkit-details-marker{display:none}
+summary.kk-bas strong{flex:1;min-width:0}summary.kk-bas::after{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0 2px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.kk[open]>summary.kk-bas{margin-bottom:0}.kk[open]>summary.kk-bas::after{transform:rotate(225deg);margin-top:4px}
+summary.kk-bas:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:var(--r)}
+.kk-liste:has(>details){gap:8px}
+@media (max-width:520px){summary.kk-bas{flex-wrap:nowrap;gap:8px}summary.kk-bas strong{font-size:15px;line-height:1.3}.kk-adet{padding:3px 9px}}
 .kk-alt em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .kk-ortak{margin-top:16px;padding:14px 16px;border-radius:var(--r);background:var(--surface-2,#f2f2ec)}
 .kk-ortak h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}

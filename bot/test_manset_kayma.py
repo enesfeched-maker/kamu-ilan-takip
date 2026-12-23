@@ -12,7 +12,7 @@ class MansetKaymasi(unittest.TestCase):
 
     def test_bos_vitrin_dolu_vitrin_kadar_yer_ayirir(self):
         boylar = [int(x) for x in re.findall(r'\.manset-ic\{[^}]*min-height:(\d+)px', CSS)]
-        self.assertEqual(boylar, [456, 344, 354, 406])
+        self.assertEqual(boylar, [456, 168])
 
     def test_yan_menu_yer_ayirir(self):
         self.assertIn('.yan-panel{min-height:585px}', CSS)

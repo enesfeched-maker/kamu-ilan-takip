@@ -18,12 +18,12 @@ TR = timezone(timedelta(hours=3))
 KART_GENISLIK = 720
 LOGO_BOYUT = 128
 EN_COK_LOGO_INDIRME = 150
-CSS_SURUM = 28
+CSS_SURUM = 29
 LOGO_SURUM = 2
 ACIK_ZEMIN, KOYU_ZEMIN = '#F6F6F1', '#0D0E0C'
-FORUM_SURUM = 21   # docs/forum.js + docs/forum.css önbellek sürümü
+FORUM_SURUM = 22   # docs/forum.js + docs/forum.css önbellek sürümü
 HESAP_SURUM = 6   # docs/hesap.js (üst çubuktaki hesap girişi) önbellek sürümü
-ASISTAN_SURUM = 3   # docs/asistan.js + docs/asistan.css ('Soru sor' asistanı) önbellek sürümü
+ASISTAN_SURUM = 4   # docs/asistan.js + docs/asistan.css ('Soru sor' asistanı) önbellek sürümü
 ANALIZ_SURUM = 3  # docs/a.js (çerezsiz ziyaret istatistiği) önbellek sürümü
 # <head> içinde, theme-color etiketinden sonra: kit-theme (elle seçim) > sistem koyu tercihi > gece 20:00-07:00 koyu > açık.
 TEMA_BETIGI = ('<script>try{var r=document.documentElement,O=window.kitOto=function(){try{if(matchMedia("(prefers-color-scheme: dark)").matches)return!0}catch(e){}var h=new Date().getHours();return h>=20||h<7},K=window.kitKoyu=function(){var s,o=O();try{s=JSON.parse(localStorage.getItem("kit-theme"))}catch(e){}if(s&&typeof s==="object"&&s.a===o&&(s.t==="dark"||s.t==="light"))return s.t==="dark";if(s!=null)try{localStorage.removeItem("kit-theme")}catch(e){}return o},U=function(){if(window.kitTemaUygula)return window.kitTemaUygula();var d=K(),m=document.querySelector("meta[name=theme-color]");r.dataset.theme=d?"dark":"light";if(m)m.content=d?"' + KOYU_ZEMIN + '":"' + ACIK_ZEMIN + '"},C=function(){if((K()?"dark":"light")!==r.dataset.theme)U()};U();setInterval(C,3e5);try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",C)}catch(e){}}catch(e){document.documentElement.dataset.theme="light"}</script>')
@@ -229,7 +229,7 @@ def sayfa_basi(baslik, aciklama, canonical, kok, og_tur='website', ek_head='', o
 # ve ilan bağlantılarının üzerine gelince önceden yüklenmesi (Speculation Rules; yalnız prefetch, reklam sayfası önceden çalışmaz).
 # Kasım 2026 yeni tasarım: "okuma masası" katmanı (docs/tasarim.css) ve keşif betiği (docs/kesfet.js; benzer ilanlar,
 # sıradaki ilan, topluluk şeridi). Kök göreli: site alan adının kökünde yayımlanır; her sayfada en son yüklenir.
-TASARIM_SURUM = 12
+TASARIM_SURUM = 13
 TASARIM_HEAD = (f'<link rel="stylesheet" href="/tasarim.css?v={TASARIM_SURUM}">'
                 f'<script src="/kesfet.js?v={TASARIM_SURUM}" defer></script>')
 ORTAK_HEAD = ('<meta name="referrer" content="strict-origin-when-cross-origin">'
@@ -370,55 +370,71 @@ def _unvan_duzgun(ad):
     return _duzgun(ad) if ad.upper() == ad else ad
 
 
+KK_OGRENIM = {'lisans': 'Lisans', 'onlisans': 'Önlisans', 'ortaogretim': 'Ortaöğretim'}
+KK_ACIK = 2   # bu kadar kadroya dek kartlar açık durur; fazlasında yalnız ünvan, mezuniyet ve kişi sayısı görünür, dokununca açılır
+
+
+def _kart_duzeyi(metinler, turler=()):
+    """Kadronun mezuniyet düzeyleri: KPSS puan türünden, yoksa şart metninden (sıra: lisans, önlisans, ortaöğretim)."""
+    import csb_ek
+    bulunan = {csb_ek.PT_DUZEY[t] for t in turler if t in csb_ek.PT_DUZEY} or set(csb_ek.ogrenim(' '.join(metinler), ''))
+    return [d for d in KK_OGRENIM if d in bulunan]
+
+
+def _kk_kartlari(kartlar):
+    """[(ünvan, kişi, [düzey], gövde, [(etiket, değer)])] → kart listesi. Çok kadroda kapalı satırlar (23 Aralık 2026: 44 kadrolu ilan
+    15 telefon ekranı sürüyordu); data-og ile kesfet.js seçilen mezuniyeti üste alır."""
+    kapali, html_ = len(kartlar) > KK_ACIK, ''
+    for unvan, adet, duzey, govde, alt in kartlar:
+        og = f' data-og="{" ".join(duzey)}"' if duzey else ''
+        if duzey and not kapali:
+            alt = [('Mezuniyet', ' / '.join(KK_OGRENIM[d] for d in duzey))] + alt
+        ic = govde + (f'<div class="kk-alt">{"".join(f"<span><em>{esc(e)}</em> {esc(v)}</span>" for e, v in alt)}</div>' if alt else '')
+        bas = (f'<strong>{esc(unvan)}</strong>' + (f'<span class="kk-og">{esc(" / ".join(KK_OGRENIM[d] for d in duzey))}</span>' if duzey and kapali else '')
+               + (f'<span class="kk-adet">{adet} kişi</span>' if adet else ''))
+        html_ += (f'<details class="kk"{og}><summary class="kk-bas">{bas}</summary>{ic}</details>' if kapali and ic
+                  else f'<div class="kk"{og}><div class="kk-bas">{bas}</div>{ic}</div>')
+    return f'<div class="kk-liste">{html_}</div>'
+
+
 def _kadro_kartlari(item, satirlar, belge):
     """PDF tablosundan kadro kartları: ünvan + kişi sayısı, nitelikler madde madde, KPSS türü/taban, cinsiyet;
     altta tüm kadrolar için ortak koşullar ve resmî belge bağlantısı."""
     import pdf_tablo
-    kartlar = ''
+    kartlar = []
     for s in satirlar:
         alt = []
         if s['tur'] or s['taban']:
             kpss = ', '.join(s['tur']) + (' · ' if s['tur'] and s['taban'] else '') + (f'en az {s["taban"]} puan' if s['taban'] else '')
-            alt.append(f'<span><em>KPSS</em> {esc(kpss)}</span>')
+            alt.append(('KPSS', kpss))
         if s['cinsiyet']:
-            alt.append(f'<span><em>Cinsiyet</em> {esc(s["cinsiyet"])}</span>')
+            alt.append(('Cinsiyet', s['cinsiyet']))
         maddeler = ''.join(f'<li>{esc(sade_madde(m))}</li>' for m in s['nitelik'] if sade_madde(m))
-        kartlar += (f'<div class="kk"><div class="kk-bas"><strong>{esc(_unvan_duzgun(s["unvan"]))}</strong>'
-                    + (f'<span class="kk-adet">{s["adet"]} kişi</span>' if s['adet'] else '') + '</div>'
-                    + (f'<ul>{maddeler}</ul>' if maddeler else '')
-                    + (f'<div class="kk-alt">{"".join(alt)}</div>' if alt else '') + '</div>')
+        kartlar.append((_unvan_duzgun(s['unvan']), s['adet'], _kart_duzeyi(s['nitelik'], s['tur'] or ()), f'<ul>{maddeler}</ul>' if maddeler else '', alt))
     metin = ' '.join(str(x.get('metin') or '') for x in item.get('sartlar') or []) + ' ' + str(item.get('ozet') or '')
     ortak = ''.join(f'<li>{esc(x)}</li>' for x in pdf_tablo.ortak_kosullar(metin))
     baglanti = (f'<li>Genel şartların tamamı ve istenen belgeler: <a class="yazi-link" href="{esc(belge)}" target="_blank" '
                 f'rel="noopener noreferrer">resmî ilan belgesi (PDF) ↗</a></li>') if belge else ''
-    return (f'<h2>Kadrolar ve başvuru koşulları</h2><div class="kk-liste">{kartlar}</div>'
+    return (f'<h2>Kadrolar ve başvuru koşulları</h2>{_kk_kartlari(kartlar)}'
             + (f'<div class="kk-ortak"><h3>Tüm kadrolar için</h3><ul>{ortak}{baglanti}</ul></div>' if ortak or baglanti else ''))
-
-
-KK_OGRENIM = {'lisans': 'Lisans', 'onlisans': 'Önlisans', 'ortaogretim': 'Ortaöğretim'}
 
 
 def _yz_kadro_kartlari(item, belge):
     """Gemini kayıtları: kadro kartı başına ünvan, kişi, kısa koşullar, öğrenim/KPSS/il; altta tüm kadrolar için."""
-    kartlar = ''
+    kartlar = []
     for k in item['yz_kadrolar']:
         alt = []
         kpss = ' · '.join(x for x in (k.get('puan_turu') or '', f'en az {k["en_dusuk_puan"]:g} puan' if isinstance(k.get('en_dusuk_puan'), (int, float)) else '') if x)
         if kpss:
-            alt.append(f'<span><em>KPSS</em> {esc(kpss)}</span>')
-        if KK_OGRENIM.get(k.get('ogrenim')):
-            alt.append(f'<span><em>Mezuniyet</em> {esc(KK_OGRENIM[k["ogrenim"]])}</span>')
+            alt.append(('KPSS', kpss))
         if k.get('il'):
-            alt.append(f'<span><em>İl</em> {esc(k["il"])}</span>')
+            alt.append(('İl', k['il']))
         maddeler = ''.join(f'<li>{esc(m)}</li>' for m in k.get('kosullar') or [])
-        kartlar += (f'<div class="kk"><div class="kk-bas"><strong>{esc(k["unvan"])}</strong>'
-                    + (f'<span class="kk-adet">{k["adet"]} kişi</span>' if k.get('adet') else '') + '</div>'
-                    + (f'<ul>{maddeler}</ul>' if maddeler else '')
-                    + (f'<div class="kk-alt">{"".join(alt)}</div>' if alt else '') + '</div>')
+        kartlar.append((k['unvan'], k.get('adet'), [k['ogrenim']] if k.get('ogrenim') in KK_OGRENIM else [], f'<ul>{maddeler}</ul>' if maddeler else '', alt))
     ortak = ''.join(f'<li>{esc(m)}</li>' for m in item.get('yz_ortak') or [])
     baglanti = (f'<li>Genel şartların tamamı ve istenen belgeler: <a class="yazi-link" href="{esc(belge)}" target="_blank" '
                 f'rel="noopener noreferrer">resmî ilan ↗</a></li>') if belge else ''
-    return (f'<h2>Kadrolar ve başvuru koşulları</h2><div class="kk-liste">{kartlar}</div>'
+    return (f'<h2>Kadrolar ve başvuru koşulları</h2>{_kk_kartlari(kartlar)}'
             + (f'<div class="kk-ortak"><h3>Tüm kadrolar için</h3><ul>{ortak}{baglanti}</ul></div>' if ortak or baglanti else ''))
 
 
@@ -497,28 +513,24 @@ def _kk_kadro_kartlari(kadrolar, kaynak, ortak=None):
         g['adet'] += k.get('adet') or 0
         for il in k.get('iller') or []:
             g['iller'][il] = g['iller'].get(il, 0) + (k.get('adet') or 0)
-    kartlar = ''
+    kartlar = []
     for g in sorted(gruplar.values(), key=lambda g: -g['adet']):
         alt = []
-        if g['ogrenim'] in KK_OGRENIM:
-            alt.append(f'<span><em>Mezuniyet</em> {KK_OGRENIM[g["ogrenim"]]}</span>')
         if g['iller']:
             yer = ' · '.join(f'{_unvan_duzgun(il)} {n}' if len(g['iller']) > 1 and n else _unvan_duzgun(il) for il, n in g['iller'].items())
-            alt.append(f'<span><em>Görev yeri</em> {esc(yer)}</span>')
+            alt.append(('Görev yeri', yer))
         if g['sinav']:
-            alt.append(f'<span><em>Sınav</em> {esc(g["sinav"])}</span>')
+            alt.append(('Sınav', g['sinav']))
         if g['calisma']:
-            alt.append(f'<span><em>Çalışma</em> {esc(g["calisma"])}</span>')
+            alt.append(('Çalışma', g['calisma']))
         maddeler = _bolum_html(g['bolumler'])
-        kartlar += (f'<div class="kk"><div class="kk-bas"><strong>{esc(_unvan_duzgun(g["unvan"]))}</strong>'
-                    + (f'<span class="kk-adet">{g["adet"]} kişi</span>' if g['adet'] else '') + '</div>'
-                    + (maddeler if maddeler else '' if ortak else '<p class="kk-yok">Şartlar için resmî ilana bak.</p>')
-                    + (f'<div class="kk-alt">{"".join(alt)}</div>' if alt else '') + '</div>')
+        kartlar.append((_unvan_duzgun(g['unvan']), g['adet'], [g['ogrenim']] if g['ogrenim'] in KK_OGRENIM else [],
+                        maddeler if maddeler else '' if ortak else '<p class="kk-yok">Şartlar için resmî ilana bak.</p>', alt))
     baglanti = (f'<p class="sb-kaynak">Başvuru belgeleri ve şartların tamamı: <a class="yazi-link" href="{esc(kaynak)}" target="_blank" '
                 f'rel="noopener noreferrer">resmî ilan ↗</a></p>') if kaynak else ''
     ortak_html = _bolum_html(ortak or [], 8)
     tek = len(gruplar) == 1
-    return (f'<h2>{"Başvuru koşulları" if tek and not ortak else "Kadrolar ve başvuru koşulları"}</h2><div class="kk-liste">{kartlar}</div>'
+    return (f'<h2>{"Başvuru koşulları" if tek and not ortak else "Kadrolar ve başvuru koşulları"}</h2>{_kk_kartlari(kartlar)}'
             + (f'<div class="kk-ortak"><h3>Tüm kadrolar için ortak koşullar</h3>{ortak_html}</div>' if ortak_html else '')
             + baglanti)
 
