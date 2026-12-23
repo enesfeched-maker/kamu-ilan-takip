@@ -293,6 +293,36 @@
      "neden": "Kadro adları sayfada zaten vardı; yeni bilgi olsun diye öğrenim düzeyi, puan türü ve şartlar eklendi."
     }
    ]
+  },
+  {
+   "konu": "kurum:sağlık bakanlığı",
+   "ad": "SAĞLIK BAKANLIĞI",
+   "sayfa": "kurum/saglik-bakanligi/",
+   "istek": "2026-12-23T08:31:12+03:00",
+   "tarih": "2026-12-23",
+   "bitis": "2026-12-24",
+   "sorular": [
+    {
+     "soru": "Sağlık Bakanlığı 8.939 sürekli işçi alımına nasıl başvurulur?",
+     "cevap": "Başvuru İŞKUR üzerinden yapılır ve 22–28 Aralık 2026 arasındadır. Alım noter kurasıyla yapılır. Temizlik, silahsız güvenlik ve klinik destek elemanı alınacak.",
+     "kaynak": "sbb-7cdc8db72741fe6b7dd56bdd",
+     "alinti": "Sağlık Bakanlığı taşra teşkilatına 8.939 sürekli işçi alacak: temizlik, silahsız güvenlik ve klinik destek elemanı. Başvurular 22–28 Aralık 2026'da İŞKUR üzerinden, alım noter kurasıyla."
+    },
+    {
+     "soru": "Sağlık Bakanlığı müfettiş yardımcılığı başvurusu nasıl yapılır?",
+     "cevap": "Başvuru Kariyer Kapısı'ndan yapılır, 21–31 Aralık 2026 arasındadır. Sağlık Bakanlığı Teftiş Kurulu 35 müfettiş yardımcısı alacak: 20 iktisat-idari bilimler grubu, 15 hukuk.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=6e7b7a06-3751-4f66-9b99-23fc9c452aa6",
+     "alinti": "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı 35 müfettiş yardımcısı alacak (20 iktisat-idari bilimler grubu, 15 hukuk). Başvurular 21–31 Aralık 2026'da Kariyer Kapısı'ndan yapılır."
+    },
+    {
+     "soru": "Sağlık Bakanlığı Hudut ve Sahiller Sağlık Genel Müdürlüğü memur alımına nasıl başvurulur?",
+     "cevap": "Kuruma ayrıca başvurulmaz; tercih ÖSYM'nin ais.osym.gov.tr adresinden yapılır. Tercihler 17–24 Aralık 2026 arasındadır, son saat 23.59. Yerleştirme KPSS puanına göre yapılır, mülakat yoktur.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=e90603ef-c6ca-40df-b139-392a9868c134",
+     "alinti": "Tercihler 17–24 Aralık 2026'da (son saat 23.59) ÖSYM'nin ais.osym.gov.tr adresinden yapılır; kuruma ayrıca başvurulmaz. | Yerleştirme 2026 KPSS puanına göre yapılır; yazılı sınav ya da mülakat yoktur."
+    }
+   ],
+   "neden": "Sağlık Bakanlığı personel alımı başvuru aramalarına, açık üç ilanın başvuru yolunu ve tarihini yazdım.",
+   "durum": "taslak"
   }
  ]
 }
