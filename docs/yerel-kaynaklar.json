@@ -1,168 +1,193 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-23T20:39:36.453991+00:00",
+ "guncelleme": "2026-12-23T21:10:32.477831+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-23T20:39:49.510818+00:00",
+   "kontrol": "2026-12-23T21:11:42.879762+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
-     "id": "sbb-734ee17533269b1f5f3d57d3",
-     "baslik": "BALIKESİR ÜNİVERSİTESİ - 2 SÖZLEŞMELİ PERSONEL ALACAK",
-     "kurum": "BALIKESİR ÜNİVERSİTESİ",
-     "kadro": "2 SÖZLEŞMELİ PERSONEL ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2027-01-06",
+     "id": "sbb-a3c1d14143bece9aa29e63f6",
+     "baslik": "GİRESUN ÜNİVERSİTESİ - 23 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "GİRESUN ÜNİVERSİTESİ",
+     "kadro": "23 ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2027-01-08",
      "kaynak": "SBB Kamu İlan",
      "kaynak_turu": "sbb",
-     "donem": "( 23 Aralık - 6 Ocak)",
-     "baslangic_zaman": "2026-12-23T00:00:00+03:00",
+     "donem": "( 24 Aralık - 8 Ocak)",
+     "baslangic_zaman": "2026-12-24T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T12:46:25+03:00",
-     "belge_ozeti": "61cb29208d10c89ed92f108255e1bd73bca52eb32862bbed28a66c129d009585",
+     "detay_guncelleme": "2026-12-24T00:10:42+03:00",
+     "belge_ozeti": "c824fdc7f46711eb766c56636de8b0965334066147fb8763417e939f47361e97",
      "kaynaklar": [
       {
        "ad": "SBB Kamu İlan",
        "link": "https://kamuilan.sbb.gov.tr/"
       }
      ],
-     "ozet": "2 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 06.01.2027. * Başvurular, başlangıç tarihinde saat 09:00 itibarıyla başlayıp bitiş tarihinde saat 13:00'te sona erecektir. Elektronik ortamda yaşanabilecek teknik aksaklıklar ve yoğunluk riski göz önünde bulundurularak, başvuruların son güne bırakılmaması gerekmektedir. Başvuruların Kariyer Kapısı platformu üzerinden eksiksiz ve hatasız bir şekilde tamamlanması sorumluluğu tamamen adaya aittir. Sistem genelinde meydana gelebilecek ve belgelenen teknik kesintiler haricinde süre uzatımı yapılmayacak olup, sistem genelinde meydana gelebilecek ve belgelenen teknik kesintilerde idare tarafından son başvuru gününün bitimine kadar ek süre tanınabilir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "ozet": "23 ÖĞRETİM ÜYESİ alımı. Son başvuru: 08.01.2027. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
      "sartlar": [
       {
-       "kadro": "İlan no 5188 · kadro ve özel şartlar",
-       "metin": "ÜNVAN ÜNVANI ADET CİNSİYETİ BÜTÇE BİRİMİNİTELİKLER KODU * Herhangi bir önlisans programından mezun olmak. * 2026 KPSS/P93 puan türünden 60 ve üzeri puan almış olmak. * Son başvuru tarihi itibarıyla geçerlilik süresi dolmamış Koruma ve silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak, KGG-01 Güvenlik 2 ERKEK Özel Bütçe* 10/06/2004 tarihli ve 5188 sayılı Özel Güvenlik Hizmetlerine Dair Görevlisi Kanunun 10. maddesinde yer alan şartları taşımak. * 01.01.1992-01.01.2002 tarihleri arasında doğmuş olmak. * 24 saat esasına göre Üniversitemiz hastanesinde çalıştırılacak olup, vardiyalı ve iç/dış mekânda çalışmasına engel durumu olmamak."
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "BİRİM BÖLÜM ANABİLİM DALI UNVANI DER. AD. İLAN ŞARTI Orman mühendisliği alanında doçent unvanı almıĢ olmak, orman inĢaatı ve Ormancılık ve transportu, ormancılıkta üretim Dereli Meslek Ormancılık Orman Ürünleri çalıĢmaları ve orman yolları konularında 1 Yüksekokulu Bölümü Programı Profesör 1 1 akademik araĢtırmaları olmak."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/c824fdc7f46711eb766c56636de8b0965334066147fb8763417e939f47361e97.pdf",
+     "belge_sha256": "c824fdc7f46711eb766c56636de8b0965334066147fb8763417e939f47361e97",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-aece8f44a0808cef638fbd93",
+     "baslik": "IĞDIR ÜNİVERSİTESİ - 39 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "IĞDIR ÜNİVERSİTESİ",
+     "kadro": "39 ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2027-01-08",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 24 Aralık - 8 Ocak)",
+     "baslangic_zaman": "2026-12-24T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-24T00:10:58+03:00",
+     "belge_ozeti": "c22ba091698aec98caa640c1a79dd4f57258d9939901f841ffea619b9d25e582",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "39 ÖĞRETİM ÜYESİ alımı. Son başvuru: 08.01.2027. Başvurular şahsen veya posta ile yapılabilir. Posta ile yapılacak başvurular son başvuru günü mesai bitimine kadar ilgili birimlere ulaşması gerekmektedir. (Postadaki gecikmelerden Üniversitemiz sorumlu değildir.) Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "4 Prof. 1 İktisadi ve İdari Bilimler Siyaset Bilimi ve Kamu Siyaset Bilimi ve Doçentliğini Siyaset Bilimi bilim alanında almış Fakültesi Yönetimi Bölümü Kamu Yönetimi olmak, milliyetçilik ve çevre siyaseti konularında Anabilim Dalı çalışmış olmak."
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "2- 2026 KPSS (B) grubu sınavına girmiş olmak ve Ön Lisans mezunları için KPSS/P93 puan türlerinde en az 60 puana sahip olmak."
+       "metin": "8 Prof. 1 Diş Hekimliği Fakültesi Temel Bilimler (Diş Temel Bilimler Doçentliğini Kimya bilim alanında almış olmak, Hekimliği) Bölümü Anabilim Dalı enzim inhibisyonu ve saflaştırma ile sitotoksisite konularında çalışmış olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "b) ALES’ten en az 70 puan almış olmak gerekir. Merkezi sınav muafiyetinden yararlanmayı talep edenlerin ön değerlendirme ve nihai değerlendirme aşamalarında ALES puanı 70 olarak kabul edilir."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "d) Öğretim görevlisi kadrosuna başvuracak adaylarda en az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak şartı aranır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1 Öğretim 70 Iğdır Meslek Muhasebe ve Muhasebe ve Bankacılık ve Finans lisans mezunu olmak, Görevlisi Yüksekokulu Vergi Bölümü Vergi sermaye piyasaları alanında tezli yüksek lisans (Ders 4 Uygulamaları Pr. yapmış olmak. Belgelendirmek koşuluyla, vermekle sermaye piyasaları, türev piyasalar ve finansal görevli) tablolar analizi konularında deneyi m sahibi olmak."
       },
       {
        "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "2- 2026 KPSS (B) grubu sınavına girmiş olmak ve Ön Lisans mezunları için KPSS/P93 puan türlerinde en az 60 puana sahip olmak."
+       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanununun 48 inci maddesinde belirtilen şartları taşımak, b) ALES’ten en az 70 puan almış olmak gerekir."
       }
      ],
-     "basvuru_notu": "9- Adaylar Üniversitemiz Hastanesinde çalışacak olup çalışma şartlarını kabul etmek. BAŞVURU TAKVİMİ İlan Yayım Tarihi 12/23/2026 Başvuru Başlangıç Takvimi 23.12.2026 (09:00) Son Başvuru Tarihi 06.01.2027 (13:00) https://www.balikesir.edu.tr/ Sonuçların ilan Edileceği İnternet Sitesi https://kariyerkapisi.gov.tr/isealim ONLINE BAŞVURUDA SİSTEME EKLENMESİ GEREKEN BELGELER:",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/61cb29208d10c89ed92f108255e1bd73bca52eb32862bbed28a66c129d009585.pdf",
-     "belge_sha256": "61cb29208d10c89ed92f108255e1bd73bca52eb32862bbed28a66c129d009585",
+     "basvuru_notu": "ÖNEMLİ NOTLAR Başvurular şahsen veya posta ile yapılabilir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/c22ba091698aec98caa640c1a79dd4f57258d9939901f841ffea619b9d25e582.pdf",
+     "belge_sha256": "c22ba091698aec98caa640c1a79dd4f57258d9939901f841ffea619b9d25e582",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-65ede48cba2b173ce38963c2",
+     "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - 13 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
+     "kadro": "13 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2027-01-07",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 24 Aralık - 7 Ocak)",
+     "baslangic_zaman": "2026-12-24T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-24T00:11:12+03:00",
+     "belge_ozeti": "2a639e908174aab9d6996aefaf2a629f2992caa98d22f3ee4541560587c119c7",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "13 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 07.01.2027. Başvuru Adresi: Başvurular, e-Devlet Kapısı “Ankara Hacı Bayram Veli Üniversitesi-Kariyer Kapısı Kamu İşe Alım” hizmeti veya “Kariyer Kapısı” (https://kariyerkapisi.gov.tr/isealim) internet adresi üzerinden yapılacaktır. Şahsen başvuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "S.N. Ünvan Başvuru Cinsiyet Adet Aranan Nitelikler Kodu Büro Yönetimi, Büro Yönetimi ve Sekreterlik, Büro Yönetimi ve Yönetici Asistanlığı, 1 BÜRO BP01 - 3 Ofis Teknolojileri ve Yönetimi, Büro Hizmetleri ve Yönetici Asistanlığı ön lisans PERSONELİ programlarının birinden mezun olmak. Yükseköğretim Kurumlarında örgün öğretim öğrencisi olarak aktif ve/veya pasif kaydı bulunmamak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Çalışma Ekonomisi ve Endüstri İlişkileri, Ekonometri, İktisat, İşletme, Maliye, Siyaset 2 BÜRO BP02 - 2 Bilimi ve Kamu Yönetimi, Uluslararası İlişkiler lisans programlarının birinden mezun PERSONELİ olmak. Yükseköğretim Kurumlarında örgün öğretim öğrencisi olarak aktif ve/veya pasif kaydı bulunmamak."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "6) Başvurularda tüm pozisyon ünvanları için ilgili puan türünden en az 60 puan almış olmak gerekmektedir. a) Lisans mezunları için 2026 KPSS (B) Grubu KPSSP3 puanı esas alınacaktır. b) Ön lisans mezunları için 2026 KPSS (B) Grubu KPSSP93 puanı esas alınacaktır. c) Ortaöğretim mezunları için 2026 KPSS (B) Grubu KPSSP94 puanı esas alınacaktır."
+      }
+     ],
+     "basvuru_notu": "Mezuniyet bilgileri otomatik olarak gelmeyen adaylar başvuru güncel bilgilerini manuel olarak giriş yapıp, onaylı diploma örneği veya mezuniyet belgelerini pdf formatında e-Devlet üzerinden yükleyeceklerdir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/2a639e908174aab9d6996aefaf2a629f2992caa98d22f3ee4541560587c119c7.pdf",
+     "belge_sha256": "2a639e908174aab9d6996aefaf2a629f2992caa98d22f3ee4541560587c119c7",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3",
+      "P93",
+      "P94"
+     ],
+     "belge_ogrenim": [
+      "lisans",
+      "onlisans",
+      "ortaogretim"
+     ]
+    },
+    {
+     "id": "sbb-523d0b7762e2359fd412ad1d",
+     "baslik": "SAMSUN ÜNİVERSİTESİ - 1 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "SAMSUN ÜNİVERSİTESİ",
+     "kadro": "1 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2027-01-07",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 24 Aralık - 7 Ocak)",
+     "baslangic_zaman": "2026-12-24T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-24T00:11:20+03:00",
+     "belge_ozeti": "9f5a3a3ac0ccdcf527efa3387052011b1250049b32cd8cc0ae10975acb725668",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 07.01.2027. Şahsen başvuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "2026-2/01 Büro 1 2026 Ön lisans Büro Yönetimi, Büro Yönetimi ve Sekreterlik, Büro Yönetimi ve Yönetici Asistanlığı, Büro Hizmetleri ve Personeli KPSS(P93) Sekreterlik, Büro Hizmetleri ve Yönetici Asistanlığı ön lisans programlarının birinden mezun olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "ÖNEMLİ NOTLAR: 1. Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar uyarınca sözleşmeli personelin başka bir kuruma naklen tayini mümkün değildir. 2. Üniversitemiz gerekli durumlarda ilanın her aşamasında iptal ve/veya değişiklik yapma hakkına sahiptir. 3. İlanda belirtilen KPSS puan türünde en az 60 puan almış olmak."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "İlanda belirtilen KPSS puan türünde en az 60 puan almış olmak."
+      }
+     ],
+     "basvuru_notu": "Adayların KPSS puanı, mezuniyet, adli sicil, askerlik ve kimliğine dair bilgiler e-Devlet üzerinden ilgili kurumların web servisleri aracılığı ile temin edileceğinden adaylardan başvuru aşamasında bu belgeler istenilmeyecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/9f5a3a3ac0ccdcf527efa3387052011b1250049b32cd8cc0ae10975acb725668.pdf",
+     "belge_sha256": "9f5a3a3ac0ccdcf527efa3387052011b1250049b32cd8cc0ae10975acb725668",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6,
      "puan_turleri": [
       "P93"
      ],
      "belge_ogrenim": [
-      "onlisans",
-      "ortaogretim"
-     ]
-    },
-    {
-     "id": "sbb-0abdce1682285e69cf4dbf25",
-     "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ - 22 ÖĞRETİM ÜYESİ ALACAK",
-     "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
-     "kadro": "22 ÖĞRETİM ÜYESİ ALACAK",
-     "ilan_turu": "Öğretim Üyesi",
-     "son_tarih": "2027-01-07",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 23 Aralık - 7 Ocak)",
-     "baslangic_zaman": "2026-12-23T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T12:46:37+03:00",
-     "belge_ozeti": "0796d0a9abcbd29b9c17ea3cf7aeccbfd2e7eb3066553d56791d5a0784e3d540",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "22 ÖĞRETİM ÜYESİ alımı. Son başvuru: 07.01.2027. Profesör ve Doçent adaylarının ilanın yayımlandığı tarihten itibaren 15 (on beş) gün içerisinde Üniversitemiz Personel Daire Başkanlığına, Doktor Öğretim Üyesi adaylarının ise ilgili birimler e şahsen veya posta yolu ile başvurmaları gerekmektedir. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/0796d0a9abcbd29b9c17ea3cf7aeccbfd2e7eb3066553d56791d5a0784e3d540.pdf",
-     "belge_sha256": "0796d0a9abcbd29b9c17ea3cf7aeccbfd2e7eb3066553d56791d5a0784e3d540",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
       "onlisans"
-     ]
-    },
-    {
-     "id": "sbb-ca5a707f291dab7febb7ddb2",
-     "baslik": "PAZARYOLU BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
-     "kurum": "PAZARYOLU BELEDİYE BAŞKANLIĞI",
-     "kadro": "1 MEMUR ALACAK",
-     "ilan_turu": "Memur",
-     "son_tarih": "2027-02-03",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 1 Şubat - 3 Şubat)",
-     "baslangic_zaman": "2027-02-01T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T14:21:32+03:00",
-     "belge_ozeti": "785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 MEMUR alımı. Son başvuru: 03.02.2027. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757.pdf",
-     "belge_sha256": "785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
-    },
-    {
-     "id": "sbb-22e53a527210ae12403ef1c7",
-     "baslik": "DİKİLİ (İZMİR) BELEDİYE BAŞKANLIĞI - 3 MEMUR ALACAK",
-     "kurum": "DİKİLİ (İZMİR) BELEDİYE BAŞKANLIĞI",
-     "kadro": "Toplam 3 kişi — 2 Mühendis • 1 Mimar",
-     "ilan_turu": "Memur",
-     "son_tarih": "2027-02-10",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 8 Şubat - 10 Şubat)",
-     "baslangic_zaman": "2027-02-08T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T15:59:52+03:00",
-     "belge_ozeti": "e46278dce2b9dc55262bb64689654147b63399055be20fa5e9441acc06c1fce8",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "Toplam 3 kişi — 2 Mühendis • 1 Mimar. Son başvuru: 10.02.2027. g) Sürücü belgesinin aslı veya noter onaylı örneği (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilebilir) Belirtilen başvuru tarihlerinde elektronik ortamda veya posta yoluyla yapılan başvurularda fotokopisi gönderilen belgelerin aslının sınav tarihine kadar Kurumumuza ibraz edilmesi gerekmektedir. (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilecektir.) Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "İlan no 2918 · kadro ve özel şartlar",
-       "metin": "2- BAŞVURU ÖZEL ŞARTLARI: a) İlan edilen kadrolar için mezun olunan okul itibari ile öğrenim şartını taşımak ve bu öğrenimle ilgili olarak, lisans 2026 KPSS-P3 türünde Kamu Personeli Seçme Sınavından (KPSS) alım yapılacak kadroların karşısında belirtilen puan türlerinden, belirtilen asgari KPSS puanını almış olmak. b) 13.10.1983 tarihli ve 2918 sayılı Karayolları Trafik Kanunu hükümlerince verilen ve tablonun nitelik kısmında belirtilen en az (B) sınıfı sürücü belgesine sahip olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Sıra Kadro Hizmet Kadro Kadro KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı - Lisans düzeyinde eğitim veren fakültelerin İnşaat Mühendisliği Erkek / 1 Mühendis T.H. 8 2 programından mezun Kadın P3 70 olmak. - En az (B) sınıfı sürücü belgesine sahip olmak. - Lisans düzeyinde eğitim veren fakültelerin 2 Mimar T.H. 6 1 Mimarlık programından Erkek / P3 70 mezun olmak. Kadın - En az (B) sınıfı sürücü belgesine sahip olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "- Lisans düzeyinde eğitim veren fakültelerin İnşaat Mühendisliği Erkek / 1 Mühendis T.H. 8 2 programından mezun Kadın P3 70 olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "a) İlan edilen kadrolar için mezun olunan okul itibari ile öğrenim şartını taşımak ve bu öğrenimle ilgili olarak, lisans 2026 KPSS-P3 türünde Kamu Personeli Seçme Sınavından (KPSS) alım yapılacak kadroların karşısında belirtilen puan türlerinden, belirtilen asgari KPSS puanını almış olmak."
-      }
-     ],
-     "basvuru_notu": "a) Başvuru formunu eksiksiz ve doğru olarak doldurmaları, istenilen diğer belgelerle birlikte 08.02.2027 gününden 10.02.2027 günü mesai bitimine kadar (mesai günlerinde saat 09:00-17:00 arasında) Cumhuriyet Mahallesi 313 Sokak No: 22 Dikili/İZMİR adresindeki Dikili Belediye Başkanlığı İnsan Kaynakları ve Eğitim Müdürlüğüne şahsen veya iadeli taahhütlü posta yolu ile müracaatlarını yapabileceklerdir. (Geciken postalardan Belediyemiz sorumlu olmayacaktır.)",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e46278dce2b9dc55262bb64689654147b63399055be20fa5e9441acc06c1fce8.pdf",
-     "belge_sha256": "e46278dce2b9dc55262bb64689654147b63399055be20fa5e9441acc06c1fce8",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "yer": "İzmir",
-     "puan_turleri": [
-      "P3"
-     ],
-     "belge_ogrenim": [
-      "lisans"
      ]
     },
     {
@@ -388,102 +413,211 @@
      ]
     },
     {
-     "id": "sbb-4ae4886c1bc7cedf39a34cc6",
-     "baslik": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ - 2 ÖĞRETİM ELEMANI ALACAK",
-     "kurum": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ",
-     "kadro": "2 ÖĞRETİM ELEMANI ALACAK",
-     "ilan_turu": "Öğretim Elemanı",
-     "son_tarih": "2027-01-06",
+     "id": "sbb-22e53a527210ae12403ef1c7",
+     "baslik": "DİKİLİ (İZMİR) BELEDİYE BAŞKANLIĞI - 3 MEMUR ALACAK",
+     "kurum": "DİKİLİ (İZMİR) BELEDİYE BAŞKANLIĞI",
+     "kadro": "Toplam 3 kişi — 2 Mühendis • 1 Mimar",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-02-10",
      "kaynak": "SBB Kamu İlan",
      "kaynak_turu": "sbb",
-     "donem": "( 22 Aralık - 6 Ocak)",
-     "baslangic_zaman": "2026-12-22T00:00:00+03:00",
+     "donem": "( 8 Şubat - 10 Şubat)",
+     "baslangic_zaman": "2027-02-08T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T13:17:55+03:00",
-     "belge_ozeti": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
+     "detay_guncelleme": "2026-12-23T15:59:52+03:00",
+     "belge_ozeti": "e46278dce2b9dc55262bb64689654147b63399055be20fa5e9441acc06c1fce8",
      "kaynaklar": [
       {
        "ad": "SBB Kamu İlan",
        "link": "https://kamuilan.sbb.gov.tr/"
       }
      ],
-     "ozet": "2 ÖĞRETİM ELEMANI alımı. Son başvuru: 06.01.2027. ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır. Belgesi eksik olan veya süresinde Üniversiteye ulaşmayan başvurular kabul edilmeyecektir. Adaylar, şartları uyan kadrolardan sadece birine başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "ozet": "Toplam 3 kişi — 2 Mühendis • 1 Mimar. Son başvuru: 10.02.2027. g) Sürücü belgesinin aslı veya noter onaylı örneği (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilebilir) Belirtilen başvuru tarihlerinde elektronik ortamda veya posta yoluyla yapılan başvurularda fotokopisi gönderilen belgelerin aslının sınav tarihine kadar Kurumumuza ibraz edilmesi gerekmektedir. (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilecektir.) Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
      "sartlar": [
       {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
+       "kadro": "İlan no 2918 · kadro ve özel şartlar",
+       "metin": "2- BAŞVURU ÖZEL ŞARTLARI: a) İlan edilen kadrolar için mezun olunan okul itibari ile öğrenim şartını taşımak ve bu öğrenimle ilgili olarak, lisans 2026 KPSS-P3 türünde Kamu Personeli Seçme Sınavından (KPSS) alım yapılacak kadroların karşısında belirtilen puan türlerinden, belirtilen asgari KPSS puanını almış olmak. b) 13.10.1983 tarihli ve 2918 sayılı Karayolları Trafik Kanunu hükümlerince verilen ve tablonun nitelik kısmında belirtilen en az (B) sınıfı sürücü belgesine sahip olmak."
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "ÖZEL ŞARTLAR a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak, b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
+       "metin": "Sıra Kadro Hizmet Kadro Kadro KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı - Lisans düzeyinde eğitim veren fakültelerin İnşaat Mühendisliği Erkek / 1 Mühendis T.H. 8 2 programından mezun Kadın P3 70 olmak. - En az (B) sınıfı sürücü belgesine sahip olmak. - Lisans düzeyinde eğitim veren fakültelerin 2 Mimar T.H. 6 1 Mimarlık programından Erkek / P3 70 mezun olmak. Kadın - En az (B) sınıfı sürücü belgesine sahip olmak."
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak,"
+       "metin": "- Lisans düzeyinde eğitim veren fakültelerin İnşaat Mühendisliği Erkek / 1 Mühendis T.H. 8 2 programından mezun Kadın P3 70 olmak."
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
+       "metin": "a) İlan edilen kadrolar için mezun olunan okul itibari ile öğrenim şartını taşımak ve bu öğrenimle ilgili olarak, lisans 2026 KPSS-P3 türünde Kamu Personeli Seçme Sınavından (KPSS) alım yapılacak kadroların karşısında belirtilen puan türlerinden, belirtilen asgari KPSS puanını almış olmak."
+      }
+     ],
+     "basvuru_notu": "a) Başvuru formunu eksiksiz ve doğru olarak doldurmaları, istenilen diğer belgelerle birlikte 08.02.2027 gününden 10.02.2027 günü mesai bitimine kadar (mesai günlerinde saat 09:00-17:00 arasında) Cumhuriyet Mahallesi 313 Sokak No: 22 Dikili/İZMİR adresindeki Dikili Belediye Başkanlığı İnsan Kaynakları ve Eğitim Müdürlüğüne şahsen veya iadeli taahhütlü posta yolu ile müracaatlarını yapabileceklerdir. (Geciken postalardan Belediyemiz sorumlu olmayacaktır.)",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e46278dce2b9dc55262bb64689654147b63399055be20fa5e9441acc06c1fce8.pdf",
+     "belge_sha256": "e46278dce2b9dc55262bb64689654147b63399055be20fa5e9441acc06c1fce8",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "yer": "İzmir",
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
+     "id": "sbb-734ee17533269b1f5f3d57d3",
+     "baslik": "BALIKESİR ÜNİVERSİTESİ - 2 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "BALIKESİR ÜNİVERSİTESİ",
+     "kadro": "2 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2027-01-06",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 23 Aralık - 6 Ocak)",
+     "baslangic_zaman": "2026-12-23T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T12:46:25+03:00",
+     "belge_ozeti": "61cb29208d10c89ed92f108255e1bd73bca52eb32862bbed28a66c129d009585",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "2 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 06.01.2027. * Başvurular, başlangıç tarihinde saat 09:00 itibarıyla başlayıp bitiş tarihinde saat 13:00'te sona erecektir. Elektronik ortamda yaşanabilecek teknik aksaklıklar ve yoğunluk riski göz önünde bulundurularak, başvuruların son güne bırakılmaması gerekmektedir. Başvuruların Kariyer Kapısı platformu üzerinden eksiksiz ve hatasız bir şekilde tamamlanması sorumluluğu tamamen adaya aittir. Sistem genelinde meydana gelebilecek ve belgelenen teknik kesintiler haricinde süre uzatımı yapılmayacak olup, sistem genelinde meydana gelebilecek ve belgelenen teknik kesintilerde idare tarafından son başvuru gününün bitimine kadar ek süre tanınabilir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "İlan no 5188 · kadro ve özel şartlar",
+       "metin": "ÜNVAN ÜNVANI ADET CİNSİYETİ BÜTÇE BİRİMİNİTELİKLER KODU * Herhangi bir önlisans programından mezun olmak. * 2026 KPSS/P93 puan türünden 60 ve üzeri puan almış olmak. * Son başvuru tarihi itibarıyla geçerlilik süresi dolmamış Koruma ve silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak, KGG-01 Güvenlik 2 ERKEK Özel Bütçe* 10/06/2004 tarihli ve 5188 sayılı Özel Güvenlik Hizmetlerine Dair Görevlisi Kanunun 10. maddesinde yer alan şartları taşımak. * 01.01.1992-01.01.2002 tarihleri arasında doğmuş olmak. * 24 saat esasına göre Üniversitemiz hastanesinde çalıştırılacak olup, vardiyalı ve iç/dış mekânda çalışmasına engel durumu olmamak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "2- 2026 KPSS (B) grubu sınavına girmiş olmak ve Ön Lisans mezunları için KPSS/P93 puan türlerinde en az 60 puana sahip olmak."
       },
       {
        "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
+       "metin": "2- 2026 KPSS (B) grubu sınavına girmiş olmak ve Ön Lisans mezunları için KPSS/P93 puan türlerinde en az 60 puana sahip olmak."
       }
      ],
-     "basvuru_notu": "Hizmet Belgesi (Halen bir kamu kurumunda çalışmakta olanlar ile ayrılmış olanlar için), ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a.pdf",
-     "belge_sha256": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
+     "basvuru_notu": "9- Adaylar Üniversitemiz Hastanesinde çalışacak olup çalışma şartlarını kabul etmek. BAŞVURU TAKVİMİ İlan Yayım Tarihi 12/23/2026 Başvuru Başlangıç Takvimi 23.12.2026 (09:00) Son Başvuru Tarihi 06.01.2027 (13:00) https://www.balikesir.edu.tr/ Sonuçların ilan Edileceği İnternet Sitesi https://kariyerkapisi.gov.tr/isealim ONLINE BAŞVURUDA SİSTEME EKLENMESİ GEREKEN BELGELER:",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/61cb29208d10c89ed92f108255e1bd73bca52eb32862bbed28a66c129d009585.pdf",
+     "belge_sha256": "61cb29208d10c89ed92f108255e1bd73bca52eb32862bbed28a66c129d009585",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P93"
+     ],
+     "belge_ogrenim": [
+      "onlisans",
+      "ortaogretim"
+     ]
+    },
+    {
+     "id": "sbb-0abdce1682285e69cf4dbf25",
+     "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ - 22 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
+     "kadro": "22 ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2027-01-07",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 23 Aralık - 7 Ocak)",
+     "baslangic_zaman": "2026-12-23T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T12:46:37+03:00",
+     "belge_ozeti": "0796d0a9abcbd29b9c17ea3cf7aeccbfd2e7eb3066553d56791d5a0784e3d540",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "22 ÖĞRETİM ÜYESİ alımı. Son başvuru: 07.01.2027. Profesör ve Doçent adaylarının ilanın yayımlandığı tarihten itibaren 15 (on beş) gün içerisinde Üniversitemiz Personel Daire Başkanlığına, Doktor Öğretim Üyesi adaylarının ise ilgili birimler e şahsen veya posta yolu ile başvurmaları gerekmektedir. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/0796d0a9abcbd29b9c17ea3cf7aeccbfd2e7eb3066553d56791d5a0784e3d540.pdf",
+     "belge_sha256": "0796d0a9abcbd29b9c17ea3cf7aeccbfd2e7eb3066553d56791d5a0784e3d540",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "onlisans"
+     ]
+    },
+    {
+     "id": "sbb-ca5a707f291dab7febb7ddb2",
+     "baslik": "PAZARYOLU BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
+     "kurum": "PAZARYOLU BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 MEMUR ALACAK",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-02-03",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 1 Şubat - 3 Şubat)",
+     "baslangic_zaman": "2027-02-01T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T14:21:32+03:00",
+     "belge_ozeti": "785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 MEMUR alımı. Son başvuru: 03.02.2027. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757.pdf",
+     "belge_sha256": "785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
     },
     {
-     "id": "sbb-e1d0d5194d553ab7a52e3197",
-     "baslik": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ - 17 ÖĞRETİM ÜYESİ ALACAK",
-     "kurum": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ",
-     "kadro": "17 ÖĞRETİM ÜYESİ ALACAK",
-     "ilan_turu": "Öğretim Üyesi",
-     "son_tarih": "2027-01-05",
+     "id": "sbb-b6e78385cfb5eaca91bd6ce7",
+     "baslik": "VAKIFLAR GENEL MÜDÜRLÜĞÜ - 8 MÜFETTİŞ YARDIMCISI ALACAK",
+     "kurum": "VAKIFLAR GENEL MÜDÜRLÜĞÜ",
+     "kadro": "8 MÜFETTİŞ YARDIMCISI ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2027-01-15",
      "kaynak": "SBB Kamu İlan",
      "kaynak_turu": "sbb",
-     "donem": "( 22 Aralık - 5 Ocak)",
-     "baslangic_zaman": "2026-12-22T00:00:00+03:00",
+     "donem": "( 28 Aralık - 15 Ocak)",
+     "baslangic_zaman": "2026-12-28T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T13:18:05+03:00",
-     "belge_ozeti": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
+     "detay_guncelleme": "2026-12-23T23:39:42+03:00",
+     "belge_ozeti": "7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3",
      "kaynaklar": [
       {
        "ad": "SBB Kamu İlan",
        "link": "https://kamuilan.sbb.gov.tr/"
       }
      ],
-     "ozet": "17 ÖĞRETİM ÜYESİ alımı. Son başvuru: 05.01.2027. ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır. Belgesi eksik olan veya süresinde Üniversiteye ulaşmayan başvurular kabul edilmeyecektir. Adaylar, şartları uyan kadrolardan sadece birine başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "ozet": "8 MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 15.01.2027. 2- GİRİŞ SINAVI BAŞVURUSU 2.1. Adaylar başvurularını 28/12/2026 Pazartesi günü saat 08.3 0’dan 15/01/2027 Cuma günü saat 23.59’a kadar e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) internet adresi üzerinde n gerçekleştirecektir. İlanda belirtilen şartlara uygun olmayan başvurular ile süresi içerisinde yapılma yan başvurular dikkate alınmayacaktır. Şahsen, posta yoluyla veya diğer şekillerde yapılan sınav başvuruları kabul edilmeyecektir. 2.2. Adayların “Giriş Sınavına Başvuru Şartları” kısmında belirtilen ve başvurunun tamamlanması için istenen bilgi ve belgeleri sistem üzerinden kaydetmeleri gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
      "sartlar": [
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
+       "metin": "b) Üniversitelerin en az dört yıllık lisans eğitimi veren hukuk, siyasal bilgiler, iktisat, işletme, iktisadî ve idarî bilimler fakültelerinden veya bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilmiş yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından mezun olmak,"
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "ÖZEL ŞARTLAR a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak, b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
+       "metin": "c) Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından 2025 ve 2026 yıllarında yapılan Kamu Personeli Seçme Sınavlarının (KPSS A Grubu) birinden KPSSP48 puan türünde en az 80 (seksen) puan almış olmak,"
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak,"
+       "metin": "ç) Son başvuru tarihi itibarıyla son beş yıl içinde ÖSYM tarafından gerçekleştirilen Yabancı Dil Bilgisi Seviye Tespit Sınavından (YDS/e-YDS) Almanca, Arapça, Fransızca veya İngilizce dillerinin herhangi birinden en az 50 (elli) puan (E seviyesinde) almış olmak veya ÖSYM tarafından eşdeğerliği kabul edilen uluslararası yabancı dil sınavlarından bu puana eşdeğer puan almış olmak (Uluslararası Yabancı Dil Sınavları Eşdeğerlilikleri Dokümanında belirtilen belgelere sahip adayların başvurularının değerlendirilmeye alınabilmesi için Kariyer Kapısına yapılan başvurusu sırasında “Yabancı Dil Sınavı Beyan Bilgileriniz” alanına ilgili dokümanı mutlaka yüklemeleri gerekmektedir.),"
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
+       "metin": "d) Giriş sınavının yapıldığı yılın ocak ayının birinci günü iti barıyla 35 (otuz beş) yaşını doldurmamış olmak (01.01.1992 ve daha sonra doğanlar başvurabilecektir),"
       }
      ],
-     "basvuru_notu": "Hizmet Belgesi (Halen bir kamu kurumunda çalışmakta olanlar ile ayrılmış olanlar için), ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a.pdf",
-     "belge_sha256": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
+     "basvuru_notu": "Başvuru için gerekli tüm bilgi ve belgeler elektronik ort amda (Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr) gönderilecek olup bizzat veya posta yoluyla yapılan, başvuru şartlarını taşımayan, eksik, yanlış ev rakla yapılan başvurular işleme alınmayacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3.pdf",
+     "belge_sha256": "7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P48"
+     ]
     },
     {
      "id": "sbb-7cdc8db72741fe6b7dd56bdd",
@@ -595,54 +729,6 @@
      "belge_sha256": "a234350bec6103df738286b03ce17fe1a53e558dde21519a2bb81d47489e743e",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
-    },
-    {
-     "id": "sbb-b6e78385cfb5eaca91bd6ce7",
-     "baslik": "VAKIFLAR GENEL MÜDÜRLÜĞÜ - 8 MÜFETTİŞ YARDIMCISI ALACAK",
-     "kurum": "VAKIFLAR GENEL MÜDÜRLÜĞÜ",
-     "kadro": "8 MÜFETTİŞ YARDIMCISI ALACAK",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2027-01-15",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 28 Aralık - 15 Ocak)",
-     "baslangic_zaman": "2026-12-28T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T23:39:42+03:00",
-     "belge_ozeti": "7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "8 MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 15.01.2027. 2- GİRİŞ SINAVI BAŞVURUSU 2.1. Adaylar başvurularını 28/12/2026 Pazartesi günü saat 08.3 0’dan 15/01/2027 Cuma günü saat 23.59’a kadar e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) internet adresi üzerinde n gerçekleştirecektir. İlanda belirtilen şartlara uygun olmayan başvurular ile süresi içerisinde yapılma yan başvurular dikkate alınmayacaktır. Şahsen, posta yoluyla veya diğer şekillerde yapılan sınav başvuruları kabul edilmeyecektir. 2.2. Adayların “Giriş Sınavına Başvuru Şartları” kısmında belirtilen ve başvurunun tamamlanması için istenen bilgi ve belgeleri sistem üzerinden kaydetmeleri gerekmektedir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "b) Üniversitelerin en az dört yıllık lisans eğitimi veren hukuk, siyasal bilgiler, iktisat, işletme, iktisadî ve idarî bilimler fakültelerinden veya bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilmiş yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından mezun olmak,"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "c) Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından 2025 ve 2026 yıllarında yapılan Kamu Personeli Seçme Sınavlarının (KPSS A Grubu) birinden KPSSP48 puan türünde en az 80 (seksen) puan almış olmak,"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "ç) Son başvuru tarihi itibarıyla son beş yıl içinde ÖSYM tarafından gerçekleştirilen Yabancı Dil Bilgisi Seviye Tespit Sınavından (YDS/e-YDS) Almanca, Arapça, Fransızca veya İngilizce dillerinin herhangi birinden en az 50 (elli) puan (E seviyesinde) almış olmak veya ÖSYM tarafından eşdeğerliği kabul edilen uluslararası yabancı dil sınavlarından bu puana eşdeğer puan almış olmak (Uluslararası Yabancı Dil Sınavları Eşdeğerlilikleri Dokümanında belirtilen belgelere sahip adayların başvurularının değerlendirilmeye alınabilmesi için Kariyer Kapısına yapılan başvurusu sırasında “Yabancı Dil Sınavı Beyan Bilgileriniz” alanına ilgili dokümanı mutlaka yüklemeleri gerekmektedir.),"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "d) Giriş sınavının yapıldığı yılın ocak ayının birinci günü iti barıyla 35 (otuz beş) yaşını doldurmamış olmak (01.01.1992 ve daha sonra doğanlar başvurabilecektir),"
-      }
-     ],
-     "basvuru_notu": "Başvuru için gerekli tüm bilgi ve belgeler elektronik ort amda (Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr) gönderilecek olup bizzat veya posta yoluyla yapılan, başvuru şartlarını taşımayan, eksik, yanlış ev rakla yapılan başvurular işleme alınmayacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3.pdf",
-     "belge_sha256": "7e5e8402ea26cf8b8bec08f836b85619b13b3df5a1f0457096ae796b08d908c3",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P48"
-     ]
     },
     {
      "id": "sbb-200fca093af150cbe074f71d",
@@ -897,275 +983,102 @@
      "duyuru_cumlesi": "MERSİN ÜNİVERSİTESİ REKTÖRLÜĞÜNDEN İPTAL İLANI 03.12.2026 tarihli ve 33449 sayılı Resmi Gazete’de yayımlanan aşağıdaki tablolarda bilgileri yer alan kadro ilanlarımız iptal edilmiştir."
     },
     {
-     "id": "sbb-b63b10272b62bc5c0307ecb8",
-     "baslik": "GEBZE TEKNİK ÜNİVERSİTESİ - 5 ADET ÖĞRETİM ÜYESİ ALACAK",
-     "kurum": "GEBZE TEKNİK ÜNİVERSİTESİ",
-     "kadro": "5 ADET ÖĞRETİM ÜYESİ ALACAK",
+     "id": "sbb-4ae4886c1bc7cedf39a34cc6",
+     "baslik": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ - 2 ÖĞRETİM ELEMANI ALACAK",
+     "kurum": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ",
+     "kadro": "2 ÖĞRETİM ELEMANI ALACAK",
+     "ilan_turu": "Öğretim Elemanı",
+     "son_tarih": "2027-01-06",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 22 Aralık - 6 Ocak)",
+     "baslangic_zaman": "2026-12-22T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T13:17:55+03:00",
+     "belge_ozeti": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "2 ÖĞRETİM ELEMANI alımı. Son başvuru: 06.01.2027. ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır. Belgesi eksik olan veya süresinde Üniversiteye ulaşmayan başvurular kabul edilmeyecektir. Adaylar, şartları uyan kadrolardan sadece birine başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "ÖZEL ŞARTLAR a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak, b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak,"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
+      }
+     ],
+     "basvuru_notu": "Hizmet Belgesi (Halen bir kamu kurumunda çalışmakta olanlar ile ayrılmış olanlar için), ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a.pdf",
+     "belge_sha256": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-e1d0d5194d553ab7a52e3197",
+     "baslik": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ - 17 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "ESKİŞEHİR TEKNİK ÜNİVERSİTESİ",
+     "kadro": "17 ÖĞRETİM ÜYESİ ALACAK",
      "ilan_turu": "Öğretim Üyesi",
      "son_tarih": "2027-01-05",
      "kaynak": "SBB Kamu İlan",
      "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 5 Ocak)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "donem": "( 22 Aralık - 5 Ocak)",
+     "baslangic_zaman": "2026-12-22T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T12:46:48+03:00",
-     "belge_ozeti": "4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd",
+     "detay_guncelleme": "2026-12-23T13:18:05+03:00",
+     "belge_ozeti": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
      "kaynaklar": [
       {
        "ad": "SBB Kamu İlan",
        "link": "https://kamuilan.sbb.gov.tr/"
       }
      ],
-     "ozet": "5 ADET ÖĞRETİM ÜYESİ alımı. Son başvuru: 05.01.2027. 2- Akademik Yükseltme ve Değerlendirme Kurulu (AYDEK) başvuruları, kadro başvurusu ile eş zamanlı olarak PAYS üzerinden yapılacaktır. “AYDEK Başvuru Dilekçesi”, başvuru süresi içerisinde, ıslak imzalı olmak koşulu ile Rektör Yardımcılığı’na şahsen ya da posta yoluyla ulaştırılacaktır. Dilekçe ekindeki diğer evraklar ise PAYS üzerinden yüklenecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "ozet": "17 ÖĞRETİM ÜYESİ alımı. Son başvuru: 05.01.2027. ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır. Belgesi eksik olan veya süresinde Üniversiteye ulaşmayan başvurular kabul edilmeyecektir. Adaylar, şartları uyan kadrolardan sadece birine başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
      "sartlar": [
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "-Mimarlık Bölümü lisans mezunu olmak. -Mimarlık Tarihi alanında doktora mezunu olmak. 20261210 Mimarlık Mimarlık Tarihi Doçent 1 -Mimarlık alanında doçent unvanına sahip olmak. -20. yüzyıl mimarlığı ve modern mimarlık alanlarında bilimsel çalışmalar yapmış olmak (*)"
+       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "İlan No Bölüm Anabilim Dalı Unvan Adet Özel Şartlar -Malzeme ve Metalurji Mühendisliği Bilim/Sanat alanında doçent unvanına sahip olmak."
+       "metin": "ÖZEL ŞARTLAR a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak, b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "- Antimikrobiyal metal oksit nanoparçacıkların Biyoteknoloji yeşil sentez ile üretimi konusunda uluslararası 20261211 - (Disiplinlerarası) Doçent 1 yayınlar yapmış olmak."
+       "metin": "a) Araştırma Görevlisi kadrolarına başvurularda sınavın yapıldığı yılın Ocak ayının birinci günü itibariyle otuz beş (35) yaşını doldurmamış olmak,"
       },
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "İlan No Bölüm Anabilim Dalı Unvan Adet Özel Şartlar -Elektrik-Elektronik ve Haberleşme Mühendisliği alanında doçent unvanına sahip olmak. - RF, mikrodalga ve milimetre dalga devreleri, akıllı anten sistemleri veya elektromanyetik Savunma malzeme karakterizasyonu konularında bilimsel 20261212 - Teknolojileri Doçent 1 çalışmaları bulunmak. -RF ve mikrodalga devre tasarımı, elektronik hüzme yönlendirmeli akıllı anten teknolojileri ve elektromanyetik karakterizasyon alanlarında uluslararası yayın ve araştırma projesi deneyimine sahip olmak. (*)"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "-Matematik Bölümü lisans mezunu olmak. -Matematik alanında doktora yapmış olmak. 20261214 Matematik Matematiğin Doktor Öğretim 1 -Etkin sınır üretimi konusunda çalışmalar yapmış Temelleri ve Lojik Üyesi olmak. -Başarıyla tamamlanmış bilimsel araştırma projelerinde yürütücü ve araştırmacı olmak. (*)"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "*23.03.2016 tarih ve 29662 sayılı Resmi Gazete’de yayımlanan “Yükseköğretim Kurumlarında Yabancı Dil Öğretimi ve Yabancı Dilde Öğretim Yapılmasında Uyulacak Esaslara İlişkin Yönetmelik” in 8. maddesinin 7. fıkrası uyarınca İngilizce ders verebiliyor olmak."
-      }
-     ],
-     "basvuru_notu": "5- Personel Atama ve Yükseltme Sistemi’ne (PAYS) yüklenen belgeler arasında yer alan “Başvuru Dilekçesi”, başvuru süresi içerisinde, ıslak imzalı olmak koşulu ile ilgili birime şahsen ya da posta yoluyla ulaştırılacaktır. Doçent ve Profesör adayları dilekçelerini, Personel Dairesi Başkanlığı’na; Doktor Öğretim Üyesi adayları ise dilekçelerini ilgili Fakülte Dekanlığı ya da Enstitü Müdürlükleri’ne teslim edecektir. Dilekçe ekindeki diğer evraklar ise PAYS üzerinden yüklenecektir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd.pdf",
-     "belge_sha256": "4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
-     "id": "sbb-1a48e05a28680fd52bcff652",
-     "baslik": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SüREKLİ İŞÇİ ALACAK",
-     "kurum": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
-     "kadro": "77 SüREKLİ İŞÇİ ALACAK",
-     "ilan_turu": "İşçi",
-     "son_tarih": "2026-12-25",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 25 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T14:55:17+03:00",
-     "belge_ozeti": "b357bada7e608d7e5a6f203ff7f0fce9828c9ed98d12b849d082776502c2c213",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "77 SüREKLİ İŞÇİ alımı. Son başvuru: 25.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/b357bada7e608d7e5a6f203ff7f0fce9828c9ed98d12b849d082776502c2c213.pdf",
-     "belge_sha256": "b357bada7e608d7e5a6f203ff7f0fce9828c9ed98d12b849d082776502c2c213",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "onlisans",
-      "ortaogretim"
-     ]
-    },
-    {
-     "id": "sbb-f4ceeb9902b27c19845671b7",
-     "baslik": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ - 10 SüREKLİ İŞÇİ ALACAK",
-     "kurum": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ",
-     "kadro": "10 SüREKLİ İŞÇİ ALACAK",
-     "ilan_turu": "İşçi",
-     "son_tarih": "2026-12-25",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 25 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T11:44:21+03:00",
-     "belge_ozeti": "6ba0556f2f81f3523e3ebba6969ed8f71e4510d908844f795be8e41b658b782a",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "10 SüREKLİ İŞÇİ alımı. Son başvuru: 25.12.2026. Açıklama 2- Kuruluşumuza yapılacak başvurular geçersizdir. Başvurular, başvuru süreci içerisinde Türkiye İş Kurumu web sayfasından ya da Türkiye İş Kurumu Hizmet Merkezlerine şahsen gidilerek yapılabilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "• Başvuru yapan adaylardan sınav (yazılı veya sözlü yöntemlerinden biri veya ikisi kullanarak yapılacak) sonucunda işe yerleştirmeye hak kazanacak adaylar iş yerinde ilgili mevzuatınca uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul etmiş sayılacaktır. Aksi halde adayların 1 aylık deneme süresi içerisinde hizmet akdini Tahlisiyeci 8 Ön Lisans Herhangi bir ön lisans programından mezun olmak. KPSSP93 sonlandırma hakkı bulunmaktadır."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "• Başvuru yapan adaylardan sınav (yazılı veya sözlü yöntemlerinden biri veya ikisi kullanarak yapılacak) sonucunda işe yerleştirmeye hak kazanacak adaylar iş yerinde ilgili mevzuatınca uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul etmiş sayılacaktır. Aksi halde adayların 1 aylık deneme süresi içerisinde hizmet akdini Tahlisiyeci-Şoför 2 Ön Lisans Herhangi bir ön lisans programından mezun olmak. KPSSP93 sonlandırma hakkı bulunmaktadır."
+       "metin": "b) Araştırma Görevlisi kadrolarına başvurularda Lisansüstü Eğitim ve Öğretim Yönetmeliği ve 07.03.2017 tarihli YÖK Yürütme Kurulu Kararı gereği “Azami Öğrenim Süresini” doldurmamış olmak."
       },
       {
        "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "KPSS'den muaf öncelikli adayların sınavda başarılı sayılması için sözlü sınavda kurul üyelerince verilen puanların aritmetik ortalamasının en az 60 olması şarttır."
+       "metin": "GENEL ŞARTLAR a) 657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen şartları taşımak, b) * Araştırma Görevlisi kadroları için (programa öğrenci alınan alandan) Üniversitemiz Senatosu Kararı uyarınca ALES-SAY (Sayısal)’dan en az 85 puan, YDS, KPDS, ÜDS veya YÖKDİL’den en az 85 puan veya eşdeğerliği Yükseköğretim Kurulu tarafından kabul edilen bir sınavdan bu puan muadili bir puan almış olmak."
       }
      ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/6ba0556f2f81f3523e3ebba6969ed8f71e4510d908844f795be8e41b658b782a.pdf",
-     "belge_sha256": "6ba0556f2f81f3523e3ebba6969ed8f71e4510d908844f795be8e41b658b782a",
+     "basvuru_notu": "Hizmet Belgesi (Halen bir kamu kurumunda çalışmakta olanlar ile ayrılmış olanlar için), ARAŞTIRMA GÖREVLİSİ BAŞVURU YERİ VE ŞEKLİ Başvuru, Eskişehir Teknik Üniversitesi Personel Daire Başkanlığı (Rektörlük Binası), İki Eylül Kampüsü-ESKİŞEHİR adresine başvuru formu ve ekleriyle birlikte “şahsen veya postayla” yapılacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a.pdf",
+     "belge_sha256": "f749fe00fe877879626dd84174f8927c53a3c4ae5da1e5354199dfee87376f2a",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P93"
-     ],
-     "belge_ogrenim": [
-      "onlisans"
-     ]
-    },
-    {
-     "id": "sbb-0307aa96ca160288bc423cf0",
-     "baslik": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ - 2 SüREKLİ İŞÇİ ALACAK",
-     "kurum": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ",
-     "kadro": "2 SüREKLİ İŞÇİ ALACAK",
-     "ilan_turu": "İşçi",
-     "son_tarih": "2026-12-25",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 25 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T11:44:28+03:00",
-     "belge_ozeti": "e82ced2ec33e9879f1aca8de19f5ff70e3a316e1328ce7a44fd3fa4a982a548e",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "2 SüREKLİ İŞÇİ alımı. Son başvuru: 25.12.2026. Açıklama 2- Kuruluşumuza yapılacak başvurular geçersizdir. Başvurular, başvuru süreci içerisinde Türkiye İş Kurumu web sayfasından ya da Türkiye İş Kurumu Hizmet Merkezlerine şahsen gidilerek yapılabilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "KPSS'den muaf öncelikli adayların sınavda başarılı sayılması için sözlü sınavda kurul üyelerince verilen puanların aritmetik ortalamasının en az 60 olması şarttır."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e82ced2ec33e9879f1aca8de19f5ff70e3a316e1328ce7a44fd3fa4a982a548e.pdf",
-     "belge_sha256": "e82ced2ec33e9879f1aca8de19f5ff70e3a316e1328ce7a44fd3fa4a982a548e",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P3"
-     ],
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
-     "id": "sbb-31d5a862626d94bbee6c108b",
-     "baslik": "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ - 3 SÖZLEŞMELİ PERSONEL ALACAK",
-     "kurum": "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ",
-     "kadro": "3 SÖZLEŞMELİ PERSONEL ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2027-01-04",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 4 Ocak)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T12:46:56+03:00",
-     "belge_ozeti": "6404c40a7e91b294313311e4288d780f7aea91eaa09408c2ac58fa6a8d35a8fd",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "3 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 04.01.2027. 2- Başvurmak isteyen adaylar, e-D evlet üzerinden Devlet Tiyatro ları Genel Müdürlüğü Kariyer Kapı sı-Kamu İşe Alım veya Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) üzerinden başvurularını gerçekleştirecektir. Şahsen baş vuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "b) Başvuru tarihi itibariyle 18 yaşını tamamlamış olmak,"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "d) Son müracaat tarihi itibariyle başvuru yapılan pozisyon için istenilen bölümden mezun olmak,"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "4- KPSS’de yüksek puan almış olma k, ilanda yer alan sözleşmeli pozisyonlara yerleştirmede tek başına hak teşkil etmez. Pozisyo n için belirtilen genel ve özel şartlara sahip olmayan adaylar değerlendirmeye alınmayacaktır."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "2- Ölçme, Seçme ve Yerleştirme M erkezi (ÖSYM) tarafından 2026 y ılında yapılan Kamu Personeli Seçme Sınavının KPSS (B) Grubunda n; ön lisans mezunları için KPSSP93, Ortaöğretim (lise ve dengi) mezu nları için KPSSP94 puan türünden en az 60 ve daha yukarı puan a lmak kaydıyla, müracaat edenlerin en yüksek puandan başlanarak sıralanması neticesinde alınacak sözleşmeli personel sayısı kadar aday asil ve üç katı kadar yedek aday belirlenecektir."
-      }
-     ],
-     "basvuru_notu": "1- Başvurular elektronik ortamda bu ilanın Resmi Gazetede yayım landığı tarihten itibaren 15 (on beş) gün içerisinde (son gün m esai saati bitimine kadar) alınacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/6404c40a7e91b294313311e4288d780f7aea91eaa09408c2ac58fa6a8d35a8fd.pdf",
-     "belge_sha256": "6404c40a7e91b294313311e4288d780f7aea91eaa09408c2ac58fa6a8d35a8fd",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P93",
-      "P94"
-     ],
-     "belge_ogrenim": [
-      "onlisans",
-      "ortaogretim"
-     ]
-    },
-    {
-     "id": "sbb-b09da8593c950d4a3707f17f",
-     "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ - 1 ARAŞTIRMA GÖREVLİSİ ALACAK",
-     "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
-     "kadro": "1 ARAŞTIRMA GÖREVLİSİ ALACAK",
-     "ilan_turu": "Araştırma Görevlisi",
-     "son_tarih": "2027-01-05",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 5 Ocak)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T23:06:02+03:00",
-     "belge_ozeti": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 ARAŞTIRMA GÖREVLİSİ alımı. Son başvuru: 05.01.2027. Adaylar, Üniversitemizin https://akds.erbakan.edu.tr adresinden elektronik ortamda başvurularını yaptıktan sonra alacakları “Öğretim Elemanı Başvuru Formu” ve aşağıda istenilen belgeler ile birlikte ilgili birimlere şahsen veya posta yolu i le başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1- Araştırma görevlisi kadrosuna başvurabilmek için giriş sınavının yapıldığı yılın ocak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olma k gerekir. Devlet yükseköğretim kurumlarının araştırma görevlisi kadrolarına başvurularda tezli yüksek lisans, doktora veya sanatta yeterlik eğitimi öğrencisi olmak şartı aranır."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "3- Öğretim görevlisi kadrosuna başvuracak adaylarda en az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak şartı aranır."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1- Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, ilgili yöne tmeliğin 7 nci maddenin dördüncü ve beşinci fıkraları kapsamındaki öğretim görevlisi kadrolarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz."
-      }
-     ],
-     "basvuru_notu": "İLAN TAKVİMİ Başvuruda bulunacak adayların ilanın Resmî Gazete’de yayımlandı ğı tarihten itibaren son başvuru tarihine kadar istenen belgeler ile birlikte ilgili birimlere, Rektörlük kadroları için Personel Daire Başkanlığı’na şahsen veya posta yoluyla başvurmaları gerekmektedir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13.pdf",
-     "belge_sha256": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ]
+     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-cb745b6c339c5da885619156",
@@ -1384,6 +1297,277 @@
       "lisans",
       "onlisans",
       "ortaogretim"
+     ]
+    },
+    {
+     "id": "sbb-b63b10272b62bc5c0307ecb8",
+     "baslik": "GEBZE TEKNİK ÜNİVERSİTESİ - 5 ADET ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "GEBZE TEKNİK ÜNİVERSİTESİ",
+     "kadro": "5 ADET ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2027-01-05",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 5 Ocak)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T12:46:48+03:00",
+     "belge_ozeti": "4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "5 ADET ÖĞRETİM ÜYESİ alımı. Son başvuru: 05.01.2027. 2- Akademik Yükseltme ve Değerlendirme Kurulu (AYDEK) başvuruları, kadro başvurusu ile eş zamanlı olarak PAYS üzerinden yapılacaktır. “AYDEK Başvuru Dilekçesi”, başvuru süresi içerisinde, ıslak imzalı olmak koşulu ile Rektör Yardımcılığı’na şahsen ya da posta yoluyla ulaştırılacaktır. Dilekçe ekindeki diğer evraklar ise PAYS üzerinden yüklenecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "-Mimarlık Bölümü lisans mezunu olmak. -Mimarlık Tarihi alanında doktora mezunu olmak. 20261210 Mimarlık Mimarlık Tarihi Doçent 1 -Mimarlık alanında doçent unvanına sahip olmak. -20. yüzyıl mimarlığı ve modern mimarlık alanlarında bilimsel çalışmalar yapmış olmak (*)"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "İlan No Bölüm Anabilim Dalı Unvan Adet Özel Şartlar -Malzeme ve Metalurji Mühendisliği Bilim/Sanat alanında doçent unvanına sahip olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "- Antimikrobiyal metal oksit nanoparçacıkların Biyoteknoloji yeşil sentez ile üretimi konusunda uluslararası 20261211 - (Disiplinlerarası) Doçent 1 yayınlar yapmış olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "İlan No Bölüm Anabilim Dalı Unvan Adet Özel Şartlar -Elektrik-Elektronik ve Haberleşme Mühendisliği alanında doçent unvanına sahip olmak. - RF, mikrodalga ve milimetre dalga devreleri, akıllı anten sistemleri veya elektromanyetik Savunma malzeme karakterizasyonu konularında bilimsel 20261212 - Teknolojileri Doçent 1 çalışmaları bulunmak. -RF ve mikrodalga devre tasarımı, elektronik hüzme yönlendirmeli akıllı anten teknolojileri ve elektromanyetik karakterizasyon alanlarında uluslararası yayın ve araştırma projesi deneyimine sahip olmak. (*)"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "-Matematik Bölümü lisans mezunu olmak. -Matematik alanında doktora yapmış olmak. 20261214 Matematik Matematiğin Doktor Öğretim 1 -Etkin sınır üretimi konusunda çalışmalar yapmış Temelleri ve Lojik Üyesi olmak. -Başarıyla tamamlanmış bilimsel araştırma projelerinde yürütücü ve araştırmacı olmak. (*)"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "*23.03.2016 tarih ve 29662 sayılı Resmi Gazete’de yayımlanan “Yükseköğretim Kurumlarında Yabancı Dil Öğretimi ve Yabancı Dilde Öğretim Yapılmasında Uyulacak Esaslara İlişkin Yönetmelik” in 8. maddesinin 7. fıkrası uyarınca İngilizce ders verebiliyor olmak."
+      }
+     ],
+     "basvuru_notu": "5- Personel Atama ve Yükseltme Sistemi’ne (PAYS) yüklenen belgeler arasında yer alan “Başvuru Dilekçesi”, başvuru süresi içerisinde, ıslak imzalı olmak koşulu ile ilgili birime şahsen ya da posta yoluyla ulaştırılacaktır. Doçent ve Profesör adayları dilekçelerini, Personel Dairesi Başkanlığı’na; Doktor Öğretim Üyesi adayları ise dilekçelerini ilgili Fakülte Dekanlığı ya da Enstitü Müdürlükleri’ne teslim edecektir. Dilekçe ekindeki diğer evraklar ise PAYS üzerinden yüklenecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd.pdf",
+     "belge_sha256": "4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
+     "id": "sbb-1a48e05a28680fd52bcff652",
+     "baslik": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SüREKLİ İŞÇİ ALACAK",
+     "kurum": "T.C.DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+     "kadro": "77 SüREKLİ İŞÇİ ALACAK",
+     "ilan_turu": "İşçi",
+     "son_tarih": "2026-12-25",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 25 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T14:55:17+03:00",
+     "belge_ozeti": "b357bada7e608d7e5a6f203ff7f0fce9828c9ed98d12b849d082776502c2c213",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "77 SüREKLİ İŞÇİ alımı. Son başvuru: 25.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/b357bada7e608d7e5a6f203ff7f0fce9828c9ed98d12b849d082776502c2c213.pdf",
+     "belge_sha256": "b357bada7e608d7e5a6f203ff7f0fce9828c9ed98d12b849d082776502c2c213",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "onlisans",
+      "ortaogretim"
+     ]
+    },
+    {
+     "id": "sbb-f4ceeb9902b27c19845671b7",
+     "baslik": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ - 10 SüREKLİ İŞÇİ ALACAK",
+     "kurum": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ",
+     "kadro": "10 SüREKLİ İŞÇİ ALACAK",
+     "ilan_turu": "İşçi",
+     "son_tarih": "2026-12-25",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 25 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-24T00:11:28+03:00",
+     "belge_ozeti": "6ba0556f2f81f3523e3ebba6969ed8f71e4510d908844f795be8e41b658b782a",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "10 SüREKLİ İŞÇİ alımı. Son başvuru: 25.12.2026. Açıklama 2- Kuruluşumuza yapılacak başvurular geçersizdir. Başvurular, başvuru süreci içerisinde Türkiye İş Kurumu web sayfasından ya da Türkiye İş Kurumu Hizmet Merkezlerine şahsen gidilerek yapılabilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "• Başvuru yapan adaylardan sınav (yazılı veya sözlü yöntemlerinden biri veya ikisi kullanarak yapılacak) sonucunda işe yerleştirmeye hak kazanacak adaylar iş yerinde ilgili mevzuatınca uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul etmiş sayılacaktır. Aksi halde adayların 1 aylık deneme süresi içerisinde hizmet akdini Tahlisiyeci 8 Ön Lisans Herhangi bir ön lisans programından mezun olmak. KPSSP93 sonlandırma hakkı bulunmaktadır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "• Başvuru yapan adaylardan sınav (yazılı veya sözlü yöntemlerinden biri veya ikisi kullanarak yapılacak) sonucunda işe yerleştirmeye hak kazanacak adaylar iş yerinde ilgili mevzuatınca uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul etmiş sayılacaktır. Aksi halde adayların 1 aylık deneme süresi içerisinde hizmet akdini Tahlisiyeci-Şoför 2 Ön Lisans Herhangi bir ön lisans programından mezun olmak. KPSSP93 sonlandırma hakkı bulunmaktadır."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "KPSS'den muaf öncelikli adayların sınavda başarılı sayılması için sözlü sınavda kurul üyelerince verilen puanların aritmetik ortalamasının en az 60 olması şarttır."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/6ba0556f2f81f3523e3ebba6969ed8f71e4510d908844f795be8e41b658b782a.pdf",
+     "belge_sha256": "6ba0556f2f81f3523e3ebba6969ed8f71e4510d908844f795be8e41b658b782a",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P93"
+     ],
+     "belge_ogrenim": [
+      "onlisans"
+     ]
+    },
+    {
+     "id": "sbb-0307aa96ca160288bc423cf0",
+     "baslik": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ - 2 SüREKLİ İŞÇİ ALACAK",
+     "kurum": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ",
+     "kadro": "2 SüREKLİ İŞÇİ ALACAK",
+     "ilan_turu": "İşçi",
+     "son_tarih": "2026-12-25",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 25 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-24T00:11:36+03:00",
+     "belge_ozeti": "e82ced2ec33e9879f1aca8de19f5ff70e3a316e1328ce7a44fd3fa4a982a548e",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "2 SüREKLİ İŞÇİ alımı. Son başvuru: 25.12.2026. Açıklama 2- Kuruluşumuza yapılacak başvurular geçersizdir. Başvurular, başvuru süreci içerisinde Türkiye İş Kurumu web sayfasından ya da Türkiye İş Kurumu Hizmet Merkezlerine şahsen gidilerek yapılabilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "KPSS'den muaf öncelikli adayların sınavda başarılı sayılması için sözlü sınavda kurul üyelerince verilen puanların aritmetik ortalamasının en az 60 olması şarttır."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e82ced2ec33e9879f1aca8de19f5ff70e3a316e1328ce7a44fd3fa4a982a548e.pdf",
+     "belge_sha256": "e82ced2ec33e9879f1aca8de19f5ff70e3a316e1328ce7a44fd3fa4a982a548e",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
+     "id": "sbb-31d5a862626d94bbee6c108b",
+     "baslik": "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ - 3 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ",
+     "kadro": "3 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2027-01-04",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 4 Ocak)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T12:46:56+03:00",
+     "belge_ozeti": "6404c40a7e91b294313311e4288d780f7aea91eaa09408c2ac58fa6a8d35a8fd",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "3 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 04.01.2027. 2- Başvurmak isteyen adaylar, e-D evlet üzerinden Devlet Tiyatro ları Genel Müdürlüğü Kariyer Kapı sı-Kamu İşe Alım veya Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) üzerinden başvurularını gerçekleştirecektir. Şahsen baş vuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "b) Başvuru tarihi itibariyle 18 yaşını tamamlamış olmak,"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "d) Son müracaat tarihi itibariyle başvuru yapılan pozisyon için istenilen bölümden mezun olmak,"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "4- KPSS’de yüksek puan almış olma k, ilanda yer alan sözleşmeli pozisyonlara yerleştirmede tek başına hak teşkil etmez. Pozisyo n için belirtilen genel ve özel şartlara sahip olmayan adaylar değerlendirmeye alınmayacaktır."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "2- Ölçme, Seçme ve Yerleştirme M erkezi (ÖSYM) tarafından 2026 y ılında yapılan Kamu Personeli Seçme Sınavının KPSS (B) Grubunda n; ön lisans mezunları için KPSSP93, Ortaöğretim (lise ve dengi) mezu nları için KPSSP94 puan türünden en az 60 ve daha yukarı puan a lmak kaydıyla, müracaat edenlerin en yüksek puandan başlanarak sıralanması neticesinde alınacak sözleşmeli personel sayısı kadar aday asil ve üç katı kadar yedek aday belirlenecektir."
+      }
+     ],
+     "basvuru_notu": "1- Başvurular elektronik ortamda bu ilanın Resmi Gazetede yayım landığı tarihten itibaren 15 (on beş) gün içerisinde (son gün m esai saati bitimine kadar) alınacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/6404c40a7e91b294313311e4288d780f7aea91eaa09408c2ac58fa6a8d35a8fd.pdf",
+     "belge_sha256": "6404c40a7e91b294313311e4288d780f7aea91eaa09408c2ac58fa6a8d35a8fd",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P93",
+      "P94"
+     ],
+     "belge_ogrenim": [
+      "onlisans",
+      "ortaogretim"
+     ]
+    },
+    {
+     "id": "sbb-b09da8593c950d4a3707f17f",
+     "baslik": "NECMETTİN ERBAKAN ÜNİVERSİTESİ - 1 ARAŞTIRMA GÖREVLİSİ ALACAK",
+     "kurum": "NECMETTİN ERBAKAN ÜNİVERSİTESİ",
+     "kadro": "1 ARAŞTIRMA GÖREVLİSİ ALACAK",
+     "ilan_turu": "Araştırma Görevlisi",
+     "son_tarih": "2027-01-05",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 5 Ocak)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T23:06:02+03:00",
+     "belge_ozeti": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 ARAŞTIRMA GÖREVLİSİ alımı. Son başvuru: 05.01.2027. Adaylar, Üniversitemizin https://akds.erbakan.edu.tr adresinden elektronik ortamda başvurularını yaptıktan sonra alacakları “Öğretim Elemanı Başvuru Formu” ve aşağıda istenilen belgeler ile birlikte ilgili birimlere şahsen veya posta yolu i le başvurabileceklerdir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1- Araştırma görevlisi kadrosuna başvurabilmek için giriş sınavının yapıldığı yılın ocak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olma k gerekir. Devlet yükseköğretim kurumlarının araştırma görevlisi kadrolarına başvurularda tezli yüksek lisans, doktora veya sanatta yeterlik eğitimi öğrencisi olmak şartı aranır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "3- Öğretim görevlisi kadrosuna başvuracak adaylarda en az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak şartı aranır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1- Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, ilgili yöne tmeliğin 7 nci maddenin dördüncü ve beşinci fıkraları kapsamındaki öğretim görevlisi kadrolarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz."
+      }
+     ],
+     "basvuru_notu": "İLAN TAKVİMİ Başvuruda bulunacak adayların ilanın Resmî Gazete’de yayımlandı ğı tarihten itibaren son başvuru tarihine kadar istenen belgeler ile birlikte ilgili birimlere, Rektörlük kadroları için Personel Daire Başkanlığı’na şahsen veya posta yoluyla başvurmaları gerekmektedir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13.pdf",
+     "belge_sha256": "3181bcfe007eaa3f7ec49c278f4930b0299bb840b700484b263f19497d7ccf13",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
      ]
     },
     {
@@ -1738,53 +1922,6 @@
      "sbb_detay_surumu": 6
     },
     {
-     "id": "sbb-50f769c9c4fd7f7af80285c9",
-     "baslik": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ - 8 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
-     "kurum": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ",
-     "kadro": "8 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
-     "ilan_turu": "Bilişim Personeli",
-     "son_tarih": "2026-12-27",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 17 Aralık - 27 Aralık)",
-     "baslangic_zaman": "2026-12-17T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T14:56:02+03:00",
-     "belge_ozeti": "feec24642beb415498d023dc2076cd04dc643f3b1f6ac8f11323942e86eb93e8",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "8 SÖZLEŞMELİ BİLİŞİM PERSONELİ alımı. Son başvuru: 27.12.2026. Başvuru için gerekli olan bilgiler ve elektronik ortamda iletilecek belge örnekleri aşağıdaki gibidir; a. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği ve endüstri mühendisliği bölümlerinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilmiş yurt dışındaki yükseköğretim kurumlarından mezun olmak, 3."
-      },
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "2 numaralı bentte belirtilenler dışında kalan dört yıllık eğitim veren fakültelerin mühendislik bölümlerinden, fen-edebiyat, eğitim ve eğitim bilimleri fakültelerinin, bilgisayar ve teknoloji üzerine eğitim veren bölümleri ile istatistik, matematik ve fizik bölümlerinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilmiş yurt dışındaki yükseköğretim kurumlarından mezun olmak, 4."
-      },
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Adayların mezuniyet belgelerinde yazan öğrenim bölümü/programı adları, tablolarda belirtilen öğrenim bölümü/programı adları ile eşdeğer olmakla birlikte tablolarda yer almıyor ise mezuniyet bölümlerinin eşdeğer olduğuna dair Yüksek Öğretim Kurulu Başkanlığı (YÖK) tarafından onaylı eşdeğerlik belgesi, c."
-      }
-     ],
-     "basvuru_notu": "Adaylardan istenilen belgeler Kariyer Kapısı sistemine tanımlanmış olup kayıt başvuru esnasında e-Devlet sisteminden online olarak eklenecektir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/feec24642beb415498d023dc2076cd04dc643f3b1f6ac8f11323942e86eb93e8.pdf",
-     "belge_sha256": "feec24642beb415498d023dc2076cd04dc643f3b1f6ac8f11323942e86eb93e8",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P3"
-     ],
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
      "id": "sbb-eea97f109bd1577f5955aff5",
      "baslik": "HAZİNE VE MALİYE BAKANLIĞI - 100 VERGİ MÜFETTİŞ YARDIMCISI ALACAK",
      "kurum": "HAZİNE VE MALİYE BAKANLIĞI",
@@ -1951,6 +2088,81 @@
      ]
     },
     {
+     "id": "sbb-50f769c9c4fd7f7af80285c9",
+     "baslik": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ - 8 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
+     "kurum": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ",
+     "kadro": "8 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALACAK",
+     "ilan_turu": "Bilişim Personeli",
+     "son_tarih": "2026-12-27",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 17 Aralık - 27 Aralık)",
+     "baslangic_zaman": "2026-12-17T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T14:56:02+03:00",
+     "belge_ozeti": "feec24642beb415498d023dc2076cd04dc643f3b1f6ac8f11323942e86eb93e8",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "8 SÖZLEŞMELİ BİLİŞİM PERSONELİ alımı. Son başvuru: 27.12.2026. Başvuru için gerekli olan bilgiler ve elektronik ortamda iletilecek belge örnekleri aşağıdaki gibidir; a. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Fakültelerin dört yıllık bilgisayar mühendisliği, yazılım mühendisliği, elektrik mühendisliği, elektronik mühendisliği, elektrik ve elektronik mühendisliği ve endüstri mühendisliği bölümlerinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilmiş yurt dışındaki yükseköğretim kurumlarından mezun olmak, 3."
+      },
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "2 numaralı bentte belirtilenler dışında kalan dört yıllık eğitim veren fakültelerin mühendislik bölümlerinden, fen-edebiyat, eğitim ve eğitim bilimleri fakültelerinin, bilgisayar ve teknoloji üzerine eğitim veren bölümleri ile istatistik, matematik ve fizik bölümlerinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilmiş yurt dışındaki yükseköğretim kurumlarından mezun olmak, 4."
+      },
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Adayların mezuniyet belgelerinde yazan öğrenim bölümü/programı adları, tablolarda belirtilen öğrenim bölümü/programı adları ile eşdeğer olmakla birlikte tablolarda yer almıyor ise mezuniyet bölümlerinin eşdeğer olduğuna dair Yüksek Öğretim Kurulu Başkanlığı (YÖK) tarafından onaylı eşdeğerlik belgesi, c."
+      }
+     ],
+     "basvuru_notu": "Adaylardan istenilen belgeler Kariyer Kapısı sistemine tanımlanmış olup kayıt başvuru esnasında e-Devlet sisteminden online olarak eklenecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/feec24642beb415498d023dc2076cd04dc643f3b1f6ac8f11323942e86eb93e8.pdf",
+     "belge_sha256": "feec24642beb415498d023dc2076cd04dc643f3b1f6ac8f11323942e86eb93e8",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
+     "id": "sbb-a1b6ca713a88588a1ab60ff1",
+     "baslik": "EGE ÜNİVERSİTESİ - 273 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "EGE ÜNİVERSİTESİ",
+     "kadro": "273 SÖZLEŞMELİ PERSONEL ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-24",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 17 Aralık - 24 Aralık)",
+     "baslangic_zaman": "2026-12-17T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T20:46:27+03:00",
+     "belge_ozeti": "4fd83dceb58cc1f91a26feb6a5828819a3b24f6fa41da96de79ff8fb93e720ba",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "273 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 24.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/4fd83dceb58cc1f91a26feb6a5828819a3b24f6fa41da96de79ff8fb93e720ba.pdf",
+     "belge_sha256": "4fd83dceb58cc1f91a26feb6a5828819a3b24f6fa41da96de79ff8fb93e720ba",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
      "id": "sbb-578ab8b8155434e073d7a8ef",
      "baslik": "KADIKÖY (İSTANBUL) BELEDİYE BAŞKANLIĞI - 31 ZABITA MEMURU ALACAK",
      "kurum": "KADIKÖY (İSTANBUL) BELEDİYE BAŞKANLIĞI",
@@ -2001,34 +2213,6 @@
       "onlisans",
       "ortaogretim"
      ]
-    },
-    {
-     "id": "sbb-a1b6ca713a88588a1ab60ff1",
-     "baslik": "EGE ÜNİVERSİTESİ - 273 SÖZLEŞMELİ PERSONEL ALACAK",
-     "kurum": "EGE ÜNİVERSİTESİ",
-     "kadro": "273 SÖZLEŞMELİ PERSONEL ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2026-12-24",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 17 Aralık - 24 Aralık)",
-     "baslangic_zaman": "2026-12-17T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T20:46:27+03:00",
-     "belge_ozeti": "4fd83dceb58cc1f91a26feb6a5828819a3b24f6fa41da96de79ff8fb93e720ba",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "273 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 24.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/4fd83dceb58cc1f91a26feb6a5828819a3b24f6fa41da96de79ff8fb93e720ba.pdf",
-     "belge_sha256": "4fd83dceb58cc1f91a26feb6a5828819a3b24f6fa41da96de79ff8fb93e720ba",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-01c3b03910b5c8afac701566",
@@ -2438,6 +2622,54 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-0f0e58f7e20ac54007ded88a",
+     "baslik": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ - 1 ÖĞRETİM ELEMANI ALACAK",
+     "kurum": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+     "kadro": "1 ÖĞRETİM ELEMANI ALACAK",
+     "ilan_turu": "Öğretim Elemanı",
+     "son_tarih": "2026-12-30",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 16 Aralık - 30 Aralık)",
+     "baslangic_zaman": "2026-12-16T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T17:04:46+03:00",
+     "belge_ozeti": "e0bc23f47098733854b118c21c934afd6b3ba240c720415af2e60bd4d64f8d12",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 ÖĞRETİM ELEMANI alımı. Son başvuru: 30.12.2026. Üniversitemizin aşağıda yazılı birimlerine; Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav ile Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik, 2547 sayılı Yükseköğretim Kanunu ve 657 sayılı Devlet Memurları Kanunu’nun 48’inci maddesi uyarınca Öğretim Görevlisi alınacaktır. Adaylar, Üniversite Bilgi Yönetim Sistemi (ÜBYS) üzerinden (http://ubys.tibu.edu.tr/HRM/AkademikBasvuru/PersonelBasvuru/Giris) çevrim içi başvuru yoluyla müracaat edeceklerdir. Başvuru süreci hakkında adaylar, 0 212 702 1453 numaralı telefondan veya personel@tibu.edu.tr elektronik posta adresinden destek alabilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "İlan Birim/Bölüm/Ana Bilim Dalı Kadro Ünvanı Adet Derece Açıklama ALES ALES Puan No Puanı Türü -Bilgisayar Mühendisliği Lisans mezunu olmak. Tezli Yüksek Lisans yapmış olmak. Rektörlük -Yükseköğretim Kurulu tarafından geçerliliği kabul 2026/1 Ortak Dersler Bölümü Öğr. Gör. 1 1 edilen İngilizce dil sınavından en az 85 puana sahip 70 SAY Ortak Dersler Ana Bilim Dalı (Ders Verecek) olmak. -Yükseköğretim Kurulu tarafından geçerliliği kabul edilen Arapça dil sınavından en az 70 puana sahip olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "1. 657 sayılı Devlet Memurlar Kanunu’nun 48’inci maddesinde belirtilen şartları taşımak. 2. ALES’ten en az 70 puan almış olmak. 3. Öğretim görevlisi kadrosuna başvuracak adaylarda en az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak. 4. “Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav ile Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik”in 6/2 maddesi uyarınca Senato tarafından belirlenen ve tabloda belirtilen yabancı dil şartlarını taşımak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "MUAFİYET Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, meslek yüksekokullarının Yükseköğretim Kurulu tarafından belirlenen uzmanlık alanlarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz. Bu kapsamda muafiyet talep edenlerin muaf olmalarına esas belgelerini çevrim içi başvuru modülüne yüklemeleri gerekmektedir."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "ALES’ten en az 70 puan almış olmak."
+      }
+     ],
+     "basvuru_notu": "DİĞER ÖNEMLİ HUSUSLAR 1. Adaylar son başvuru tarihi olarak belirtilen gün ve saate kadar çevrim içi başvuru yapmakla yükümlüdür. Adaylar ilanda yer alan şartlara ilişkin tüm belgeleri sistemde uygun bölümlere eksiksiz yüklemelidir. Posta veya şahsen yapılan başvurular dikkate alınmayacaktır. 2. Gerçeğe aykırı belge ile başvuru yapanlar ya da beyanda bulunanlar hakkında yasal işlem başlatılacaktır. Atamaları yapılmış ise atamaları iptal edilecektir. Kurumumuzca kendilerine herhangi bir ödeme yapılmış olması hâlinde, yapılan ödeme ilgili mevzuat hükümleri çerçevesinde yasal faiziyle birlikte tahsil edilecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e0bc23f47098733854b118c21c934afd6b3ba240c720415af2e60bd4d64f8d12.pdf",
+     "belge_sha256": "e0bc23f47098733854b118c21c934afd6b3ba240c720415af2e60bd4d64f8d12",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
      "id": "sbb-c7c04737c03fc86cfc8de5d5",
      "baslik": "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK",
      "kurum": "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
@@ -2577,54 +2809,6 @@
      "belge_sha256": "5b54496d610aa8a289e0186e804c195345f26fade445a24ccaae18918fd475e1",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
-    },
-    {
-     "id": "sbb-0f0e58f7e20ac54007ded88a",
-     "baslik": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ - 1 ÖĞRETİM ELEMANI ALACAK",
-     "kurum": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
-     "kadro": "1 ÖĞRETİM ELEMANI ALACAK",
-     "ilan_turu": "Öğretim Elemanı",
-     "son_tarih": "2026-12-30",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 16 Aralık - 30 Aralık)",
-     "baslangic_zaman": "2026-12-16T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T17:04:46+03:00",
-     "belge_ozeti": "e0bc23f47098733854b118c21c934afd6b3ba240c720415af2e60bd4d64f8d12",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 ÖĞRETİM ELEMANI alımı. Son başvuru: 30.12.2026. Üniversitemizin aşağıda yazılı birimlerine; Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav ile Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik, 2547 sayılı Yükseköğretim Kanunu ve 657 sayılı Devlet Memurları Kanunu’nun 48’inci maddesi uyarınca Öğretim Görevlisi alınacaktır. Adaylar, Üniversite Bilgi Yönetim Sistemi (ÜBYS) üzerinden (http://ubys.tibu.edu.tr/HRM/AkademikBasvuru/PersonelBasvuru/Giris) çevrim içi başvuru yoluyla müracaat edeceklerdir. Başvuru süreci hakkında adaylar, 0 212 702 1453 numaralı telefondan veya personel@tibu.edu.tr elektronik posta adresinden destek alabilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "İlan Birim/Bölüm/Ana Bilim Dalı Kadro Ünvanı Adet Derece Açıklama ALES ALES Puan No Puanı Türü -Bilgisayar Mühendisliği Lisans mezunu olmak. Tezli Yüksek Lisans yapmış olmak. Rektörlük -Yükseköğretim Kurulu tarafından geçerliliği kabul 2026/1 Ortak Dersler Bölümü Öğr. Gör. 1 1 edilen İngilizce dil sınavından en az 85 puana sahip 70 SAY Ortak Dersler Ana Bilim Dalı (Ders Verecek) olmak. -Yükseköğretim Kurulu tarafından geçerliliği kabul edilen Arapça dil sınavından en az 70 puana sahip olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1. 657 sayılı Devlet Memurlar Kanunu’nun 48’inci maddesinde belirtilen şartları taşımak. 2. ALES’ten en az 70 puan almış olmak. 3. Öğretim görevlisi kadrosuna başvuracak adaylarda en az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak. 4. “Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav ile Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik”in 6/2 maddesi uyarınca Senato tarafından belirlenen ve tabloda belirtilen yabancı dil şartlarını taşımak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "MUAFİYET Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, meslek yüksekokullarının Yükseköğretim Kurulu tarafından belirlenen uzmanlık alanlarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz. Bu kapsamda muafiyet talep edenlerin muaf olmalarına esas belgelerini çevrim içi başvuru modülüne yüklemeleri gerekmektedir."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "ALES’ten en az 70 puan almış olmak."
-      }
-     ],
-     "basvuru_notu": "DİĞER ÖNEMLİ HUSUSLAR 1. Adaylar son başvuru tarihi olarak belirtilen gün ve saate kadar çevrim içi başvuru yapmakla yükümlüdür. Adaylar ilanda yer alan şartlara ilişkin tüm belgeleri sistemde uygun bölümlere eksiksiz yüklemelidir. Posta veya şahsen yapılan başvurular dikkate alınmayacaktır. 2. Gerçeğe aykırı belge ile başvuru yapanlar ya da beyanda bulunanlar hakkında yasal işlem başlatılacaktır. Atamaları yapılmış ise atamaları iptal edilecektir. Kurumumuzca kendilerine herhangi bir ödeme yapılmış olması hâlinde, yapılan ödeme ilgili mevzuat hükümleri çerçevesinde yasal faiziyle birlikte tahsil edilecektir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e0bc23f47098733854b118c21c934afd6b3ba240c720415af2e60bd4d64f8d12.pdf",
-     "belge_sha256": "e0bc23f47098733854b118c21c934afd6b3ba240c720415af2e60bd4d64f8d12",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ]
     },
     {
      "id": "sbb-4cb83e83fd71e95f84c9f62d",
@@ -2793,47 +2977,6 @@
      ],
      "belge_ogrenim": [
       "ortaogretim"
-     ]
-    },
-    {
-     "id": "sbb-dfa6e1d423b06b830aaec206",
-     "baslik": "GİRESUN ÜNİVERSİTESİ - 16 ÖĞRETİM ÜYESİ ALACAK",
-     "kurum": "GİRESUN ÜNİVERSİTESİ",
-     "kadro": "16 ÖĞRETİM ÜYESİ ALACAK",
-     "ilan_turu": "Öğretim Üyesi",
-     "son_tarih": "2026-12-29",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 15 Aralık - 29 Aralık)",
-     "baslangic_zaman": "2026-12-15T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T17:38:55+03:00",
-     "belge_ozeti": "d61e0455a706c7dc03a939174a2ce3423e1f3acc8b43016a4622bf1a30cbb51e",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "16 ÖĞRETİM ÜYESİ alımı. Son başvuru: 29.12.2026. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Tıp Fakültesi mezunu olup; Tıbbi Doktor Mikrobiyoloji alanında uzmanlık eğitimi Temel Tıp Tıbbi Mikrobiyoloji Öğretim almış olmak."
-      },
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Endüstri Yöneylem Doktor Endüstri Mühendisliği lisans mezunu Mühendislik Mühendisliği Araştırması Öğretim olup, Endüstri Mühendisliği alanında 13 Fakültesi Bölümü Anabilim Dalı Üyesi 2 1 doktora yapmış olmak. Ġnşaat Mühendisliği alanında lisans, yüksek lisans ve doktora yapmış olup; Ġnşaat Doktor sismik izolatör, temas problemleri ve Mühendislik Mühendisliği Öğretim çelik yapıların maliyeti konularında 14 Fakültesi Bölümü Yapı Anabilim Dalı Üyesi 3 1 çalışmış olmak."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d61e0455a706c7dc03a939174a2ce3423e1f3acc8b43016a4622bf1a30cbb51e.pdf",
-     "belge_sha256": "d61e0455a706c7dc03a939174a2ce3423e1f3acc8b43016a4622bf1a30cbb51e",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans",
-      "onlisans"
      ]
     },
     {
@@ -3007,6 +3150,47 @@
      "belge_sha256": "942e3c06e986aef7eaf509c8316dd3c279a2afe3a367d00dff68d86c6823a79e",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-dfa6e1d423b06b830aaec206",
+     "baslik": "GİRESUN ÜNİVERSİTESİ - 16 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "GİRESUN ÜNİVERSİTESİ",
+     "kadro": "16 ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2026-12-29",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 15 Aralık - 29 Aralık)",
+     "baslangic_zaman": "2026-12-15T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T17:38:55+03:00",
+     "belge_ozeti": "d61e0455a706c7dc03a939174a2ce3423e1f3acc8b43016a4622bf1a30cbb51e",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "16 ÖĞRETİM ÜYESİ alımı. Son başvuru: 29.12.2026. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Tıp Fakültesi mezunu olup; Tıbbi Doktor Mikrobiyoloji alanında uzmanlık eğitimi Temel Tıp Tıbbi Mikrobiyoloji Öğretim almış olmak."
+      },
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Endüstri Yöneylem Doktor Endüstri Mühendisliği lisans mezunu Mühendislik Mühendisliği Araştırması Öğretim olup, Endüstri Mühendisliği alanında 13 Fakültesi Bölümü Anabilim Dalı Üyesi 2 1 doktora yapmış olmak. Ġnşaat Mühendisliği alanında lisans, yüksek lisans ve doktora yapmış olup; Ġnşaat Doktor sismik izolatör, temas problemleri ve Mühendislik Mühendisliği Öğretim çelik yapıların maliyeti konularında 14 Fakültesi Bölümü Yapı Anabilim Dalı Üyesi 3 1 çalışmış olmak."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d61e0455a706c7dc03a939174a2ce3423e1f3acc8b43016a4622bf1a30cbb51e.pdf",
+     "belge_sha256": "d61e0455a706c7dc03a939174a2ce3423e1f3acc8b43016a4622bf1a30cbb51e",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans",
+      "onlisans"
+     ]
     },
     {
      "id": "sbb-aae9783ba5e3222f45d85b03",
@@ -3430,42 +3614,6 @@
      "sbb_detay_surumu": 6
     },
     {
-     "id": "sbb-0ed253aa9d58b88bea30d35e",
-     "baslik": "MİLLİ SAVUNMA BAKANLIĞI - HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ",
-     "kurum": "MİLLİ SAVUNMA BAKANLIĞI",
-     "kadro": "HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ",
-     "ilan_turu": "Pilot",
-     "son_tarih": "2026-12-28",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 14 Aralık - 28 Aralık)",
-     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T23:07:03+03:00",
-     "belge_ozeti": "b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ. Son başvuru: 28.12.2026. Şahsen, posta kanalıyla, dilekçeyle veya diğer şekillerde yapılacak başvurular kabul edilmeyecektir. (2) Adaylar https://personeltemin.msb.gov.tr sitesine girdikten sonra e-devlet şifresi ile başvuru ekranını açacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "b) Muvazzaf Subay, 926 sayılı TSK Personel Kanunu kapsamında, “Kılavuzda belirtilen en az dört yıl süreli mühendislik eğitimi veren fakülte veya yüksekokullardan mezun olan kadın veya erkeklerden muvazzaf subay olmak için başvuranlar; Millî Savunma Bakanlığı tarafından belirlenecek yaş aralığında olmak, yedek subay olma koşulları ile uçuş için gerekli şartları taşımak ve sınavlar ile uygulanacak temel askerlik ve subaylık anlayışını kazandırma eğitiminde başarılı olmak şartıyla muvazzaf subaylığa nasbedilerek pilotaj eğitimine başlatılırlar.” ve kılavuzun müteakip bölümlerinde açıklanan şartları sağlayan kadın veya erkeklerden istihdam edilen subaylardır."
-      }
-     ],
-     "basvuru_notu": "Bu durumda olan adaylar, aldığı tutanak ile MSB Personel Temin Daire Başkanlığına tekrar ve şahsen başvurarak sevk yazısını yenileyebilecektir. (ç) Sağlık kuruluşu tarafından düzenlenen ön bildirim raporunuzun karar hanesinde belirtilen ifadelerin ve bilgilerin kontrol etmeniz önem arz etmektedir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18.pdf",
-     "belge_sha256": "b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
      "id": "sbb-a8716d4e4326083d29017fc7",
      "baslik": "SİBER GÜVENLİK BAŞKANLIĞI - SÖZLEŞMELİ (4/B) PERSONEL ALIMI İLANI",
      "kurum": "SİBER GÜVENLİK BAŞKANLIĞI",
@@ -3526,6 +3674,42 @@
       "lisans",
       "onlisans",
       "ortaogretim"
+     ]
+    },
+    {
+     "id": "sbb-0ed253aa9d58b88bea30d35e",
+     "baslik": "MİLLİ SAVUNMA BAKANLIĞI - HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ",
+     "kurum": "MİLLİ SAVUNMA BAKANLIĞI",
+     "kadro": "HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ",
+     "ilan_turu": "Pilot",
+     "son_tarih": "2026-12-28",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 14 Aralık - 28 Aralık)",
+     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T23:07:03+03:00",
+     "belge_ozeti": "b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ. Son başvuru: 28.12.2026. Şahsen, posta kanalıyla, dilekçeyle veya diğer şekillerde yapılacak başvurular kabul edilmeyecektir. (2) Adaylar https://personeltemin.msb.gov.tr sitesine girdikten sonra e-devlet şifresi ile başvuru ekranını açacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "b) Muvazzaf Subay, 926 sayılı TSK Personel Kanunu kapsamında, “Kılavuzda belirtilen en az dört yıl süreli mühendislik eğitimi veren fakülte veya yüksekokullardan mezun olan kadın veya erkeklerden muvazzaf subay olmak için başvuranlar; Millî Savunma Bakanlığı tarafından belirlenecek yaş aralığında olmak, yedek subay olma koşulları ile uçuş için gerekli şartları taşımak ve sınavlar ile uygulanacak temel askerlik ve subaylık anlayışını kazandırma eğitiminde başarılı olmak şartıyla muvazzaf subaylığa nasbedilerek pilotaj eğitimine başlatılırlar.” ve kılavuzun müteakip bölümlerinde açıklanan şartları sağlayan kadın veya erkeklerden istihdam edilen subaylardır."
+      }
+     ],
+     "basvuru_notu": "Bu durumda olan adaylar, aldığı tutanak ile MSB Personel Temin Daire Başkanlığına tekrar ve şahsen başvurarak sevk yazısını yenileyebilecektir. (ç) Sağlık kuruluşu tarafından düzenlenen ön bildirim raporunuzun karar hanesinde belirtilen ifadelerin ve bilgilerin kontrol etmeniz önem arz etmektedir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18.pdf",
+     "belge_sha256": "b4c142e8f7e74755fe57c02d536bc65d72a82f4ed4ef001b1771a0e8bc893b18",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans"
      ]
     },
     {
@@ -3781,51 +3965,6 @@
      ]
     },
     {
-     "id": "sbb-76d6361383bc3bca4a875ca6",
-     "baslik": "TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSI BAŞKANLIĞI - 20 ALAN UZMANI ALACAK",
-     "kurum": "TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSI BAŞKANLIĞI",
-     "kadro": "20 ALAN UZMANI ALACAK",
-     "ilan_turu": "Uzman",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 14 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-14T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T21:55:02+03:00",
-     "belge_ozeti": "0e8d8b0f31122b73f33e1c2740683f511b3c51b7f4bb143182a54510f4bbf1b3",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "20 ALAN UZMANI alımı. Son başvuru: 23.12.2026. Şahsen, posta veya e-posta yoluyla ön başvuru kabul edilmez. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "İlan no 9938 · kadro ve özel şartlar",
-       "metin": "TÜRK İŞBİRLİĞİ VE KOORDİNASYON AJANSI BAŞKANLIĞI (TİKA) SÖZLEŞMELİ ALAN UZMANI ALIM İLANI Türk İşbirliği ve Koordinasyon Ajansı Başkanlığında istihdam edilmek üzere, 657 sayılı Devlet Memurları Kanununun 4 üncü maddesinin (B) fıkrası ile 6/6/1978 tarihli ve 7/15754 sayılı Bakanlar Kurulu Kararıyla yürürlüğe konulan Sözleşmeli Personel Çalıştırılmasına İlişkin Esasların ek 2 nci maddesine 9938 sayılı Cumhurbaşkanı Kararıyla eklenen hüküm ve Esasların eki 4 sayılı Cetvel uyarınca yazılı ve sözlü sınavla 20 sözleşmeli alan uzmanı alınacaktır. Kamu Personel Seçme Sınavı (KPSS) puanı aranmayacaktır."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "ve Edebiyatı, Rusça Mütercim ve Tercümanlık, Mütercim-Tercümanlık, Çeviribilim, Çeviribilimi lisans programlarından birinden mezun olmak. Mesleki tecrübe Mezuniyete ve başvuruya esas dilde yazılı veya sözlü çeviri, editörlük, uluslararası yazışma ve iletişim, içerik hazırlama veya raporlama alanlarında toplam en az 1 (bir) yıl mesleki tecrübeye sahip olmak."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Son ön başvuru tarihi itibarıyla başvurulan pozisyon grubu için belirtilen en az dört yıllık lisans öğrenimi, mesleki tecrübe ve yabancı dil şartlarını taşımak."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/0e8d8b0f31122b73f33e1c2740683f511b3c51b7f4bb143182a54510f4bbf1b3.pdf",
-     "belge_sha256": "0e8d8b0f31122b73f33e1c2740683f511b3c51b7f4bb143182a54510f4bbf1b3",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ],
-     "belge_kpss": "kpsssiz"
-    },
-    {
      "id": "sbb-ad00735d99a639f243e99db7",
      "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - İPTAL İLANI",
      "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
@@ -3854,6 +3993,57 @@
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6,
      "duyuru_cumlesi": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden: İPTAL İLANI 09.12.2026 tarihli ve 33455 sayılı Resmî Gazete'de yayımlanan i landa yer alan aşağıda birim, bölüm, anabilim dalı belirtilen kadro ilanı iptal edilmiştir."
+    },
+    {
+     "id": "sbb-56658beb6753e847e3fbda8c",
+     "baslik": "NÜKLEER DÜZENLEME KURUMU - 7 VERİ HAZIRLAMA VE KONTROL İŞLETMENİ ALACAK",
+     "kurum": "NÜKLEER DÜZENLEME KURUMU",
+     "kadro": "7 VERİ HAZIRLAMA VE KONTROL İŞLETMENİ ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-31",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 31 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T21:55:39+03:00",
+     "belge_ozeti": "ebf808f1aedf74162e118efe22bcd0f36cd561997454d93206e38cdbf0aa731f",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "7 VERİ HAZIRLAMA VE KONTROL İŞLETMENİ alımı. Son başvuru: 31.12.2026. Adaylar başvurularını, e-Devlet üzerinden “Nükleer Düzenleme Kurumu - Kariyer Kapısı Kamu İşe Alım” hizmeti veya “Kariyer Kapısı” (https://kariyerkapisi.gov.tr ) internet adresi üzerinden giriş yaparak elektronik ortamda yapacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Veri En az dört yıllık eğitim veren 7 KPSSP3 80 28 Hazırlama İktisadi ve İdari Bilimler ve Kontrol Fakültesi, İktisadi, İdari ve Sosyal İşletmeni Bilimler Fakültesi, İktisat Fakültesi, İnsan ve Toplum Bilimleri Fakültesi, İnsani ve Sosyal Bilimler Fakültesi , İşletme Fakültesi; İşletme ve Yönetim Bilimleri Fakültesi, Siyasal Bilgiler Fakültesi , Sosyal ve Beşerî Bilimler Fakültesi , Yönetim Bilimleri Fakülte leri ile bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilen yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından mezun olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "c) Üniversitelerin yukarıdaki tabloda belirtilen en az dört yıllık lisans eğitimi veren fakültelerden ya da bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilen yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından mezun olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "ç) Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik hükümleri çerçevesinde yapılan merkezi yerleştirme sonucu (B) grubuna ait herhangi bir kadro veya pozisyona, başvuru yapılacak KPSS puanı ile yerleştirilmemiş olmak."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "Giriş sınavında başarılı sayılmak için adayların KPSS puanı ile giriş sınavı puanının aritmetik ortalamasının en az 70 (yetmiş) olması şarttır."
+      }
+     ],
+     "basvuru_notu": "Nükleer Düzenleme Kurumu Personel Alımı Giriş Sınavı sözlü sınav şeklinde 25 Ocak 2027 - 29 Ocak 2027 tarihleri arasında Nükleer Düzenleme Kurumu, Devlet Mahallesi 85. Cadde No.: 5 Çankaya / ANKARA adresinde yapılacaktır. Nükleer Düzenleme Kurumu Personel Alımı Giriş Sınavına başvuran adaylar bu duyuruda yer alan hükümleri kabul etmiş sayılırlar. 1- GİRİŞ SINAVINA BAŞVURU ŞARTLARI Nükleer Düzenleme Kurumu Personel Alımı Giriş Sınavına katılmak için aşağıdaki şartlar aranır: a) 14.07.1965 tarihli ve 657 sayılı Devlet Memurları Kanununun 48 inci maddesinde yer alan genel şartları taşımak,",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/ebf808f1aedf74162e118efe22bcd0f36cd561997454d93206e38cdbf0aa731f.pdf",
+     "belge_sha256": "ebf808f1aedf74162e118efe22bcd0f36cd561997454d93206e38cdbf0aa731f",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
     },
     {
      "id": "sbb-44e7696a16e5cfc3d1eeceba",
@@ -3928,57 +4118,6 @@
      "belge_sha256": "23302850bcb8201717944fc452f156c0153e5530abd90d79775a9ab7694f3435",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
-    },
-    {
-     "id": "sbb-56658beb6753e847e3fbda8c",
-     "baslik": "NÜKLEER DÜZENLEME KURUMU - 7 VERİ HAZIRLAMA VE KONTROL İŞLETMENİ ALACAK",
-     "kurum": "NÜKLEER DÜZENLEME KURUMU",
-     "kadro": "7 VERİ HAZIRLAMA VE KONTROL İŞLETMENİ ALACAK",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-31",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 31 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T21:55:39+03:00",
-     "belge_ozeti": "ebf808f1aedf74162e118efe22bcd0f36cd561997454d93206e38cdbf0aa731f",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "7 VERİ HAZIRLAMA VE KONTROL İŞLETMENİ alımı. Son başvuru: 31.12.2026. Adaylar başvurularını, e-Devlet üzerinden “Nükleer Düzenleme Kurumu - Kariyer Kapısı Kamu İşe Alım” hizmeti veya “Kariyer Kapısı” (https://kariyerkapisi.gov.tr ) internet adresi üzerinden giriş yaparak elektronik ortamda yapacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Veri En az dört yıllık eğitim veren 7 KPSSP3 80 28 Hazırlama İktisadi ve İdari Bilimler ve Kontrol Fakültesi, İktisadi, İdari ve Sosyal İşletmeni Bilimler Fakültesi, İktisat Fakültesi, İnsan ve Toplum Bilimleri Fakültesi, İnsani ve Sosyal Bilimler Fakültesi , İşletme Fakültesi; İşletme ve Yönetim Bilimleri Fakültesi, Siyasal Bilgiler Fakültesi , Sosyal ve Beşerî Bilimler Fakültesi , Yönetim Bilimleri Fakülte leri ile bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilen yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından mezun olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "c) Üniversitelerin yukarıdaki tabloda belirtilen en az dört yıllık lisans eğitimi veren fakültelerden ya da bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilen yurt içindeki veya yurt dışındaki yükseköğretim kurumlarından mezun olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "ç) Kamu Görevlerine İlk Defa Atanacaklar İçin Yapılacak Sınavlar Hakkında Genel Yönetmelik hükümleri çerçevesinde yapılan merkezi yerleştirme sonucu (B) grubuna ait herhangi bir kadro veya pozisyona, başvuru yapılacak KPSS puanı ile yerleştirilmemiş olmak."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Giriş sınavında başarılı sayılmak için adayların KPSS puanı ile giriş sınavı puanının aritmetik ortalamasının en az 70 (yetmiş) olması şarttır."
-      }
-     ],
-     "basvuru_notu": "Nükleer Düzenleme Kurumu Personel Alımı Giriş Sınavı sözlü sınav şeklinde 25 Ocak 2027 - 29 Ocak 2027 tarihleri arasında Nükleer Düzenleme Kurumu, Devlet Mahallesi 85. Cadde No.: 5 Çankaya / ANKARA adresinde yapılacaktır. Nükleer Düzenleme Kurumu Personel Alımı Giriş Sınavına başvuran adaylar bu duyuruda yer alan hükümleri kabul etmiş sayılırlar. 1- GİRİŞ SINAVINA BAŞVURU ŞARTLARI Nükleer Düzenleme Kurumu Personel Alımı Giriş Sınavına katılmak için aşağıdaki şartlar aranır: a) 14.07.1965 tarihli ve 657 sayılı Devlet Memurları Kanununun 48 inci maddesinde yer alan genel şartları taşımak,",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/ebf808f1aedf74162e118efe22bcd0f36cd561997454d93206e38cdbf0aa731f.pdf",
-     "belge_sha256": "ebf808f1aedf74162e118efe22bcd0f36cd561997454d93206e38cdbf0aa731f",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P3"
-     ],
-     "belge_ogrenim": [
-      "lisans"
-     ]
     },
     {
      "id": "sbb-53110e9f9c1cf8ad0928fded",
@@ -4106,144 +4245,6 @@
      ]
     },
     {
-     "id": "sbb-1dd1ca7b5fb3f33eec72b68c",
-     "baslik": "MUNZUR ÜNİVERSİTESİ - 10 SÖZLEŞMELİ PERSONEL ALACAK",
-     "kurum": "MUNZUR ÜNİVERSİTESİ",
-     "kadro": "10 SÖZLEŞMELİ PERSONEL ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 9 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T21:56:20+03:00",
-     "belge_ozeti": "0553fe69e4663e3f3bdb37bc82b40e11a613be0a7928da6aef7d81a8acb45b4c",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "10 SÖZLEŞMELİ PERSONEL alımı. Son başvuru: 23.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/0553fe69e4663e3f3bdb37bc82b40e11a613be0a7928da6aef7d81a8acb45b4c.pdf",
-     "belge_sha256": "0553fe69e4663e3f3bdb37bc82b40e11a613be0a7928da6aef7d81a8acb45b4c",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
-    },
-    {
-     "id": "sbb-ab7156cc995d27f9c072dd03",
-     "baslik": "İNÖNÜ ÜNİVERSİTESİ - 4 ÖĞRETİM ELEMANI ALACAK",
-     "kurum": "İNÖNÜ ÜNİVERSİTESİ",
-     "kadro": "4 ÖĞRETİM ELEMANI ALACAK",
-     "ilan_turu": "Öğretim Elemanı",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 9 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T21:56:24+03:00",
-     "belge_ozeti": "19eae2b8708a88575f772840e9c50ff33b9d47d676707456ea35d865dcad1ee7",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "4 ÖĞRETİM ELEMANI alımı. Son başvuru: 23.12.2026. Kabul Edilecek Başvuru Şekli Şahsen veya Posta ile Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Sağlık Bilimleri Dil ve Konuşma Dil ve Konuşma 50 70 Dil ve konuşma terapisi lisans mezunu olup dil 4 Fakültesi Terapisi Bölümü Terapisi Öğretim Görevlisi 1 2 (İngilizce) (Say) ve konuşma terapisinde tezli yüksek lisans yapmış olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1-Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, meslek yüksekokullarının Yükseköğretim Kurulu tarafından belirlenen uzmanlık alanlarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz. 2- Genel Şartlar Başlığı altında yer alan 4. madde kapsamındaki öğretim görevlisi kadroları haricindeki Meslek Yüksekokullarının öğretim elemanı kadrolarına yapılacak başvurularda yabancı dil şartı aranmaz."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "2- ALES’ten en az 70, Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan veya eşdeğerliği kabul edilen bir sınavdan bu puan muadili bir puan almış olmak gerekir. Merkezi sınav muafiyetinden yararlanmayı talep edenlerin ön değerlendirme ve nihai değerlendirme aşamalarında ALES puanı 70 olarak kabul edilir."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "13- İdarenin ilan yayım sürecinde değişiklik yapma hakkı saklıdır. MUAFİYET 1-Doktora veya tıpta, diş hekimliğinde, eczacılıkta ve veteriner hekimlikte uzmanlık ya da sanatta yeterlik eğitimini tamamlamış olanlarda, meslek yüksekokullarının Yükseköğretim Kurulu tarafından belirlenen uzmanlık alanlarına atanacak olanlarda, yükseköğretim kurumlarında öğretim elemanı kadrolarında çalışmış veya çalışmakta olanlarda merkezi sınav şartı aranmaz."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "2- Genel Şartlar Başlığı altında yer alan 4. madde kapsamındaki öğretim görevlisi kadroları haricindeki Meslek Yüksekokullarının öğretim elemanı kadrolarına yapılacak başvurularda yabancı dil şartı aranmaz."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "2- ALES’ten en az 70, Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan veya eşdeğerliği kabul edilen bir sınavdan bu puan muadili bir puan almış olmak gerekir."
-      }
-     ],
-     "basvuru_notu": "Başvuru Adresi Kadronun bulunduğu ilgili birimlere yapılacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/19eae2b8708a88575f772840e9c50ff33b9d47d676707456ea35d865dcad1ee7.pdf",
-     "belge_sha256": "19eae2b8708a88575f772840e9c50ff33b9d47d676707456ea35d865dcad1ee7",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans",
-      "onlisans"
-     ]
-    },
-    {
-     "id": "sbb-92728053ef116308d631eaf4",
-     "baslik": "İNÖNÜ ÜNİVERSİTESİ - 23 ÖĞRETİM ÜYESİ ALACAK",
-     "kurum": "İNÖNÜ ÜNİVERSİTESİ",
-     "kadro": "23 ÖĞRETİM ÜYESİ ALACAK",
-     "ilan_turu": "Öğretim Üyesi",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 9 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T21:56:34+03:00",
-     "belge_ozeti": "b90ce0a8b2d88272bd553af5b0b9f2447c91016b789772ede6390b0d3430d099",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "23 ÖĞRETİM ÜYESİ alımı. Son başvuru: 23.12.2026. 4- Başvurular çevrim içi yapılacak olup e-posta veya şahsen yapılan başvurular geçersiz sayılacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "2 Eğitim Fakültesi Yabancı Diller Eğitimi İngiliz Dili Eğitimi Doktor Öğretim Lisansüstü eğitimini İngiliz dili eğitimi Üyesi 1 5 alanında yapmış olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Rehberlik ve Psikolojik Doçentliğini rehberlik ve psikolojik 3 Eğitim Fakültesi Eğitim Bilimleri Danışmanlık Doçent 1 1 danışmanlık alanında almış olup dijital yaşam alanında çalışmaları olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "4 Fen Edebiyat Fakültesi Batı Dilleri ve İngiliz Dili ve Edebiyatı Doktor Öğretim Doktorasını İngiliz dili ve edebiyatı alanında Edebiyatları Üyesi 1 4 yapmış olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Doçentliğini yer bilimleri ve mühendisliği 5 Fen Edebiyat Fakültesi Coğrafya Fiziki Coğrafya Doçent 1 1 alanında almış olup jeolojik miras alanında çalışmaları olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Doktor Öğretim Fizik ana bilim dalında doktora yapmış olup 6 Fen Edebiyat Fakültesi Fizik Atom ve Molekül Fiziği Üyesi 1 1 pillerde sinkrotron operando konusunda çalışmaları olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "7 Güzel Sanatlar ve Tasarım Peyzaj Mimarlığı Peyzaj Tasarımı Doktor Öğretim 1 1 Lisans ve lisansüstü eğitimlerini peyzaj Fakültesi Üyesi mimarlığı alanında yapmış olmak."
-      }
-     ],
-     "basvuru_notu": "6- Başvuruda istenen, belirtilen tüm belgelerin https://akademi.inonu.edu.tr/login adresi üzerinden elektronik olarak yüklenmesi gerekmektedir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/b90ce0a8b2d88272bd553af5b0b9f2447c91016b789772ede6390b0d3430d099.pdf",
-     "belge_sha256": "b90ce0a8b2d88272bd553af5b0b9f2447c91016b789772ede6390b0d3430d099",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
-    },
-    {
      "id": "sbb-34def88102fad8898a860936",
      "baslik": "MİLLİ SAVUNMA BAKANLIĞI - KARA KUVVETLERİ KOMUTANLIĞI 2026 YILI (2026/5 DÖNEM) UZMAN ERBAŞ TEMİNİ",
      "kurum": "MİLLİ SAVUNMA BAKANLIĞI",
@@ -4308,34 +4309,6 @@
      ]
     },
     {
-     "id": "sbb-f5bfbaf5dce4afb62529072c",
-     "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - 20 ÖĞRETİM ÜYESİ ALACAK",
-     "kurum": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ",
-     "kadro": "20 ÖĞRETİM ÜYESİ ALACAK",
-     "ilan_turu": "Öğretim Üyesi",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 9 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T21:58:51+03:00",
-     "belge_ozeti": "e860e10fbd33eb66417b7657f29a460c6b9a6c7c35df381e3064eee6a0f4c632",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "20 ÖĞRETİM ÜYESİ alımı. Son başvuru: 23.12.2026. Başvurular https://ilan.hacibayram.edu.tr adresinden elektronik ortamda alınacak olup, şahsen ve ya posta yoluyla yapılacak baş vurular kabul edilmeyecektir. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "Başvuruda istenen aşağıda belirtilen belgelerin https://ila n.hacibayram.edu.tr adresi üzerinden elektronik olarak sisteme yüklenmesi gerekmektedir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e860e10fbd33eb66417b7657f29a460c6b9a6c7c35df381e3064eee6a0f4c632.pdf",
-     "belge_sha256": "e860e10fbd33eb66417b7657f29a460c6b9a6c7c35df381e3064eee6a0f4c632",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
-    },
-    {
      "id": "sbb-5e79f0bb94375a5983455b84",
      "baslik": "BOZKÖY BELEDİYE BAŞKANLIĞI - 1 ZABITA MEMURU ALACAK",
      "kurum": "BOZKÖY BELEDİYE BAŞKANLIĞI",
@@ -4362,47 +4335,6 @@
      "belge_sha256": "e5daa2624024d0a6adffa224014cfc304b63d1d71ebd98b10445e02f371f703d",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6
-    },
-    {
-     "id": "sbb-1fa56f22f25269bc5aa25a40",
-     "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - 6 SÖZLEŞMELİ RESTORATÖR ALACAK",
-     "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI",
-     "kadro": "6 SÖZLEŞMELİ RESTORATÖR ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2026-12-30",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 16 Aralık - 30 Aralık)",
-     "baslangic_zaman": "2026-12-16T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T21:59:02+03:00",
-     "belge_ozeti": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "6 SÖZLEŞMELİ RESTORATÖR alımı. Son başvuru: 30.12.2026. 1. Başvurular elektronik ortamda 16.12.2026-30.12.2026 tarihleri arasında alınacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans ve lisans programların ın Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım , Sanat Eserleri Konservasyonu ve Restorasyonu , Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
-      },
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans, lisans veya yüksek lisans programlarının Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım, Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2.pdf",
-     "belge_sha256": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans",
-      "onlisans"
-     ]
     },
     {
      "id": "sbb-bff217f2e0411166d3d06195",
@@ -4450,6 +4382,47 @@
      "sbb_detay_surumu": 6,
      "puan_turleri": [
       "P48"
+     ]
+    },
+    {
+     "id": "sbb-1fa56f22f25269bc5aa25a40",
+     "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - 6 SÖZLEŞMELİ RESTORATÖR ALACAK",
+     "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI",
+     "kadro": "6 SÖZLEŞMELİ RESTORATÖR ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-30",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 16 Aralık - 30 Aralık)",
+     "baslangic_zaman": "2026-12-16T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T21:59:02+03:00",
+     "belge_ozeti": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "6 SÖZLEŞMELİ RESTORATÖR alımı. Son başvuru: 30.12.2026. 1. Başvurular elektronik ortamda 16.12.2026-30.12.2026 tarihleri arasında alınacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans ve lisans programların ın Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım , Sanat Eserleri Konservasyonu ve Restorasyonu , Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
+      },
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Üniversitelerin taşınır ve taşınmaz kültür varlıklarını koruma, onarım, restorasyon ve konservasyon konularında eğitim veren ilgili ön lisans, lisans veya yüksek lisans programlarının Kültür Varlıklarını Koruma ve Onarım, Restorasyon ve Konservasyon, Taşınabilir Kültür Varlıklarını Koruma ve Onarım, Rölöve-Restorasyon, Eser Koruma ile Mimari Restorasyon bölümlerinin herhangi birinden ya da bunlara denkliği Yükseköğretim Kurulunca kabul edilen yurt dışındaki öğretim kurumlarından mezun olmak, 2."
+      }
+     ],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2.pdf",
+     "belge_sha256": "e488a0b0cf6fd24415c425ac19872aa871b7f106604832260669dba6df8a6ab2",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "belge_ogrenim": [
+      "lisans",
+      "onlisans"
      ]
     },
     {
@@ -4596,6 +4569,54 @@
      ]
     },
     {
+     "id": "sbb-d91e71a6457fe03549018603",
+     "baslik": "SAFRANBOLU BELEDİYE BAŞKANLIĞI - 1 SÖZLEŞMELİ PERSONEL ALACAK",
+     "kurum": "SAFRANBOLU BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 Şehir Plancısı",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2027-01-27",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 25 Ocak - 27 Ocak)",
+     "baslangic_zaman": "2027-01-25T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T22:00:47+03:00",
+     "belge_ozeti": "f5ae79f53e2670ba73a6fe89522097e798a2399d25c30cb05e7c4bf664e9d7c1",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 Şehir Plancısı. Son başvuru: 27.01.2027. f) Son altı ay içerisinde çekilmiş 2 adet biyometrik fotoğraf (1 adedi forma yapıştırılacak), Belirtilen başvuru tarihlerinde elektronik ortamda veya posta yoluyla yapılan başvurularda fotokopisi gönderilen belgelerin aslının sınav tarihine kadar Kurumumuza ibraz edilmesi gerekmektedir. (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilecektir.) 4. BAŞVURU YERİ, TARİHİ, ŞEKLİ VE SÜRESİ: Adaylar, sözlü sınava katılabilmek için; Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Sıra Pozisyon Hizmet Pozisyon Pozisyon KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı -Şehir ve Bölge Planlama lisans 1 Şehir TH 8 1 programından mezun Kadın/Erkek P3 70 Plancısı olmak. -En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a) İlan edilen pozisyon için, mezun olunan okul itibarıyla öğrenim şartını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS (B) grubu) alım yapılacak pozisyon karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,"
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "Sıra Pozisyon Hizmet Pozisyon Pozisyon KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı -Şehir ve Bölge Planlama lisans 1 Şehir TH 8 1 programından mezun Kadın/Erkek P3 70 Plancısı olmak. -En az (B) sınıfı sürücü belgesine sahip olmak."
+      }
+     ],
+     "basvuru_notu": "a) Başvurular elektronik ortamda, 25/01/2027 - 27/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin basvuru@safranbolu.bel.tr mail adresine yapılacaktır.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f5ae79f53e2670ba73a6fe89522097e798a2399d25c30cb05e7c4bf664e9d7c1.pdf",
+     "belge_sha256": "f5ae79f53e2670ba73a6fe89522097e798a2399d25c30cb05e7c4bf664e9d7c1",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "yer": "Karabük",
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
      "id": "sbb-e718a5eb53602efec07aea86",
      "baslik": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI - 30 ZABITA MEMURU ALACAK",
      "kurum": "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI",
@@ -4645,54 +4666,6 @@
      ],
      "belge_ogrenim": [
       "onlisans"
-     ]
-    },
-    {
-     "id": "sbb-d91e71a6457fe03549018603",
-     "baslik": "SAFRANBOLU BELEDİYE BAŞKANLIĞI - 1 SÖZLEŞMELİ PERSONEL ALACAK",
-     "kurum": "SAFRANBOLU BELEDİYE BAŞKANLIĞI",
-     "kadro": "1 Şehir Plancısı",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2027-01-27",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 25 Ocak - 27 Ocak)",
-     "baslangic_zaman": "2027-01-25T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T22:00:47+03:00",
-     "belge_ozeti": "f5ae79f53e2670ba73a6fe89522097e798a2399d25c30cb05e7c4bf664e9d7c1",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 Şehir Plancısı. Son başvuru: 27.01.2027. f) Son altı ay içerisinde çekilmiş 2 adet biyometrik fotoğraf (1 adedi forma yapıştırılacak), Belirtilen başvuru tarihlerinde elektronik ortamda veya posta yoluyla yapılan başvurularda fotokopisi gönderilen belgelerin aslının sınav tarihine kadar Kurumumuza ibraz edilmesi gerekmektedir. (Aslı ibraz edilmek kaydıyla suretleri Belediyemizce tasdik edilecektir.) 4. BAŞVURU YERİ, TARİHİ, ŞEKLİ VE SÜRESİ: Adaylar, sözlü sınava katılabilmek için; Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Sıra Pozisyon Hizmet Pozisyon Pozisyon KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı -Şehir ve Bölge Planlama lisans 1 Şehir TH 8 1 programından mezun Kadın/Erkek P3 70 Plancısı olmak. -En az (B) sınıfı sürücü belgesine sahip olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "a) İlan edilen pozisyon için, mezun olunan okul itibarıyla öğrenim şartını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS (B) grubu) alım yapılacak pozisyon karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,"
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Sıra Pozisyon Hizmet Pozisyon Pozisyon KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı -Şehir ve Bölge Planlama lisans 1 Şehir TH 8 1 programından mezun Kadın/Erkek P3 70 Plancısı olmak. -En az (B) sınıfı sürücü belgesine sahip olmak."
-      }
-     ],
-     "basvuru_notu": "a) Başvurular elektronik ortamda, 25/01/2027 - 27/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin basvuru@safranbolu.bel.tr mail adresine yapılacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/f5ae79f53e2670ba73a6fe89522097e798a2399d25c30cb05e7c4bf664e9d7c1.pdf",
-     "belge_sha256": "f5ae79f53e2670ba73a6fe89522097e798a2399d25c30cb05e7c4bf664e9d7c1",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "yer": "Karabük",
-     "puan_turleri": [
-      "P3"
-     ],
-     "belge_ogrenim": [
-      "lisans"
      ]
     },
     {
@@ -4828,37 +4801,6 @@
      ]
     },
     {
-     "id": "sbb-b843bed4bfeaf1faf4fac3cf",
-     "baslik": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ - 5 MÜFETTİŞ YARDIMCISI ALACAK",
-     "kurum": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ",
-     "kadro": "5 MÜFETTİŞ YARDIMCISI ALACAK",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-28",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 28 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T22:01:22+03:00",
-     "belge_ozeti": "05ddb315606dcb7a079c69c822e5b74f0b791f1bfdc65f42b501b67efc367e3c",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "5 MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 28.12.2026. Şahsen veya posta yoluyla yapılan başvurular kabul edilmeyecektir. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/05ddb315606dcb7a079c69c822e5b74f0b791f1bfdc65f42b501b67efc367e3c.pdf",
-     "belge_sha256": "05ddb315606dcb7a079c69c822e5b74f0b791f1bfdc65f42b501b67efc367e3c",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P48"
-     ]
-    },
-    {
      "id": "sbb-8f13cb71fd12e52235291816",
      "baslik": "BAŞYAYLA BELEDİYE BAŞKANLIĞI - 1 SÖZLEŞMELİ PERSONEL ALACAK",
      "kurum": "BAŞYAYLA BELEDİYE BAŞKANLIĞI",
@@ -4913,6 +4855,85 @@
      "yer": "Karaman",
      "puan_turleri": [
       "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
+     "id": "sbb-b843bed4bfeaf1faf4fac3cf",
+     "baslik": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ - 5 MÜFETTİŞ YARDIMCISI ALACAK",
+     "kurum": "İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ",
+     "kadro": "5 MÜFETTİŞ YARDIMCISI ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-28",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 28 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T22:01:22+03:00",
+     "belge_ozeti": "05ddb315606dcb7a079c69c822e5b74f0b791f1bfdc65f42b501b67efc367e3c",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "5 MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 28.12.2026. Şahsen veya posta yoluyla yapılan başvurular kabul edilmeyecektir. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/05ddb315606dcb7a079c69c822e5b74f0b791f1bfdc65f42b501b67efc367e3c.pdf",
+     "belge_sha256": "05ddb315606dcb7a079c69c822e5b74f0b791f1bfdc65f42b501b67efc367e3c",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P48"
+     ]
+    },
+    {
+     "id": "sbb-d3627c313237fcc985b81b38",
+     "baslik": "SAĞLIK BAKANLIĞI - 35 MÜFETTİŞ YARDIMCISI ALACAK",
+     "kurum": "SAĞLIK BAKANLIĞI",
+     "kadro": "35 MÜFETTİŞ YARDIMCISI ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2026-12-31",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 31 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T22:01:50+03:00",
+     "belge_ozeti": "7bd74b98de5edec91309842dfa173640154823d7909e71a365203dbc77b96f7b",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "35 MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 31.12.2026. Adaylar sınav başvurularını, elektronik ortamda e-Devlet (Sağlık Bakanlığı Kariyer Kapısı Kamu İşe Alım) veya Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) adresi üzerinden yapacaklardır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "İktisadi ve idari bilimler, siyasal bilgiler, iktisat, işletme, hukuk fakültelerinden veya bunlara denkliği yetkili makamlarca kabul edilmiş yurt içi ve yurt dışı ndaki en az lisans düzeyindeki öğretim kurumlarından mezun olmak, 1.3."
+      },
+      {
+       "kadro": "Belgedeki kadro koşullarından alıntı",
+       "metin": "Yurt içindeki veya yurt dışındaki öğretim kurumlarından mezun olup ilanda aranılan öğrenim durumuna ilişkin denklik belgesi olan adayların, diploma veya mezuniyet belgesi yerine denklik belgesini (.pdf) ya da (.jpeg) formatında sisteme yüklemeleri gerekmektedir."
+      },
+      {
+       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
+       "metin": "Son başvuru tarihi itibariyle geçerliliği devam eden Kamu Perso nel Seçme Sınavından (KPSS), aşağıdaki tabloda her bir alan için belirtilen puan türlerinin herhangi birinden en az 80 (Seksen) puana sahip olmak, 1.5."
+      }
+     ],
+     "basvuru_notu": "Kariyer Kapısı Platformu aracılığıyla yapılmayan başvurular dikkate alınmayacak, şahsen, kargo veya posta yoluyla yapılan başvurular kabul edilmeyecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/7bd74b98de5edec91309842dfa173640154823d7909e71a365203dbc77b96f7b.pdf",
+     "belge_sha256": "7bd74b98de5edec91309842dfa173640154823d7909e71a365203dbc77b96f7b",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P4",
+      "P48"
      ],
      "belge_ogrenim": [
       "lisans"
@@ -4977,54 +4998,6 @@
      "belge_ogrenim": [
       "lisans",
       "onlisans"
-     ]
-    },
-    {
-     "id": "sbb-d3627c313237fcc985b81b38",
-     "baslik": "SAĞLIK BAKANLIĞI - 35 MÜFETTİŞ YARDIMCISI ALACAK",
-     "kurum": "SAĞLIK BAKANLIĞI",
-     "kadro": "35 MÜFETTİŞ YARDIMCISI ALACAK",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-31",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 31 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T22:01:50+03:00",
-     "belge_ozeti": "7bd74b98de5edec91309842dfa173640154823d7909e71a365203dbc77b96f7b",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "35 MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 31.12.2026. Adaylar sınav başvurularını, elektronik ortamda e-Devlet (Sağlık Bakanlığı Kariyer Kapısı Kamu İşe Alım) veya Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) adresi üzerinden yapacaklardır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "İktisadi ve idari bilimler, siyasal bilgiler, iktisat, işletme, hukuk fakültelerinden veya bunlara denkliği yetkili makamlarca kabul edilmiş yurt içi ve yurt dışı ndaki en az lisans düzeyindeki öğretim kurumlarından mezun olmak, 1.3."
-      },
-      {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Yurt içindeki veya yurt dışındaki öğretim kurumlarından mezun olup ilanda aranılan öğrenim durumuna ilişkin denklik belgesi olan adayların, diploma veya mezuniyet belgesi yerine denklik belgesini (.pdf) ya da (.jpeg) formatında sisteme yüklemeleri gerekmektedir."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Son başvuru tarihi itibariyle geçerliliği devam eden Kamu Perso nel Seçme Sınavından (KPSS), aşağıdaki tabloda her bir alan için belirtilen puan türlerinin herhangi birinden en az 80 (Seksen) puana sahip olmak, 1.5."
-      }
-     ],
-     "basvuru_notu": "Kariyer Kapısı Platformu aracılığıyla yapılmayan başvurular dikkate alınmayacak, şahsen, kargo veya posta yoluyla yapılan başvurular kabul edilmeyecektir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/7bd74b98de5edec91309842dfa173640154823d7909e71a365203dbc77b96f7b.pdf",
-     "belge_sha256": "7bd74b98de5edec91309842dfa173640154823d7909e71a365203dbc77b96f7b",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P4",
-      "P48"
-     ],
-     "belge_ogrenim": [
-      "lisans"
      ]
     },
     {
@@ -5143,68 +5116,6 @@
      ]
     },
     {
-     "id": "sbb-1c5bc4a0aba88d5d88d0b677",
-     "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - 20 UZMAN YARDIMCISI ALACAK",
-     "kurum": "KÜLTÜR VE TURİZM BAKANLIĞI",
-     "kadro": "20 UZMAN YARDIMCISI ALACAK",
-     "ilan_turu": "Uzman",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 9 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-09T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T22:02:22+03:00",
-     "belge_ozeti": "dc15d88bcd2e860278a8329cabc1b46f9fcc7cbcb16e55107abc6a6cfa4a0544",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "20 UZMAN YARDIMCISI alımı. Son başvuru: 23.12.2026. Başvurular elektronik ortamda 09.12.2026-23.12.2026 tarihleri arasında, e-Devlet üzerinden Kültür ve Turizm Bakanlığı veya Kariyer Kapısı https://kariyerkapisi.gov.tr/isealim üzerinden yapılabilecektir, Aranan şartlardan herhangi birini taşımadığı tespit edilen adayların başvurusu değerlendirmeye alınmayacaktır, Adaylar alıma ilişkin bilgileri Bakanlığımız internet sitesi ve Kariyer Kapısı üzerinden görüntüleyebilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "b) Sınavın yapılacağı yılın Ocak ayının ilk günü itibariyle 35 (otuz beş) yaşını doldurmamış olmak,"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "(01/01/1992 ve daha sonra doğanlar başvurabilecektir.) c) İlanda yer alan kadrolar çerçevesinde ilgisine göre en az 4 (dört) yıllık lisans eğitimi veren veya bunlara denkliği Yükseköğretim Kurulu tarafından kabul edilen yurt içi ndeki veya yurt dışındaki yüksek öğretim kurumlarının;"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "1. Mimarlık bölümünden mezunu olmak. 2. Şehir ve Bölge Planlama bölümünden mezun olmak. 3. Makine Mühendisliği bölümünden mezun olmak. 4. Çevre Mühendisliği bölümünden mezun olmak. 5. İktisat, İşletme bölümlerinden mezun olmak. 6. Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi bölümlerinden mezun olmak. 7. Uluslararası İlişkiler bölümünden mezun olmak. 8. Sanat Tarihi bölümünden mezun olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "KTU.YRD.1- Mimarlık bölümü mezunları için, a) KPSS P3 puan türünden en az 80 (seksen) puan almak Alınacak personel sayısı; 3 (üç)"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "KTU.YRD.2- Şehir ve Bölge Planlama bölümü mezunları için, a) KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "KTU.YRD.3- Makine Mühendisliği bölümü mezunları için, a) KPSS P3 puan türünden en az 80 (seksen) puan almak, Alınacak personel sayısı; 3 (üç)"
-      }
-     ],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/dc15d88bcd2e860278a8329cabc1b46f9fcc7cbcb16e55107abc6a6cfa4a0544.pdf",
-     "belge_sha256": "dc15d88bcd2e860278a8329cabc1b46f9fcc7cbcb16e55107abc6a6cfa4a0544",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P3",
-      "P28",
-      "P29",
-      "P34"
-     ],
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
      "id": "sbb-a1f767cd28440f5670f9cbed",
      "baslik": "MUDURNU BELEDİYE BAŞKANLIĞI - 1 SÖZLEŞMELİ PERSONEL ALACAK",
      "kurum": "MUDURNU BELEDİYE BAŞKANLIĞI",
@@ -5263,34 +5174,6 @@
      "belge_ogrenim": [
       "lisans"
      ]
-    },
-    {
-     "id": "sbb-b596c9bb33b2b28fa014b038",
-     "baslik": "BOZKÖY BELEDİYE BAŞKANLIĞI - 1 İTFAİYE ERİ ALACAK",
-     "kurum": "BOZKÖY BELEDİYE BAŞKANLIĞI",
-     "kadro": "1 İTFAİYE ERİ ALACAK",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T22:02:38+03:00",
-     "belge_ozeti": "fefaa215937ce32a335626f3cd47f953474ad2e6edf7e6c9a75d9cca3bdc84e8",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "1 İTFAİYE ERİ alımı. Son başvuru: 23.12.2026. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
-     "sartlar": [],
-     "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/fefaa215937ce32a335626f3cd47f953474ad2e6edf7e6c9a75d9cca3bdc84e8.pdf",
-     "belge_sha256": "fefaa215937ce32a335626f3cd47f953474ad2e6edf7e6c9a75d9cca3bdc84e8",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
     },
     {
      "id": "sbb-3372454f8ce8da423993895f",
@@ -5403,63 +5286,11 @@
      "belge_ogrenim": [
       "lisans"
      ]
-    },
-    {
-     "id": "sbb-b3e21e8a4a58a97015a20788",
-     "baslik": "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
-     "kurum": "ULA BELEDİYE BAŞKANLIĞI",
-     "kadro": "4 ZABITA MEMURU ALACAK",
-     "ilan_turu": "Memur",
-     "son_tarih": "2026-12-23",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 23 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T23:08:12+03:00",
-     "belge_ozeti": "af3c91f8964349a0c48c2a15f09fb0b12dac10e74ead242fd4ffd29c3036f78b",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "4 ZABITA MEMURU alımı. Son başvuru: 23.12.2026. Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) Yukarıda sayılan başvuru belgelerini 21/12/2026-23/12/2026 tarihleri arasında mesai saatleri içerisinde (mesai günlerinde saat 10:00-16:00 arasında) Ayazkıyı Mahallesi Cumhuriyet Caddesi No:4 Ula/MUĞLA adresinde bulunan Ula Belediye Başkanlığı İnsan Kaynakları ve Eğitim Müdürlüğüne teslim etmeleri gerekmektedir. b) Başvurular şahsen yapılacaktır. Posta ile veya diğer şekillerde yapılan başvurular kabul edilmeyecektir. c) Eksik bilgi ve belgelerle ya da nitelikleri uygun olmadığı halde yapılan başvurular değerlendirmeye alınmayacaktır. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "-Herhangi bir önlisans programından mezun En az 1 Zabıta GİH 11 4 olmak. Erkek/ P93 70 Memuru -En az (B) sınıfı Kadın puan sürücü belgesine sahip olmak."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "a) İlan edilen unvan için mezun olunan okul itibarıyla öğrenim şartlarını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personeli Seçme Sınavından (KPSS (B) grubu) alım yapılacak kadroların karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,"
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "c) Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak,"
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Sıra Kadro Hizmet Kadro Kadro KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı -Herhangi bir önlisans programından mezun En az 1 Zabıta GİH 11 4 olmak."
-      }
-     ],
-     "basvuru_notu": "BAŞVURU YERİ, TARİHİ, ŞEKLİ VE SÜRESİ: Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) Yukarıda sayılan başvuru belgelerini 21/12/2026-23/12/2026 tarihleri arasında mesai saatleri içerisinde (mesai günlerinde saat 10:00-16:00 arasında) Ayazkıyı Mahallesi Cumhuriyet Caddesi No:4 Ula/MUĞLA adresinde bulunan Ula Belediye Başkanlığı İnsan Kaynakları ve Eğitim Müdürlüğüne teslim etmeleri gerekmektedir. b) Başvurular şahsen yapılacaktır.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/af3c91f8964349a0c48c2a15f09fb0b12dac10e74ead242fd4ffd29c3036f78b.pdf",
-     "belge_sha256": "af3c91f8964349a0c48c2a15f09fb0b12dac10e74ead242fd4ffd29c3036f78b",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "yer": "Muğla",
-     "puan_turleri": [
-      "P93"
-     ],
-     "belge_ogrenim": [
-      "onlisans"
-     ]
     }
    ]
   },
   "csb": {
-   "kontrol": "2026-12-23T20:39:52.603935+00:00",
+   "kontrol": "2026-12-23T21:11:55.985809+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -5479,7 +5310,7 @@
       }
      ],
      "yayim_tarihi": "2026-12-23",
-     "detay_guncelleme": "2026-12-23T11:44:40+03:00",
+     "detay_guncelleme": "2026-12-24T00:11:49+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Tekirdağ Büyükşehir Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanunu’na tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alınacaktır. Son başvuru: 05.02.2027.",
      "belgeler": [
@@ -5526,7 +5357,7 @@
       }
      ],
      "yayim_tarihi": "2026-12-23",
-     "detay_guncelleme": "2026-12-23T11:44:43+03:00",
+     "detay_guncelleme": "2026-12-24T00:11:52+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Erzurum ili Pazaryolu Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla memur alımı yapılacaktır. Son başvuru: 03.02.2027.",
      "belgeler": [
@@ -5566,7 +5397,7 @@
       }
      ],
      "yayim_tarihi": "2026-12-23",
-     "detay_guncelleme": "2026-12-23T11:44:46+03:00",
+     "detay_guncelleme": "2026-12-24T00:11:55+03:00",
      "csb_detay_surumu": 5,
      "ozet": "Yozgat ili Saraykent Belediye Başkanlığı bünyesinde, 657 sayılı Devlet Memurları Kanununa tabi olarak istihdam edilmek üzere; Belediye İtfaiye Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla belirtilen boş kadrolara açıktan atama yoluyla itfaiye eri alımı yapılacaktır.",
      "belgeler": [
