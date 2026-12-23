@@ -494,15 +494,7 @@ class TelegramDeliveryTests(unittest.TestCase):
         self.assertIn(b'PNGDATA', request.data)
         self.assertIn(b'inline_keyboard', request.data)
         self.assertIn('"style": "success"'.encode(), request.data)
-
-    def test_ilan_gonderisinde_arkadasina_gonder(self):
-        from urllib.parse import parse_qs, urlsplit
-        adres = ilan_bot.paylas_adresi('https://kpsstercihi.com/ilan/x/', 'https://kpsstercihi.com/')
-        self.assertTrue(adres.startswith('https://t.me/share/url?'))
-        sorgu = parse_qs(urlsplit(adres).query)
-        self.assertEqual(sorgu['url'], ['https://kpsstercihi.com/ilan/x/?utm_source=telegram&utm_medium=paylas'])
-        self.assertIn('t.me/kpsstercihi', sorgu['text'][0])
-        self.assertNotIn('+', adres)   # Telegram '+' işaretini boşluğa çevirmez
+        self.assertNotIn(b't.me/share', request.data)   # paylaşma düğmesi 23 Aralık 2026'da kaldırıldı
 
     def test_ilan_dugmesi_son_gunu_soyler(self):
         from datetime import date
