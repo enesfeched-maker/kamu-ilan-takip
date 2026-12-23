@@ -304,9 +304,9 @@
    "sorular": [
     {
      "soru": "Sağlık Bakanlığı 8.939 sürekli işçi alımına nasıl başvurulur?",
-     "cevap": "Başvuru İŞKUR üzerinden yapılır ve 22–28 Aralık 2026 arasındadır. Alım noter kurasıyla yapılır. Temizlik, silahsız güvenlik ve klinik destek elemanı alınacak.",
+     "cevap": "Başvuru 22–28 Aralık 2026 arasında İŞKUR e-şube üzerinden internetten yapılır. Alım il bazında, nüfus kaydının olduğu ile göre yapılır. Sınav yoktur; asıl ve yedek adaylar noter kurasıyla belirlenir. Temizlik görevlisi, silahsız güvenlik görevlisi ve klinik destek elemanı alınacak.",
      "kaynak": "sbb-7cdc8db72741fe6b7dd56bdd",
-     "alinti": "Sağlık Bakanlığı taşra teşkilatına 8.939 sürekli işçi alacak: temizlik, silahsız güvenlik ve klinik destek elemanı. Başvurular 22–28 Aralık 2026'da İŞKUR üzerinden, alım noter kurasıyla."
+     "alinti": "Başvuru İŞKUR e-şube (esube.iskur.gov.tr) üzerinden online yapılır; il düzeyinde, nüfus kayıtlı adrese göre alım yapılır. | Sınav yok; asıl ve yedek adaylar noter kurası ile belirlenir. | Bir işyeri ve bir mesleğe başvurulabilir; Sağlık Bakanlığı sürekli işçisi ve emekli aylığı alanlar başvuramaz. ozet: Sağlık Bakanlığı taşra teşkilatına 8.939 sürekli işçi alacak: temizlik, silahsız güvenlik ve klinik destek elemanı. Başvurular 22–28 Aralık 2026'da İŞKUR üzerinden, alım noter kurasıyla."
     },
     {
      "soru": "Sağlık Bakanlığı müfettiş yardımcılığı başvurusu nasıl yapılır?",
@@ -322,7 +322,25 @@
     }
    ],
    "neden": "Sağlık Bakanlığı personel alımı başvuru aramalarına, açık üç ilanın başvuru yolunu ve tarihini yazdım.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "Sağlık Bakanlığı 8.939 sürekli işçi alımına nasıl başvurulur?",
+     "karar": "duzelt",
+     "neden": "Nasıl sorusuna yalnız İŞKUR adı yetmiyordu; kaynaktaki e-şube, il bazında alım ve sınavsız kura bilgisi eklendi."
+    },
+    {
+     "soru": "Sağlık Bakanlığı müfettiş yardımcılığı başvurusu nasıl yapılır?",
+     "karar": "yayinla",
+     "neden": "Başvuru yolu, tarih ve kadro sayıları kaynakla birebir uyuşuyor; bitiş tarihi son başvurudan önce."
+    },
+    {
+     "soru": "Sağlık Bakanlığı Hudut ve Sahiller Sağlık Genel Müdürlüğü memur alımına nasıl başvurulur?",
+     "karar": "yayinla",
+     "neden": "ÖSYM tercih yolu, 17–24 Aralık tarihi ve mülakatsız yerleştirme kaynakla uyuşuyor; bitiş 24 Aralık ile aynı."
+    }
+   ]
   }
  ]
 }
