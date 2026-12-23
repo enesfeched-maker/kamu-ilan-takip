@@ -72,6 +72,15 @@ class IlanSemasiTest(unittest.TestCase):
         is_ = bloklar[1]
         self.assertEqual(is_['identifier']['name'], is_['hiringOrganization']['name'])
 
+    def test_is_ilani_etiketi_yalniz_tek_unvanda(self):
+        for kadro, detay, tek in (('5 Uzman', [], True), ('5 Uzman • 2 Şoför', [], False), ('5 Mühendis — Erkek • 3 Mühendis — Kadın', [], True), ('2 Restoratör 1 • 4 Restoratör 2', [], True),
+                                  ('8 Sözleşmeli Bilişim Personeli', [{'unvan': 'Ağ Uzmanı'}, {'unvan': 'Yazılım Uzmanı'}], False), ('1 Sözleşmeli Bilişim Personeli', [], True),
+                                  ('273 Sözleşmeli Personel', [], False), ('', [], True)):
+            item = self.item(kadro=kadro, kadro_detay=detay)
+            self.assertEqual(su.tek_unvanli(item), tek, kadro)
+            ld = su.yapisal_veri(item, su.BASE + 'ilan/x/', datetime(2099, 1, 1, tzinfo=TR), {'manset': 'Uzman'}, {}, {}, SIMDI, True)
+            self.assertEqual('JobPosting' in ld, tek, kadro)
+            self.assertIn('BreadcrumbList', ld)
 
 class RssTest(unittest.TestCase):
     def test_yalniz_acik_ve_dizinlenen_en_yeni_once(self):
