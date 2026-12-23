@@ -366,7 +366,7 @@ RS.run('openProfile()');assert.equal(RS.get('p-sifirla-kutu').hidden,true,'profi
    document:{documentElement:cl.r={dataset:{}},querySelector:()=>meta}}));
   return{tema:cl.r.dataset.theme,renk:meta.content,w,cl};};
  assert.equal(tema(JSON.stringify({t:'dark',a:false}),false,12).tema,'dark','elle koyu kazanır (gündüz, açık sistem)');
- assert.equal(tema(JSON.stringify({t:'dark',a:true}),false,12).tema,'light','otomatik değer değişince eski elle seçim geçersiz');
+ assert.equal(tema(JSON.stringify({t:'dark',a:true}),false,12).tema,'dark','elle seçim gece/gündüz değişince de kalır');assert.equal(tema('"light"',true,23).tema,'light','düz yazılmış eski kayıt da seçim sayılır');
  assert.equal(tema(JSON.stringify({t:'light',a:true}),true,23).tema,'light','elle açık kazanır (gece, koyu sistem)');
  assert.equal(tema(null,true,12).tema,'dark','sistem koyu → koyu');
  assert.equal(tema(null,false,21).tema,'dark','açık sistem, 21:00 → koyu');
