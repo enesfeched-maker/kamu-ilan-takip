@@ -13,16 +13,30 @@ from pathlib import Path
 ONCE_GUN = 3   # kılavuz tercihlerden birkaç gün önce yayımlanır; aramalar o gün yükselir
 REKLAM_ISARET = re.compile(r'<!--reklam-->.*?<!--/reklam-->', re.S)
 BETIK = re.compile(r'(<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*" crossorigin="anonymous")(?: data-overlays="[^"]*")?(></script>)')
-TERCIH_YOLU = ('puanlar', 'kpss-taban-puanlari', 'rehber/kpss-tercih', 'rehber/kpss-tercih-listesi-nasil-siralanir',
-               'rehber/kpss-nitelik-kodu-nasil-okunur', 'rehber/kpss-yerlestirme-sonuclari', 'nitelik-kodu', 'bolum')
+TERCIH_YOLU = ('puanlar', 'kpss-taban-puanlari', 'rehber/kpss-tercih',
+               'rehber/kpss-nitelik-kodu-nasil-okunur', 'rehber/kpss-yerlestirme-sonuclari', 'nitelik-kodu')
 KADRO_DESENI = 'kpss-*-merkezi-atama'   # yeni kılavuzun kadro sayfaları (acilan_kadrolar)
 
 
-def aktif(simdi):
-    """Bugün bir tercih döneminin (başlangıçtan ONCE_GUN gün önce – son gün) içinde mi?"""
+ANA_BASLIK = 'KPSS Tercihi: Tercih Robotu, Taban Puanları, Kamu İlanları'
+
+
+def donem(simdi):
+    """Bugün bir tercih döneminin (başlangıçtan ONCE_GUN gün önce – son gün) içindeyse adı ('KPSS 2026/2'), değilse None."""
     from rehberler import TERCIH_DONEMLERI
     bugun = simdi.date()
-    return any(date.fromisoformat(d[2]) - timedelta(days=ONCE_GUN) <= bugun <= date.fromisoformat(d[3]) for d in TERCIH_DONEMLERI)
+    return next((d[0].replace('-', ' ', 1) for d in TERCIH_DONEMLERI
+                 if date.fromisoformat(d[2]) - timedelta(days=ONCE_GUN) <= bugun <= date.fromisoformat(d[3])), None)
+
+
+def aktif(simdi):
+    return donem(simdi) is not None
+
+
+def ana_baslik(metin, ad):
+    """Dönem içinde ana sayfanın arama başlığı dönemin adıyla başlar; bitince eski başlık döner."""
+    yeni = f'{ad} Tercih: Kadrolar, Tercih Robotu, Taban Puanları' if ad else ANA_BASLIK
+    return re.sub(r'<title>[^<]*</title>', lambda m: f'<title>{yeni}</title>', metin, count=1)
 
 
 def ana_sayfa(metin, acik):
@@ -43,7 +57,7 @@ def uygula(docs, simdi):
         if not dosya.is_file():
             continue
         eski = dosya.read_text(encoding='utf-8')
-        yeni = sabit_reklam_alta(eski, acik) if yol else ana_sayfa(eski, acik)
+        yeni = sabit_reklam_alta(eski, acik) if yol else ana_baslik(ana_sayfa(eski, acik), donem(simdi))
         if yeni != eski:
             dosya.write_text(yeni, encoding='utf-8')
             n += 1

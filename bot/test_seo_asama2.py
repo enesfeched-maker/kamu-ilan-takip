@@ -19,7 +19,7 @@ class MenuNiyetTesti(unittest.TestCase):
         self.assertIn('<a href="../kpss-taban-puanlari/">KPSS taban puanları</a>', su.alt_html('../'))
 
     def test_statik_sayfalarda_menu_etiketi_ayni(self):
-        for yol in ('index.html', 'puanlar/index.html', 'bolum/index.html', 'katiplik/index.html'):
+        for yol in ('index.html', 'puanlar/index.html', 'katiplik/index.html'):
             metin = (KOK / 'docs' / yol).read_text(encoding='utf-8')
             menu = metin.split('class="tb-nav"')[1].split('</nav>')[0]
             self.assertEqual(menu.count('>Tercih Robotu</a>'), 1, yol)

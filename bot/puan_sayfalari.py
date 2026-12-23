@@ -86,6 +86,19 @@ def _p(x, k=2):
     return sayi(x, k) if x is not None else '—'
 
 
+# ÖSYM tabloları aynı kadroyu iki yazımla veriyor; tek sayfada toplanır, eski adres yönlenir.
+UNVAN_ES = {'ANBAR MEMURU': 'AMBAR MEMURU'}
+
+
+def unvan_birlestir(veri):
+    for satirlar in veri['donemler'].values():
+        for r in satirlar:
+            u = ' '.join(str(r.get('unvan') or '').split())
+            if u in UNVAN_ES:
+                r['unvan'] = UNVAN_ES[u]
+    return veri
+
+
 def unvanlari_grupla(veri):
     """{unvan: {dönem: [satır, ...]}} — unvan boşlukları sadeleştirilmiş, büyük harfli ad."""
     g = {}
@@ -199,9 +212,10 @@ def acik_kadro_ilanlari(adaylar, duzey_slug, unvan=None, en_cok=ACIK_N):
     """adaylar: başvurusu açık liste kayıtları (son tarihe göre sıralı). Düzeyi açıkça `duzey_slug` olan, `unvan` verilmişse
     kadro unvanlarından biri onunla birebir aynı olan ilanlar; benzerlik ya da tahmin yok."""
     sade = lambda s: _kucuk(' '.join(str(s or '').split()))
+    es = {_kucuk(e): _kucuk(y) for e, y in UNVAN_ES.items()}
     hedef = sade(unvan) if unvan else None
     return [k for k in adaylar or [] if duzey_slug in (k.get('ogrenim') or [])
-            and (hedef is None or hedef in {sade(u) for u in (k.get('unvanlar') or [])})][:en_cok]
+            and (hedef is None or hedef in {es.get(sade(u), sade(u)) for u in (k.get('unvanlar') or [])})][:en_cok]
 
 
 def _acik_bolum(baslik, liste, kok):
@@ -315,6 +329,9 @@ def kadro_sayfasi(base, duzey_slug, duzey_ad, unvan, slug, donemler, ilk_yil, so
     toplam_kadro = sum(len(v) for v in donemler.values())
     ozet_p = (f'KPSS ile {duzey_ad.lower()} {ad} atama puanları: {ad} kadrosu için {len(sirali)} dönemde toplam {tam(toplam_kadro)} kadro yer aldı. '
               + cumle + ' Puanlar ÖSYM\'nin yayımladığı yerleştirme sayısal bilgilerindeki en düşük ve en yüksek puanlardır; aşağıda dönem dönem özet ve son iki dönemin kadro kadro dökümü var.')
+    diger = next((baslik_hali(e) for e, y in UNVAN_ES.items() if y == unvan), None)
+    if diger:
+        ozet_p += f' Kadro tablolarında “{diger}” diye de yazılır.'
     aciklama = f'{ad} ({duzey_ad}) KPSS taban puanları: {cumle}'
     if len(aciklama) + 30 <= 160:
         aciklama += f' {len(sirali)} dönem karşılaştırması.'
@@ -842,6 +859,8 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
         except (OSError, ValueError):
             continue
     veriler = {s: v for s, v in veriler.items() if v[1].get('donemler')}
+    for _, veri in veriler.values():
+        unvan_birlestir(veri)
     shutil.rmtree(docs / KLASOR, ignore_errors=True)
     if not veriler:
         return []
@@ -862,6 +881,10 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
             if kadro_dizinlenir(grup[unvan]):
                 adresler.append(url)
                 _degisim_yaz(url, acik_k)
+        for eski, yeni in UNVAN_ES.items():
+            es = _ascii_slug(eski)
+            if yeni in sluglar and es not in sluglar.values():
+                _yaz(docs, f'{slug}/{es}', _su().yonlendirme_sayfasi(f'{kok_url}{slug}/{sluglar[yeni]}/', 'Bu sayfa'))
         sirali_d = sorted(veri['donemler'], key=_donem_anahtar)
         araliklar = {a: v for a, v in araliklari_grupla(veri['donemler'][son_donem]).items() if aralik_slug(a) not in sluglar.values()}
         onceki = (sirali_d[-2], araliklari_grupla(veri['donemler'][sirali_d[-2]])) if len(sirali_d) >= 2 else None

@@ -582,8 +582,8 @@
     if (b0) inp.value = b0.slice(0, 120);
     const p0 = q.get('p') || (prOk && pr.ogrenim === d0 && typeof pr.puan === 'number' ? String(pr.puan) : '');
     if (p0 && Number(String(p0).replace(',', '.')) > 0) $('ny-puan').value = String(p0).replace('.', ',');
-    // bağlantıyla gelindiyse (ör. bölüm sayfasından ?d=&b=) puan varsa hemen bakılır; yoksa puan kutusuna geçilir
-    if (q.get('d') && (q.get('b') || q.get('p'))) { if ($('ny-puan').value) calistir(); else $('ny-puan').focus(); }
+    // bağlantıyla gelindiyse (ör. bölüm sayfasından ?d=&b=) hemen bakılır; puan yoksa puansız
+    if (q.get('d') && (q.get('b') || q.get('p'))) { if (!$('ny-puan').value) { $('ny-puansiz').checked = true; $('ny-puan').disabled = true; } calistir(); }
   }
   basla();
 })();

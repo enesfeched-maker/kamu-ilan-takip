@@ -771,7 +771,7 @@ class EntegrasyonTest(unittest.TestCase):
         self.assertIn('<a href="../nitelik-kodu/">Nitelik kodları</a>', alt)
         self.assertLess(alt.index('KPSS tercih</a>'), alt.index('Kamu personel alımı</a>'))
         self.assertLess(alt.index('Kamu personel alımı</a>'), alt.index('Nitelik kodları</a>'))
-        self.assertLess(alt.index('Nitelik kodları</a>'), alt.index('Sınav sonuçları</a>'))
+        self.assertLess(alt.index('Nitelik kodları</a>'), alt.index('Rehberler</a>'))
 
     def test_ince_sayfa_klasorleri(self):
         import ince_sayfa

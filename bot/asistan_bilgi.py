@@ -61,7 +61,7 @@ def _sss():
         cikti.append({'s': s, 'c': c, 'u': u})
 
     for s, c in yz_gorunurluk.SSS:
-        ekle(s, c, BASE + 'sss/')
+        ekle(s, c, BASE + 'hakkimizda/')
     for slug in [*rehberler.KISA_CEVAPLAR, 'kpss-tercih']:
         for s, c in rehberler.kisa_cevaplar(slug):
             ekle(s, c, f'{BASE}rehber/{slug}/')
@@ -104,7 +104,7 @@ SAYFALAR = (
     ('KPSS 2026/2 merkezi atama kadroları', 'kpss-2026-2-merkezi-atama/', ['2026/2', 'merkezi atama', 'yeni kadro', 'kilavuz', '4001', '3001', '2001']),
     ('Sonuç duyuruları', 'sonuclar/', ['sonuc', 'sonuclar', 'sinav sonucu', 'aday listesi', 'mulakat']),
     ('Katiplik klavye sınavı', 'katiplik/', ['katip', 'katiplik', 'zabit katibi', 'klavye', 'adliye']),
-    ('Sık sorulan sorular', 'sss/', ['sss', 'sik sorulan', 'soru']),
+    ('Hakkımızda ve sık sorulan sorular', 'hakkimizda/', ['sss', 'sik sorulan', 'soru', 'hakkimizda']),
     ('Ana sayfa', '', ['ana sayfa', 'ilanlar', 'acik ilan']),
 )
 
@@ -128,8 +128,8 @@ def _uretilir(yol):
     if yol.endswith('-merkezi-atama/'):
         import acilan_kadrolar
         return yol.rstrip('/') in {acilan_kadrolar.klasor(f.stem[len('acilan-'):]) for f in acilan_kadrolar.dosyalar(ROOT / 'docs')}
-    if yol == 'sss/':
-        return callable(getattr(yz_gorunurluk, 'sss_sayfasi', None))
+    if yol == 'hakkimizda/':
+        return (Path(__file__).resolve().parent / 'bilgi_sayfalari.py').exists()
     if yol.startswith('kpss-taban-puanlari/'):
         import puan_sayfalari
         k = yol.split('/')[1]

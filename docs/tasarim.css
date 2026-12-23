@@ -6,10 +6,10 @@
 
 html:root{
   --bg:#F7F5EE;--surface:#FFFFFF;--surface-2:#F0EEE6;--surface-3:#E6E3D8;
-  --ink:#12354E;--ink-2:#2A4A60;--muted:#5A6B77;--faint:#8C99A2;
+  --ink:#12354E;--ink-2:#2A4A60;--muted:#50606C;--faint:#8C99A2;
   --line:#E3E0D5;--line-2:#D2CEC0;
   --lime:#F99D1B;--lime-2:#E58C0C;--kb-lime:#F99D1B;--lime-soft:#FFEFAE;--lime-ink:#6B4306;--chip-lime:#FFF3C4;--chip-lime-ink:#6B4306;
-  --alert:#A85E08;--alert-soft:#FFEFAE;
+  --alert:#8F4E05;--alert-soft:#FFEFAE;
   --btn:#12354E;--btn-ink:#FFFFFF;--focus:#B86A0C;
   --shadow:0 1px 0 rgba(18,53,78,.04),0 8px 24px -16px rgba(18,53,78,.22);
   --shadow-md:0 2px 6px rgba(18,53,78,.06),0 16px 36px -18px rgba(18,53,78,.28);
@@ -17,7 +17,7 @@ html:root{
   /* kabuk */
   --kb-zemin:#12354E;--kb-zemin-2:#1B4562;--kb-cizgi:#285573;--kb-yazi:#F3F1EA;--kb-soluk:#A9BCCB;
   /* ana sayfa zaman çizelgesi */
-  --tarih-yazi:#A85E08;--acil-zemin:#F99D1B;--acil-yazi:#12354E;--yakin-zemin:#FFEFAE;--yakin-yazi:#6B4306;--cizgi-vurgu:#F99D1B;
+  --tarih-yazi:#8F4E05;--acil-zemin:#F99D1B;--acil-yazi:#12354E;--yakin-zemin:#FFEFAE;--yakin-yazi:#6B4306;--cizgi-vurgu:#F99D1B;
   /* keşif katmanı */
   --kf-sienna:#F99D1B;--kf-slate:#12354E;--kf-kagit:#FBFAF4;
   /* ana sayfa (portal.css) */

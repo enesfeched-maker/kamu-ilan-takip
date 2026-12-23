@@ -116,6 +116,9 @@ def sayfa(ad, base):
     baslik, aciklama, giris, bolumler = _sayfalar()[ad]
     canonical = base + ad + '/'
     maddeler = ''.join(f'<section class="bolum"><h2>{su.esc(b[0])}</h2><p>{su.esc(b[1])}</p>{b[2] if len(b) > 2 else ""}</section>' for b in bolumler)
+    if ad == 'hakkimizda':
+        import yz_gorunurluk
+        maddeler += yz_gorunurluk.sss_bolumu()
     maddeler += f'<p><a class="yazi-link" href="{ILETISIM}" target="_blank" rel="noopener">Telegram ↗</a></p>'
     maddeler += f'<p class="muted">Son güncelleme: {su.tarih_yazi(GUNCELLEME)}</p>'
     html = (su.sayfa_basi(ARAMA_BASLIGI.get(ad, f'{baslik} — KPSS Tercihi'), aciklama, su.esc(canonical), '../',

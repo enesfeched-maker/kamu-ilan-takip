@@ -166,7 +166,7 @@ a.ny-kurum{text-decoration:none}a.ny-kurum:hover{text-decoration:underline}
 .ny-taban b{color:var(--ink)}
 .ny-taban span{font-size:.78rem;color:var(--muted)}
 .ny-robot{display:inline-flex}
-.ny-dip{color:var(--faint);font-size:.84rem;margin:10px 0 0}
+.ny-dip{color:var(--muted);font-size:.84rem;margin:10px 0 0}
 .ny-yetmiyor summary{cursor:pointer;color:var(--ink-2)}
 .ny-yetmiyor .ny-liste{margin-top:12px}
 .ny-yetmiyor .ny-ilan{opacity:.85}

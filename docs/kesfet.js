@@ -618,7 +618,7 @@
       }
       if (r.duzeltme) parca.push(E('p', 'kf-not', 'Bu ilan için düzeltme yayımlanmış; güncel şartları kurumdan kontrol et.'));
       parca.push(E('p', 'kf-not', 'Son karar kurumun ilan metnine göre verilir.'));
-      if (secili.length) { var l = E('a', 'yazi-link', 'Bölümüne uygun tüm ilanlar →'); l.href = '/bolum/?b=' + encodeURIComponent(secili[0]) + '&d=' + duzey; parca.push(l); }
+      if (secili.length) { var l = E('a', 'yazi-link', 'Bölümüne uygun tüm ilanlar →'); l.href = '/nereye/?b=' + encodeURIComponent(secili[0]) + '&d=' + duzey; parca.push(l); }
       bolumSonuc.replaceChildren.apply(bolumSonuc, parca);
     }
     k.append(cipler, sonuc, alan, bolumSonuc);

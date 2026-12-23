@@ -6,19 +6,12 @@ TARIH = '2026-10-24'
 META_BAS = '<div class="guide-meta"><p>'   # künye bu satırın başına eklenir
 
 
+# 23 Aralık 2026: aynı konuyu bölen üç rehber ana tercih rehberinde birleşti; eski adresler oraya yönlenir.
+TASINANLAR = {'kpss-taban-puani-nasil-yorumlanir': 'kpss-tercih', 'kpss-tercih-listesi-nasil-siralanir': 'kpss-tercih', 'kpss-tercih-son-kontrol': 'kpss-tercih'}
+
+
 def icerikler():
     return json.loads(Path(__file__).with_name('uygulamali_rehberler.json').read_text(encoding='utf-8'))
-
-
-def kartlar():
-    import site_uret as su
-    cards = ''.join(
-        f'<a class="guide-card" href="{su.esc(r["slug"])}/"><span>UYGULAMALI REHBER</span>'
-        f'<h3>{su.esc(r["title"])}</h3><p>{su.esc(r["description"])}</p><b>Rehberi incele →</b></a>'
-        for r in icerikler())
-    return ('<section class="guide-feature"><h2>Tercihini adım adım hazırla</h2>'
-            '<p>Örnekler, karşılaştırmalar ve kendi durumuna uygulayabileceğin kontrol tabloları.</p>'
-            f'<div class="guide-grid">{cards}</div></section><h2>Temel bilgiler ve başvuru rehberleri</h2>')
 
 
 def yaz(docs, base):
@@ -40,4 +33,8 @@ def yaz(docs, base):
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(head + body, encoding='utf-8')
         urls.append(url)
+    for eski, yeni in TASINANLAR.items():
+        dest = Path(docs)/'rehber'/eski/'index.html'
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(su.yonlendirme_sayfasi(f'{base}rehber/{yeni}/', 'Bu rehber'), encoding='utf-8')
     return urls

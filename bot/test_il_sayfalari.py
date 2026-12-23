@@ -178,7 +178,7 @@ class GercekVeriTest(unittest.TestCase):
 class BaglantiTest(unittest.TestCase):
     def test_alt_bilgide_iller(self):
         self.assertIn('<a href="../il/">İller</a>', site_uret.alt_html('../'))
-        for yol, kok in (('index.html', ''), ('bolum/index.html', '../'), ('puanlar/index.html', '../')):
+        for yol, kok in (('index.html', ''), ('puanlar/index.html', '../')):
             self.assertIn(f'<a href="{kok}il/">İller</a>', (KOK / 'docs' / yol).read_text(encoding='utf-8'), yol)
 
     def test_analiz_il_tablosu_baglantili(self):

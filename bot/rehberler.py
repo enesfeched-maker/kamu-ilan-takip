@@ -11,7 +11,7 @@ from datetime import datetime
 YAYIN = '2026-10-19'
 GUNCELLEME = '2026-11-01'
 # İçeriği sonradan değişen yazılar: slug -> güncelleme günü (künyede ve şemada görünür).
-GUNCELLEMELER = {'kpss-puan-turleri': '2026-12-15', 'kamu-isci-alimi': '2026-12-15', 'ekpss-engelli-memur-alimi': '2026-12-15',
+GUNCELLEMELER = {'kpss-tercih': '2026-12-23', 'kpss-puan-turleri': '2026-12-15', 'kamu-isci-alimi': '2026-12-15', 'ekpss-engelli-memur-alimi': '2026-12-15',
                  'kpss-tercih': '2026-12-17', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
 YAYINLAR = {'kpss-yerlestirme-sonuclari': '2026-12-15'}
 
@@ -99,7 +99,7 @@ REHBERLER = [
      [('Puan türleri rehberi', 'rehber/kpss-puan-turleri/'),
       ('Merkezi yerleştirme ve kurum ilanları', 'rehber/merkezi-yerlestirme-ve-kurum-ilanlari/'),
       ('Nitelik kodlarını kontrol et', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
-      ('KPSS tercih dönemi', 'rehber/kpss-tercih/'), ('Tercih listesini sırala', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
+      ('KPSS tercih dönemi', 'rehber/kpss-tercih/'),
       ('KPSS taban puanları', 'kpss-taban-puanlari/'), ('Tercih robotu', 'puanlar/'), ('Açık ilanlar', '#ilanlar')]),
 
     ('kpss-puan-turleri', 'KPSS puan türleri: P1, P2, P3, P93, P94 ve P4–P48 tablosu',
@@ -170,7 +170,7 @@ REHBERLER = [
       ('Öğretmenlik için not', [
          'Millî Eğitim Bakanlığında istihdam edilen öğretmenler, Genel Yönetmeliğin kapsamı dışında tutulmuştur. Öğretmenlik '
          'başvurularında ilgili dönemin MEB ve ÖSYM duyurularındaki sınav, puan ve başvuru koşullarını ayrıca incele.'])],
-     [('Taban puanını yorumla', 'rehber/kpss-taban-puani-nasil-yorumlanir/'), ('KPSS ile memur olmak', 'rehber/kpss-ile-memur-olmak/'),
+     [('KPSS tercih rehberi', 'rehber/kpss-tercih/'), ('KPSS ile memur olmak', 'rehber/kpss-ile-memur-olmak/'),
       ('Tercih robotu', 'puanlar/'), ('Kadro puan sıralaması', 'analiz/kadro-puan-siralamasi/'),
       ('KPSS taban puanları', 'kpss-taban-puanlari/')]),
 
@@ -816,7 +816,23 @@ REHBERLER = [
          'kadronun önceki dönemlerdeki taban puanıdır. Kontenjanı artan ya da yeni açılan kadrolarda taban düşebilir, çok tercih '
          'edilen illerde yükselebilir.',
          'Tercih robotuna puanını yazarak önceki dönemlerde bu puanla yerleşilen kadroları görebilirsin. Taban puanları sayfasında '
-         'kadroları kuruma, ile ve unvana göre karşılaştırabilirsin.']),
+         'kadroları kuruma, ile ve unvana göre karşılaştırabilirsin.',
+         'Örnek: KPSS-2026/1’de 82 puanı olan bir lisans mezunu şu üç kadroda ne görürdü?',
+         ('madde', ['Elektrik Üretim A.Ş. Genel Müdürlüğü, Ankara, Memur: 5 kişi alındı, taban puan 80,91. 82 puan yetiyordu.',
+                    'Elektrik Üretim A.Ş. Genel Müdürlüğü, Çanakkale, Memur: 1 kişi alındı, taban puan 83,91. 82 puan yetmiyordu.',
+                    'Sosyal Güvenlik Kurumu Başkanlığı, İstanbul, İcra Memuru: 31 kişi alındı, taban puan 78,94. 82 puan yetiyordu.']),
+         'İlk iki kadronun kurumu, unvanı ve nitelik kodları aynı; yine de taban puanları arasında 3,00 puan var. Bu yüzden ili ve '
+         'kontenjanı benzer kadroları karşılaştır.']),
+      ('İki şehir arasında kalırsan', [
+         ('madde', ['Görev yeri: ilçe ve birim belli mi? Belli değilse kuruma sor.',
+                    'Ulaşım: işe gidiş süresine o saatlerde bak.',
+                    'Taşınma: ev bulma ve taşınma masrafını hesapla.',
+                    'Yarın buraya yerleştiğin açıklansa gider misin? Cevabın hayırsa o kadroyu listene yazma.'])]),
+      ('Tercihi göndermeden önce son kontrol', [
+         ('madde', ['Mezuniyet: ÖSYM’de görünen bölümün ve mezuniyet tarihin diplomandakiyle aynı olmalı. KPSS-2026/1’de tercihi '
+                    'gönderdiğin gün mezun olman gerekiyordu.',
+                    'Kadro kodu: kodu kurum, unvan, il ve ilçeyle birlikte oku. Aynı kurumun başka ilçedeki kadrosunu seçmiş olabilirsin.',
+                    'Onay: tercihinin kaydedildiğini ekranda gör ve çıktısını sakla. Listeni değiştirirsen yeni çıktı al.'])]),
       ('Tercihten sonra ne olur?', [
          'Sonuçlar ÖSYM’nin sonuç sisteminde açıklanır. Yerleştiysen kurum, istediği belgeleri ve teslim süresini duyurur. Belgeleri '
          'süresinde teslim etmezsen atama yapılmaz.',
@@ -830,7 +846,6 @@ REHBERLER = [
                     'Kurumların kendi ilanlarını ÖSYM tercihiyle karıştırmak: onlara Kariyer Kapısı ya da kurumun sitesinden başvurulur.'])])],
      [('KPSS 2026/2 merkezi atama kadroları', 'kpss-2026-2-merkezi-atama/'), ('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
       ('Nitelik kodu nasıl okunur?', 'rehber/kpss-nitelik-kodu-nasil-okunur/'), ('Nitelik kodu listesi', 'nitelik-kodu/'),
-      ('Tercih listesi nasıl sıralanır?', 'rehber/kpss-tercih-listesi-nasil-siralanir/'),
       ('KPSS puan türleri', 'rehber/kpss-puan-turleri/'), ('Yerleştirme sonuçları ne zaman?', 'rehber/kpss-yerlestirme-sonuclari/')]),
 
     ('kpss-yerlestirme-sonuclari', 'KPSS {donem} tercih sonuçları ne zaman açıklanacak?',
@@ -1147,7 +1162,8 @@ def hub(base):
     import uygulamali_rehberler as ur
     canonical = f'{base}rehber/'
     kok = '../'
-    kartlar = ''.join(f'<li><a href="{su.esc(r[0])}/"><b>{su.esc(r[1])}</b></a><p class="muted">{su.esc(r[2])}</p></li>' for r in [(r[0], _baslik(r), r[2]) for r in REHBERLER])
+    kartlar = ''.join(f'<li><a href="{su.esc(r[0])}/"><b>{su.esc(r[1])}</b></a><p class="muted">{su.esc(r[2])}</p></li>'
+                      for r in [(r[0], _baslik(r), r[2]) for r in REHBERLER] + [(r['slug'], r['title'], r['description']) for r in ur.icerikler()])
     aciklama = 'KPSS ile memur olmak, puan türleri, belediye ve işçi alımları, 4/B, bilişim personeli ve başvuru belgeleri üzerine sade rehberler.'
     html = (su.sayfa_basi('KPSS ve kamu ilanları rehberleri | KPSS Tercihi', aciklama, su.esc(canonical), kok,
                           ek_head=f'<meta property="og:url" content="{su.esc(canonical)}"><link rel="stylesheet" href="../rehber.css?v=1">'
@@ -1158,7 +1174,7 @@ def hub(base):
             + '<section class="kp-hero"><div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="../">Ana sayfa</a>'
               '<span aria-hidden="true">/</span><span>Rehberler</span></nav><span class="eyebrow">Rehber</span>'
               '<h1>KPSS ve kamu ilanları rehberleri</h1><p>Başvurudan atamaya kadar en çok merak edilen konular, sade ve kalıcı yazılar.</p></div></section>'
-            + f'<main id="icerik" class="wrap kp-main">{ur.kartlar()}<section class="bolum"><ul class="rehber-liste">{kartlar}</ul></section>'
+            + f'<main id="icerik" class="wrap kp-main"><section class="bolum"><ul class="rehber-liste">{kartlar}</ul></section>'
               f'<p class="kp-note">{su.esc(NOT)}</p></main>{su.alt_html(kok)}</body></html>')
     return canonical, html
 

@@ -90,51 +90,38 @@ class KunyeTest(unittest.TestCase):
 
 
 class GercekOrnekTest(unittest.TestCase):
-    """Taban puanı rehberindeki üç örnek kayıt ÖSYM verisindeki gerçek satırlardır; veri değişirse test haber verir."""
-    SLUG = 'kpss-taban-puani-nasil-yorumlanir'
+    """Tercih rehberindeki üç örnek kadro ÖSYM verisindeki gerçek satırlardır; veri değişirse test haber verir."""
     KAYITLAR = (
-        ('A · Elektrik Üretim A.Ş. Genel Müdürlüğü, Ankara (taşra) — Memur', 'ELEKTRİK ÜRETİM A.Ş. GENEL MÜDÜRLÜĞÜ', 'ANKARA', 'MEMUR', 5, '80,91', '+1,09'),
-        ('B · Elektrik Üretim A.Ş. Genel Müdürlüğü, Çanakkale (taşra) — Memur', 'ELEKTRİK ÜRETİM A.Ş. GENEL MÜDÜRLÜĞÜ', 'ÇANAKKALE', 'MEMUR', 1, '83,91', '−1,91'),
-        ('C · Sosyal Güvenlik Kurumu Başkanlığı, İstanbul (taşra) — İcra Memuru', 'SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI', 'İSTANBUL', 'İCRA MEMURU', 31, '78,94', '+3,06'),
+        ('Elektrik Üretim A.Ş. Genel Müdürlüğü, Ankara, Memur', 'ELEKTRİK ÜRETİM A.Ş. GENEL MÜDÜRLÜĞÜ', 'ANKARA', 'MEMUR', 5, '80,91'),
+        ('Elektrik Üretim A.Ş. Genel Müdürlüğü, Çanakkale, Memur', 'ELEKTRİK ÜRETİM A.Ş. GENEL MÜDÜRLÜĞÜ', 'ÇANAKKALE', 'MEMUR', 1, '83,91'),
+        ('Sosyal Güvenlik Kurumu Başkanlığı, İstanbul, İcra Memuru', 'SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI', 'İSTANBUL', 'İCRA MEMURU', 31, '78,94'),
     )
 
-    def setUp(self):
-        self.rehber = next(r for r in uygulamali_rehberler.icerikler() if r['slug'] == self.SLUG)
-        self.satirlar = json.loads((KOK / 'docs' / 'puanlar' / 'lisans.json').read_text(encoding='utf-8'))['donemler']['2026-1']
-
-    def _virgul(self, x):
-        return f'{x:.2f}'.replace('.', ',')
-
-    def test_uydurma_ornek_kalmadi(self):
-        govde = self.rehber['body']
-        for eski in ('öğretim amacıyla oluşturulmuştur', 'Temsili kayıt', '80,40', '83,10', '78,90'):
-            self.assertNotIn(eski, govde)
-        self.assertNotIn('Temsili', self.rehber['description'])
-
     def test_kayitlar_veride_var(self):
-        govde = self.rehber['body']
-        bulunan = {}
-        for etiket, kurum, il, unvan, kontenjan, puan, fark in self.KAYITLAR:
-            eslesen = [r for r in self.satirlar if (r['kurum'], r['il'], r['teskilat'], r['unvan'], r['kontenjan']) == (kurum, il, 'Taşra', unvan, kontenjan)
-                       and self._virgul(r['min']) == puan]
+        import rehberler
+        metin = str(next(r for r in rehberler.REHBERLER if r[0] == 'kpss-tercih')[4])
+        satirlar = json.loads((KOK / 'docs' / 'puanlar' / 'lisans.json').read_text(encoding='utf-8'))['donemler']['2026-1']
+        virgul = lambda x: f'{x:.2f}'.replace('.', ',')
+        bulunan = []
+        for etiket, kurum, il, unvan, kontenjan, puan in self.KAYITLAR:
+            eslesen = [r for r in satirlar if (r['kurum'], r['il'], r['teskilat'], r['unvan'], r['kontenjan']) == (kurum, il, 'Taşra', unvan, kontenjan)
+                       and virgul(r['min']) == puan]
             self.assertEqual(len(eslesen), 1, etiket)
-            bulunan[etiket[0]] = eslesen[0]
-            self.assertEqual(self._virgul(82 - eslesen[0]['min']).replace('-', '−').rjust(1), fark.lstrip('+'))
-            for parca in (f'<td>{etiket}</td>', f'>{puan}</td>', f'>{kontenjan}</td>', f'>{fark}</td>'):
-                self.assertIn(parca, govde, etiket)
-        # Metindeki "aynı nitelik kodları" ve "3,00 puan" iddiaları
-        self.assertEqual(bulunan['A']['nit'], bulunan['B']['nit'])
-        self.assertEqual(self._virgul(bulunan['B']['min'] - bulunan['A']['min']), '3,00')
-        self.assertIn('arasında 3,00 puan var', govde)
+            bulunan.append(eslesen[0])
+            sonuc = 'yetiyordu' if eslesen[0]['min'] <= 82 else 'yetmiyordu'
+            self.assertIn(f'{etiket}: {kontenjan} kişi alındı, taban puan {puan}. 82 puan {sonuc}.', metin)
+        self.assertEqual(bulunan[0]['nit'], bulunan[1]['nit'])   # metindeki 'nitelik kodları aynı' ve '3,00 puan'
+        self.assertEqual(virgul(bulunan[1]['min'] - bulunan[0]['min']), '3,00')
+        self.assertIn('arasında 3,00 puan var', metin)
 
-    def test_sayfa_kunyesi_ve_tarihi(self):
+    def test_eski_adresler_yonlenir(self):
         import tempfile
         with tempfile.TemporaryDirectory() as gecici:
-            uygulamali_rehberler.yaz(gecici, BASE)
-            html = (Path(gecici) / 'rehber' / self.SLUG / 'index.html').read_text(encoding='utf-8')
-        self.assertIn(f'<div class="guide-meta"><p><a href="/hakkimizda/">{site_uret.EDITOR}</a> · Güncelleme: 10 Kasım 2026.', html)
-        makale = _ld(html)[0]
-        self.assertEqual((makale['datePublished'], makale['dateModified']), (uygulamali_rehberler.TARIH, '2026-11-10'))
+            adresler = uygulamali_rehberler.yaz(gecici, BASE)
+            for eski, yeni in uygulamali_rehberler.TASINANLAR.items():
+                html = (Path(gecici) / 'rehber' / eski / 'index.html').read_text(encoding='utf-8')
+                self.assertIn(f'url={BASE}rehber/{yeni}/"', html)
+                self.assertNotIn(f'{BASE}rehber/{eski}/', adresler)
 
 
 class NitelikOrnegiTest(unittest.TestCase):
@@ -168,14 +155,13 @@ class NitelikOrnegiTest(unittest.TestCase):
 
 
 class AracSayfasiTest(unittest.TestCase):
-    """İçeriği tarayıcıda oluşan araç sayfalarında reklam betiği yok; /bolum/ ayrıca dizin dışı (AdSense, 10 Kasım 2026)."""
+    """İçeriği tarayıcıda oluşan araç sayfalarında reklam betiği yok (AdSense, 10 Kasım 2026)."""
 
     def test_reklamsiz_araclar(self):
-        for yol in ('bolum', 'katiplik/oyunlar', 'katiplik/antrenman', 'katiplik/dersler'):
+        for yol in ('katiplik/oyunlar', 'katiplik/antrenman', 'katiplik/dersler'):
             t = (KOK / 'docs' / yol / 'index.html').read_text(encoding='utf-8')
             self.assertNotIn('adsbygoogle.js', t, yol)
             self.assertIn('google-adsense-account', t, yol)   # doğrulama etiketi kalır
-        self.assertIn('<meta name="robots" content="noindex,follow">', (KOK / 'docs' / 'bolum' / 'index.html').read_text(encoding='utf-8'))
         for yol in ('katiplik/oyunlar', 'katiplik/antrenman', 'katiplik/dersler', 'katiplik'):
             self.assertNotIn('noindex', (KOK / 'docs' / yol / 'index.html').read_text(encoding='utf-8'), yol)
 
