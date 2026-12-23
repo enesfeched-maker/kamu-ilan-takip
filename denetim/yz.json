@@ -19870,6 +19870,79 @@
    ]
   }
  },
+ "sbb-69f5cc9cb40c11af9ce72920": {
+  "zaman": "2026-12-23T15:50:19+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "0dc23542939d6d4a",
+  "baslik": "SARAYKENT BELEDİYE BAŞKANLIĞI - 5 İTFAİYE ERİ ALACAK",
+  "farklar": [
+   [
+    "toplam",
+    5,
+    4,
+    true
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "İtfaiye Eri — Lisans",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 55,
+     "il": "Yozgat",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin siyaset bilimi ve kamu yönetimi, çalışma ekonomisi, çalışma ekonomisi ve endüstri ilişkileri programından mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
+     ]
+    },
+    {
+     "unvan": "İtfaiye Eri — Önlisans",
+     "adet": 2,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Yozgat",
+     "kosullar": [
+      "Ön lisans düzeyinde eğitim veren fakültelerin harita ve kadastro, adalet veya sivil savunma ve itfaiyecilik programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak."
+     ]
+    }
+   ],
+   "toplam": 4,
+   "son_basvuru_tarihi": "2027-02-03",
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": true,
+   "iller": [
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak.",
+    "Boy: erkeklerde en az 1,67 m, kadınlarda en az 1,60 m; boy-kilo farkı en çok 10 kg.",
+    "2026 KPSS puanı gerekir.",
+    "Başvuru 1–3 Şubat 2027'de Saraykent Belediyesi Fen İşleri Müdürlüğüne şahsen yapılır.",
+    "Sözlü ve uygulamalı sınav 16 Şubat 2027, saat 09:00."
+   ],
+   "ozet": "Saraykent Belediyesi (Yozgat) 2'si lisans, 2'si önlisans mezunu 4 itfaiye eri alacak. Başvurular 1–3 Şubat 2027'de belediyeye şahsen yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93"
+   ]
+  }
+ },
  "sbb-6c7b00b43831e8e67a778d75": {
   "zaman": "2026-11-12T01:11:48+03:00",
   "surum": 4,
