@@ -8194,6 +8194,70 @@
    "puan_turleri": []
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=77de54d9-3a42-4d02-95f7-5d843fba5a11": {
+  "zaman": "2026-12-23T21:59:07+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "942dec35c54c728d",
+  "baslik": "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "onlisans"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Koruma ve Güvenlik Görevlisi",
+     "adet": 2,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Balıkesir",
+     "kosullar": [
+      "Herhangi bir önlisans programından mezun olmak.",
+      "Geçerlilik süresi dolmamış silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak.",
+      "01.01.1992 ile 01.01.2002 tarihleri arasında doğmuş olmak.",
+      "Hastanede 24 saat esasıyla vardiyalı ve iç/dış mekânda çalışmaya engel durumu olmamak.",
+      "Herhangi bir yükseköğretim kurumunda örgün eğitime devam etmiyor olmak."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2027-01-06",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-23",
+   "kpss_gerekli": true,
+   "iller": [
+    "Balıkesir"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu sınavına girmiş olmak.",
+    "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almıyor olmak.",
+    "Posta ile yapılan başvurular kabul edilmez."
+   ],
+   "ozet": "Balıkesir Üniversitesi hastanesinde çalışacak 2 koruma ve güvenlik görevlisi (sözleşmeli) alınacak. Başvurular 23 Aralık 2026 – 6 Ocak 2027 arasında yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans"
+   ],
+   "puan_turleri": [
+    "P93"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=78c6412a-1faa-4e44-bfe7-d767ae715f85": {
   "zaman": "2026-12-19T00:43:13+03:00",
   "surum": 4,
