@@ -52,11 +52,10 @@ def hazirla(iller, veriler, secili, docs):
             continue
         ozel, acik, donemler = ps.bolum_satirlari(veri, bv)
         gruplar = ps.bolum_gruplari(bv)
-        secilen = ps.bolum_slug_adlari(ozel)
-        sluglar = ps.benzersiz_sluglar([gruplar[b]['ad'] for b in secilen])
+        sayfalar = ps.bolum_sayfalari(ozel, gruplar, duzey)
         bolumler[duzey] = {'ad': ad, 'donemler': donemler, 'acik': {id(r) for _, r in acik},
                            'ozel': {b: {id(r) for _, r in l} for b, l in ozel.items()},
-                           'adlar': {b: gruplar[b]['ad'] for b in ozel}, 'slug': {b: sluglar[gruplar[b]['ad']] for b in secilen}}
+                           'adlar': {b: gruplar[b]['ad'] for b in ozel}, 'slug': {b: sayfalar[ana][0] for b, (_, ana) in sayfalar.items()}}
     return {'oz': oz, 'kont_sira': {i: n for n, i in enumerate(kont, 1)}, 'puan_sira': {i: n for n, i in enumerate(puan, 1)},
             'bolum': bolumler, 'secili': secili}
 

@@ -1302,11 +1302,11 @@ def _sayfa_anahtari(kimlik):
         return None
 
 
-def yonlendirme_sayfasi(hedef):
-    return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>İlan taşındı — KPSS Tercihi</title>'
+def yonlendirme_sayfasi(hedef, ne='Bu ilan'):
+    return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>{ne[3:].strip().capitalize()} taşındı — KPSS Tercihi</title>'
             f'<meta name="robots" content="noindex"><link rel="canonical" href="{esc(hedef)}">'
             f'<meta http-equiv="refresh" content="0;url={esc(hedef)}"></head>'
-            f'<body><p>Bu ilan yeni adresine taşındı: <a href="{esc(hedef)}">{esc(hedef)}</a></p></body></html>')
+            f'<body><p>{ne} yeni adresine taşındı: <a href="{esc(hedef)}">{esc(hedef)}</a></p></body></html>')
 
 
 def yonlendirmeleri_yaz(docs, ilanlar, sayfali, gizle=(), dizin_disi=()):

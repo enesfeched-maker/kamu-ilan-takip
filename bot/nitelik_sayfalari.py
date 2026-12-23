@@ -96,8 +96,7 @@ def duzey_baglami(docs, duzey, veri, acilan=None):
                     kullanim.setdefault(n, {}).setdefault(d, []).append(r)
     puan_donemleri = sorted((d for d, rows in veri['donemler'].items() if rows), key=_donem_anahtar)
     ozel, _, _ = ps.bolum_satirlari(veri, bv)
-    secili = ps.bolum_slug_adlari(ozel)
-    sl = ps.benzersiz_sluglar([gruplar[b]['ad'] for b in secili])
+    sayfalar = ps.bolum_sayfalari(ozel, gruplar, duzey)
     son = puan_donemleri[-1] if puan_donemleri else None
     anlam, yeni = {}, None
     if acilan:
@@ -115,7 +114,7 @@ def duzey_baglami(docs, duzey, veri, acilan=None):
             'son': son, 'son_n': puan_donemleri[-NITELIK_DONEM:], 'tablo_n': puan_donemleri[-TABLO_DONEM:],
             'adlar': lambda liste: sorted(ps._liste_bolumleri(liste, kod_bolum, tum), key=ps._tr_anahtar),
             'gorunen': {b: _ara_buyuk(ps.baslik_hali(g['ad'])) for b, g in gruplar.items()},
-            'slug': {b: sl[gruplar[b]['ad']] for b in secili}}
+            'slug': {b: sayfalar[ana][0] for b, (_, ana) in sayfalar.items()}}
 
 
 def kod_bilgisi(kod, ctx):

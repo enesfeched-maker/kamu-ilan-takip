@@ -432,7 +432,7 @@ class NitelikTest(unittest.TestCase):
     def test_bolum_sayfasi_slugu_puan_sayfalariyla_ayni(self):
         veriler = nit.an._veriler(self.docs)
         ctx = nit.duzey_baglami(self.docs, 'lisans', veriler['lisans'][1])
-        self.assertEqual(ctx['slug'], {'alfa bölümü': 'alfa-bolumu', 'beta bölümü': 'beta-bolumu', 'gama bölümü': 'gama-bolumu'})
+        self.assertEqual(ctx['slug'], {'alfa bölümü': 'alfa-bolumu', 'beta bölümü': 'beta-bolumu', 'gama bölümü': 'beta-bolumu'})   # gama ile beta aynı kadroları kabul ediyor: tek sayfa
 
     def test_adresler_ve_dizin_esigi(self):
         self.assertEqual(self.urls[0], BASE + 'nitelik-kodu/')
