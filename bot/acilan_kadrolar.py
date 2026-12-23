@@ -214,7 +214,7 @@ def sayfa(base, veri, docs, simdi):
     d, kok = veri['donem'], '../'
     ad, (durum, kayit) = donem_yaz(d), donem_bilgisi(d, simdi)
     toplam = sum(kisi(veri['kadrolar'][x]) for x, _, _ in DUZEYLER)
-    baslik = f'KPSS {ad} Merkezi Atama: {tam(toplam)} Kadro'
+    baslik = f'KPSS {ad} Merkezi Atama: {tam(toplam)} Kişilik Kadro'
     giris = (f'Tercihler {_tarih(kayit[3])} günü bitti. Kılavuzdaki {tam(toplam)} kişilik kadronun tamamı aşağıda.' if durum == 'bitti' else
              (f'Tercihlerin son günü {_tarih(kayit[3])}, saat 23.59. ' if kayit else '') + 'Puanını ve bölümünü yaz, başvurabileceğin kadroları geçmiş taban puanıyla gör.')
     gecmis = onceki_donemler(docs, d)
@@ -236,7 +236,7 @@ def sayfa(base, veri, docs, simdi):
     hepsi = [k for x, _, _ in DUZEYLER for k in veri['kadrolar'][x]]
     b += al.bolum('En çok kadro açan kurumlar', _tablo(['Kurum', 'Kişi'], [[esc(ps._kurum(x)), tam(n)] for x, n in topla(hepsi, 'ku')[:KURUM_N]]))
     b += al.bolum('En çok kadro açılan iller', _tablo(['İl', 'Kişi'], [[ps.il_baglantisi(x, kok), tam(n)] for x, n in topla(hepsi, 'il')[:IL_N]]))
-    b += al.bolum('Tercih yapmadan önce', f'<p><a href="{kok}rehber/kpss-tercih/">KPSS tercihi nasıl yapılır?</a> · <a href="{kok}rehber/kpss-tercih-listesi-nasil-siralanir/">Tercih listesi nasıl sıralanır?</a> · '
+    b += al.bolum('Tercih yapmadan önce', f'<p><a href="{kok}rehber/kpss-tercih/">KPSS tercihi nasıl yapılır?</a> · '
                   f'<a href="{kok}puanlar/">Önceki dönemlerin tercih robotu</a> · <a href="{kok}nitelik-kodu/">Nitelik kodları</a></p>')
     b += f'<p class="kp-note">{esc(KAYNAK.format(d=ad))} Tercihten önce kadronun şartlarını kılavuzdan kontrol et. Güncelleme: {esc(an._tarih_yazi(simdi.date()))}</p>'
     aciklama = (f'KPSS {ad} tercih robotu: puanını ve bölümünü yaz, {tam(toplam)} kişilik merkezi atama kadrosunu kurum, il, şart ve geçmiş taban puanıyla gör.')

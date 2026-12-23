@@ -28,14 +28,14 @@ class NereyeSayfaTesti(unittest.TestCase):
         import site_uret as su
         self.assertIn('class="tb-uygun" href="../nereye/"', su.ust_html('../'))
         self.assertNotIn('tb-uygun', su.ust_html('../', 'nereye'))   # aracın kendi sayfasında şerit yok
-        for yol in ('index.html', 'puanlar/index.html', 'bolum/index.html', 'katiplik/index.html'):
+        for yol in ('index.html', 'puanlar/index.html', 'katiplik/index.html'):
             metin = (KOK / 'docs' / yol).read_text(encoding='utf-8')
             self.assertRegex(metin, r'class="tb-uygun" href="(?:\.\./)*nereye/"[^<]*Bana Uygun İlanlar', yol)
             self.assertLess(metin.index('tb-uygun'), metin.index('</header>'), yol)
         self.assertNotIn('tb-uygun', (KOK / 'docs' / 'nereye' / 'index.html').read_text(encoding='utf-8'))
 
     def test_elle_tutulan_sayfalarin_menusu(self):
-        for yol in ('index.html', 'puanlar/index.html', 'bolum/index.html', 'katiplik/index.html', 'nereye/index.html'):
+        for yol in ('index.html', 'puanlar/index.html', 'katiplik/index.html', 'nereye/index.html'):
             metin = (KOK / 'docs' / yol).read_text(encoding='utf-8')
             self.assertRegex(metin, r'<a href="(?:\.\./)*nereye/"[^>]*class="tb-cta">Bana Uygun İlanlar</a>', yol)
 
@@ -45,6 +45,12 @@ class NereyeSayfaTesti(unittest.TestCase):
         self.assertTrue(0 < es < ce < ne, 'esles.js → cekirdek.js → nereye.js sırası bozuk')
         for ad in ('cekirdek.js', 'nereye.js', 'nereye.css'):
             self.assertTrue((KOK / 'docs' / 'nereye' / ad).exists(), ad)
+
+    def test_bolum_adresi_yonlenir(self):
+        metin = (KOK / 'docs' / 'bolum' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn("location.replace('/nereye/'+location.search)", metin)
+        self.assertIn('noindex', metin)
+        self.assertTrue((KOK / 'docs' / 'bolum' / 'esles.js').exists())   # eşleştirme motoru ilan ve nereye sayfalarında
 
     def test_ana_sayfada_giris_kutusu(self):
         metin = (KOK / 'docs' / 'index.html').read_text(encoding='utf-8')

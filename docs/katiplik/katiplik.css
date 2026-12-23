@@ -47,7 +47,7 @@
 .kt-grafik .nokta{fill:var(--lime-2);stroke:var(--ink);stroke-width:1.5}
 .kt-grafik text{fill:var(--muted);font-size:11px;stroke:none}
 .kt-rozetler{display:flex;flex-wrap:wrap;gap:8px}
-.kt-rozet{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface-3);color:var(--faint);font-size:12.5px;font-weight:600}
+.kt-rozet{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--surface-3);color:var(--muted);font-size:12.5px;font-weight:600}
 .kt-rozet.var{background:var(--lime-soft);color:var(--lime-ink)}
 .kt-gecmis{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
 .kt-gecmis th,.kt-gecmis td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}

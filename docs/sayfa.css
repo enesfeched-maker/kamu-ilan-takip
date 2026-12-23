@@ -1,3 +1,6 @@
+/* Inter inene kadar gösterilen yazı tipi Inter ile aynı genişlikte: yazı tipi gelince satırlar kaymaz. */
+@font-face{font-family:"Inter Yedek";font-weight:400 500;src:local("Arial"),local("Roboto");size-adjust:107%;ascent-override:90%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Inter Yedek";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:104%;ascent-override:93%;descent-override:23%;line-gap-override:0%}
 /* KPSS Tercihi — statik sayfalar (ilan ayrıntısı, kurum, taban puanları). Marka: siyah + lime.
    Belirteçler, üst bar, ilan satırı ve alt bilgi docs/bugun.css ile aynıdır; yalnız bu dosya yüklenir (portal.css gerekmez). */
 :root{
@@ -23,7 +26,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv11","ss01"}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter","Inter Yedek","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv11","ss01"}
 img{max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}

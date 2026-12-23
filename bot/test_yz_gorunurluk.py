@@ -45,13 +45,15 @@ class LlmsTest(unittest.TestCase):
         self.assertNotIn('Kopya', metin)
         self.assertNotIn('Sayfasız', metin)
 
-    def test_sss_sayfasi_gecerli_faq_verisi_tasir(self):
-        url, html = yz.sss_sayfasi(BASE)
-        self.assertEqual(url, BASE + 'sss/')
-        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
-        self.assertEqual(ld['@type'], 'FAQPage')
-        self.assertEqual(len(ld['mainEntity']), len(yz.SSS))
-        self.assertIn('<h1>Sık sorulan sorular</h1>', html)
+    def test_sss_hakkimizda_sayfasinda(self):
+        import bilgi_sayfalari
+        self.assertIn(f'url={BASE}hakkimizda/"', yz.sss_sayfasi(BASE))
+        html = bilgi_sayfalari.sayfa('hakkimizda', BASE)[1]
+        self.assertEqual(html.count('id="sss"'), 1)
+        self.assertNotIn('id="sss"', bilgi_sayfalari.sayfa('gizlilik', BASE)[1])
+        for s, _ in yz.SSS:
+            (self.assertNotIn if s in yz.SSS_HAKKIMIZDA_DISI else self.assertIn)(f'<h3>{s}</h3>', html)
+        self.assertLessEqual(set(yz.SSS_HAKKIMIZDA_DISI), {s for s, _ in yz.SSS})
 
 
 class IndexNowTest(unittest.TestCase):

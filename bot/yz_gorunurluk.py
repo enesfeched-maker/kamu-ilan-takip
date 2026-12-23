@@ -1,7 +1,7 @@
 """Yapay zekâ asistanları (ChatGPT, Gemini, Perplexity…) ve arama motorları için okunur içerik.
 
 - llms.txt: sitenin ne olduğunu ve açık ilanları JavaScript gerektirmeden düz metinle anlatır (ana sayfa JS ile dolar).
-- /sss/: kısa soru-cevap sayfası (FAQPage yapılandırılmış verisi); asistanlar bu tür net cevapları alıntılar.
+- /hakkimizda/#sss: kısa soru-cevaplar; asistanlar bu tür net cevapları alıntılar.
 """
 import json
 from datetime import date
@@ -98,7 +98,7 @@ def llms_metni(kayitlar, base, simdi, sayfasi_olan=None, en_cok=LLMS_EN_COK, pua
         f'- [Kamu ilanı analizleri]({base}analiz/): ilan verisinden hesaplanan özgün istatistikler',
         f'- [Kurum dizini]({base}kurum/): kurumlara göre ilanlar ve yerleştirme geçmişi',
         f'- [Tüm açık ilanlar ve sık sorulan sorular (tek dosya)]({base}llms-full.txt)',
-        f'- [Sık sorulan sorular]({base}sss/)',
+        f'- [Hakkımızda ve sık sorulan sorular]({base}hakkimizda/)',
         '- [Telegram kanalı](https://t.me/kpsstercihi): yeni ilanlar anında',
         '- [Instagram](https://www.instagram.com/kpsstercihii/), [TikTok](https://www.tiktok.com/@kpsstercihi), [YouTube](https://www.youtube.com/@KPSSTercihii): kısa ilan videoları',
         '',
@@ -136,19 +136,18 @@ def llms_metni(kayitlar, base, simdi, sayfasi_olan=None, en_cok=LLMS_EN_COK, pua
     return '\n'.join(satirlar) + '\n'
 
 
-def sss_sayfasi(base):
-    """(adres, html) — site kabuğuyla aynı görünümde kısa SSS sayfası."""
+# Hakkımızda sayfasının kendi bölümlerinde zaten cevabı olanlar orada yinelenmez.
+SSS_HAKKIMIZDA_DISI = ('KPSS Tercihi nedir?', 'Güncel kamu personel alım ilanlarını nereden takip edebilirim?', 'Site ücretli mi, üyelik gerekiyor mu?')
+
+
+def sss_bolumu():
+    """Hakkımızda sayfasının sonundaki soru-cevaplar (23 Aralık 2026: ayrı /sss/ sayfası kaldırıldı)."""
     import site_uret as su
-    canonical = base + 'sss/'
-    veri = {'@context': 'https://schema.org', '@type': 'FAQPage',
-            'mainEntity': [{'@type': 'Question', 'name': s, 'acceptedAnswer': {'@type': 'Answer', 'text': c}} for s, c in SSS]}
-    ld = json.dumps(veri, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    ek = f'<meta property="og:url" content="{su.esc(canonical)}"><script type="application/ld+json">{ld}</script>'
-    maddeler = ''.join(f'<section class="bolum"><h2>{su.esc(s)}</h2><p>{su.esc(c)}</p></section>' for s, c in SSS)
-    govde = (su.sayfa_basi('Sık Sorulan Sorular — KPSS Tercihi', 'KPSS Tercihi nedir, kamu personel ilanları nereden takip edilir, ilana nasıl başvurulur? Kamu ilanları ve KPSS ile ilgili sık sorulan soruların kısa cevapları.',
-                           su.esc(canonical), '../', ek_head=ek)
-             + f'<body class="kurum-page"><a class="skip" href="#icerik">İçeriğe geç</a>{su.ust_html("../")}'
-             + '<section class="kp-hero"><div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="../">Ana sayfa</a><span aria-hidden="true">/</span>'
-             + '<span>Sık sorulan sorular</span></nav><h1>Sık sorulan sorular</h1><p>KPSS Tercihi hakkında kısa cevaplar.</p></div></section>'
-             + f'<main id="icerik" class="wrap kp-main">{maddeler}</main>{su.alt_html("../")}</body></html>')
-    return canonical, govde
+    return ('<section class="bolum" id="sss"><h2>Sık sorulan sorular</h2>'
+            + ''.join(f'<h3>{su.esc(s)}</h3><p>{su.esc(c)}</p>' for s, c in SSS if s not in SSS_HAKKIMIZDA_DISI) + '</section>')
+
+
+def sss_sayfasi(base):
+    """Eski /sss/ adresi: Hakkımızda'daki sorulara yönlendirir."""
+    import site_uret as su
+    return su.yonlendirme_sayfasi(base + 'hakkimizda/', 'Bu sayfa')

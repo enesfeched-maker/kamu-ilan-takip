@@ -98,8 +98,9 @@ class SiteTests(unittest.TestCase):
 class TemaBetigiTests(unittest.TestCase):
     def test_tema_kurali_isaretleri(self):
         from site_uret import TEMA_BETIGI
-        for isaret in ('kit-theme', 'prefers-color-scheme: dark', 'getHours()', 'h>=20||h<7', 'kitKoyu', 'kitOto', 's.a===o', 'kitTemaUygula', 'setInterval', '"change"', '#0D0E0C', '#F6F6F1'):
+        for isaret in ('kit-theme', 'prefers-color-scheme: dark', 'getHours()', 'h>=20||h<7', 'kitKoyu', 'kitOto', 'kitTemaUygula', 'setInterval', '"change"', '#0D0E0C', '#F6F6F1'):
             self.assertIn(isaret, TEMA_BETIGI)
+        self.assertNotIn('removeItem', TEMA_BETIGI)   # elle seçilen renk teması gece/gündüz değişince silinmez
 
     def test_tema_betigi_statik_sayfalarla_ayni(self):
         import os

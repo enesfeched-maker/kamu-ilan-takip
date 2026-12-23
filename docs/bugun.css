@@ -1,3 +1,6 @@
+/* Inter inene kadar gösterilen yazı tipi Inter ile aynı genişlikte: yazı tipi gelince satırlar kaymaz. */
+@font-face{font-family:"Inter Yedek";font-weight:400 500;src:local("Arial"),local("Roboto");size-adjust:107%;ascent-override:90%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Inter Yedek";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold");size-adjust:104%;ascent-override:93%;descent-override:23%;line-gap-override:0%}
 /* KPSS Tercihi — "Bugün" tasarım dili. Marka: siyah + lime. portal.css'ten SONRA yüklenir (ayrıntı penceresi/makale stilleri onda kalır). */
 :root{
   --bg:#F6F6F1;--surface:#FFFFFF;--surface-2:#F2F2EC;--surface-3:#ECECE4;
@@ -27,7 +30,7 @@
   color-scheme:dark;
 }
 html{scroll-padding-top:84px}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv11","ss01";overflow-x:visible}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter","Inter Yedek","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv11","ss01";overflow-x:visible}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 dialog svg,.save-button svg{stroke-width:1.7}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
