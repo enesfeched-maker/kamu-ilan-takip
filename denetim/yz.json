@@ -18354,6 +18354,51 @@
    ]
   }
  },
+ "sbb-523d0b7762e2359fd412ad1d": {
+  "zaman": "2026-12-24T00:42:56+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "aea7082f12c06966",
+  "baslik": "SAMSUN ÜNİVERSİTESİ - 1 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Büro Personeli",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Büro Yönetimi, Büro Yönetimi ve Sekreterlik, Büro Yönetimi ve Yönetici Asistanlığı, Büro Hizmetleri ve Sekreterlik, Büro Hizmetleri ve Yönetici Asistanlığı ön lisans programlarının birinden mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-01-07",
+   "baslangic_tarihi": "2026-12-24",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "Son başvuru tarihi itibarıyla 30 yaşını doldurmamış olmak (08.01.1997 ve sonrası doğumlular).",
+    "2026 KPSS (B) grubu P93 puan türünden en az 60 puan almak.",
+    "Başvuru e-Devlet Kapısı veya Kariyer Kapısı üzerinden yapılır; şahsen ve posta ile başvuru alınmaz."
+   ],
+   "ozet": "Samsun Üniversitesi 4/B sözleşmeli 1 büro personeli alacak. Başvurular 24 Aralık 2026 – 7 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans"
+   ],
+   "puan_turleri": [
+    "P93"
+   ]
+  }
+ },
  "sbb-526ff55537d8578a927e5bc7": {
   "zaman": "2026-11-08T23:15:01+03:00",
   "surum": 4,
@@ -19793,6 +19838,98 @@
    ],
    "puan_turleri": [
     "P3"
+   ]
+  }
+ },
+ "sbb-65ede48cba2b173ce38963c2": {
+  "zaman": "2026-12-24T00:42:56+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "a18a74be0082eba8",
+  "baslik": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ - 13 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Büro Personeli (BP01)",
+     "adet": 3,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Büro Yönetimi, Büro Yönetimi ve Sekreterlik, Büro Yönetimi ve Yönetici Asistanlığı, Ofis Teknolojileri ve Yönetimi, Büro Hizmetleri ve Yönetici Asistanlığı ön lisans programlarının birinden mezun olmak.",
+      "Yükseköğretim kurumlarında örgün öğretim öğrencisi olarak aktif ve/veya pasif kaydı bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Büro Personeli (BP02)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Çalışma Ekonomisi ve Endüstri İlişkileri, Ekonometri, İktisat, İşletme, Maliye, Siyaset Bilimi ve Kamu Yönetimi, Uluslararası İlişkiler lisans programlarının birinden mezun olmak.",
+      "Yükseköğretim kurumlarında örgün öğretim öğrencisi olarak aktif ve/veya pasif kaydı bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (DP01) — Erkek",
+     "adet": 6,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise ve dengi) mezunu olmak.",
+      "Temizlik alanında en az 1 yıl mesleki tecrübeye sahip olmak (SGK Hizmet Dökümü ile belgelenir).",
+      "Yükseköğretim kurumlarında örgün öğretim öğrencisi olarak aktif ve/veya pasif kaydı bulunmamak.",
+      "Temizlik işini yapmaya engel sağlık sorunu bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (DP02) — Kadın",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise ve dengi) mezunu olmak.",
+      "Temizlik alanında en az 1 yıl mesleki tecrübeye sahip olmak (SGK Hizmet Dökümü ile belgelenir).",
+      "Yükseköğretim kurumlarında örgün öğretim öğrencisi olarak aktif ve/veya pasif kaydı bulunmamak.",
+      "Temizlik işini yapmaya engel sağlık sorunu bulunmamak."
+     ]
+    }
+   ],
+   "toplam": 13,
+   "son_basvuru_tarihi": "2027-01-07",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-24",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu: lisans P3, ön lisans P93, ortaöğretim P94 puan türünden en az 60 puan almak.",
+    "Başvuru e-Devlet Kapısı veya Kariyer Kapısı üzerinden yapılır; şahsen ve posta ile başvuru alınmaz.",
+    "Adaylar yalnızca bir kadroya başvurabilir.",
+    "Emeklilik veya yaşlılık aylığı almıyor olmak."
+   ],
+   "ozet": "Ankara Hacı Bayram Veli Üniversitesi 4/B sözleşmeli 13 personel alacak: 5 büro personeli, 8 destek personeli. Başvurular 24 Aralık 2026 – 7 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
    ]
   }
  },
