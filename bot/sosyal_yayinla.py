@@ -188,6 +188,8 @@ def youtube(video, metin, ortam=None):
                     'categoryId': '27', 'defaultLanguage': 'tr', 'defaultAudioLanguage': 'tr'},
         'status': {'privacyStatus': os.environ.get('YT_GORUNURLUK', 'public'), 'selfDeclaredMadeForKids': False},
     }
+    if metin.get('yapay_zeka'):   # gerçekçi yapay zekâ sunucusu: YouTube'un "değiştirilmiş ya da yapay içerik" beyanı
+        govde['status']['containsSyntheticMedia'] = True
     yanit, _ = _istek('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
                       json_veri=govde, ham=True, basliklar={
                           'Authorization': f'Bearer {erisim}', 'X-Upload-Content-Type': 'video/mp4',
@@ -275,14 +277,18 @@ def buffer_paylas(metin, anahtar, video_url, servis, bekle=40):
     """Videoyu Buffer'daki bağlı kanaldan (tiktok | instagram) hemen yayınlar. Instagram'da Reels olarak, akışa da düşer
     (11 Ara 2026: Instagram Login anahtarı şifre değişince geçersizleşti; Buffer yedek yol)."""
     varlik = '{ video: { url: %s metadata: { thumbnailOffset: %d } } }' % (json.dumps(video_url), BUFFER_KAPAK_MS)
-    return buffer_gonder(anahtar, servis, metin['aciklama'], varlik, 'reel' if servis == 'instagram' else None, bekle)
+    return buffer_gonder(anahtar, servis, metin['aciklama'], varlik, 'reel' if servis == 'instagram' else None, bekle, bool(metin.get('yapay_zeka')))
 
 
-def buffer_gonder(anahtar, servis, aciklama, varliklar, ig_turu=None, bekle=40):
-    """Buffer'da hemen yayınlanan gönderi açar. varliklar: GraphQL varlık listesi; ig_turu: reel | post (karusel) | story."""
+def buffer_gonder(anahtar, servis, aciklama, varliklar, ig_turu=None, bekle=40, yapay_zeka=False):
+    """Buffer'da hemen yayınlanan gönderi açar. varliklar: GraphQL varlık listesi; ig_turu: reel | post (karusel) | story.
+    yapay_zeka: gönderi platformun 'yapay zekâ ile üretildi' etiketiyle çıkar."""
     kanal = buffer_kanal(anahtar, servis)
-    ek = (' metadata: { instagram: { type: %s shouldShareToFeed: %s } }'
-          % (ig_turu, 'false' if ig_turu == 'story' else 'true')) if ig_turu else ''
+    etiket = ' isAiGenerated: true' if yapay_zeka else ''
+    ek = (' metadata: { instagram: { type: %s shouldShareToFeed: %s%s } }'
+          % (ig_turu, 'false' if ig_turu == 'story' else 'true', etiket)) if ig_turu else ''
+    if etiket and servis == 'tiktok':
+        ek = ' metadata: { tiktok: {%s } }' % etiket
     sorgu = ('mutation { createPost(input: { text: %s channelId: %s schedulingType: automatic mode: shareNow%s '
              'assets: [%s] }) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }'
              % (json.dumps(aciklama[:2200], ensure_ascii=False), json.dumps(kanal), ek, varliklar))
