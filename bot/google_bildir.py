@@ -4,6 +4,7 @@ Google bu yolu yalnız iş ilanı (JobPosting) etiketi taşıyan sayfalara açar
 Anahtar: GOOGLE_INDEX_ANAHTARI ortam değişkeni (servis hesabının JSON anahtarı, GitHub gizli değeri). Yoksa sessizce atlanır.
 Kullanım: python bot/google_bildir.py <eski-sitemap.xml>   → yeni ve tarihi değişen ilanlar
           python bot/google_bildir.py --hepsi              → başvurusu açık bütün ilanlar (ilk kurulum)
+          python bot/google_bildir.py --canli              → aynısı, yayındaki siteden okur; taramayı beklemez (google-sahiplik.yml, elle)
           python bot/google_bildir.py --dosya | --sahiplik → servis hesabını sitenin sahibi yapar (google-sahiplik.yml, elle)
 İlk iki kullanım işi asla düşürmez. Sahiplik neden böyle: Search Console servis hesabını 'E-posta bulunamadı' diye eklemiyor
 (Google'ın Nisan 2026'dan beri bilinen hatası); hesap kendini docs/google….html dosyasıyla doğrular. O dosya silinirse sahiplik düşer.
@@ -51,6 +52,19 @@ def bildirilecek(yeni_harita, eski_harita=None, docs=KOK):
     yeni, eski = ilan_tarihleri(yeni_harita), ilan_tarihleri(eski_harita)
     fark = [u for u in yeni if eski_harita is None or eski.get(u) != yeni[u]]
     return [u for u in sorted(fark, key=lambda u: yeni[u], reverse=True) if is_ilani_mi(u, docs)][:EN_COK]
+
+
+def canli_ilanlar(ac=urllib.request.urlopen):
+    """Yayındaki site haritasından iş ilanı etiketi taşıyan ilan sayfaları (en yenisi önce)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def oku(adres):
+        with ac(urllib.request.Request(adres, headers={'User-Agent': 'kpsstercihi-bildirim'}), timeout=30) as yanit:
+            return yanit.read().decode('utf-8', 'replace')
+    tarih = ilan_tarihleri(oku(SITE['identifier'] + 'sitemap.xml'))
+    adresler = sorted(tarih, key=lambda u: tarih[u], reverse=True)
+    with ThreadPoolExecutor(6) as havuz:
+        return [u for u, h in zip(adresler, havuz.map(oku, adresler)) if '"@type":"JobPosting"' in h][:EN_COK]
 
 
 def _b64(veri):
@@ -129,7 +143,24 @@ def sahiplik(adim):
         sys.exit(f'Sahiplik adımı yapılamadı ({type(hata).__name__}). Gizli değere JSON dosyasının tamamı yapıştırılmış olmalı.')
 
 
+def canli():
+    """Elle çalışır; ilan taraması uzun sürüp araya giren yenisiyle iptal olabildiği için ondan bağımsızdır (23 Aralık 2026)."""
+    ham = os.environ.get('GOOGLE_INDEX_ANAHTARI')
+    if not ham:
+        sys.exit('GOOGLE_INDEX_ANAHTARI tanımlı değil.')
+    try:
+        liste = canli_ilanlar()
+        tamam = gonder(liste, belirtec_al(json.loads(ham)))
+    except Exception as hata:  # noqa: BLE001
+        sys.exit(f'Google bildirimi yapılamadı ({type(hata).__name__}).')
+    print(f'Google: {tamam}/{len(liste)} açık ilan bildirildi.')
+    if tamam < len(liste):
+        sys.exit(1)
+
+
 def main(argv):
+    if argv and argv[0] == '--canli':
+        return canli()
     if argv and argv[0] in ('--dosya', '--sahiplik'):
         return sahiplik(argv[0])
     try:

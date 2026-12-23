@@ -66,6 +66,20 @@ class GoogleBildir(unittest.TestCase):
             self.assertNotIn('gizli-', str(c.exception.code))
             self.assertNotIn('bozuk', str(c.exception.code))
 
+    def test_canli_yalniz_etiketli_ilanlar(self):
+        def ac(istek, timeout):
+            u = istek.full_url
+            return io.BytesIO((harita(a='2026-12-01', b='2026-12-20', kapali='2026-12-22') if u.endswith('sitemap.xml')
+                               else 'kapalı' if 'kapali' in u else '{"@type":"JobPosting"}').encode())
+        self.assertEqual(g.canli_ilanlar(ac), [g.ILAN + 'b/', g.ILAN + 'a/'])
+
+    def test_canli_eksik_kalirsa_is_kirmizi_biter(self):
+        with patch.dict(os.environ, {'GOOGLE_INDEX_ANAHTARI': '{}'}), patch.object(g, 'canli_ilanlar', return_value=['x', 'y']), \
+                patch.object(g, 'belirtec_al', return_value='b'), patch.object(g, 'gonder', return_value=1), \
+                contextlib.redirect_stdout(io.StringIO()) as cikti, self.assertRaises(SystemExit):
+            g.main(['--canli'])
+        self.assertIn('1/2', cikti.getvalue())
+
     def test_dogrulama_dosyasi_yerinde(self):
         """Silinirse servis hesabının sahipliği ve Google'a bildirim düşer."""
         ad = 'google2f53c9cbfc768ecb.html'
