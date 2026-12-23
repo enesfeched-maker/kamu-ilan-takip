@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-23T10:50:14.260516+00:00",
+ "guncelleme": "2026-12-23T11:21:08.386083+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-23T10:50:27.388050+00:00",
-   "hata_sayisi": 0,
+   "kontrol": "2026-12-23T11:23:43.728056+00:00",
+   "hata_sayisi": 1,
    "ilanlar": [
     {
      "id": "sbb-734ee17533269b1f5f3d57d3",
@@ -83,6 +83,123 @@
      "sbb_detay_surumu": 6,
      "belge_ogrenim": [
       "onlisans"
+     ]
+    },
+    {
+     "id": "sbb-ca5a707f291dab7febb7ddb2",
+     "baslik": "PAZARYOLU BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
+     "kurum": "PAZARYOLU BELEDİYE BAŞKANLIĞI",
+     "kadro": "1 MEMUR ALACAK",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-02-03",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 1 Şubat - 3 Şubat)",
+     "baslangic_zaman": "2027-02-01T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T14:21:32+03:00",
+     "belge_ozeti": "785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "1 MEMUR alımı. Son başvuru: 03.02.2027. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757.pdf",
+     "belge_sha256": "785cfb613964ffad12e6b3870c141c60a49357c6981ac5384d1c3cc69c7d7757",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-b669c0103fb5b883e84df10c",
+     "baslik": "PAZAR (RİZE) BELEDİYE BAŞKANLIĞI - 4 MEMUR ALACAK",
+     "kurum": "PAZAR (RİZE) BELEDİYE BAŞKANLIĞI",
+     "kadro": "4 Zabıta Memuru",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-01-29",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 27 Ocak - 29 Ocak)",
+     "baslangic_zaman": "2027-01-27T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T14:21:42+03:00",
+     "belge_ozeti": "42abcc4e47549b7aecafbe3de868aec5d3276239324c8b9b5671591f3c5e68a9",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "4 Zabıta Memuru. Son başvuru: 29.01.2027. 4.BAŞVURUYERİ,TARİHİ,ŞEKLİVESÜRESİ: Adaylar,sözlüveuygulamalısınavakatılabilmekiçin; a)27/01/2027-29/01/2027tarihleriarasında,(mesaigünlerindesaat08:00-16:00arasında)yukarıda sayılanbelgelerilebirlikte,boyvekiloölçümünüyapmaküzerePazarMahallesi,YılmazTelatar Caddesi,No:1Pazar/RizeadresindekiPazarBelediyeBaşkanlığıİnsanKaynaklarıveEğitim müdürlüğüneşahsenmüracaatederekbaşvurusürecinitamamlayacaklardır. b)Başvurularşahsenyapılacaktır.Postaveyadiğerşekillerdeyapılanbaşvurularkabuledilmeyecektir. c)Eksikbilgivebelgelerleyadanitelikleriuygunolmadığıhaldeyapılanbaşvurular,Belediyemizce değerlendirmeyealınmayacaktır. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/42abcc4e47549b7aecafbe3de868aec5d3276239324c8b9b5671591f3c5e68a9.pdf",
+     "belge_sha256": "42abcc4e47549b7aecafbe3de868aec5d3276239324c8b9b5671591f3c5e68a9",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
+    },
+    {
+     "id": "sbb-107548f31f694e474de4947d",
+     "baslik": "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 12 MEMUR ALACAK",
+     "kurum": "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
+     "kadro": "12 Mühendis",
+     "ilan_turu": "Memur",
+     "son_tarih": "2027-02-05",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 1 Şubat - 5 Şubat)",
+     "baslangic_zaman": "2027-02-01T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T14:21:55+03:00",
+     "belge_ozeti": "7d764ee92f923369c53ccb334f4d4fb1f460b46fe7d7c66951b2c3aebed0d61c",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "12 Mühendis. Son başvuru: 05.02.2027. Elektronik ortamda başvurusunu tamamlayan adaylardan istenilen bilgi ve belgeler kurum tarafından e-Devlet Kapısı üzerinden temin edileceğinden fiziki olarak herhangi bir evrak teslim edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "İlan no 2918 · kadro ve özel şartlar",
+       "metin": "a) İlan edilen memur kadroları için mezun olunan okul itibarıyla öğrenim şartlarını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personeli Seçme Sınavından (KPSS (B) grubu) alım yapılacak kadroların karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak, b) 13/10/1983 tarihli ve 2918 sayılı Karayolları Trafik Kanunu hükümlerince verilen ve t abloların nitelik kısmında belirtilen en az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Sıra Kadro Hizmet Kadro Kadro KPSS KPSS No Unvanı Sınıfı Derecesi Adedi Niteliği Cinsiyeti Puan Taban Türü Puanı -Lisans düzeyinde eğitim veren fakültelerin elektrik 1 Mühendis TH 6 4 mühendisliği programından Kadın/ P3 70 mezun olmak. Erkek -En az (B) sınıfı sürücü belgesine sahip olmak. -Lisans düzeyinde eğitim veren fakültelerin makine 2 Mühendis TH 7 4 mühendisliği programından Kadın/ P3 70 mezun olmak. Erkek -En az (B) sınıfı sürücü belgesine sahip olmak. -Lisans düzeyinde eğitim veren fakültelerin inşaat 3 Mühendis TH 8 4 mühendisliği programından Kadın/ P3 70 mezun olmak. Erkek -En az (B) sınıfı sürücü belgesine sahip olmak."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "a) İlan edilen memur kadroları için mezun olunan okul itibarıyla öğrenim şartlarını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personeli Seçme Sınavından (KPSS (B) grubu) alım yapılacak kadroların karşısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "f) Yurt içindeki veya dışındaki öğrenim kurumlarından mezun olup bu ilanda aranılan öğrenim durumuna ilişkin denkliği olan adayların, denklik gösterir belgelerini başvuru esnasında “Diğer Belgeleriniz” sekmesi altında bulunan “Denklik Belgesi” alanına yüklemeleri gerekmektedir. Elektronik ortamda başvurusunu tamamlayan adaylardan istenilen bilgi ve belgeler kurum tarafından e-Devlet Kapısı üzerinden temin edileceğinden fiziki olarak herhangi bir evrak teslim edilmeyecektir. 4. BAŞVURU YERİ, TARİHİ VE ŞEKLİ:"
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "f) Yurt dışındaki veya yurt içindeki öğretim kurumlarından mezun olup bu ilanda aranılan öğrenim durumuna ilişkin denkliği olan adayların, denklik gösterir belgelerini başvuru sırasında (.pdf) ya da (.jpeg) formatında “Diğer Belgeleriniz” sekmesi altında bulunan “Denklik Belgesi” alanına yüklemeleri gerekmektedir."
+      }
+     ],
+     "basvuru_notu": "a) Başvurular, 01/02/2027 – 05/02/2027 tarihleri arasında e-Devlet Kapısı Tekirdağ Büyükşehir Belediyesi – Kariyer Kapısı Kamu İşe Alım hizmeti veya Kariyer Kapısı Platformu (https://kariyerkapisi.gov.tr) üzerinden sadece elektronik ortamda yapılacaktır. Şahsen, kargo ya da posta yoluyla yapılan başvurular kabul edilmeyecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/7d764ee92f923369c53ccb334f4d4fb1f460b46fe7d7c66951b2c3aebed0d61c.pdf",
+     "belge_sha256": "7d764ee92f923369c53ccb334f4d4fb1f460b46fe7d7c66951b2c3aebed0d61c",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P3"
+     ],
+     "belge_ogrenim": [
+      "lisans"
      ]
     },
     {
@@ -913,7 +1030,7 @@
      "donem": "( 21 Aralık - 31 Aralık)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T02:01:11+03:00",
+     "detay_guncelleme": "2026-12-23T14:22:38+03:00",
      "belge_ozeti": "566999827f75949d4d86b3c7c3e28fac491326697b1964b01ea19f44ea318020",
      "kaynaklar": [
       {
@@ -1032,7 +1149,7 @@
      "donem": "( 21 Aralık - 4 Ocak)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T02:01:26+03:00",
+     "detay_guncelleme": "2026-12-23T14:22:53+03:00",
      "belge_ozeti": "0777a882618a4a9bf3e6bbabded8951ed7a6667564a4caf762a742c8b58663d1",
      "kaynaklar": [
       {
@@ -1060,7 +1177,7 @@
      "donem": "( 21 Aralık - 4 Ocak)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T02:01:28+03:00",
+     "detay_guncelleme": "2026-12-23T14:22:55+03:00",
      "belge_ozeti": "64a6213db806f0534ac48850e7c0c3bba6ed68023f74c540a6b02b28a82259f7",
      "kaynaklar": [
       {
@@ -1088,7 +1205,7 @@
      "donem": "( 28 Aralık - 11 Ocak)",
      "baslangic_zaman": "2026-12-28T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T02:01:33+03:00",
+     "detay_guncelleme": "2026-12-23T14:23:00+03:00",
      "belge_ozeti": "410063cc0da01cd220caa7286e7a152b4d89f2806cfe3c52e1deed8d885dbfff",
      "kaynaklar": [
       {
@@ -1391,6 +1508,39 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-7a4ddf8d1b23e0487f702f6f",
+     "baslik": "TARIM VE ORMAN BAKANLIĞI - 2 SÖZLEŞMELİ GEMİ ADAMI ALACAK",
+     "kurum": "TARIM VE ORMAN BAKANLIĞI",
+     "kadro": "2 SÖZLEŞMELİ GEMİ ADAMI ALACAK",
+     "ilan_turu": "Sözleşmeli Personel",
+     "son_tarih": "2026-12-27",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 21 Aralık - 27 Aralık)",
+     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-23T09:29:55+03:00",
+     "belge_ozeti": "d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "2 SÖZLEŞMELİ GEMİ ADAMI alımı. Son başvuru: 27.12.2026. 1) Adaylar başvurularını 21.12.2026-27.12.2026 tarihleri arasında son gün saat 23:59’a kadar Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim ) üzerinden e-Devlet şifresi ile giriş yaparak gerçekleştireceklerdir. Belirtilen süre içinde Kariyer Kapısı haricinde şahsen, posta yoluyla vb. şekilde yapılan başvurular kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "sartlar": [
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "3) Yurt içindeki veya yurt dışındaki öğretim kurumlarından mezun olup ilanda aranılan öğrenim durumuna ilişkin denkliği olan adayların, diploma veya mezuniyet belgesi yerine “Denklik Gösterir Belgelerini” yüklemeleri gerekmektedir. Denklik Gösterir Belge alanına yüklenen diğer evraklar dikkate alınmayacaktır."
+      }
+     ],
+     "basvuru_notu": "1) Bir adet vesikalık fotoğraf, (Adayların fotoğrafı e-Devlet üzerinden otomatik yüklenecek olup, fotoğrafı yüklenmeyenlerin son 6 ay içinde, yüz tamamen görünür şekilde ön cepheden çekilmiş ve adayın kolaylıkla tanınmasına imkân verecek nitelikte vesikalık fotoğrafını başvuru sırasında sisteme yüklemesi gerekmektedir.)",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa.pdf",
+     "belge_sha256": "d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
      "id": "sbb-cf5d3efba2dfdb305ab4676a",
      "baslik": "HAZİNE VE MALİYE BAKANLIĞI - 6 HAZİNE VE MALİYE MÜFETTİŞ YARDIMCISI ALACAKTIR",
      "kurum": "HAZİNE VE MALİYE BAKANLIĞI",
@@ -1439,37 +1589,73 @@
      ]
     },
     {
-     "id": "sbb-7a4ddf8d1b23e0487f702f6f",
-     "baslik": "TARIM VE ORMAN BAKANLIĞI - 2 SÖZLEŞMELİ GEMİ ADAMI ALACAK",
-     "kurum": "TARIM VE ORMAN BAKANLIĞI",
-     "kadro": "2 SÖZLEŞMELİ GEMİ ADAMI ALACAK",
-     "ilan_turu": "Sözleşmeli Personel",
-     "son_tarih": "2026-12-27",
+     "id": "sbb-eea97f109bd1577f5955aff5",
+     "baslik": "HAZİNE VE MALİYE BAKANLIĞI - 100 VERGİ MÜFETTİŞ YARDIMCISI ALACAK",
+     "kurum": "HAZİNE VE MALİYE BAKANLIĞI",
+     "kadro": "100 VERGİ MÜFETTİŞ YARDIMCISI ALACAK",
+     "ilan_turu": "Kamu Personeli",
+     "son_tarih": "2027-03-12",
      "kaynak": "SBB Kamu İlan",
      "kaynak_turu": "sbb",
-     "donem": "( 21 Aralık - 27 Aralık)",
-     "baslangic_zaman": "2026-12-21T00:00:00+03:00",
+     "donem": "( 1 Mart - 12 Mart)",
+     "baslangic_zaman": "2027-03-01T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T09:29:55+03:00",
-     "belge_ozeti": "d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa",
+     "detay_guncelleme": "2026-12-23T14:23:21+03:00",
+     "belge_ozeti": "fd7bc34bdcea26e528fdcd9cc06989059dbdb6ee9fc747b58aec3887545a4de9",
      "kaynaklar": [
       {
        "ad": "SBB Kamu İlan",
        "link": "https://kamuilan.sbb.gov.tr/"
       }
      ],
-     "ozet": "2 SÖZLEŞMELİ GEMİ ADAMI alımı. Son başvuru: 27.12.2026. 1) Adaylar başvurularını 21.12.2026-27.12.2026 tarihleri arasında son gün saat 23:59’a kadar Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim ) üzerinden e-Devlet şifresi ile giriş yaparak gerçekleştireceklerdir. Belirtilen süre içinde Kariyer Kapısı haricinde şahsen, posta yoluyla vb. şekilde yapılan başvurular kabul edilmeyecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
+     "ozet": "100 VERGİ MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 12.03.2027. - Başvuruyu, (https://kariyerkapisi.gov.tr/isealim) elektronik adresinde Hazine ve Maliye Bakanlığınca yayımlanan giriş sınavı duyurusunda belirtilen şartlara uygun olarak süresi içinde yapmış olmak. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
      "sartlar": [
       {
        "kadro": "Belgede belirtilen koşullar",
-       "metin": "3) Yurt içindeki veya yurt dışındaki öğretim kurumlarından mezun olup ilanda aranılan öğrenim durumuna ilişkin denkliği olan adayların, diploma veya mezuniyet belgesi yerine “Denklik Gösterir Belgelerini” yüklemeleri gerekmektedir. Denklik Gösterir Belge alanına yüklenen diğer evraklar dikkate alınmayacaktır."
+       "metin": "- KPSS Puan Yılı, Türleri ve Taban Puanı: ÖSYM tarafından 2025 ve 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın; hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri mezunları için KPSSP17, KPSSP18, KPSSP22, KPSSP23, KPSSP27, KPSSP28, KPSSP47 ve KPSSP48 puan türlerinin herhangi birinden 80 ve üzeri puan alanlar."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "ÖSYM tarafından 2025 ve 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın; endüstri mühendisliği, elektrik-elektronik mühendisliği, elektrik mühendisliği, inşaat mühendisliği, makine mühendisliği, bilgisayar mühendisliği, yazılım mühendisliği, bilişim sistemleri mühendisliği, fizik mühendisliği, kimya mühendisliği, işletme mühendisliği, matematik mühendisliği bölümü mezunları için KPSSP1, KPSSP2 ve KPSSP3 puan türlerinin herhangi birinden 80 ve üzeri puan alanlar."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "- Yazılı ve Sözlü Sınav Esası: Giriş sınavı; hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri mezunları için önce dört oturumda klasik usulde yazılı, ardından sözlü olmak üzere iki aşamalı yapılır. Yazılı sınavda başarılı olamayanlar sözlü sınava çağrılmazlar."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "Giriş sınavı; endüstri mühendisliği, elektrik-elektronik mühendisliği, elektrik mühendisliği, inşaat mühendisliği, makine mühendisliği, bilgisayar mühendisliği, yazılım mühendisliği, bilişim sistemleri mühendisliği, fizik mühendisliği, kimya mühendisliği, işletme mühendisliği, matematik mühendisliği bölümü mezunları için önce tek oturumda test usulü (çoktan seçmeli yazılı sınav) ardından sözlü olmak üzere iki aşamalı yapılır. Yazılı sınavda başarılı olamayanlar sözlü sınava çağrılmazlar."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "- Giriş sınavı; hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri mezunları için klasik usulde 03-04 Nisan 2027 (Cumartesi ve Pazar Günleri) tarihlerinde Ankara’da öğleden önce ve öğleden sonra olmak üzere toplam dört oturum şeklinde yapılacaktır."
+      },
+      {
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "- Giriş sınavı; endüstri mühendisliği, elektrik-elektronik mühendisliği, elektrik mühendisliği, inşaat mühendisliği, makine mühendisliği, bilgisayar mühendisliği, yazılım mühendisliği, bilişim sistemleri mühendisliği, fizik mühendisliği, kimya mühendisliği, işletme mühendisliği, matematik mühendisliği bölümü mezunları için test usulünde 03 Nisan 2027 (Cumartesi Günü) tarihinde Ankara’da öğleden önce olmak üzere tek oturum şeklinde yapılacaktır."
       }
      ],
-     "basvuru_notu": "1) Bir adet vesikalık fotoğraf, (Adayların fotoğrafı e-Devlet üzerinden otomatik yüklenecek olup, fotoğrafı yüklenmeyenlerin son 6 ay içinde, yüz tamamen görünür şekilde ön cepheden çekilmiş ve adayın kolaylıkla tanınmasına imkân verecek nitelikte vesikalık fotoğrafını başvuru sırasında sisteme yüklemesi gerekmektedir.)",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa.pdf",
-     "belge_sha256": "d087a51a93ff39f76d128bd701378858ee32ee2ba813c1b609e0b7dd23037bfa",
+     "basvuru_notu": "- Başvurular 1 Mart 2027 Pazartesi günü saat 09.00’da başlayıp 12 Mart 2027 Cuma günü saat 17.30’da sona erecektir. - Başvurular, elektronik ortamda e-Devlet Kapısı üzerinden “Hazine ve Maliye Bakanlığı - Kariyer Kapısı Kamu İşe Alım” hizmeti veya Kariyer Kapısı Kamu İşe Alımı (https://kariyerkapisi.gov.tr/isealim) adresi üzerinden alınacaktır. Elden, kargo veya posta yoluyla yapılacak başvurular kabul edilmeyecektir.",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/fd7bc34bdcea26e528fdcd9cc06989059dbdb6ee9fc747b58aec3887545a4de9.pdf",
+     "belge_sha256": "fd7bc34bdcea26e528fdcd9cc06989059dbdb6ee9fc747b58aec3887545a4de9",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6
+     "sbb_detay_surumu": 6,
+     "puan_turleri": [
+      "P1",
+      "P2",
+      "P3",
+      "P17",
+      "P18",
+      "P22",
+      "P23",
+      "P27",
+      "P28",
+      "P47",
+      "P48"
+     ],
+     "belge_ogrenim": [
+      "lisans"
+     ]
     },
     {
      "id": "sbb-50f769c9c4fd7f7af80285c9",
@@ -1611,75 +1797,6 @@
      "belge_sha256": "7658b34b4d7f0e047fe955fa5fe51dbcf4c5dc5af14b097fd234d1d17da4cf50",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6,
-     "belge_ogrenim": [
-      "lisans"
-     ]
-    },
-    {
-     "id": "sbb-eea97f109bd1577f5955aff5",
-     "baslik": "HAZİNE VE MALİYE BAKANLIĞI - 100 VERGİ MÜFETTİŞ YARDIMCISI ALACAK",
-     "kurum": "HAZİNE VE MALİYE BAKANLIĞI",
-     "kadro": "100 VERGİ MÜFETTİŞ YARDIMCISI ALACAK",
-     "ilan_turu": "Kamu Personeli",
-     "son_tarih": "2027-03-12",
-     "kaynak": "SBB Kamu İlan",
-     "kaynak_turu": "sbb",
-     "donem": "( 1 Mart - 12 Mart)",
-     "baslangic_zaman": "2027-03-01T00:00:00+03:00",
-     "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T02:02:02+03:00",
-     "belge_ozeti": "fd7bc34bdcea26e528fdcd9cc06989059dbdb6ee9fc747b58aec3887545a4de9",
-     "kaynaklar": [
-      {
-       "ad": "SBB Kamu İlan",
-       "link": "https://kamuilan.sbb.gov.tr/"
-      }
-     ],
-     "ozet": "100 VERGİ MÜFETTİŞ YARDIMCISI alımı. Son başvuru: 12.03.2027. - Başvuruyu, (https://kariyerkapisi.gov.tr/isealim) elektronik adresinde Hazine ve Maliye Bakanlığınca yayımlanan giriş sınavı duyurusunda belirtilen şartlara uygun olarak süresi içinde yapmış olmak. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
-     "sartlar": [
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "- KPSS Puan Yılı, Türleri ve Taban Puanı: ÖSYM tarafından 2025 ve 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın; hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri mezunları için KPSSP17, KPSSP18, KPSSP22, KPSSP23, KPSSP27, KPSSP28, KPSSP47 ve KPSSP48 puan türlerinin herhangi birinden 80 ve üzeri puan alanlar."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "ÖSYM tarafından 2025 ve 2026 yıllarında yapılan Kamu Personel Seçme Sınavı’nın; endüstri mühendisliği, elektrik-elektronik mühendisliği, elektrik mühendisliği, inşaat mühendisliği, makine mühendisliği, bilgisayar mühendisliği, yazılım mühendisliği, bilişim sistemleri mühendisliği, fizik mühendisliği, kimya mühendisliği, işletme mühendisliği, matematik mühendisliği bölümü mezunları için KPSSP1, KPSSP2 ve KPSSP3 puan türlerinin herhangi birinden 80 ve üzeri puan alanlar."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "- Yazılı ve Sözlü Sınav Esası: Giriş sınavı; hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri mezunları için önce dört oturumda klasik usulde yazılı, ardından sözlü olmak üzere iki aşamalı yapılır. Yazılı sınavda başarılı olamayanlar sözlü sınava çağrılmazlar."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "Giriş sınavı; endüstri mühendisliği, elektrik-elektronik mühendisliği, elektrik mühendisliği, inşaat mühendisliği, makine mühendisliği, bilgisayar mühendisliği, yazılım mühendisliği, bilişim sistemleri mühendisliği, fizik mühendisliği, kimya mühendisliği, işletme mühendisliği, matematik mühendisliği bölümü mezunları için önce tek oturumda test usulü (çoktan seçmeli yazılı sınav) ardından sözlü olmak üzere iki aşamalı yapılır. Yazılı sınavda başarılı olamayanlar sözlü sınava çağrılmazlar."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "- Giriş sınavı; hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakülteleri mezunları için klasik usulde 03-04 Nisan 2027 (Cumartesi ve Pazar Günleri) tarihlerinde Ankara’da öğleden önce ve öğleden sonra olmak üzere toplam dört oturum şeklinde yapılacaktır."
-      },
-      {
-       "kadro": "Belgede belirtilen koşullar",
-       "metin": "- Giriş sınavı; endüstri mühendisliği, elektrik-elektronik mühendisliği, elektrik mühendisliği, inşaat mühendisliği, makine mühendisliği, bilgisayar mühendisliği, yazılım mühendisliği, bilişim sistemleri mühendisliği, fizik mühendisliği, kimya mühendisliği, işletme mühendisliği, matematik mühendisliği bölümü mezunları için test usulünde 03 Nisan 2027 (Cumartesi Günü) tarihinde Ankara’da öğleden önce olmak üzere tek oturum şeklinde yapılacaktır."
-      }
-     ],
-     "basvuru_notu": "- Başvurular 1 Mart 2027 Pazartesi günü saat 09.00’da başlayıp 12 Mart 2027 Cuma günü saat 17.30’da sona erecektir. - Başvurular, elektronik ortamda e-Devlet Kapısı üzerinden “Hazine ve Maliye Bakanlığı - Kariyer Kapısı Kamu İşe Alım” hizmeti veya Kariyer Kapısı Kamu İşe Alımı (https://kariyerkapisi.gov.tr/isealim) adresi üzerinden alınacaktır. Elden, kargo veya posta yoluyla yapılacak başvurular kabul edilmeyecektir.",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/fd7bc34bdcea26e528fdcd9cc06989059dbdb6ee9fc747b58aec3887545a4de9.pdf",
-     "belge_sha256": "fd7bc34bdcea26e528fdcd9cc06989059dbdb6ee9fc747b58aec3887545a4de9",
-     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
-     "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P1",
-      "P2",
-      "P3",
-      "P17",
-      "P18",
-      "P22",
-      "P23",
-      "P27",
-      "P28",
-      "P47",
-      "P48"
-     ],
      "belge_ogrenim": [
       "lisans"
      ]
@@ -2629,7 +2746,7 @@
      "donem": "( 20 Ocak - 22 Ocak)",
      "baslangic_zaman": "2027-01-20T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-23T02:02:14+03:00",
+     "detay_guncelleme": "2026-12-23T14:23:39+03:00",
      "belge_ozeti": "f1364721f24039dc80cd2ebb8a8ff6f981346ff6a4b26f5c036f5a44a70e34b4",
      "kaynaklar": [
       {
@@ -5193,7 +5310,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-23T10:50:30.463679+00:00",
+   "kontrol": "2026-12-23T11:23:47.753127+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
