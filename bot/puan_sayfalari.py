@@ -149,10 +149,33 @@ def _kirinti_json(base, parcalar):
 def _veri_seti_json(base, canonical, aciklama):
     """Taban puanları özgün derleme veri: Dataset işareti asistanların ve Google Veri Kümesi Arama'nın kaynağı tanımasını sağlar."""
     j = json.dumps({'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'KPSS Taban Puanları', 'description': aciklama, 'url': canonical,
-                    'inLanguage': 'tr-TR', 'isAccessibleForFree': True, 'isBasedOn': 'https://www.osym.gov.tr/',
+                    'inLanguage': 'tr-TR', 'isAccessibleForFree': True, 'isBasedOn': 'https://www.osym.gov.tr/', 'variableMeasured': list(CSV_SUTUNLARI),
+                    'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': canonical + CSV_ADI}],
                     'creator': {'@type': 'Organization', 'name': 'KPSS Tercihi', 'url': base}},
                    ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'<script type="application/ld+json">{j}</script>'
+
+
+# Taban puanı arşivi indirilebilir tablo olarak da verilir (23 Aralık 2026). Noktalı virgül ve virgüllü sayı: Türkçe Excel doğrudan açar.
+CSV_ADI = 'kpss-taban-puanlari.csv'
+CSV_SUTUNLARI = ('Dönem', 'Mezuniyet', 'Kadro kodu', 'Kurum', 'İl', 'Teşkilat', 'Unvan', 'Kontenjan', 'Yerleşen', 'En düşük puan', 'En yüksek puan', 'Nitelik kodları')
+
+
+def csv_metni(veriler):
+    """veriler: {slug: (düzey adı, veri)}. ÖSYM tablosundaki her kadro bir satır; en yeni dönem üstte. (metin, satır sayısı) döner."""
+    import csv
+    import io
+    d = io.StringIO()
+    w = csv.writer(d, delimiter=';', lineterminator='\r\n')
+    w.writerow(CSV_SUTUNLARI)
+    puan = lambda x: str(x).replace('.', ',') if isinstance(x, (int, float)) else ''
+    satirlar = [(_donem_anahtar(donem), i, donem, ad, r) for i, (ad, veri) in enumerate(veriler.values()) for donem, rs in veri['donemler'].items() for r in rs]
+    satirlar.sort(key=lambda s: (-s[0][0], -s[0][1], s[1]))
+    for _, _, donem, ad, r in satirlar:
+        w.writerow([donem.replace('-', '/'), ad, r.get('kod') or '', r.get('kurum') or '', r.get('il') or '', r.get('teskilat') or '', r.get('unvan') or '',
+                    r.get('kontenjan') if r.get('kontenjan') is not None else '', r.get('yerlesen') if r.get('yerlesen') is not None else '',
+                    puan(r.get('min')), puan(r.get('max')), ' '.join(str(n) for n in r.get('nit') or [])])
+    return d.getvalue(), len(satirlar)
 
 
 def _kes(s, n=160):
@@ -519,7 +542,7 @@ def kisa_bilgiler(docs):
     return sonuc
 
 
-def hub_sayfasi(base, ozetler, ilk_yil, son_yil):
+def hub_sayfasi(base, ozetler, ilk_yil, son_yil, csv_satir=0):
     """ozetler: [(duzey_slug, duzey_ad, kadro_unvan_sayisi, son_donem, [(unvan_adi, slug)])]."""
     kok = '../'
     kartlar = ''.join(
@@ -538,6 +561,10 @@ def hub_sayfasi(base, ozetler, ilk_yil, son_yil):
               f'<p><a href="{kok}analiz/">Puan istatistikleri: değişim, il il karşılaştırma, kadro sıralaması →</a></p>'
               f'<p><a href="{kok}il/">İllere göre açık ilanlar ve taban puanları →</a></p></section>'
               + (f'<section class="bolum"><div class="bolum-bas"><h2>En çok yerleştirme yapılan kadrolar</h2></div>{one_cikan}</section>' if one_cikan else '')
+              + (f'<section class="bolum"><div class="bolum-bas"><h2>Tabloyu indir</h2></div><p>{ilk_yil}–{son_yil} arasındaki {tam(csv_satir)} kadro: kurum, il, kontenjan, '
+                 f'en düşük ve en yüksek puan, nitelik kodları. Kaynak: ÖSYM yerleştirme sonuçları.</p>'
+                 f'<p><a href="{CSV_ADI}" download data-a="tikla" data-a-x="csv">Excel’de açılan tabloyu indir (CSV)</a></p>'
+                 f'<p>Haberinde ya da çalışmanda kullanabilirsin; kaynak olarak KPSS Tercihi’ni (kpsstercihi.com) göster.</p></section>' if csv_satir else '')
               + '</main>')
     kirinti = [('Ana sayfa', base), ('KPSS Taban Puanları', base + KLASOR + '/')]
     return _sayfa(base, '', 1, baslik, aciklama, kirinti, icerik)
@@ -859,6 +886,7 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
         except (OSError, ValueError):
             continue
     veriler = {s: v for s, v in veriler.items() if v[1].get('donemler')}
+    csv_ham, csv_satir = csv_metni(veriler)   # unvanlar ÖSYM'nin yazdığı gibi kalsın diye birleştirmeden önce
     for _, veri in veriler.values():
         unvan_birlestir(veri)
     shutil.rmtree(docs / KLASOR, ignore_errors=True)
@@ -906,6 +934,7 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
         ozetler.append((slug, ad, len(grup), son_donem, [(baslik_hali(u), sluglar[u]) for u in en_cok]))
     if not ozetler:
         return []
-    url, h = hub_sayfasi(base, ozetler, ilk_yil, son_yil)
+    url, h = hub_sayfasi(base, ozetler, ilk_yil, son_yil, csv_satir)
     _yaz(docs, '', h)
+    (docs / KLASOR / CSV_ADI).write_bytes(csv_ham.encode('utf-8-sig'))
     return [url] + adresler
