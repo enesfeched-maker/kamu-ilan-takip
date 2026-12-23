@@ -28,7 +28,7 @@ jobs:
       - name: Üret
         env:
           GEMINI_ANAHTARI: ${{ secrets.GEMINI_ANAHTARI }}
-        run: python bot/yz_medya.py --ses "${{ inputs.ses || 'Charon,Iapetus,Orus' }}" --gorsel "${{ inputs.gorsel || '0' }}"
+        run: python bot/yz_medya.py --ses "${{ inputs.ses || 'Sulafat,Kore,Zephyr' }}" --gorsel "${{ inputs.gorsel || '0' }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

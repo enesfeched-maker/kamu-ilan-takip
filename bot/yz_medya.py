@@ -15,7 +15,7 @@ from pathlib import Path
 KOK = 'https://generativelanguage.googleapis.com/v1beta'
 CIKTI = Path('yz-medya')
 
-YONERGE = ("Aşağıdaki Türkçe metni otuzlu yaşlarında, sakin, güven veren ve samimi bir erkek gibi, bir arkadaşına haber verir gibi oku. "
+YONERGE = ("Aşağıdaki Türkçe metni otuzlu yaşlarında, sakin, güven veren ve samimi bir kadın gibi, bir arkadaşına haber verir gibi oku. "
            "Reklam sesi yapma. Tempo canlı ama anlaşılır olsun. Yalnız metni oku. Metin:\n\n")
 
 METIN = """Sınav yok, kura var. İlkokul mezunu da başvurabiliyor.
