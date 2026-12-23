@@ -11,16 +11,16 @@ from datetime import datetime
 YAYIN = '2026-10-19'
 GUNCELLEME = '2026-11-01'
 # İçeriği sonradan değişen yazılar: slug -> güncelleme günü (künyede ve şemada görünür).
-GUNCELLEMELER = {'kpss-tercih': '2026-12-23', 'kpss-puan-turleri': '2026-12-15', 'kamu-isci-alimi': '2026-12-15', 'ekpss-engelli-memur-alimi': '2026-12-15',
-                 'kpss-tercih': '2026-12-17', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
+GUNCELLEMELER = {'kariyer-kapisi-basvuru': '2026-12-23', 'kpss-ile-memur-olmak': '2026-12-23', 'sozlesmeli-personel-4b': '2026-12-23', 'kpss-puan-turleri': '2026-12-15', 'kamu-isci-alimi': '2026-12-15', 'ekpss-engelli-memur-alimi': '2026-12-15',
+                 'kpss-tercih': '2026-12-23', 'kpss-yerlestirme-sonuclari': '2026-12-15'}
 YAYINLAR = {'kpss-yerlestirme-sonuclari': '2026-12-15'}
 
 # (slug, başlık, açıklama, giriş, [(ara başlık, [paragraf | ('madde', [maddeler])])], [(ilgili bağlantı adı, göreli yol)])
 REHBERLER = [
-    ('kpss-ile-memur-olmak', 'KPSS ile memur olmak: adım adım yol haritası',
-     'KPSS puanından atamaya kadar süreç: A ve B grubu kadrolar, puanın geçerliliği, tercih, evrak ve aday memurluk.',
-     'KPSS puanı memur olmanın ilk şartıdır, tek şartı değildir. Puan seni kapının önüne getirir. Kapıdan geçmek için doğru yolu '
-     'seçmen, ilanın şartlarını taşıman ve evrak aşamasını hatasız tamamlaman gerekir. Aşağıda süreç sırasıyla anlatılıyor.',
+    ('kpss-ile-memur-olmak', 'KPSS puanı ile memurluk başvurusu nasıl yapılır?',
+     'KPSS puanınla memurluğa iki yoldan başvurursun: ÖSYM tercihi ya da kurumun kendi ilanı. Puanın geçerliliği, tercih, belgeler ve atama adım adım.',
+     'KPSS puanınla memurluğa iki yoldan başvurursun: ÖSYM’nin tercih döneminde ais.osym.gov.tr adresinden tercih yaparak ya da kurumun '
+     'kendi ilanına, ilanda yazan yerden başvurarak. Puanın iki yıl geçerlidir.',
      [('Süreç bir bakışta', [
          ('madde', ['Mezuniyet durumuna göre KPSS düzeyini (lisans, önlisans, ortaöğretim) seç ve sınava gir.',
                     'Sonuçlar açıklanınca puanın iki yıl geçerli olur. Bu süre içinde yerleştirme ve ilan dönemlerini kullan.',
@@ -322,8 +322,8 @@ REHBERLER = [
      [('Belediye ilanları', '#ilanlar'), ('Başvuruda istenen belgeler', 'rehber/basvuru-belgeleri-ve-hatalar/'),
       ('Kamu işçi alımları', 'rehber/kamu-isci-alimi/'), ('Kamu ilanı istatistikleri', 'analiz/kamu-ilan-istatistikleri/')]),
 
-    ('sozlesmeli-personel-4b', 'Sözleşmeli personel (4/B) nedir? Üniversite ve kurum alımları',
-     '657 sayılı Kanunun 4/B maddesine göre sözleşmeli personel: seçme yöntemleri, mali yıl sözleşmesi, kadroya geçiş ve memur ile işçi farkı.',
+    ('sozlesmeli-personel-4b', 'KPSS’de 4/B nedir? Sözleşmeli personel alımları',
+     'KPSS’de 4/B ne demek, son 1 yıl içinde 4/B’li çalışmak başvuruya engel mi? Sözleşme süresi, kadroya geçiş, memur ve işçiden farkı.',
      'İlanlarda gördüğün “4/B sözleşmeli personel” ifadesi, 657 sayılı Devlet Memurları Kanununun 4. maddesinin (B) fıkrasına göre '
      'istihdamı anlatır. Üniversiteler, hastaneler ve birçok kurum bu yolla alım yapar. Burada 4/B’nin ne olduğunu, nasıl '
      'seçildiğini ve memurluk ile işçilikten neyle ayrıldığını anlatıyoruz.',
@@ -616,7 +616,7 @@ REHBERLER = [
      [('Açık ilanlar', '#ilanlar'), ('Nitelik kodlarını kontrol et', 'rehber/kpss-nitelik-kodu-nasil-okunur/'),
       ('Kamu işçi alımları', 'rehber/kamu-isci-alimi/')]),
 
-    ('basvuru-belgeleri-ve-hatalar', 'Kamu ilanlarına başvuruda istenen belgeler ve sık yapılan hatalar',
+    ('basvuru-belgeleri-ve-hatalar', 'Kamu ilanı başvurusunda istenen belgeler ve sık hatalar',
      'Kamu ilanlarında hangi belgeler, ne zaman istenir? Beyan ve belge farkı, mezuniyet ve sertifika tarihi, yanlış beyan sonuçları.',
      'Şartları taşıyan birçok aday küçük bir hata yüzünden elenir. Çoğu zaman sorun belgenin kendisinde değil, belgenin ne zaman '
      've nasıl istendiğini yanlış bilmektedir. Bu rehber, başvurudan atamaya kadar hangi aşamada ne istendiğini ve nerede hata '
@@ -696,13 +696,12 @@ REHBERLER = [
 
     # Başlık ve açıklama Search Console sorgularından (9 Aralık 2026): sayfa 14,6 bin gösterimde %1 tıklanıyordu; gösterimlerin
     # büyük kısmı 'KPSS / ÖSYM / e-Devlet ile iş başvurusu nasıl yapılır' sorularından geliyor, eski başlıkta 'KPSS' ve 'iş başvurusu' yoktu.
-    ('kariyer-kapisi-basvuru', 'KPSS ile iş başvurusu ve Kariyer Kapısı girişi',
-     'KPSS ile iş başvurusu nasıl yapılır? Kariyer Kapısı’na e-Devlet ile giriş, ilana başvuru ve ÖSYM, İŞKUR başvurusundan farkı adım adım.',
-     'Kariyer Kapısı, kamu kurumlarının iş ilanlarını yayımladığı ve başvuruları e-Devlet şifresiyle aldığı Cumhurbaşkanlığı '
-     'koordinasyonundaki bir platformdur. Birçok kurum ilanı burada yayımlar, ama memur yerleştirmesi ve işçi alımı farklı '
-     'kanallardan yürür. Burada hangi işin nereden yürüdüğünü ve platformda nasıl ilerleyeceğini anlatıyoruz.',
+    ('kariyer-kapisi-basvuru', 'KPSS ile ÖSYM ve e-Devlet’ten iş başvurusu nasıl yapılır?',
+     'Merkezi atama için ais.osym.gov.tr’den tercih yaparsın, kurum ilanına e-Devlet şifrenle Kariyer Kapısı’ndan başvurursun. İkisi de adım adım.',
+     'KPSS puanınla üç yerden iş başvurusu yapılır. Merkezi atamada ÖSYM’nin ais.osym.gov.tr adresinden tercih yaparsın. Kurumların kendi '
+     'ilanlarına çoğunlukla e-Devlet şifrenle Kariyer Kapısı’ndan başvurursun. İşçi alımlarının başvurusu İŞKUR’dadır.',
      [('Kariyer Kapısı neyi kapsar, neyi kapsamaz?', [
-         'Kariyer Kapısı, kurumların yetkili kullanıcılar aracılığıyla ilan yayımladığı bir araçtır. Başvuru koşullarını kurum '
+         'Kariyer Kapısı, kamu kurumlarının iş ilanlarını yayımladığı, Cumhurbaşkanlığı koordinasyonundaki platformdur. Kurumların yetkili kullanıcılar aracılığıyla ilan yayımladığı bir araçtır. Başvuru koşullarını kurum '
          'belirler; seçme, işe alım ve yerleştirmeyi de kurum yapar. Platform bunu yürütmez, yalnızca başvuruyu standartlaştırır.',
          ('madde', ['ÖSYM merkezi yerleştirmesi: tercihlerini ÖSYM’nin aday işlemleri sisteminden yaparsın.',
                     'Kamu işçi alımları: İŞKUR üzerinden yapılır; kendi ilan ve başvuru sistemi vardır.',
@@ -950,7 +949,7 @@ def tercih_cevaplari(simdi):
     return [
         ('KPSS tercihleri ne zaman?', ne_zaman),
         ('KPSS tercih kılavuzu yayınlandı mı?', kilavuz_cevabi(d)),
-        ('KPSS tercih ücreti ne kadar?', ucret_cevabi(d)),
+        ('KPSS tercihi ücretli mi, ücret ne kadar?', ucret_cevabi(d)),
         ('KPSS tercihi nasıl yapılır?',
          'ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir, tercih kılavuzundaki kadroları koduyla seç ve sırala. '
          'Ücret alınan bir dönemse tercih ücretini de süresi içinde öde. Süre bitene kadar tercihlerini değiştirebilirsin.'),
@@ -967,6 +966,19 @@ def tercih_cevaplari(simdi):
 # Sayfanın en üstünde duran kısa cevaplar + FAQPage. Sorular Search Console'da gösterimi yüksek, tıklaması düşük
 # uzun sorgulardan alındı (21 Kasım 2026). Kelime sayısı testine girmez.
 KISA_CEVAPLAR = {
+    # 4/B: 'son 1 yıl içerisinde…' sorusu ÖSYM tercih ekranından aranıyor; kural KPSS-2026/2 kılavuzu genel bilgiler ve Esasların ek 1. maddesinden
+    'sozlesmeli-personel-4b': [
+        ('KPSS’de 4/B ne demek?',
+         '4/B, 657 sayılı Kanuna göre sözleşmeli personel demektir. Memur gibi kamu hizmeti görürsün ama kadrolu değilsin; sözleşmen her mali '
+         'yıl için yapılır. ÖSYM tercihindeki kadroların bir kısmı memur, bir kısmı 4/B’lidir.'),
+        ('“Son 1 yıl içerisinde 4/B sözleşmeli personel olarak çalıştınız mı?” ne demek?',
+         'Son bir yılda bir kamu kurumunda 4/B’li çalışıp çalışmadığın soruluyor. Sözleşmesini dönem içinde kendisi fesheden ya da kurala aykırı '
+         'davrandığı için sözleşmesi feshedilen kişi, bir yıl geçmeden yeniden 4/B’li olamaz; yerleşse bile ataması yapılmaz. Kuralın istisnaları '
+         'vardır, durumunu eski kurumuna sor. Hiç 4/B’li çalışmadıysan cevabın “hayır” olur.'),
+        ('Ortaöğretim KPSS alımları 4/B mi?',
+         'İkisi de olabilir. Ortaöğretim mezunları P94 puanıyla hem memur kadrolarına hem 4/B pozisyonlarına yerleşir; hangisi olduğu kılavuzda ve '
+         'ilanda yazar.'),
+    ],
     'kamu-isci-alimi': [
         ('İŞKUR’da kura ile işçi alımı nasıl yapılır?',
          'Başvuruyu İŞKUR üzerinden yaparsın. Süre bitince kurum, ilanda yazan gün ve adreste noter huzurunda kura çeker; açık iş sayısının '
@@ -1000,12 +1012,13 @@ KISA_CEVAPLAR = {
          'Üç ayrı yol var ve hangisinin geçerli olduğunu ilan metni söyler. Merkezi yerleştirmede tercihler ÖSYM Aday İşlemleri Sistemi’nden '
          '(ais.osym.gov.tr) yapılır. Kurumların kendi ilanlarına (sözleşmeli, bilişim, uzman yardımcılığı gibi) çoğunlukla Kariyer Kapısı’ndan '
          'e-Devlet şifresiyle başvurulur. Kamu işçi alımlarına İŞKUR üzerinden başvurulur.'),
+        ('ÖSYM’den iş başvurusu nasıl yapılır?',
+         'Tercih kılavuzu yayımlanınca ais.osym.gov.tr adresine T.C. kimlik numaran ve ÖSYM şifrenle gir, kılavuzdaki kadrolardan en fazla '
+         '30 tanesini kodlarıyla seç, istek sırana göre diz ve tercihini onayla. Tercih dönemi dışında ÖSYM’den iş başvurusu yapılmaz; '
+         'kurumların kendi ilanlarına da ÖSYM’den başvurulmaz.'),
         ('e-Devlet’ten KPSS ile iş başvurusu nasıl yapılır?',
          'Kurum ilanlarında e-Devlet şifresi giriş için kullanılır: kariyerkapisi.gov.tr adresinde e-Devlet ile giriş yap, ilanı aç ve başvuru '
          'adımlarını sonuna kadar tamamla. Mezuniyet ve KPSS bilgilerin e-Devlet üzerinden kuruma iletilir; ayrıca evrak göndermen gerekmez.'),
-        ('ÖSYM üzerinden iş başvurusu nasıl yapılır?',
-         'ÖSYM yalnızca merkezi yerleştirmeyi yürütür. Tercih kılavuzu yayımlanınca ais.osym.gov.tr adresine giriş yapar '
-         've en fazla 30 kadro seçersin. Kurumların kendi ilanlarına ÖSYM’den başvurulmaz.'),
         ('Kariyer Kapısı’na nasıl giriş yapılır?',
          'kariyerkapisi.gov.tr adresine git, giriş bölümünden e-Devlet ile doğrulama yap. Ayrı bir üyelik açman gerekmez; platform ücretsizdir.'),
         ('Önlisans ya da ortaöğretim mezunu KPSS ile nasıl başvurur?',
@@ -1140,9 +1153,9 @@ def sayfa(r, base, acik=None, simdi=None):
                                                   for s, c in kisa]}
         ld = {'@context': ld.pop('@context'), '@graph': [ld, faq]}
     govde += ek_bolum(slug, su.esc)
+    govde += acik_html(acik, su.esc)   # 'işçi alımı' arayan önce açık ilanı görmek istiyor (23 Aralık 2026)
     govde += ''.join(f'<section class="bolum"><h2>{su.esc(h)}</h2>' + ''.join(_paragraf(p, su.esc) for p in ps) + '</section>'
                      for h, ps in bolumler)
-    govde += acik_html(acik, su.esc)
     bag = ''.join(f'<li><a href="{kok}{su.esc(y)}">{su.esc(a)}</a></li>' for a, y in ilgili)
     govde += (f'<section class="bolum"><h2>İlgili sayfalar</h2><ul>{bag}<li><a href="../">Tüm rehberler</a></li></ul></section>'
               f'<p class="kp-note">{su.esc(NOT)}</p>')

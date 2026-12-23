@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import puan_sayfalari as ps
-from puan_sayfalari import esc, sayi, tam, donem_yaz, _donem_anahtar, _tablo, _crumbs, _kes, _kirinti_json, _kucuk
+from puan_sayfalari import esc, sayi, tam, donem_yaz, _donem_anahtar, _tablo, _crumbs, _kirinti_json, _kucuk
 
 TR = timezone(timedelta(hours=3))
 KLASOR = 'analiz'
@@ -207,7 +207,7 @@ def _sayfa(base, yol, baslik, aciklama, kirinti, icerik):
     kok = '../' * derinlik
     canonical = base + KLASOR + '/' + yol
     ek = f'<meta property="og:url" content="{esc(canonical)}">' + _kirinti_json(base, kirinti)
-    html = (su.sayfa_basi(baslik + ' | KPSS Tercihi', _kes(aciklama), esc(canonical), kok, ek_head=ek)
+    html = (su.sayfa_basi(baslik + ' | KPSS Tercihi', su.kisa_aciklama(aciklama), esc(canonical), kok, ek_head=ek)
             + f'<body class="kurum-page"><a class="skip" href="#icerik">İçeriğe geç</a>{su.ust_html(kok, "puanlar")}{icerik}{su.alt_html(kok)}</body></html>')
     return canonical, html
 
@@ -426,7 +426,7 @@ def yaz(docs, base, ilanlar, simdi=None):
         kirinti = [('Ana sayfa', base), ('İstatistikler', base + KLASOR + '/'), (s['ad'], base + KLASOR + '/' + s['yol'])]
         icerik = _hero(kok, s['ad'], s['baslik'], s['giris']) + _govde(s['bulgular'], s['bolumler'], s['kaynak'], guncelleme)
         aciklama = s['aciklama']
-        for ek in s['bulgular'][1:]:   # kısa açıklama (Bing: "too short") sıradaki bulguyla tamamlanır; _kes 160'ta keser
+        for ek in s['bulgular'][1:]:   # kısa açıklama (Bing: "too short") sıradaki bulguyla tamamlanır; kisa_aciklama 160'ta keser
             if len(aciklama) >= 120:
                 break
             if ek != aciklama:

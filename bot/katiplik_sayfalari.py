@@ -159,7 +159,7 @@ def metin_sayfasi(su, base, metinler, i):
 def dizin_sayfasi(su, base, metinler):
     kok = '../../'
     canonical = f'{base}katiplik/sinav-metinleri/'
-    baslik = 'Katiplik Metinleri: 30 Resmî Klavye Sınavı Metni (Tamamı) | KPSS Tercihi'
+    baslik = 'Katiplik Metinleri: Zabıt Katipliği Sınavının 30 Resmî Metni | KPSS Tercihi'
     aciklama = ('Katiplik metinlerinin tamamı tek sayfada: Adalet Bakanlığının 2025 zabıt katipliği klavye sınavı için yayımladığı 30 resmî metin. '
                 'Oku, yazdır ya da aynı metinle denemeyi başlat.')
     satirlar = ''.join(

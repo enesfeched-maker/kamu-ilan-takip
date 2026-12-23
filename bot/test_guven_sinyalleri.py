@@ -50,11 +50,12 @@ class KunyeTest(unittest.TestCase):
 
     def test_rehber_kunyesi_semayla_ayni_tarihte(self):
         _, html = rehberler.sayfa(rehberler.REHBERLER[0], BASE)
+        guncel = rehberler.GUNCELLEMELER.get(rehberler.REHBERLER[0][0], rehberler.GUNCELLEME)
         self.assertIn(f'<a href="../../hakkimizda/">{site_uret.EDITOR}</a>', html)
         self.assertIn('Yayın: ' + site_uret.tarih_yazi(rehberler.YAYIN), html)
-        self.assertIn('Güncelleme: ' + site_uret.tarih_yazi(rehberler.GUNCELLEME), html)
+        self.assertIn('Güncelleme: ' + site_uret.tarih_yazi(guncel), html)
         makale = _ld(html)[0]
-        self.assertEqual((makale['datePublished'], makale['dateModified']), (rehberler.YAYIN, rehberler.GUNCELLEME))
+        self.assertEqual((makale['datePublished'], makale['dateModified']), (rehberler.YAYIN, guncel))
 
     def test_hakkimizda_kimlik(self):
         _, html = bilgi_sayfalari.sayfa('hakkimizda', BASE)
