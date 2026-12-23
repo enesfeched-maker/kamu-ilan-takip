@@ -180,18 +180,21 @@ html{scroll-padding-top:76px}
 }
 @media (max-width:760px){
   body,body.ana-sayfa{padding-bottom:0}
-  .manset-ic{padding:22px 16px 16px;min-height:344px}
-  .manset-bos{min-height:280px}
-  .slayt{min-height:0}
-  .slayt-link{gap:10px;padding:4px}
-  .slayt-logo{width:64px;height:64px;box-shadow:0 0 0 4px rgba(255,255,255,.07)}
-  .slayt-logo img{width:50px;height:50px}
-  .slayt-logo .harf{font-size:20px}
-  .slayt-kurum{font-size:11.5px;letter-spacing:.08em}
-  .slayt-baslik{font-size:23px;line-height:1.1}
-  .slayt-alt{font-size:13.5px}
-  .slayt-tarih{font-size:13px;padding:6px 12px 6px 10px;margin-top:4px}
-  .manset-kontrol{margin-top:16px;gap:6px}
+  /* 23 Aralık 2026: vitrin 354 pikseldi, ilk ilan 1,4 ekran aşağıda kalıyordu; telefonda logo solda, yazı sağda tek satır düzeni */
+  .manset-ic{padding:14px 16px 4px;min-height:168px}
+  .manset-bos{min-height:104px}
+  .manset-slaytlar{grid-template-columns:minmax(0,1fr)}
+  .slayt{min-width:0;min-height:104px;justify-content:flex-start}
+  .slayt-link{min-width:0;flex-direction:row;text-align:left;gap:14px;padding:2px;width:100%}
+  .slayt-logo{width:56px;height:56px;box-shadow:0 0 0 4px rgba(255,255,255,.07)}
+  .slayt-logo img{width:44px;height:44px}
+  .slayt-logo .harf{font-size:18px}
+  .slayt-metin{align-items:flex-start;gap:5px;flex:1}
+  .slayt-kurum{font-size:11.5px;letter-spacing:.04em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slayt-baslik{font-size:18px;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .slayt-alt{display:none}
+  .slayt-tarih{font-size:12.5px;padding:4px 10px 4px 8px;margin-top:2px}
+  .manset-kontrol{margin-top:2px;gap:6px}
   .manset-sahne{padding:0}
   .manset-yon{display:none}
   .manset-nokta{gap:0}
@@ -247,5 +250,5 @@ html{scroll-padding-top:76px}
 :root[data-theme=dark] .ny-davet{background:var(--surface-3);color:var(--ink)}.ny-davet-kap{margin-top:16px}.ny-davet-kap .ny-davet{margin:0}
 /* Kategori ve süzgeçler sonradan dolar; altındaki kart itilmesin. */
 @media (min-width:901px){.yan-panel{min-height:585px}}
-@media (max-width:440px){.manset-ic{min-height:354px}}
-@media (max-width:380px){.manset-ic{min-height:406px}}
+/* Üst çubuğun altındaki turuncu şerit aynı sayfaya gidiyor (tasarim.css .tb-uygun, 1020 piksele dek) */
+@media (max-width:1020px){.ny-davet-kap{display:none}}

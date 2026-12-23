@@ -42,7 +42,7 @@
     + '@media (prefers-reduced-motion:reduce){.as-ac{transition:none}}'
     + '@media print{.as-ac{display:none!important}}';
 
-  var YERINDE = /^\/(?:ilan|nereye|puanlar|bolum|kpss-[^\/]*merkezi-atama)\//;
+  var YERINDE = /^\/(?:ilan|nereye|puanlar|bolum|forum|kpss-[^\/]*merkezi-atama)\//;
   var betik = d.currentScript;
   var CSS_ADRES = betik && betik.src ? betik.src.replace(/asistan\.js(\?[^#]*)?(#.*)?$/, 'asistan.css$1') : '/asistan.css';
 

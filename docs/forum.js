@@ -1346,6 +1346,37 @@
     }, function () {});
   }
 
+  /* Yazılan sorudan puan (40–100) ve mezuniyet: "Önlisans 72,5 puanla nereye başvurabilirim?" -> {puan: 72.5, duzey: 'onlisans'}.
+     Birden çok mezuniyet geçiyorsa düzey boş kalır. */
+  function sorudanOku(metin) {
+    var m = String(metin || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase(), puan = null;
+    var l = [/(?:^|[^\d.,])(\d{2,3}(?:[.,]\d{1,5})?)\s*(?:kpss\s*)?(?:puan|p\d{1,3}\b)/, /(?:puan[a-zçğıöşü]*|kpss(?:den|'?den)?|p(?:3|93|94))\s*:?\s*(\d{2,3}(?:[.,]\d{1,5})?)(?![\d.,]*\d)/];
+    for (var i = 0; i < l.length && puan === null; i++) { var e = l[i].exec(m), p = e ? parseFloat(e[1].replace(',', '.')) : 0; if (p >= 40 && p <= 100) puan = p; }
+    var d = [];
+    if (/ön ?lisans|2 yıllık|iki yıllık/.test(m)) d.push('onlisans');
+    if (/orta ?öğretim|(?:^|[^a-zçğıöşü])lise/.test(m)) d.push('ortaogretim');
+    if (/(?:^|[^a-zçğıöşün ])\s*lisans|(?:^|[^nk\s])\s+lisans|4 yıllık|dört yıllık/.test(m.replace(/ön lisans|yüksek ?lisans/g, ''))) d.push('lisans');
+    return { puan: puan, duzey: d.length === 1 ? d[0] : '' };
+  }
+  function uygunAdres(duzey, puan) { return '../nereye/?d=' + duzey + (puan ? '&p=' + puan : ''); }
+  var acikIlanlar = null;
+  /* Soru yazılırken: bu mezuniyetle başvurulabilen açık ilan sayısı ve "Bana Uygun İlanlar" bağlantısı (puan hazır gelir). */
+  function uygunOneri(yer, duzey, puan) {
+    var istek = duzey + '|' + puan; if (yer.getAttribute('data-istek') === istek) return;
+    yer.setAttribute('data-istek', istek);
+    if (!/^(lisans|onlisans|ortaogretim)$/.test(duzey || '') || !puan) { yer.innerHTML = ''; return; }
+    (acikIlanlar = acikIlanlar || fetch('../liste.json').then(function (r) { return r.json(); })).then(function (j) {
+      if (yer.getAttribute('data-istek') !== istek) return;
+      var bugun = new Date(Date.now() + 108e5).toISOString().slice(0, 10);
+      var n = (j.ilanlar || []).filter(function (i) {
+        return (i.ogrenim || []).indexOf(duzey) >= 0 && !i.kopya_of && !i.kurum_ici && i.kategori !== 'akademik' && (!i.son_tarih || i.son_tarih >= bugun);
+      }).length;
+      if (!n) { yer.innerHTML = ''; return; }
+      yer.innerHTML = '<p class="fr-puan-ozet">' + esc(duzeyAd(duzey)) + ' mezunlarının başvurabildiği <b>' + sayi(n) + ' açık ilan</b> var. <a data-uygun href="' + uygunAdres(duzey, puan) + '">'
+        + String(puan).replace('.', ',') + ' puanla sana uyanları gör</a></p>';
+    }, function () { acikIlanlar = null; });
+  }
+
   /* ---------- forum sayfası ---------- */
   var puanVerisi = {};
   function puanOzeti(kap, b) {
@@ -1358,7 +1389,7 @@
       var uyan = v.donemler[donem].filter(function (s) { return s.min != null && s.min <= b.puan; });
       var p = String(b.puan).replace('.', ',');
       yer.innerHTML = '<p class="fr-puan-ozet"><span class="fr-et">site verisi</span> ' + esc(donem.replace('-', '/')) + ' yerleştirmesinde ' + esc(v.ad.toLocaleLowerCase('tr-TR')) + ' ' + p
-        + ' ve altı puanla yerleşilen <b>' + sayi(uyan.length) + ' kadro</b> vardı. Bölümüne uyanlar için <a href="../puanlar/">tercih robotu</a>.</p>';
+        + ' ve altı puanla yerleşilen <b>' + sayi(uyan.length) + ' kadro</b> vardı. Bölümüne uyanlar için <a href="../puanlar/">tercih robotu</a>, açık ilanlar için <a href="' + uygunAdres(b.duzey, b.puan) + '">Bana Uygun İlanlar</a>.</p>';
     }, function () {});
   }
   function anketHtml(a) {
@@ -1558,7 +1589,7 @@
         + '<input id="fr-b" maxlength="120" required placeholder="Başlık: ör. Önlisans 72 puanla nereye başvurabilirim?" value="' + esc(t.baslik || '') + '" aria-label="Başlık">'
         + '<textarea id="fr-g" rows="5" maxlength="4000" required placeholder="Ayrıntı: bölümün, puanın, aklına takılan…" aria-label="Ayrıntı">' + esc(t.govde || '') + '</textarea>'
         + '<div class="fr-yeni-satir"><select id="fr-k" aria-label="Konu">' + secenek.map(function (c) { return '<option value="' + c.kod + '"' + ((t.kategori || kategori || 'puan') === c.kod ? ' selected' : '') + '>' + esc(c.ad) + '</option>'; }).join('') + '</select>'
-        + '<select id="fr-d" aria-label="Mezuniyet"><option value="">Mezuniyet</option>' + DUZEYLER.map(function (d) { return '<option value="' + d.kod + '"' + (dz === d.kod ? ' selected' : '') + '>' + d.ad + '</option>'; }).join('') + '</select></div>'
+        + '<select id="fr-d" aria-label="Mezuniyet"><option value="">Mezuniyet</option>' + DUZEYLER.map(function (d) { return '<option value="' + d.kod + '"' + (dz === d.kod ? ' selected' : '') + '>' + d.ad + '</option>'; }).join('') + '</select></div><div data-uygun-oneri aria-live="polite"></div>'
         + '<details class="fr-ac"' + (ekAcik ? ' open' : '') + '><summary>Puan veya anket ekle</summary><div class="fr-ek">'
         + '<span class="fr-puan"><select id="fr-pt" aria-label="Puan türü">' + PUAN_TURLERI.map(function (x) { return '<option' + (t.puan_turu === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>'
         + '<input id="fr-p" inputmode="decimal" placeholder="Puanın" value="' + esc(t.puan || '') + '" aria-label="Puan"></span>'
@@ -1571,8 +1602,15 @@
           puan: String(f.querySelector('#fr-p').value).trim().replace(',', '.'), baslik: f.querySelector('#fr-b').value.trim(), govde: f.querySelector('#fr-g').value.trim(),
           anket: Array.prototype.map.call(f.querySelectorAll('.fr-anket-g input'), function (x) { return x.value.trim(); }).filter(Boolean) };
       }
-      f.addEventListener('input', function () { yaz('fr-taslak-yeni', deger()); });
-      f.addEventListener('change', function () { yaz('fr-taslak-yeni', deger()); });
+      var oneriYeri = f.querySelector('[data-uygun-oneri]'), oneriZaman = null;
+      function oner() {
+        var g = deger(), o = sorudanOku(g.baslik + ' \n ' + g.govde), p = parseFloat(g.puan);
+        uygunOneri(oneriYeri, o.duzey || g.duzey, p >= 40 && p <= 100 ? p : o.puan);
+      }
+      f.addEventListener('input', function () { yaz('fr-taslak-yeni', deger()); clearTimeout(oneriZaman); oneriZaman = setTimeout(oner, 500); });
+      f.addEventListener('change', function () { yaz('fr-taslak-yeni', deger()); oner(); });
+      oneriYeri.addEventListener('click', function (e) { if (e.target.closest('[data-uygun]')) iz('forum_uygun', deger().duzey); });
+      oner();
       function hata(m) { var p = f.querySelector('.fr-hata'); p.textContent = m || ''; p.hidden = !m; }
       f.onsubmit = function (e) {
         if (e && e.preventDefault) e.preventDefault();
