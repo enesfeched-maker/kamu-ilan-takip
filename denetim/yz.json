@@ -9047,6 +9047,140 @@
    ]
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=88db3d6e-8827-4688-aa8d-332879fe9549": {
+  "zaman": "2026-12-24T23:47:17+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "cc8d00631bfeb3f1",
+  "baslik": "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI - Çevre ve Şehircilik Uzman Yardımcılığı Alım İlanı",
+  "farklar": [
+   [
+    "puan_turleri",
+    [
+     "P14",
+     "P19",
+     "P24",
+     "P29",
+     "P3",
+     "P34",
+     "P39"
+    ],
+    [
+     "P19,P14,P24,P29,P39,P34",
+     "P3"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Çevre ve Şehircilik Uzman Yardımcısı (Çevre Mühendisliği)",
+     "adet": 7,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Üniversitelerin en az dört yıllık lisans eğitimi veren Çevre Mühendisliği bölümünden veya denkliği kabul edilen kurumlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Çevre ve Şehircilik Uzman Yardımcısı (İnşaat Mühendisliği)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Üniversitelerin en az dört yıllık lisans eğitimi veren İnşaat Mühendisliği bölümünden veya denkliği kabul edilen kurumlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Çevre ve Şehircilik Uzman Yardımcısı (Şehir ve Bölge Planlama)",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Üniversitelerin en az dört yıllık lisans eğitimi veren Şehir ve Bölge Planlama bölümünden veya denkliği kabul edilen kurumlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Çevre ve Şehircilik Uzman Yardımcısı (Mimarlık)",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Üniversitelerin en az dört yıllık lisans eğitimi veren Mimarlık bölümünden veya denkliği kabul edilen kurumlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Çevre ve Şehircilik Uzman Yardımcısı (Harita Mühendisliği)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Üniversitelerin en az dört yıllık lisans eğitimi veren Harita Mühendisliği bölümünden veya denkliği kabul edilen kurumlardan mezun olmak.",
+      "Harita Mühendisliği ile aynı nitelik kodunda (4689) yer alan bölümlerden mezun olanlar da başvurabilir."
+     ]
+    },
+    {
+     "unvan": "Çevre ve Şehircilik Uzman Yardımcısı (Orman Mühendisliği)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Üniversitelerin en az dört yıllık lisans eğitimi veren Orman Mühendisliği bölümünden veya denkliği kabul edilen kurumlardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Çevre ve Şehircilik Uzman Yardımcısı (Maliye, İktisat, İşletme, Kamu Yönetimi, Çalışma Ekonomisi ve Endüstri İlişkileri, Uluslararası İlişkiler)",
+     "adet": 8,
+     "ogrenim": "lisans",
+     "puan_turu": "P19,P14,P24,P29,P39,P34",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Maliye, İktisat, İşletme, Kamu Yönetimi, Çalışma Ekonomisi ve Endüstri İlişkileri veya Uluslararası İlişkiler bölümlerinden (ya da denkliği kabul edilen okullardan) mezun olmak.",
+      "Puan türü bölüme göre: Maliye P19, İktisat P14, İşletme P24, Kamu Yönetimi P29, Çalışma Ekonomisi ve Endüstri İlişkileri P39, Uluslararası İlişkiler P34; başka puan türü kabul edilmez.",
+      "Aynı nitelik kodlarındaki (4421, 4429, 4431, 4459, 4503, 4507) bölümlerden mezun olanlar da ana bölümün puan türüyle başvurabilir."
+     ]
+    }
+   ],
+   "toplam": 30,
+   "son_basvuru_tarihi": "2026-12-31",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-24",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "Sınav yılının 1 Ocak'ı itibarıyla 35 yaşını doldurmamış olmak (01.01.1992 ve sonrası doğumlular).",
+    "KPSS (A grubu) 2025 veya 2026 sınavından, geçerlilik süresi dolmamış olmalı.",
+    "Şahsen veya posta ile başvuru kabul edilmez."
+   ],
+   "ozet": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı merkez teşkilatına 30 uzman yardımcısı alacak. Başvurular 24–31 Aralık 2026 arasında yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P19,P14,P24,P29,P39,P34",
+    "P3"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=8949b5ba-6f26-4db5-add9-926544b07209": {
   "zaman": "2026-12-19T00:43:13+03:00",
   "surum": 4,
