@@ -16892,6 +16892,53 @@
    ]
   }
  },
+ "sbb-218839a7f5950bd047fd7c34": {
+  "zaman": "2026-12-25T01:14:06+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "08f91600e4d665b6",
+  "baslik": "İÇİŞLERİ BAKANLIĞI - 15 İÇİŞLERİ BAKANLIĞI DERNEKLER DENETÇİ YARDIMCISI ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "İçişleri Bakanlığı Dernekler Denetçi Yardımcısı",
+     "adet": 15,
+     "ogrenim": "lisans",
+     "puan_turu": "P23",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "En az dört yıllık lisans eğitimi veren hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakültelerinden veya denkliği kabul edilen okullardan mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 15,
+   "son_basvuru_tarihi": "2027-04-02",
+   "son_basvuru_saati": "16:00",
+   "baslangic_tarihi": "2027-03-29",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "Sözlü sınav 03-04 Mayıs 2027'de Ankara'da yapılır.",
+    "Sözlü sınavın yapıldığı yılın 1 Ocak'ında 35 yaşını doldurmamış olmak (01.01.1992'den sonra doğanlar).",
+    "KPSS P23 puan türünden en az 70 alıp kadro sayısının en çok 4 katı arasına girmek gerekir.",
+    "Başvuru İçişleri Bakanlığı sitesindeki e-Devlet bağlantısından yapılır."
+   ],
+   "ozet": "İçişleri Bakanlığı merkez teşkilatına 15 dernekler denetçi yardımcısı alacak. Başvuru 29 Mart – 2 Nisan 2027, e-Devlet ile.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P23"
+   ]
+  }
+ },
  "sbb-2251787889c09f589aecebf0": {
   "zaman": "2026-12-20T18:03:52+03:00",
   "surum": 4,
@@ -17250,6 +17297,53 @@
    ],
    "puan_turleri": [
     "P3"
+   ]
+  }
+ },
+ "sbb-2e564fefa2a1d1d5bed9b65e": {
+  "zaman": "2026-12-25T01:14:06+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "aa0b47fefca88938",
+  "baslik": "İÇİŞLERİ BAKANLIĞI - 10 STAJYER KONTROLÖR ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Stajyer Kontrolör",
+     "adet": 10,
+     "ogrenim": "lisans",
+     "puan_turu": "P9",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "En az dört yıllık lisans eğitimi veren hukuk, siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakültelerinden veya denkliği kabul edilen okullardan mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 10,
+   "son_basvuru_tarihi": "2027-03-26",
+   "son_basvuru_saati": "16:00",
+   "baslangic_tarihi": "2027-03-22",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "Sözlü sınav 05 Mayıs 2027'de Ankara'da yapılır.",
+    "Giriş (sözlü) sınavının yapıldığı yılın 1 Ocak'ında 35 yaşını doldurmamış olmak (01.01.1992'den sonra doğanlar).",
+    "KPSS 2025-2026 sınavından kadro sayısının en çok 4 katı arasına girilir; sözlü sınavda en az 70 gerekir.",
+    "Başvuru e-Devlet üzerinden Kariyer Kapısı'ndan yapılır."
+   ],
+   "ozet": "İçişleri Bakanlığı merkez teşkilatına 10 stajyer kontrolör alacak. Başvuru 22–26 Mart 2027, Kariyer Kapısı'ndan e-Devlet ile.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P9"
    ]
   }
  },
@@ -22388,6 +22482,104 @@
    ]
   }
  },
+ "sbb-a0ff81d663e5db986a2c2267": {
+  "zaman": "2026-12-25T01:14:06+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "0a6425b236a08fae",
+  "baslik": "İÇİŞLERİ BAKANLIĞI - 10 İL PLANLAMA UZMAN YARDIMCISI ALACAK",
+  "farklar": [
+   [
+    "toplam",
+    10,
+    20,
+    true
+   ],
+   [
+    "puan_turleri",
+    [
+     "P33",
+     "P4"
+    ],
+    [
+     "P33",
+     "P41"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "İl Planlama Uzman Yardımcısı (Siyasal Bilgiler, İktisat, İşletme, İktisadi ve İdari Bilimler Fakülteleri)",
+     "adet": 15,
+     "ogrenim": "lisans",
+     "puan_turu": "P33",
+     "en_dusuk_puan": 70,
+     "il": "Adana",
+     "kosullar": [
+      "Siyasal Bilgiler, İktisat, İşletme veya İktisadi ve İdari Bilimler fakültelerinden ya da denkliği kabul edilen okullardan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "İl Planlama Uzman Yardımcısı (Hukuk Fakültesi)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P41",
+     "en_dusuk_puan": 70,
+     "il": "Hatay",
+     "kosullar": [
+      "Hukuk fakültesinden ya da denkliği kabul edilen okullardan mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 20,
+   "son_basvuru_tarihi": "2027-04-02",
+   "son_basvuru_saati": "16:00",
+   "baslangic_tarihi": "2027-03-26",
+   "kpss_gerekli": true,
+   "iller": [
+    "Adana",
+    "Aydın",
+    "Balıkesir",
+    "Bursa",
+    "Denizli",
+    "Diyarbakır",
+    "Erzurum",
+    "Eskişehir",
+    "Gaziantep",
+    "Hatay",
+    "Kahramanmaraş",
+    "Kayseri",
+    "Kocaeli",
+    "Konya",
+    "Malatya",
+    "Manisa",
+    "İstanbul",
+    "İzmir",
+    "Şanlıurfa"
+   ],
+   "ortak_kosullar": [
+    "Sözlü sınav 06-07 Mayıs 2027'de Ankara'da yapılır.",
+    "Sözlü sınavın yapıldığı yılın 1 Ocak'ında 35 yaşını doldurmamış olmak (01.01.1992'den sonra doğanlar).",
+    "KPSS 2025-2026 sınavından kadro sayısının en çok 4 katı arasına girilir.",
+    "En fazla 3 il/fakülte-bölüm tercihi yapılır; başvuru İçişleri Bakanlığı sitesindeki e-Devlet bağlantısından yapılır."
+   ],
+   "ozet": "İçişleri Bakanlığı taşra teşkilatına 20 il planlama uzman yardımcısı alacak (15 siyasal/iktisat/işletme/İİBF, 5 hukuk). Başvuru 26 Mart – 2 Nisan 2027, e-Devlet ile.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P33",
+    "P41"
+   ]
+  }
+ },
  "sbb-a1b6ca713a88588a1ab60ff1": {
   "zaman": "2026-12-17T16:38:49+03:00",
   "surum": 4,
@@ -26056,6 +26248,104 @@
    "puan_turleri": [
     "P19,P14,P24,P29,P39,P34",
     "P3"
+   ]
+  }
+ },
+ "sbb-d2e6d9c0dd9a12b1894c3168": {
+  "zaman": "2026-12-25T01:14:06+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf-gorsel",
+  "imza": "6bb23c32214c8ac4",
+  "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - 7 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Büro Personeli (BÜRO-PRS1)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İstanbul",
+     "kosullar": [
+      "İktisat, İşletme, Maliye, Muhasebe, Çalışma Ekonomisi ve Endüstri İlişkileri, Kamu Yönetimi veya Siyaset Bilimi ve Kamu Yönetimi lisans bölümlerinden ya da denkliği kabul edilen yurt dışı okullardan mezun olmak.",
+      "Gece ve gündüz, iç ve dış mekânda vardiyalı sistemde çalışmaya engel durumu olmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli Erkek (TMZ-ERK)",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Erkek olmak.",
+      "En az 90 gün 9112.01 Destek Personeli, 9112.06 Temizlik Görevlisi veya 9622.01 Beden İşçisi (Temizlik) kodunda çalıştığını SGK hizmet dökümüyle belgelemek.",
+      "Gece ve gündüz, iç ve dış mekânda vardiyalı sistemde çalışmaya engel durumu olmamak.",
+      "Kontenjan: Ankara 2, İstanbul 1."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli Şoför (DEST-ŞFR)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Erkek olmak.",
+      "En az D1 sınıfında, 01.01.2023 öncesinde alınmış geçerli sürücü belgesine sahip olmak.",
+      "En az 90 gün 8322.06 Makam Şoförü veya 8331.02 Şoför (Yolcu Taşıma) kodunda çalıştığını SGK hizmet dökümüyle belgelemek.",
+      "Vardiyalı çalışmaya engel durumu olmamak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (MHDS-1)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Kimya Mühendisliği lisans bölümünden ya da denkliği kabul edilen yurt dışı okullardan mezun olmak.",
+      "Atıksu arıtma tesislerinde Teknik Sorumlu olarak görev yapabilecek niteliklere sahip olmak.",
+      "Sürekli üretimde olan endüstriyel tesis veya atık su arıtma tesislerinde en az 1 yıl mesleki deneyimi belgelemek.",
+      "Atıksu arıtımı, arıtma prosesleri ve teknolojileri konularında bilimsel çalışmalarda bulunmak ve belgelemek.",
+      "Arazi ve şantiye şartlarında çalışmaya engel sağlık sorunu olmamak."
+     ]
+    }
+   ],
+   "toplam": 7,
+   "son_basvuru_tarihi": "2027-01-08",
+   "son_basvuru_saati": "18:00",
+   "baslangic_tarihi": "2026-12-25",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara",
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "Başvurular 25.12.2026 08:00 – 08.01.2027 18:00 arasında Kariyer Kapısı'ndan e-Devlet ile yapılır.",
+    "Adaylar yalnız öğrenim durumuna uyan tek bir pozisyona başvurabilir.",
+    "Büro Personeli ve Destek Personeli KPSS puan sırasıyla, Mühendis KPSS sıralamasındaki ilk 3 katı arasından sözlü sınavla alınır.",
+    "KPSS 2026 yılında yapılan sınavdan olmalıdır; başvurulan ilin merkez ve ilçelerinde çalışmayı kabul etmek gerekir."
+   ],
+   "ozet": "Döner Sermaye İşletmesi Merkez Müdürlüğü 7 sözleşmeli personel alacak: 2 büro personeli, 3 erkek destek personeli, 1 şoför, 1 kimya mühendisi. Başvuru 25 Aralık 2026 – 8 Ocak 2027, Kariyer Kapısı'ndan.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
    ]
   }
  },
