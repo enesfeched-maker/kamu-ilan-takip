@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T12:44:05+03:00",
+ "guncelleme": "2026-12-25T12:54:48+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -64476,6 +64476,7 @@
   "sbb-1def1b8d97a4370abc1083d3",
   "sbb-1feff93f0c39e7dd11ee0589",
   "sbb-20fbbd22c15a3e2797a5153b",
+  "sbb-218839a7f5950bd047fd7c34",
   "sbb-2244a2ef6d6890502149fd23",
   "sbb-2251787889c09f589aecebf0",
   "sbb-226aeec96041e044b1a942c5",
@@ -64756,9 +64757,7 @@
   "sbb-fefad4b939608db5c1d8a19c",
   "sbb-ffbba5c3ef2b2c84c00bb8e2"
  ],
- "telegram_bekleyen": [
-  "sbb-218839a7f5950bd047fd7c34"
- ],
+ "telegram_bekleyen": [],
  "telegram_yayin_surumu": 2,
  "telegram_mesajlari": {
   "csb-472497": 307,
@@ -64916,6 +64915,7 @@
   "sbb-1a48e05a28680fd52bcff652": 782,
   "sbb-1dc255df7337b5a3f78c2d17": 328,
   "sbb-1dd1ca7b5fb3f33eec72b68c": 697,
+  "sbb-218839a7f5950bd047fd7c34": 821,
   "sbb-2251787889c09f589aecebf0": 780,
   "sbb-24c9bb297ddcd48d3ccc1aa2": 363,
   "sbb-25dc07af54e14d911de09cb0": 302,
@@ -65069,7 +65069,7 @@
  },
  "telegram_toplu_hatirlatma_gunu": "2026-12-25",
  "telegram_aksam_gunu": "2026-12-24",
- "telegram_son_ilan": "2026-12-25T12:17:57+03:00",
+ "telegram_son_ilan": "2026-12-25T12:54:43+03:00",
  "telegram_hatirlatilan": [
   "[\"https://kariyerkapisi.gov.tr/IlanDetay?i=1f94b6b1-1143-4b0a-9d84-c7dcfa542586\", \"2026-09-30T13:00:00+03:00\"]",
   "[\"https://kariyerkapisi.gov.tr/IlanDetay?i=27cf966f-b2b9-4671-a21a-731cb060436a\", \"2026-09-29T13:00:00+03:00\"]",
