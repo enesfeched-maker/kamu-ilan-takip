@@ -3314,6 +3314,103 @@
    "puan_turleri": []
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=1606f1a2-d08b-4b51-8414-052dd4924818": {
+  "zaman": "2026-12-25T12:45:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "7e72798bdd28d7f0",
+  "baslik": "KÜLTÜR VE TURİZM BAKANLIĞI - KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Büro Personeli (BÜRO-PRS1)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İstanbul",
+     "kosullar": [
+      "Lisans düzeyinde İktisat, İşletme, Maliye, Muhasebe, Çalışma Ekonomisi ve Endüstri İlişkileri, Kamu Yönetimi veya Siyaset Bilimi ve Kamu Yönetimi bölümlerinden ya da denkliği YÖK'çe kabul edilen yurt dışı okullardan mezun olmak.",
+      "Seyahat etmesine engel hastalık ve benzeri durumu bulunmamak.",
+      "Gece ve gündüz, iç ve dış mekânda vardiyalı çalışmaya engel durumu olmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli — Erkek (TMZ-ERK)",
+     "adet": 3,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Ankara, İstanbul",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Erkek olmak.",
+      "En az fiilen 90 gün 9112.01, 9112.06 veya 9622.01 meslek kodlarında çalıştığını SGK hizmet dökümüyle belgelemek.",
+      "Gece ve gündüz, iç ve dış mekânda vardiyalı çalışmaya engel durumu olmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli — Şoför (DEST-ŞFR)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İstanbul",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Erkek olmak.",
+      "En az D1 sınıfında, 01.01.2023 öncesinde alınmış geçerli sürücü belgesine sahip olmak.",
+      "En az fiilen 90 gün 8322.06 Makam Şoförü veya 8331.02 Şoför (Yolcu Taşıma) meslek kodlarında çalıştığını SGK hizmet dökümüyle belgelemek."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Kimya) (MHDS-1)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Lisans düzeyinde Kimya Mühendisliği bölümünden ya da denkliği YÖK'çe kabul edilen yurt dışı okullardan mezun olmak.",
+      "Atıksu arıtma tesislerinde \"Teknik Sorumlu\" olarak görev yapabilecek niteliklere sahip olmak.",
+      "Atıksu arıtımı konularında bilimsel çalışmada bulunmak ve belgelemek.",
+      "Atık su veya katı atık tesislerinde en az 1 yıl mesleki deneyimi olmak ve belgelemek.",
+      "Arazi ve şantiye şartlarında çalışmaya engel sağlık sorunu bulunmamak."
+     ]
+    }
+   ],
+   "toplam": 7,
+   "son_basvuru_tarihi": "2027-01-08",
+   "son_basvuru_saati": "18:00",
+   "baslangic_tarihi": "2026-12-25",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara",
+    "İstanbul"
+   ],
+   "ortak_kosullar": [
+    "Yalnızca e-Devlet üzerinden Kariyer Kapısı'ndan elektronik başvuru yapılır; şahsen, posta veya e-posta kabul edilmez.",
+    "2026 KPSS (B) grubu puanına göre en yüksek puandan sıralanır.",
+    "Son başvuru tarihinde 18 yaşını tamamlamış olmak.",
+    "Başvurduğu ildeki bütün Bakanlık hizmet birimlerinde çalışmayı kabul etmek."
+   ],
+   "ozet": "Kültür ve Turizm Bakanlığı Döner Sermaye İşletmesi 7 sözleşmeli personel alacak: 2 büro personeli, 3 destek personeli, 1 şoför, 1 kimya mühendisi. Başvuru 25 Aralık 2026 – 8 Ocak 2027 arası Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=1610b4a4-0f83-48cb-bd45-9aba5f32b893": {
   "zaman": "2026-10-30T15:39:28+03:00",
   "surum": 4,
@@ -3973,6 +4070,122 @@
    ],
    "puan_turleri": [
     "P17"
+   ]
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=2f53c74a-2c45-4002-9d62-4c7a08b8bfff": {
+  "zaman": "2026-12-25T12:45:44+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "8985487463a5d4b8",
+  "baslik": "ŞIRNAK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis (Makine) — M-1",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Şırnak",
+     "kosullar": [
+      "Fakültelerin Makine Mühendisliği, Makine ve İmalat Mühendisliği, Makine ve Üretim Mühendisliği ile Makine ve Malzeme Mühendisliği lisans bölümlerinden birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Elektrik) — M-2",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Şırnak",
+     "kosullar": [
+      "Fakültelerin Elektrik Mühendisliği, Elektrik ve Elektronik Mühendisliği veya Elektrik-Elektronik Mühendisliği lisans bölümlerinden birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Koruma ve Güvenlik Görevlisi — Erkek (KG-1)",
+     "adet": 3,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "Şırnak",
+     "kosullar": [
+      "Herhangi bir önlisans programından mezun olmak.",
+      "Özel Güvenlik Görevlisi Kimlik Kartına sahip olmak; kartın geçerliliği son başvuru tarihinde en az 6 ay sürmek.",
+      "5188 sayılı Kanun'un 10. maddesindeki şartlara sahip olmak.",
+      "170 cm'den kısa boylu olmamak; boyun son iki rakamı ile kilo farkı en çok 15, en az 10 olmak.",
+      "24 saat esaslı vardiyalı, iç ve dış mekânda çalışmaya engel durumu olmamak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen — Erkek (T-1)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Şırnak",
+     "kosullar": [
+      "Ortaöğretim kurumlarının Elektrik-Elektronik Teknolojisi alanı ve dallarından ya da Endüstriyel Otomasyon Teknolojileri alanından mezun olmak.",
+      "Mesai dışı ve hafta sonu çalışmaya engel durumu olmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli — Erkek (DP-1)",
+     "adet": 5,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Şırnak",
+     "kosullar": [
+      "Ortaöğretim kurumlarından (lise ve dengi) mezun olmak.",
+      "1 Ocak 2000 öncesi doğumlu olmak.",
+      "7/24 vardiyalı, açık ve kapalı alanda çalışmaya engel sağlık sorunu bulunmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli — Kadın (DP-2)",
+     "adet": 5,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Şırnak",
+     "kosullar": [
+      "Ortaöğretim kurumlarından (lise ve dengi) mezun olmak.",
+      "1 Ocak 2000 öncesi doğumlu olmak.",
+      "7/24 vardiyalı, açık ve kapalı alanda çalışmaya engel sağlık sorunu bulunmamak."
+     ]
+    }
+   ],
+   "toplam": 16,
+   "son_basvuru_tarihi": "2027-01-11",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-25",
+   "kpss_gerekli": true,
+   "iller": [
+    "Şırnak"
+   ],
+   "ortak_kosullar": [
+    "Sınav yapılmaz; 2026 KPSS (B) grubu puan sıralaması esas alınır.",
+    "Yükseköğretim kurumlarında örgün eğitime devam ediyor olmamak.",
+    "Şahsen veya posta ile başvuru kabul edilmez."
+   ],
+   "ozet": "Şırnak Üniversitesi 16 sözleşmeli personel alacak: 2 mühendis, 3 koruma ve güvenlik görevlisi, 1 teknisyen, 10 destek personeli. Sınavsız, KPSS puanıyla alınır; son başvuru 11 Ocak 2027 saat 13:00.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
    ]
   }
  },
