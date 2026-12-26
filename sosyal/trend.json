@@ -104,7 +104,7 @@
    "sira": {
     "2026-12-16": 7,
     "2026-12-25": 8,
-    "2026-12-26": 7
+    "2026-12-26": 6
    }
   },
   "kpss sınavı ne zaman": {
@@ -112,14 +112,14 @@
    "sira": {
     "2026-12-16": 8,
     "2026-12-25": 9,
-    "2026-12-26": 8
+    "2026-12-26": 7
    }
   },
   "kpss ortaöğretim çıkmış sorular": {
    "ilk": "2026-12-16",
    "sira": {
     "2026-12-16": 9,
-    "2026-12-26": 9
+    "2026-12-26": 8
    }
   },
   "kpss tercih kılavuzu": {
@@ -373,7 +373,7 @@
     "2026-12-23": 8,
     "2026-12-24": 8,
     "2026-12-25": 6,
-    "2026-12-26": 4
+    "2026-12-26": 2
    }
   },
   "kpss tercih ne zaman ortaöğretim": {
@@ -1674,7 +1674,7 @@
     "2026-12-23": 3,
     "2026-12-24": 3,
     "2026-12-25": 3,
-    "2026-12-26": 3
+    "2026-12-26": 2
    }
   },
   "personel alımı ne zaman": {
@@ -3050,7 +3050,8 @@
     "2026-12-20": 2,
     "2026-12-21": 2,
     "2026-12-22": 2,
-    "2026-12-23": 2
+    "2026-12-23": 2,
+    "2026-12-26": 2
    }
   },
   "önlisans memur alımı": {
@@ -3959,7 +3960,7 @@
     "2026-12-16": 9,
     "2026-12-23": 9,
     "2026-12-24": 10,
-    "2026-12-26": 9
+    "2026-12-26": 8
    }
   },
   "personel alımı cumhurbaşkanlığı": {
@@ -4002,7 +4003,8 @@
     "2026-12-17": 10,
     "2026-12-19": 10,
     "2026-12-21": 10,
-    "2026-12-24": 10
+    "2026-12-24": 10,
+    "2026-12-26": 10
    }
   },
   "zabıta alımı izmir": {
@@ -4213,7 +4215,7 @@
     "2026-12-23": 9,
     "2026-12-24": 9,
     "2026-12-25": 10,
-    "2026-12-26": 10
+    "2026-12-26": 9
    }
   },
   "sağlık bakanlığı personel alımı": {
@@ -4691,7 +4693,8 @@
     "2026-12-22": 5,
     "2026-12-23": 5,
     "2026-12-24": 6,
-    "2026-12-25": 10
+    "2026-12-25": 10,
+    "2026-12-26": 9
    }
   },
   "kpss tercih kılavuzu 17 aralık 2026": {
@@ -7590,7 +7593,8 @@
   "içişleri bakanlığı personel alımı başvuru ne zaman": {
    "ilk": "2026-12-25",
    "sira": {
-    "2026-12-25": 10
+    "2026-12-25": 10,
+    "2026-12-26": 10
    }
   },
   "şırnak üniversitesi personel alımı şartları": {
@@ -7609,7 +7613,7 @@
   "kpss ortaöğretim ne zaman açıklanacak": {
    "ilk": "2026-12-26",
    "sira": {
-    "2026-12-26": 10
+    "2026-12-26": 9
    }
   },
   "kpss tercih sonuçları": {
@@ -7657,13 +7661,31 @@
   "işçi alımı son başvuru": {
    "ilk": "2026-12-26",
    "sira": {
-    "2026-12-26": 10
+    "2026-12-26": 8
    }
   },
   "kültür ve turizm bakanlığı personel alımı büro personeli": {
    "ilk": "2026-12-26",
    "sira": {
     "2026-12-26": 9
+   }
+  },
+  "kpss tercihleri nasıl yapılır": {
+   "ilk": "2026-12-26",
+   "sira": {
+    "2026-12-26": 10
+   }
+  },
+  "işçi alımı varmı": {
+   "ilk": "2026-12-26",
+   "sira": {
+    "2026-12-26": 7
+   }
+  },
+  "içişleri bakanlığı personel alımı sonuçları ne zaman açıklanacak": {
+   "ilk": "2026-12-26",
+   "sira": {
+    "2026-12-26": 4
    }
   }
  },
@@ -7902,8 +7924,8 @@
   }
  ],
  "son": {
-  "zaman": "2026-12-26T15:30:52+03:00",
-  "sorgu": 301,
+  "zaman": "2026-12-26T20:52:05+03:00",
+  "sorgu": 303,
   "okunamayan": 0,
   "trends": [],
   "secim": null,
@@ -7933,7 +7955,7 @@
     "ad": "KÜLTÜR VE TURİZM BAKANLIĞI",
     "sayfa": null,
     "veri": "2 açık ilan",
-    "puan": 18.3,
+    "puan": 18.2,
     "isaretler": {
      "yeni": "kültür ve turizm bakanlığı personel alımı"
     },
@@ -7945,7 +7967,27 @@
      "kültür ve turizm bakanlığı personel alımı başvuru",
      "kültür ve turizm bakanlığı personel alımı başvuru nasıl yapılır",
      "kültür ve turizm bakanlığı personel alımı şartları",
-     "kültür ve turizm bakanlığı personel alımı 25 aralık"
+     "kültür ve turizm bakanlığı personel alımı kariyer kapısı"
+    ]
+   },
+   {
+    "konu": "tercih:nasil",
+    "ad": "KPSS tercihi nasıl yapılır",
+    "sayfa": "rehber/kpss-tercih/",
+    "veri": "ÖSYM kılavuzu",
+    "puan": 16.2,
+    "isaretler": {
+     "yeni": "kpss tercihleri nasıl yapılır"
+    },
+    "uygun": true,
+    "tekrar": false,
+    "sorgular": [
+     "kpss tercih nasıl yapılır",
+     "kpss tercih nasıl yapılır 2026",
+     "kpss tercih başvuru nasıl yapılır",
+     "kpss tercih yaparken nelere dikkat edilmeli",
+     "kpss tercih nasıl yapılır 2026 ortaöğretim",
+     "kpss tercih siralamasi nasıl yapilmali"
     ]
    },
    {
@@ -7973,18 +8015,15 @@
     "ad": "KPSS tercih sonuçları",
     "sayfa": "rehber/kpss-yerlestirme-sonuclari/",
     "veri": "ÖSYM takvimi",
-    "puan": 52.9,
+    "puan": 40.6,
     "isaretler": {
      "yukseldi": "kpss tercih sonuçları ne zaman açıklanacak",
-     "yeni": "kpss tercih sonuçları",
      "takvim": "KPSS-2026/2 sonuçları bekleniyor"
     },
     "uygun": false,
     "tekrar": true,
     "sorgular": [
-     "kpss tercih sonuçları ne zaman açıklanacak",
-     "kpss tercih sonuçları",
-     "kpss tercih sonuçları ne zaman açıklanacak 2026"
+     "kpss tercih sonuçları ne zaman açıklanacak"
     ]
    },
    {
@@ -8013,19 +8052,19 @@
     "ad": "KPSS tercih kılavuzu",
     "sayfa": "rehber/kpss-tercih/",
     "veri": "ÖSYM kılavuzu",
-    "puan": 23.2,
+    "puan": 23.3,
     "isaretler": {
-     "yukseldi": "kpss tercih kılavuzu 2026 ne zaman açıklanacak"
+     "yukseldi": "kpss tercih kılavuzu ne zaman açıklanacak"
     },
     "uygun": false,
     "tekrar": true,
     "sorgular": [
      "kpss tercih kılavuzu",
-     "kpss tercih kılavuzu 2026 ne zaman açıklanacak",
+     "kpss tercih kılavuzu ne zaman açıklanacak",
      "kpss tercih kılavuzu nereden bakılır",
-     "kpss tercih kılavuzu ortaöğretim",
+     "kpss tercih kılavuzu 2026 ne zaman açıklanacak",
      "kpss ortaöğretim tercih kılavuzu",
-     "kpss tercih kılavuzu ne zaman yayınlanacak"
+     "kpss tercih kılavuzu ortaöğretim"
     ]
    },
    {
@@ -8033,7 +8072,7 @@
     "ad": "SAĞLIK BAKANLIĞI",
     "sayfa": null,
     "veri": "3 açık ilan",
-    "puan": 17.7,
+    "puan": 17.6,
     "isaretler": {
      "yukseldi": "işçi alımı sağlık bakanlığı başvuru"
     },
@@ -8118,24 +8157,6 @@
      "kpss şartsız memur alımı",
      "sözleşmeli personel alımı kpsssiz",
      "kpss şartsız alım yapan kurumlar"
-    ]
-   },
-   {
-    "konu": "liste:ortaogretim",
-    "ad": "memur alımı ortaöğretim",
-    "sayfa": "kamu-personel-alimi/lise-mezunu/",
-    "veri": "17 açık ilan",
-    "puan": 7.1,
-    "isaretler": {},
-    "uygun": false,
-    "tekrar": false,
-    "sorgular": [
-     "lise mezunu memur alımı",
-     "lise mezunu kamu personel alımı",
-     "lise mezunu memur alımı 2026",
-     "lise kpss memur alımı",
-     "lise mezunu memur alımı kpss taban puanları",
-     "memur alımı ortaöğretim"
     ]
    }
   ]
