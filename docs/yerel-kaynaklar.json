@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-26T11:21:38.929032+00:00",
+ "guncelleme": "2026-12-26T11:56:45.426083+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-26T11:22:31.516776+00:00",
+   "kontrol": "2026-12-26T11:57:32.988133+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -953,7 +953,7 @@
      "donem": "( 23 Aralık - 7 Ocak)",
      "baslangic_zaman": "2026-12-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-26T02:33:28+03:00",
+     "detay_guncelleme": "2026-12-26T14:56:53+03:00",
      "belge_ozeti": "0796d0a9abcbd29b9c17ea3cf7aeccbfd2e7eb3066553d56791d5a0784e3d540",
      "kaynaklar": [
       {
@@ -1286,7 +1286,7 @@
      "donem": "( 23 Aralık - 6 Ocak)",
      "baslangic_zaman": "2026-12-23T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-26T02:33:39+03:00",
+     "detay_guncelleme": "2026-12-26T14:57:04+03:00",
      "belge_ozeti": "61cb29208d10c89ed92f108255e1bd73bca52eb32862bbed28a66c129d009585",
      "kaynaklar": [
       {
@@ -1887,7 +1887,7 @@
      "donem": "( 21 Aralık - 5 Ocak)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-26T02:33:52+03:00",
+     "detay_guncelleme": "2026-12-26T14:57:17+03:00",
      "belge_ozeti": "4e76481ecec12957e274998d4605f64bdecb71985706f9a07c612710c80e56dd",
      "kaynaklar": [
       {
@@ -2162,7 +2162,7 @@
      "donem": "( 21 Aralık - 4 Ocak)",
      "baslangic_zaman": "2026-12-21T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-26T02:34:01+03:00",
+     "detay_guncelleme": "2026-12-26T14:57:25+03:00",
      "belge_ozeti": "6404c40a7e91b294313311e4288d780f7aea91eaa09408c2ac58fa6a8d35a8fd",
      "kaynaklar": [
       {
@@ -5224,7 +5224,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-26T11:22:41.928668+00:00",
+   "kontrol": "2026-12-26T11:57:35.738298+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -40316,6 +40316,69 @@
    "basvuru_notu": "",
    "detay_guncelleme": "2026-12-26T14:25:44+03:00",
    "kk_detay_surumu": 3
+  },
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=9ff8772a-9434-42fb-84ad-f8080f79640d": {
+   "kurum_logo": "https://kariyerkapisi.gov.tr/UPS/edb41e31-f3b8-4462-903f-461794d9c1e7.png",
+   "son_tarih": "2026-12-04",
+   "son_zaman": "2026-12-04T23:59:00+03:00",
+   "baslangic_zaman": "2026-11-30T09:30:00+03:00",
+   "yer": "İZMİR / KARABAĞLAR",
+   "kadro": "2 MÜHENDİS",
+   "ilan_turu": "Sözleşmeli Personel İlanları",
+   "ozet": "a) İlan edilen unvan için, mezun olunan okul itibarıyla öğrenim şartını taşımak ve bu öğrenimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS (B) grubu) alım yapılacak unvan karsısındaki puan türünden, belirtilen asgari KPSS puanını almış olmak,",
+   "sartlar": [
+    {
+     "kadro": "Çevre Mühendisi Alımı (2 Adet)",
+     "metin": "KPSS Taban Puanı: En az 60\nNiteliği: Çevre mühendisliği lisans programından mezun olmak ve en az (B) sınıfı sürücü belgesine sahip olmak."
+    }
+   ],
+   "sart_kadro_sayisi": 1,
+   "basvuru_notu": "a) Elektronik ortamda başvurular, 30/11/2026- 04/12/2026 tarihleri arasında istenilen belgeler eklenmek suretiyle e-Devlet Kapısı üzerinden “Karabağlar Belediye Başkanlığı – Kariyer Kapısı Kamu İşe Alım” hizmeti aracılığıyla veya “Kariyer Kapısı” https://kariyerkapisi.gov.tr internet adresinden yapılacaktır. Şahsen veya posta ile yapılan başvurular kabul edilmeyecektir.",
+   "detay_guncelleme": "2026-12-26T14:57:36+03:00",
+   "kk_detay_surumu": 3,
+   "kadro_ortak": [
+    [
+     "BAŞVURU GENEL ŞARTLARI",
+     [
+      "İlan edilen pozisyona atanmak için başvuracak adayların 657 sayılı Devlet Memurları Kanununun 40 ıncı maddesi ile 48 inci maddesinin (A) fıkrasında belirtilen aşağıdaki genel şartlara sahip olmaları gerekmektedir.",
+      "Türk vatandaşı olmak,",
+      "Kamu haklarından mahrum bulunmamak,",
+      "Türk Ceza Kanununun 53 üncü maddesinde belirtilen süreler geçmiş olsa bile; kasten işlenen bir suçtan dolayı bir yıl veya daha fazla süreyle hapis cezasına ya da affa uğramış olsa bile devletin güvenliğine karşı suçlar, Anayasal düzene ve bu düzenin işleyişine karşı suçlar, zimmet, irtikâp, rüşvet, hırsızlık, dolandırıcılık, sahtecilik, güveni kötüye kullanma, hileli iflas, ihaleye fesat karıştırma, edimin ifasına fesat karıştırma, suçtan kaynaklanan malvarlığı değerlerini aklama veya kaçakçılık suçlarından mahkûm olmamak,",
+      "Erkek adaylar için askerlik durumu itibariyle; askerlikle ilgisi bulunmamak veya askerlik çağına gelmemiş bulunmak ya da askerlik çağına gelmiş ise muvazzaf askerlik hizmetini yapmış yahut ertelenmiş veya yedek sınıfa geçirilmiş olmak,",
+      "Görevini devamlı yapmasına engel olabilecek akıl hastalığı bulunmamak,",
+      "İlan edilen pozisyonlar için aranan diğer başvuru şartlarını taşımak."
+     ]
+    ]
+   ],
+   "kadro_detay": [
+    {
+     "unvan": "Çevre Mühendisi Alımı (2 Adet)",
+     "adet": 2,
+     "iller": [
+      "İZMİR / KARABAĞLAR"
+     ],
+     "ogrenim": "",
+     "sinav": "",
+     "maddeler": [
+      "İzmir ili Karabağlar Belediye Başkanlığı bünyesinde 5393 sayılı Belediye Kanununun 49 uncu maddesi ile Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla, belirtilen boş pozisyona tam zamanlı 2 adet sözleşmeli personel alınacaktır.",
+      "Unvan: Mühendis (Çevre Mühendisi) Pozisyon Adedi: 2 Niteliği: Çevre mühendisliği lisans programından mezun olmak ve en az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Cinsiyet: Kadın / Erkek"
+     ],
+     "bolumler": [
+      [
+       "",
+       [
+        "İzmir ili Karabağlar Belediye Başkanlığı bünyesinde 5393 sayılı Belediye Kanununun 49 uncu maddesi ile Mahalli İdarelere İlk Defa Atanacaklara Dair Sınav ve Atama Yönetmeliği hükümlerine göre aşağıda unvanı, sınıfı, derecesi, adedi, nitelikleri, KPSS puan türü, KPSS taban puanı ve diğer şartları taşımak kaydıyla, belirtilen boş pozisyona tam zamanlı 2 adet sözleşmeli personel alınacaktır.",
+        "Unvan: Mühendis (Çevre Mühendisi) Pozisyon Adedi: 2 Niteliği: Çevre mühendisliği lisans programından mezun olmak ve en az (B) sınıfı sürücü belgesine sahip olmak.",
+        "Cinsiyet: Kadın / Erkek"
+       ]
+      ]
+     ]
+    }
+   ],
+   "belge_ogrenim": [
+    "lisans"
+   ]
   }
  },
  "logolar": {
