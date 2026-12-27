@@ -2614,6 +2614,55 @@
    ]
   }
  },
+ "csb-480083": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "3101e681a5c0d068",
+  "baslik": "ÇANDIR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 65,
+     "il": "Yozgat",
+     "kosullar": [
+      "Harita Mühendisliği, Jeodezi ve Fotogrametri Mühendisliği, Jeodezi ve Haritacılık, Geomatik Mühendisliği veya İnşaat Mühendisliği programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-02-04",
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": true,
+   "iller": [
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS P3 puanından en az 65 puan almış olmak.",
+    "Başvuru 1–4 Şubat 2027'de bilgi@candir.bel.tr adresine e-postayla, şahsen ya da iadeli taahhütlü postayla yapılır.",
+    "Sözlü sınav 25 Şubat 2027 saat 14:30'da Çandır Belediyesi'nde yapılır; başarı için en az 60 puan gerekir."
+   ],
+   "ozet": "Yozgat Çandır Belediyesi 1 sözleşmeli mühendis alacak (harita, jeodezi, geomatik veya inşaat mühendisliği mezunu). Başvuru 1–4 Şubat 2027 arasında yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d": {
   "zaman": "2026-12-24T10:42:46+03:00",
   "surum": 4,
@@ -3724,6 +3773,76 @@
     "lisans"
    ],
    "puan_turleri": []
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=222e49ae-d762-4b37-85ee-3c06c9487059": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "ae09189a1a80b188",
+  "baslik": "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis (Elektrik)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Tekirdağ",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin Elektrik Mühendisliği bölümünden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (Makine)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Tekirdağ",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin Makine Mühendisliği veya Makine ve İmalat Mühendisliği bölümlerinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mühendis (İnşaat)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Tekirdağ",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin İnşaat Mühendisliği bölümünden mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 12,
+   "son_basvuru_tarihi": "2027-02-05",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": true,
+   "iller": [
+    "Tekirdağ"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B grubu) puanı gerekir.",
+    "Başvuru yalnız e-Devlet'teki Kariyer Kapısı üzerinden yapılır; şahsen, kargo ya da postayla başvuru kabul edilmez."
+   ],
+   "ozet": "Tekirdağ Büyükşehir Belediyesi 12 memur mühendis alacak (4 elektrik, 4 makine, 4 inşaat). Başvuru 1–5 Şubat 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=23e7a18e-d4dc-4da0-b402-5048c419dd4f": {
@@ -11885,6 +12004,160 @@
    ]
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=e158058d-46df-47ab-9964-82895bb858f9": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "cc0c81277d261342",
+  "baslik": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - DHMİ - STAJYER HAVA TRAFİK KONTROLÖRÜ VE ASİSTAN HAVA TRAFİK KONTROLÖRÜ ALIM İLANI (ARALIK 2026)",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Asistan Hava Trafik Kontrolörü",
+     "adet": 11,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Fakülte veya 4 yıllık yüksekokul mezunu olmak.",
+      "Geçerli bir hava trafik kontrolör lisansına sahip olmak.",
+      "Son 5 yıl içinde İngilizce dil sınavından en az 'C' düzeyinde puan almış olmak (06.01.2022'den sonraki belgeler).",
+      "SHT-MED hükümlerine göre Sınıf 3 Sağlık Sertifikası almak."
+     ]
+    },
+    {
+     "unvan": "Stajyer Hava Trafik Kontrolörü",
+     "adet": 19,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Fakülte veya 4 yıllık yüksekokul mezunu olmak.",
+      "Kurs başlangıcı 03/05/2027 itibarıyla 27 yaşından gün almamış olmak (03/05/2001 ve sonrası doğumlu).",
+      "Son 5 yıl içinde İngilizce dil sınavından en az 'C' düzeyinde puan almış olmak (06.01.2022'den sonraki belgeler).",
+      "SHT-MED hükümlerine göre Sınıf 3 Sağlık Sertifikası almak.",
+      "Daha önce disiplin, başarısızlık veya idari nedenle kursla ya da Genel Müdürlükle ilişiği kesilmemiş olmak."
+     ]
+    }
+   ],
+   "toplam": 30,
+   "son_basvuru_tarihi": "2027-01-06",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": "2026-12-30",
+   "kpss_gerekli": true,
+   "iller": [
+    "Adıyaman",
+    "Elazığ",
+    "Erzurum",
+    "Gaziantep",
+    "Gümüşhane",
+    "Hakkari",
+    "Iğdır",
+    "Kars",
+    "Kütahya",
+    "Mardin",
+    "Trabzon",
+    "Van",
+    "Yozgat",
+    "İstanbul",
+    "Şanlıurfa",
+    "Şırnak"
+   ],
+   "ortak_kosullar": [
+    "KPSS P3 puanından en az 70 puan almış olmak.",
+    "Kadro sayısının 5 katı aday, en yüksek P3 puanından başlayarak sınava çağrılır.",
+    "Başvuru e-Devlet'teki Kariyer Kapısı üzerinden yapılır."
+   ],
+   "ozet": "DHMİ 11 asistan ve 19 stajyer hava trafik kontrolörü alacak (toplam 30). Başvuru 30 Aralık 2026 – 6 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=e2d24671-a4dc-414a-9e13-b3d048d1c770": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "3a26415a6343d83b",
+  "baslik": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - ARFF MEMURU ALIM İLANI (2026)",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "ARFF Memuru",
+     "adet": 52,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "İtfaiyecilik ve Yangın Güvenliği, İtfaiyecilik ve Sivil Savunma veya Sivil Savunma ve İtfaiyecilik ön lisans programlarından mezun olmak.",
+      "C veya CE sınıfı sürücü belgesine sahip olmak.",
+      "Erkeklerde en az 1,65 m, kadınlarda en az 1,60 m boyunda olmak; boy-kilo farkı (+/-) 10 kg'ı geçmemek.",
+      "Başvuru son gününde 30 yaşını doldurmamış olmak (07.01.1997 ve sonrası doğumlu).",
+      "Son 1 yıl içinde Kuruluşta ARFF Memuru olarak görev yapmamış olmak."
+     ]
+    }
+   ],
+   "toplam": 52,
+   "son_basvuru_tarihi": "2027-01-06",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": "2026-12-30",
+   "kpss_gerekli": true,
+   "iller": [
+    "Adıyaman",
+    "Ağrı",
+    "Bingöl",
+    "Elazığ",
+    "Erzurum",
+    "Çanakkale",
+    "Gümüşhane",
+    "Hakkari",
+    "Iğdır",
+    "Kars",
+    "Kastamonu",
+    "Mardin",
+    "Muş",
+    "Rize",
+    "Siirt",
+    "Sinop",
+    "Sivas",
+    "Şırnak",
+    "Tokat",
+    "Trabzon",
+    "Van",
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "KPSS P93 puanından en az 70 puan almış olmak.",
+    "Kadro sayısının 5 katı aday, en yüksek P93 puanından başlayarak yazılı sınava çağrılır.",
+    "Başvuru e-Devlet'teki Kariyer Kapısı üzerinden yapılır."
+   ],
+   "ozet": "DHMİ 22 ilde 52 ARFF memuru (havalimanı itfaiyecisi) alacak; itfaiyecilik ön lisans mezunları başvurabilir. Başvuru 30 Aralık 2026 – 6 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans"
+   ],
+   "puan_turleri": [
+    "P93"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=e4593a8e-7d37-47f6-b284-f40018c9b3b9": {
   "zaman": "2026-12-22T18:52:33+03:00",
   "surum": 4,
@@ -17199,6 +17472,96 @@
    ]
   }
  },
+ "sbb-262d539b3c1623db4fbe32c0": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "e820220ce4d8296e",
+  "baslik": "TÜRKİYE ŞEKER FABRİKALARI A.Ş. GENEL MÜDÜRLÜĞÜ - 50 ENGELLİ VE ESKİ HÜKÜMLÜ SÜREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Muhasebe Büro İşçisi (Engelli)",
+     "adet": 7,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "MEB onaylı Bilgisayarlı İşletmenliği Sertifikasına sahip olmak veya öğrenimde temel bilgi teknolojileri dersi aldığını transkriptle belgelendirmek.",
+      "SGK meslek kodu 9112.11 (Büro İşçisi) kapsamında toplam en az 2 yıl çalışmış olmak.",
+      "Engeline dair sağlık kurulu raporuna sahip olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Telefon Santral Operatörü (Engelli)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "MEB onaylı Bilgisayarlı İşletmenliği Sertifikasına sahip olmak veya öğrenimde temel bilgi teknolojileri dersi aldığını transkriptle belgelendirmek.",
+      "MEB onaylı Çağrı Merkezi Operatörlüğü Sertifikasına sahip olmak.",
+      "SGK 4223.02 veya 4222.02 kodu kapsamında toplam en az 2 yıl çalışmış olmak.",
+      "Engeline dair sağlık kurulu raporuna sahip olmak.",
+      "Yaş üst sınırı: 45."
+     ]
+    },
+    {
+     "unvan": "İnşaat Marangozu (Eski Hükümlü)",
+     "adet": 41,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Mobilya veya İnşaat alanında EML mezunu olmak ya da lise ve dengi mezunu olup bu alanda MEB onaylı Ustalık Belgesine ya da Mesleki Yeterlilik Belgesine sahip olmak.",
+      "Eski hükümlü tescil belgesine sahip olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    }
+   ],
+   "toplam": 50,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [
+    "Ağrı",
+    "Ankara",
+    "Burdur",
+    "Erciş",
+    "Ereğli",
+    "Eskişehir",
+    "Ilgın",
+    "Kars",
+    "Kastamonu",
+    "Malatya",
+    "Susurluk",
+    "Uşak",
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır; ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde duyurulur.",
+    "Alım il genelinde kura ile yapılır."
+   ],
+   "ozet": "Türkiye Şeker Fabrikaları 50 engelli ve eski hükümlü sürekli işçi alacak. Başvurular İŞKUR il/şube müdürlüklerine yapılır; ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-267a000ae26570448d5e5174": {
   "zaman": "2026-11-06T17:18:06+03:00",
   "surum": 4,
@@ -19701,6 +20064,66 @@
    ]
   }
  },
+ "sbb-554e9f70afcd4569eb373fd4": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "98f921fc19874183",
+  "baslik": "TÜRKİYE ŞEKER FABRİKALARI A.Ş. GENEL MÜDÜRLÜĞÜ - 9 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Meydan ve Sevk İşleri İşçisi (Meydan Malzeme Ambarı)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Köprülü Vinç Operatörü MYK onaylı Mesleki Yeterlilik Belgesine sahip olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Döküm İşçisi (Döküm Atölyesi)",
+     "adet": 7,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Döküm alanında MYK onaylı Mesleki Yeterlilik Belgesine sahip olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    }
+   ],
+   "toplam": 9,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır; ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde duyurulur.",
+    "Alım il genelinde kura ile yapılır."
+   ],
+   "ozet": "Türkiye Şeker Fabrikaları Ankara ve Turhal makina fabrikalarına 9 sürekli işçi alacak. Başvurular İŞKUR il/şube müdürlüklerine yapılır; ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-558ae765478b85ff72e149ab": {
   "zaman": "2026-12-25T10:11:54+03:00",
   "surum": 4,
@@ -20870,6 +21293,129 @@
    "puan_turleri": [
     "P3",
     "P93"
+   ]
+  }
+ },
+ "sbb-6c44f4c6086e07ee501e8492": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "4cfe58a2c11859b9",
+  "baslik": "GEBZE TEKNİK ÜNİVERSİTESİ - 6 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [
+   [
+    "son_tarih",
+    "2027-02-04",
+    "2027-01-13",
+    true
+   ],
+   [
+    "ogrenim",
+    [
+     "lisans",
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "lisans",
+     "ortaogretim"
+    ],
+    false
+   ],
+   [
+    "puan_turleri",
+    [
+     "P3",
+     "P93",
+     "P94"
+    ],
+    [
+     "P3",
+     "P94"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Destek Personeli (Kadın)",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise ve dengi) mezunu olmak.",
+      "Önlisans, lisans ya da lisansüstü mezunu veya yükseköğretim öğrencisi olmamak.",
+      "Başvuru son gününde 25 yaşını tamamlamış olmak (13 Ocak 2002 ve öncesi doğumlu)."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Erkek)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise ve dengi) mezunu olmak.",
+      "Önlisans, lisans ya da lisansüstü mezunu veya yükseköğretim öğrencisi olmamak.",
+      "Başvuru son gününde 25 yaşını tamamlamış olmak (13 Ocak 2002 ve öncesi doğumlu)."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Erkek) — Bina boyacılığı",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim (lise ve dengi) mezunu olmak.",
+      "Önlisans, lisans ya da lisansüstü mezunu veya yükseköğretim öğrencisi olmamak.",
+      "Bina boyacılığı alanında MEB onaylı kurs belgesine veya MYK mesleki yeterlilik belgesine sahip olmak.",
+      "Başvuru son gününde 25 yaşını tamamlamış olmak (13 Ocak 2002 ve öncesi doğumlu)."
+     ]
+    },
+    {
+     "unvan": "Büro Personeli",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Uluslararası İlişkiler, Siyaset Bilimi, Siyaset Bilimi ve Uluslararası İlişkiler, Siyaset Bilimi ve Kamu Yönetimi, Kamu Yönetimi, İktisat, Ekonomi, İşletme, Maliye veya Çalışma Ekonomisi ve Endüstri İlişkileri lisans programlarından birinden mezun olmak.",
+      "Başvuru son gününde 35 yaşını doldurmamış olmak (14 Ocak 1992 ve sonrası doğumlu)."
+     ]
+    }
+   ],
+   "toplam": 6,
+   "son_basvuru_tarihi": "2027-01-13",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-28",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "2026 KPSS puanı gerekir; lisans için P3, önlisans için P93, lise için P94.",
+    "Başvuru Kariyer Kapısı üzerinden yapılır; şahsen, postayla ya da e-postayla başvuru kabul edilmez.",
+    "Yalnız tek ilana başvurulabilir.",
+    "Sözlü sınav 3–4 Şubat 2027'de yapılır; başarı için en az 60 puan gerekir."
+   ],
+   "ozet": "Gebze Teknik Üniversitesi sözlü sınavla 6 sözleşmeli personel alacak (3 destek, 2 boyacı destek, 1 büro). Başvuru 28 Aralık 2026 – 13 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
    ]
   }
  },
@@ -25586,6 +26132,128 @@
    ]
   }
  },
+ "sbb-ca5d6db2a615e16e0a3f1247": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "57755fa7eed57e67",
+  "baslik": "UŞAK ÜNİVERSİTESİ - 15 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Büro Personeli",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Uşak",
+     "kosullar": [
+      "Herhangi bir lisans programından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 70,
+     "il": "Uşak",
+     "kosullar": [
+      "Ortaöğretim (lise) kurumlarının herhangi bir alanından mezun olmak.",
+      "Kazan Yakma ve Bakımı Ustalık Belgesine (3308 sayılı Kanun) sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Şoför)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 70,
+     "il": "Uşak",
+     "kosullar": [
+      "Ortaöğretim (lise) kurumlarının herhangi bir alanından mezun olmak.",
+      "Geçerli D sınıfı sürücü belgesine sahip olmak.",
+      "SGK dökümüyle belgelenmiş en az 2 yıl şoför deneyimi olmak."
+     ]
+    },
+    {
+     "unvan": "Sağlık Teknikeri (Ağız ve Diş Sağlığı)",
+     "adet": 5,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "Uşak",
+     "kosullar": [
+      "Ağız ve Diş Sağlığı ön lisans programından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Sağlık Teknikeri (Radyoloji)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "Uşak",
+     "kosullar": [
+      "Radyoloji, Tıbbi Görüntüleme Teknikleri ön lisans programından mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker",
+     "adet": 2,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": "Uşak",
+     "kosullar": [
+      "Bilgisayar Programcılığı, Siber Güvenlik Analistliği ve Operatörlüğü, Bilişim Güvenliği Teknolojisi, Büyük Veri Analistliği, Bilgisayar Teknolojisi veya Arka-Yüz Yazılım Geliştirme ön lisans programlarının birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen",
+     "adet": 2,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 70,
+     "il": "Uşak",
+     "kosullar": [
+      "Mesleki ve teknik ortaöğretimde İnşaat Teknolojisi alanının İnşaat Altyapı, İnşaat Üstyapı, Yapı Duvar ve Sıva Sistemleri, Yapı Duvarcılığı, Yapı Yüzey Kaplama veya Betonarme Yapı Sistemleri dallarından birinden mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 15,
+   "son_basvuru_tarihi": "2027-01-11",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-28",
+   "kpss_gerekli": true,
+   "iller": [
+    "Uşak"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS puanı en az 70 olmak; sınav yapılmaz, KPSS puan sırasına göre alınır.",
+    "Başvuru e-Devlet'teki Kariyer Kapısı üzerinden yapılır; yalnız tek kadroya başvurulabilir.",
+    "Başvuru 28 Aralık 2026 09:00 – 11 Ocak 2027 13:00 arasındadır.",
+    "Emekli ya da yaşlılık aylığı almıyor olmak."
+   ],
+   "ozet": "Uşak Üniversitesi KPSS puanıyla, sınavsız 15 sözleşmeli personel alacak (büro, destek, şoför, sağlık teknikeri, tekniker, teknisyen). Başvuru 28 Aralık 2026 – 11 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
+  }
+ },
  "sbb-cb1dabd3d5a39c985a7a28e9": {
   "zaman": "2026-12-17T16:38:49+03:00",
   "surum": 4,
@@ -26439,6 +27107,211 @@
    "puan_turleri": []
   }
  },
+ "sbb-d11d9ea588a575b2339b48f3": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "d09d1e7dcc61235b",
+  "baslik": "TÜRKİYE ŞEKER FABRİKALARI A.Ş. GENEL MÜDÜRLÜĞÜ - 200 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Bilgisayarlı Makine İmalatı Teknisyeni",
+     "adet": 20,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "EML (Endüstriyel Bakım Onarım veya Bilgisayarlı Makine İmalatı) mezunu olmak.",
+      "SGK meslek kodu 8160.39, 8161.34, 3115.41, 8121.81 veya 7223.97 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Elektrik Teknisyeni",
+     "adet": 29,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "EML (Elektrik Tesisatları ve Pano Montörlüğü) mezunu olmak.",
+      "SGK meslek kodu 3113.01 veya 3113.06 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Mekaniker (Buhar Kazanları)",
+     "adet": 21,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "EML (Yapı Tesisat Sistemleri veya Tesisat Teknolojisi ve İklimlendirme) mezunu olmak.",
+      "SGK meslek kodu 7233.14 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Endüstriyel Mekanik Teknisyeni",
+     "adet": 91,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "EML (Makine Bakım Onarım, Bilgisayarlı Makine İmalatı, Endüstriyel Kontrol, Endüstriyel Bakım Onarım, Mekatronik, Endüstriyel Otomasyon Teknolojileri veya Elektrik Tesisatları ve Pano Montörlüğü) mezunu olmak.",
+      "SGK meslek kodu 3115.08, 3115.02, 3115.74, 7233.43, 7421.26, 3119.20, 7411.01 veya 3115.42 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Buhar Kazanı Operatörü",
+     "adet": 3,
+     "ogrenim": "ilkogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az ilkokul ve dengi okul mezunu olmak.",
+      "MEB onaylı Tehlikeli ve Çok Tehlikeli İşlerde Termik Santral Kazan İşletmeci sertifikasına sahip olmak.",
+      "Yaş üst sınırı: 40."
+     ]
+    },
+    {
+     "unvan": "Metal Teknolojisi Teknisyeni",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "EML (Kaynakçılık, Elektrik Kaynağı, Metal Doğrama, Çelik Konstrüksiyon veya Metal İşleri) mezunu olmak.",
+      "SGK meslek kodu 3119.17 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Karbonizasyon İşçisi (Şeker Tasfiyesi)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul mezunu olmak.",
+      "SGK meslek kodu 8160.31 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "İş Makineleri Operatörü",
+     "adet": 19,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul mezunu olmak.",
+      "SGK meslek kodu 8342.33 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "MEB onaylı İş Makineleri Operatörlük sertifikasına sahip olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "İnşaat Teknisyeni",
+     "adet": 9,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul mezunu olmak.",
+      "SGK meslek kodu 3112.04 veya 3112.02 kapsamında toplam en az 1 yıl çalışmış olmak.",
+      "İnşaat alanında Mesleki Yeterlilik Belgesine veya MEB onaylı Ustalık Belgesine sahip olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Kazan Ateşçisi",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul mezunu olmak.",
+      "MEB onaylı Doğalgaz Yakıtlı Kalorifer Ateşçisi ve Merkezi İklimlendirme Sistemleri Bakımcısı sertifikalarına sahip olmak.",
+      "Yaş üst sınırı: 35."
+     ]
+    },
+    {
+     "unvan": "Servis Aracı Şoförü",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul mezunu olmak.",
+      "D sınıfı sürücü belgesi, SRC 1 belgesi, okul servisi sürücüleri sertifikası ve olumlu psikoteknik raporuna sahip olmak.",
+      "İlkyardım sertifikasına sahip olmak.",
+      "Yaş üst sınırı: 45."
+     ]
+    },
+    {
+     "unvan": "Tır Şoförü",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "CE sınıfı sürücü belgesine ve Kazıcı Yükleyici iş makinesi operatörlük belgesine sahip olmak.",
+      "Yaş üst sınırı: 45."
+     ]
+    }
+   ],
+   "toplam": 200,
+   "son_basvuru_tarihi": null,
+   "son_basvuru_saati": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [
+    "Ağrı",
+    "Ankara",
+    "Burdur",
+    "Elazığ",
+    "Erciş",
+    "Ereğli",
+    "Eskişehir",
+    "Ilgın",
+    "Kars",
+    "Kastamonu",
+    "Malatya",
+    "Susurluk",
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır; ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde duyurulur.",
+    "Alım il genelinde kura ile yapılır."
+   ],
+   "ozet": "Türkiye Şeker Fabrikaları 12 farklı kadroda 200 sürekli işçi alacak. Başvurular İŞKUR il/şube müdürlüklerine yapılır; ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-d174235c748d2741298002af": {
   "zaman": "2026-11-12T05:10:38+03:00",
   "surum": 4,
@@ -26858,6 +27731,223 @@
    "akademik": false,
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "sbb-d4c8354be20691909ce0c334": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "d41d22fbff6395d4",
+  "baslik": "STRATEJİ VE BÜTÇE BAŞKANLIĞI - 38 STRATEJİ VE BÜTÇE UZMAN YARDIMCISI ALACAK",
+  "farklar": [
+   [
+    "puan_turleri",
+    [
+     "P1",
+     "P12",
+     "P13",
+     "P14",
+     "P16",
+     "P19",
+     "P21",
+     "P29",
+     "P3",
+     "P31",
+     "P34",
+     "P36",
+     "P4",
+     "P7"
+    ],
+    [
+     "P1,P2,P3",
+     "P12,P13",
+     "P14,P15,P16",
+     "P19,P20,P21",
+     "P29,P30,P31",
+     "P34,P35,P36",
+     "P4,P5,P6,P7"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (İktisat)",
+     "adet": 7,
+     "ogrenim": "lisans",
+     "puan_turu": "P14,P15,P16",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "İktisat bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 140 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Maliye)",
+     "adet": 7,
+     "ogrenim": "lisans",
+     "puan_turu": "P19,P20,P21",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Maliye bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 140 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Kamu Yönetimi)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": "P29,P30,P31",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Kamu Yönetimi bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 80 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Uluslararası İlişkiler)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P34,P35,P36",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Uluslararası İlişkiler bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 40 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (İstatistik)",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P12,P13",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "İstatistik bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 60 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Hukuk)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P4,P5,P6,P7",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Hukuk bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 40 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Sosyoloji)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Sosyoloji bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 40 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Çevre Mühendisliği)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Çevre Mühendisliği bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 40 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Elektrik-Elektronik Mühendisliği)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Elektrik-Elektronik Mühendisliği bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 40 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Endüstri Mühendisliği)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Endüstri Mühendisliği bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 100 aday yazılı sınava girer."
+     ]
+    },
+    {
+     "unvan": "Strateji ve Bütçe Uzman Yardımcısı (Maden Mühendisliği)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Maden Mühendisliği bölümünden ya da YÖK'ün buna denk kabul ettiği bir bölümden mezun olmak.",
+      "YDS'den en az 70 puan almış olmak (veya ÖSYM'nin denk kabul ettiği dil sınavı).",
+      "KPSS puanı en az 70 olanlar arasında ilk 40 aday yazılı sınava girer."
+     ]
+    }
+   ],
+   "toplam": 38,
+   "son_basvuru_tarihi": "2027-01-11",
+   "son_basvuru_saati": "18:00",
+   "baslangic_tarihi": "2026-12-28",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "01/01/1992 ve sonrası doğmuş olmak (35 yaşını doldurmamış olmak).",
+    "2025 veya 2026 KPSS'lerinden birine girmiş olmak.",
+    "Başvuru yalnız sbb.gov.tr üzerinden elektronik yapılır; şahsen ya da postayla başvuru kabul edilmez.",
+    "Yazılı sınav 14 Şubat 2027'de Ankara'da yapılır."
+   ],
+   "ozet": "Strateji ve Bütçe Başkanlığı sınavla 38 uzman yardımcısı alacak. Başvurular 28 Aralık 2026 – 11 Ocak 2027 arasında sbb.gov.tr üzerinden yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P1,P2,P3",
+    "P12,P13",
+    "P14,P15,P16",
+    "P19,P20,P21",
+    "P29,P30,P31",
+    "P34,P35,P36",
+    "P4,P5,P6,P7"
+   ]
   }
  },
  "sbb-d568ee9cba7f99929eb258d5": {
@@ -27709,6 +28799,87 @@
    ],
    "puan_turleri": [
     "P3"
+   ]
+  }
+ },
+ "sbb-e55550772a6347e5ded47dea": {
+  "zaman": "2026-12-28T00:44:29+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "07b240c6d64488a2",
+  "baslik": "İÇİŞLERİ BAKANLIĞI - 20 İL PLANLAMA UZMAN YARDIMCISI ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "İl Planlama Uzman Yardımcısı (Siyasal Bilgiler, İktisat, İşletme, İktisadi ve İdari Bilimler Fakülteleri)",
+     "adet": 15,
+     "ogrenim": "lisans",
+     "puan_turu": "P33",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Siyasal Bilgiler, İktisat, İşletme veya İktisadi ve İdari Bilimler fakültelerinden ya da YÖK'ün buna denk kabul ettiği okullardan mezun olmak.",
+      "Adana, Aydın, Balıkesir, Bursa, Denizli, Diyarbakır, Erzurum, Eskişehir, Gaziantep, İstanbul, İzmir, Kayseri, Kocaeli, Konya, Manisa'da birer kadro."
+     ]
+    },
+    {
+     "unvan": "İl Planlama Uzman Yardımcısı (Hukuk Fakültesi)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P4",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Hukuk fakültesinden ya da YÖK'ün buna denk kabul ettiği okullardan mezun olmak.",
+      "Hatay, İstanbul, Kahramanmaraş, Malatya, Şanlıurfa'da birer kadro."
+     ]
+    }
+   ],
+   "toplam": 20,
+   "son_basvuru_tarihi": "2027-04-02",
+   "son_basvuru_saati": "16:00",
+   "baslangic_tarihi": "2027-03-29",
+   "kpss_gerekli": true,
+   "iller": [
+    "Adana",
+    "Aydın",
+    "Balıkesir",
+    "Bursa",
+    "Denizli",
+    "Diyarbakır",
+    "Erzurum",
+    "Eskişehir",
+    "Gaziantep",
+    "Hatay",
+    "İstanbul",
+    "İzmir",
+    "Kahramanmaraş",
+    "Kayseri",
+    "Kocaeli",
+    "Konya",
+    "Malatya",
+    "Manisa",
+    "Şanlıurfa"
+   ],
+   "ortak_kosullar": [
+    "01.01.1992'den sonra doğmuş olmak (35 yaşını doldurmamış olmak).",
+    "2025 veya 2026 KPSS'den istenen puan türünden en az 70 puan almış olmak.",
+    "En yüksek puandan başlayarak kadro sayısının 4 katı aday sözlü sınava girer; en çok 3 il/bölüm tercihi yapılır.",
+    "Başvuru yalnız e-Devlet üzerinden yapılır; sözlü sınav 6–7 Mayıs 2027'de Ankara'da yapılır."
+   ],
+   "ozet": "İçişleri Bakanlığı 19 ilde 20 il planlama uzman yardımcısı alacak (15'i işletme/iktisat/siyasal bilgiler, 5'i hukuk mezunu). Başvuru 29 Mart – 2 Nisan 2027 arasında e-Devlet'ten yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P33",
+    "P4"
    ]
   }
  },
