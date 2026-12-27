@@ -375,13 +375,31 @@
     },
     {
      "soru": "Trabzon Üniversitesi koruma ve güvenlik görevlisi alımı için son başvuru ne zaman?",
-     "cevap": "Son başvuru günü 4 Ocak 2027. Başvurular 21 Aralık 2026 – 4 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+     "cevap": "Son başvuru 4 Ocak 2027 saat 13.00'te biter. Başvurular Kariyer Kapısı'ndan yapılır.",
      "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b68c185-3965-4745-8d95-c855af9ef0ca",
-     "alinti": "Başvurular 21 Aralık 2026 – 4 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır."
+     "alinti": "son_zaman: 2027-01-04T13:00:00+03:00"
     }
    ],
    "neden": "\"önlisans memur alımı puanları\" ve \"ne zaman\" aramalarına, kaynaktaki açık önlisans ilanlarından puan ve tarih cevabı yazıldı.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "DHMİ ARFF memuru alımı için KPSS puanı kaç?",
+     "karar": "yayinla",
+     "neden": "Puan türü, en az puan ve sınav ilanın ortak şartlarında birebir yazıyor."
+    },
+    {
+     "soru": "Trabzon Üniversitesi koruma ve güvenlik görevlisi alımı için KPSS puanı kaç?",
+     "karar": "yayinla",
+     "neden": "P93 en az 70 şartı ilanın şartlar metninde birebir geçiyor."
+    },
+    {
+     "soru": "Trabzon Üniversitesi koruma ve güvenlik görevlisi alımı için son başvuru ne zaman?",
+     "karar": "duzelt",
+     "neden": "Başvuru son gün saat 13.00'te kapanıyor; bu saat eksikti, aday günün sonuna kadar sürdüğünü sanabilirdi."
+    }
+   ]
   }
  ]
 }
