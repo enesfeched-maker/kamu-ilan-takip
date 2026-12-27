@@ -352,6 +352,36 @@
    "sorular": [],
    "neden": "Aramalar kılavuzun nereden bulunacağını soruyor; kaynakta bunun cevabı yok, kılavuzun kadro ve süre bilgisi sayfada zaten soru olarak duruyor.",
    "durum": "atlandi"
+  },
+  {
+   "konu": "liste:onlisans",
+   "ad": "önlisans memur alımı",
+   "sayfa": "kamu-personel-alimi/onlisans-mezunu/",
+   "istek": "2026-12-27T15:30:56+03:00",
+   "tarih": "2026-12-27",
+   "bitis": "2027-01-04",
+   "sorular": [
+    {
+     "soru": "DHMİ ARFF memuru alımı için KPSS puanı kaç?",
+     "cevap": "KPSS P93 puan türünden en az 70 puan gerekir. Geçerli sınav 4 Ekim 2026 KPSS (ön lisans) sınavıdır.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=e2d24671-a4dc-414a-9e13-b3d048d1c770",
+     "alinti": "KPSS P93 puan türünden en az 70 puan; geçerli sınav 4 Ekim 2026 KPSS (ön lisans)."
+    },
+    {
+     "soru": "Trabzon Üniversitesi koruma ve güvenlik görevlisi alımı için KPSS puanı kaç?",
+     "cevap": "2026 KPSS P93 puan türünden en az 70 puan gerekir.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b68c185-3965-4745-8d95-c855af9ef0ca",
+     "alinti": "-2026 yılı KPSS Sınavından (P93) en az 70 (yetmiş) puan almış olmak."
+    },
+    {
+     "soru": "Trabzon Üniversitesi koruma ve güvenlik görevlisi alımı için son başvuru ne zaman?",
+     "cevap": "Son başvuru günü 4 Ocak 2027. Başvurular 21 Aralık 2026 – 4 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+     "kaynak": "https://kariyerkapisi.gov.tr/IlanDetay?i=8b68c185-3965-4745-8d95-c855af9ef0ca",
+     "alinti": "Başvurular 21 Aralık 2026 – 4 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır."
+    }
+   ],
+   "neden": "\"önlisans memur alımı puanları\" ve \"ne zaman\" aramalarına, kaynaktaki açık önlisans ilanlarından puan ve tarih cevabı yazıldı.",
+   "durum": "taslak"
   }
  ]
 }
