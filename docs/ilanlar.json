@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-28T15:57:33+03:00",
+ "guncelleme": "2026-12-28T16:29:14+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -65359,6 +65359,24 @@
    "kaynak_kimlikleri": [
     "https://kariyerkapisi.gov.tr/IlanDetay?i=9758d0b6-8dd1-4173-8648-1ca2ea23c417"
    ]
+  },
+  {
+   "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=37abbd01-8253-4af5-ba74-b4f851fe8c1a",
+   "baslik": "ADALET BAKANLIĞI - 2026 Yılı Açıktan İcra Müdür ve İcra Müdür Yardımcılığı Yazılı Sınav Sonuçları ve Belge Teslimine İlişkin Duyuru",
+   "kurum": "ADALET BAKANLIĞI",
+   "ilan_turu": "Belge Başvurusu İlanları",
+   "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=37abbd01-8253-4af5-ba74-b4f851fe8c1a",
+   "son_tarih": null,
+   "ilk_gorulme": "2026-12-28T16:25:58+03:00",
+   "kaynaklar": [
+    {
+     "ad": "Kariyer Kapısı",
+     "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=37abbd01-8253-4af5-ba74-b4f851fe8c1a"
+    }
+   ],
+   "kaynak_kimlikleri": [
+    "https://kariyerkapisi.gov.tr/IlanDetay?i=37abbd01-8253-4af5-ba74-b4f851fe8c1a"
+   ]
   }
  ],
  "telegram_gonderilen": [
@@ -66032,6 +66050,7 @@
   "sbb-ffbba5c3ef2b2c84c00bb8e2"
  ],
  "telegram_bekleyen": [
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=37abbd01-8253-4af5-ba74-b4f851fe8c1a",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=9758d0b6-8dd1-4173-8648-1ca2ea23c417"
  ],
  "telegram_yayin_surumu": 2,
@@ -66443,6 +66462,7 @@
   "https://kariyerkapisi.gov.tr/IlanDetay?i=324b137e-63a5-49ac-a384-3205bdc9ce21",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=362da3b6-7f28-42d7-abb0-fd8c9d7ceee2",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=378b8c4b-4957-4880-98fb-008725c4f164",
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=37abbd01-8253-4af5-ba74-b4f851fe8c1a",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=3b413041-ee84-4df1-994e-a41d7838ac79",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=4090b0da-b407-421a-945e-53d9400f3571",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746",
@@ -66478,16 +66498,11 @@
   "iskur-1d01f57db805b137ffb4d6f3",
   "iskur-1d09c7889f53e4e2d5106458",
   "iskur-1e2acfa8ac4efdbef5d7ce28",
-  "iskur-26a99415af5dc2074036f1b9",
   "iskur-2f9f8af77c3f0f5f7eba9633",
   "iskur-3b3b365f913bb1ad6108c912",
-  "iskur-40b22935e450ea8eb8928a34",
-  "iskur-61c6334ab87620adf8a2b1ed",
   "iskur-8bdad6390d230c804ff68aec",
-  "iskur-8e0689129dbc99dd99f13697",
   "iskur-c770464287f139b86ce9bfc2",
   "iskur-d62307f6a0191b81a18a7410",
-  "iskur-da0cb53d44e24e5475a1ac08",
   "iskur-f3c7382b30547d342cc01d0d",
   "iskur-ffab6091b5ff1a990fb82b84",
   "sbb-02e1ce8e568a724ccd5fc71a",
@@ -66582,7 +66597,7 @@
  ],
  "kaynak_durumlari": {
   "sbb": {
-   "kontrol": "2026-12-28T15:52:44+03:00",
+   "kontrol": "2026-12-28T16:25:57+03:00",
    "ilan_sayisi": 131,
    "hata_sayisi": 0,
    "yerel_kontrol": "2026-12-28T12:28:46.952984+00:00",
@@ -66591,18 +66606,19 @@
   "iskur": {
    "kontrol": "2026-12-28T15:53:42+03:00",
    "ilan_sayisi": 27,
-   "hata_sayisi": 0
+   "hata_sayisi": 1,
+   "son_deneme": "2026-12-28T16:25:58+03:00"
   },
   "csb": {
-   "kontrol": "2026-12-28T15:53:42+03:00",
+   "kontrol": "2026-12-28T16:25:58+03:00",
    "ilan_sayisi": 24,
    "hata_sayisi": 0,
    "yerel_kontrol": "2026-12-28T12:29:03.337650+00:00",
    "calisma_yeri": "yerel"
   },
   "kariyerkapisi": {
-   "kontrol": "2026-12-28T15:52:44+03:00",
-   "ilan_sayisi": 40,
+   "kontrol": "2026-12-28T16:25:57+03:00",
+   "ilan_sayisi": 41,
    "hata_sayisi": 0
   }
  }
