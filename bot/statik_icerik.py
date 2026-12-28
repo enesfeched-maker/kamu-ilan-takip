@@ -139,8 +139,6 @@ def tercih_metni(simdi):
 
 
 TERCIH_BAG = (('puanlar/', 'Tercih robotu (kutu)', 'Tercih robotu'), ('rehber/kpss-tercih/', 'Tercih rehberi (kutu)', 'Tercih nasıl yapılır?'))
-SONUC_BAG = (('rehber/kpss-yerlestirme-sonuclari/', 'Yerleştirme sonuçları (kutu)', 'Sonuçlar ne zaman?'),
-             ('puanlar/', 'Tercih robotu (kutu)', 'Tercih robotu'))
 PUAN_BAG = (('kpss-taban-puanlari/', 'Yeni taban puanları (kutu)', 'Taban puanları'),
             ('rehber/kpss-yerlestirme-sonuclari/', 'Yerleştirme sonuçları (kutu)', 'Yerleştiysen ne yapmalısın?'))
 
@@ -164,15 +162,14 @@ def _kutu(baslik, baglar):
 
 
 def sonuc_kutusu(simdi, docs=None):
-    """Tercihler bitince: 'sonuçlar bekleniyor' → 'açıklandı' → 'yeni taban puanları eklendi'; süresi dolunca boş metin."""
+    """Yeni dönemin taban puanları eklenince duyuru kutusu; öncesinde ve süresi dolunca boş metin.
+    'Sonuçlar bekleniyor' kutusu yok: sonuç açıklandığı gün bayat kalıyordu."""
     from rehberler import sonuc_durumu
     durum, d = sonuc_durumu(simdi, docs)
-    if not durum:
+    if durum != 'puanlar':
         return ''
     ad = d[0].replace('-', ' ', 1)
-    if durum == 'puanlar':
-        return _kutu(f'{ad} taban puanları eklendi', PUAN_BAG)
-    return _kutu(f'{ad} yerleştirme sonuçları ' + ('açıklandı' if durum == 'aciklandi' else 'bekleniyor'), SONUC_BAG)
+    return _kutu(f'{ad} taban puanları eklendi', PUAN_BAG)
 
 
 def tercih_yaz(metin, simdi, docs=None):
