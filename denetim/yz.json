@@ -23311,6 +23311,77 @@
    ]
   }
  },
+ "sbb-92c5534be6cdfd6350d536ce": {
+  "zaman": "2026-12-28T10:44:16+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "b590bddcb41c2c65",
+  "baslik": "BİLECİK İL ÖZEL İDARESİ - 4 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "İnşaat Mühendisi",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": "Bilecik",
+     "kosullar": [
+      "İnşaat Mühendisliği lisans programından veya denkliği YÖK tarafından kabul edilen yurt içi/yurt dışı programdan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Elektrik-Elektronik Mühendisi",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": "Bilecik",
+     "kosullar": [
+      "Elektrik-Elektronik Mühendisliği lisans programından veya denkliği YÖK tarafından kabul edilen yurt içi/yurt dışı programdan mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Mimar",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": "Bilecik",
+     "kosullar": [
+      "Mimarlık lisans programından veya denkliği YÖK tarafından kabul edilen yurt içi/yurt dışı programdan mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 4,
+   "son_basvuru_tarihi": "2027-02-12",
+   "son_basvuru_saati": "17:30",
+   "baslangic_tarihi": "2027-02-08",
+   "kpss_gerekli": true,
+   "iller": [
+    "Bilecik"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS'den ilgili puan türünden en az 60 puan almış olmak.",
+    "Arazide çalışmaya engel durumu olmadığını beyan etmek.",
+    "Başvuru: 8–12 Şubat 2027, e-posta (bilecik@bilecikozelidare.gov.tr), şahsen ya da iadeli taahhütlü posta ile.",
+    "Sözlü sınav 5 Mart 2027, saat 09:30."
+   ],
+   "ozet": "Bilecik İl Özel İdaresi 2 inşaat mühendisi, 1 elektrik-elektronik mühendisi ve 1 mimar alacak. Başvurular 8–12 Şubat 2027'de e-posta, şahsen veya posta ile yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "sbb-95069478a487e902808af609": {
   "zaman": "2026-11-16T19:13:41+03:00",
   "surum": 4,
