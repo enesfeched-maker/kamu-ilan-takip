@@ -18571,6 +18571,66 @@
    ]
   }
  },
+ "sbb-40538320df8169331f616529": {
+  "zaman": "2026-12-28T10:14:27+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "e4e3a46d01cc1b51",
+  "baslik": "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ - 48 SüREKLİ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Gemici",
+     "adet": 24,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul mezunu olmak.",
+      "Geçerliliği devam eden en az Usta Gemici ya da üst yeterliliğe sahip olmak.",
+      "Uluslararası kuralların gerektirdiği sertifikalara (STCW vb.) ve belgelere sahip olmak.",
+      "En az 3 yıl deniz hizmeti tecrübesine sahip olmak ve belgelemek."
+     ]
+    },
+    {
+     "unvan": "Yağcı",
+     "adet": 24,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "En az lise ve dengi okul mezunu olmak.",
+      "Geçerliliği devam eden en az Yağcı ya da üst yeterliliğe sahip olmak.",
+      "Uluslararası kuralların gerektirdiği sertifikalara (STCW vb.) ve belgelere sahip olmak.",
+      "En az 3 yıl deniz hizmeti tecrübesine sahip olmak ve belgelemek."
+     ]
+    }
+   ],
+   "toplam": 48,
+   "son_basvuru_tarihi": null,
+   "baslangic_tarihi": null,
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [
+    "İŞKUR'da ilan edilen talebin son başvuru tarihi itibariyle 36 yaşından gün almamış olmak.",
+    "Başvuru İŞKUR internet sitesinden ya da İş Kurumu Hizmet Merkezlerine şahsen yapılır; kuruma doğrudan başvuru geçersizdir.",
+    "Adaylar noter kurasıyla belirlenir; kura 17 Nisan 2027 saat 10:00'da Üsküdar/İstanbul'daki Genel Müdürlük yerleşkesinde yapılır."
+   ],
+   "ozet": "Kıyı Emniyeti Genel Müdürlüğü 24 gemici ve 24 yağcı olmak üzere 48 daimi işçi alacak. Başvurular İŞKUR üzerinden yapılır, adaylar noter kurasıyla belirlenir.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-408d0d4e8f68329f245717f2": {
   "zaman": "2026-12-02T14:49:44+03:00",
   "surum": 4,
