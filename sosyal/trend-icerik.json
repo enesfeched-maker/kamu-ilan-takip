@@ -411,7 +411,7 @@
    "sorular": [
     {
      "soru": "Türkiye Şeker Fabrikaları 9 işçi alımına nereden başvurulur?",
-     "cevap": "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır. Ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde duyurulur. Alım il genelinde kura ile yapılır.",
+     "cevap": "Başvurular İŞKUR il ve şube müdürlüklerine yapılır. Ayrıntılar İŞKUR sitesinde duyurulur. Alım il genelinde kura ile yapılır.",
      "kaynak": "sbb-554e9f70afcd4569eb373fd4",
      "alinti": "Başvurular Türkiye İş Kurumu il/şube müdürlüklerine yapılır; ayrıntılar 28 Aralık 2026'dan itibaren İŞKUR sitesinde duyurulur. | Alım il genelinde kura ile yapılır."
     },
@@ -423,7 +423,20 @@
     }
    ],
    "neden": "Personel alımı aramasına, kaynaktaki iki ilanın başvuru yeri ve kadro dağılımıyla cevap verdim.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "Türkiye Şeker Fabrikaları 9 işçi alımına nereden başvurulur?",
+     "karar": "duzelt",
+     "neden": "Bilgi kaynakla aynı; kurum adı halkın bildiği İŞKUR biçimiyle sadeleştirildi, gereksiz tarih çıkarıldı."
+    },
+    {
+     "soru": "Türkiye Şeker Fabrikaları 50 engelli ve eski hükümlü işçi alımında hangi kadrolar var?",
+     "karar": "yayinla",
+     "neden": "Kadro sayıları ve adları kaynaktaki kadro satırıyla birebir aynı, sayfada başka soru yok."
+    }
+   ]
   }
  ]
 }
