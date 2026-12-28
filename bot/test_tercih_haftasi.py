@@ -70,11 +70,11 @@ class SonucDonemi(Donem):
         ys.gecmis = lambda: []
         self.assertIsNone(ys.durum(an(3, 17))[0])
         self.assertEqual(ys.durum(an(3, 18))[0], 'bekleniyor')
-        self.assertIn('KPSS 2098/1 yerleştirme sonuçları bekleniyor</h2>', si.tercih_yaz(self.sayfa, an(3, 18)))
+        self.assertIn('<!--tercih--><!--/tercih-->', si.tercih_yaz(self.sayfa, an(3, 18)))   # beklerken kutu yok
         self.assertIsNone(ys.durum(an(5, 2))[0])   # 45 gün sonra kutu kalkar
         self.assertIn('<!--tercih--><!--/tercih-->', si.tercih_yaz(self.sayfa, an(5, 2)))
         ys.gecmis = lambda: [{'donem': 'KPSS-2098/1', 'bas': '2099-03-10', 'son': '2099-03-17', 'sonuc': '2099-03-27', 'tercih': 10, 'kontenjan': 5, 'yerlesen': 5}]
-        self.assertIn('sonuçları açıklandı</h2>', si.tercih_yaz(self.sayfa, an(3, 28)))
+        self.assertIn('<!--tercih--><!--/tercih-->', si.tercih_yaz(self.sayfa, an(3, 28)))
         with tempfile.TemporaryDirectory() as t:
             (Path(t) / 'puanlar').mkdir()
             (Path(t) / 'puanlar' / 'lisans.json').write_text('{"donemler":{"2098-1":[]}}', encoding='utf-8')
