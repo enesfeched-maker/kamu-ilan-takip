@@ -62,5 +62,5 @@ Bakım takvimi: tarayıcı GitHub anahtarı ~30 Aralık 2026 yenilenir; zamanlay
 
 ## Kararlar
 - Kanalı şimdilik BÖLME (az abone); etiketler + kişisel bot. Binlerce aboneden sonra düzeye göre kanallar.
-- GitHub Actions + Pages ile devam (ücretsiz). macOS runner Kariyer Kapısı erişimi için korunuyor.
+- GitHub Actions + Pages ile devam (ücretsiz). Tarama Linux'ta (ubuntu-latest) koşar; Kariyer Kapısı ayrıntı servisi GitHub'dan (macOS dahil) kapalı, ayrıntılar yerel tarayıcıdan gelir.
 - Site ve kanal resmi değildir; veriler resmi kaynaklardan, tahmin yok.

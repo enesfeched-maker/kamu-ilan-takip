@@ -35,8 +35,9 @@ concurrency:
 
 jobs:
   tara:
-    # macos-latest (arm64) kapasite sıkıntısında saatlerce iş almıyor; Intel macOS havuzu ayrı.
-    runs-on: macos-15-intel
+    # 29 Aralık 2026: macOS makineleri kapasite sıkıntısında iş almıyor, ağı da sık kopuyordu. Linux, Kariyer Kapısı listesine ve
+    # İŞKUR'a ulaşıyor; Kariyer Kapısı ayrıntıları ikisinden de okunamıyor, yerel tarayıcıdan geliyor (yerel-kaynaklar.json).
+    runs-on: ubuntu-latest
     # İki iş akışı da Pages'e yayın yapar; aynı anda yayın GitHub'da çakışır.
     concurrency:
       group: pages-3   # site-yayinla.yml ile aynı olmalı
@@ -68,7 +69,6 @@ jobs:
         with:
           path: ~/venv-bot
           key: venv-${{ runner.os }}-${{ runner.arch }}-py${{ steps.py.outputs.python-version }}-Pillow11.3.0-bs4.13.5-pypdf6.0.0-pdfplumber0.11.7
-      # macOS-intel'de cryptography (pdfplumber bağımlılığı) kaynaktan derlenir (~4 dk); bu yüzden venv önbelleğe alınır.
       - name: Görsel bağımlılığını kur
         run: |
           if [ ! -x ~/venv-bot/bin/python ]; then

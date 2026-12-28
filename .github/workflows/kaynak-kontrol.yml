@@ -6,43 +6,18 @@ on:
 permissions:
   contents: read
 jobs:
-  kontrol:
+  deneme:
     strategy:
       fail-fast: false
       matrix:
-        # Taramanın çalışabileceği makineler: hangisi Kariyer Kapısı ve İŞKUR'a ulaşıyor?
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-15-intel, macos-15, macos-14]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+        tur: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
-        with:
-          sparse-checkout: bot
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: '3.12'
-      - name: Resmi sayfalara erişimi doğrula
-        shell: bash
-        env:
-          PYTHONIOENCODING: utf-8
-          PYTHONPATH: bot
-        run: |
-          python - <<'PY'
-          import time, urllib.request, urllib.error
-          from resmi_ag import url_ac
-          UA = {'User-Agent': 'kamu-ilan-takip/1.0 (+https://kpsstercihi.com/)'}
-          def dene(ad, url, isaret, ac):
-              for tur in range(3):
-                  t = time.time()
-                  try:
-                      with ac(urllib.request.Request(url, headers=UA), timeout=20) as r:
-                          veri = r.read(1000000)
-                          print(ad, 'HTTP', r.status, 'BULUNDU', isaret in veri, len(veri), f'{time.time()-t:.1f}s', flush=True)
-                  except urllib.error.HTTPError as e:
-                      print(ad, 'HTTP', e.code, f'{time.time()-t:.1f}s', flush=True)
-                  except Exception as e:
-                      print(ad, type(e).__name__, str(e)[:120], f'{time.time()-t:.1f}s', flush=True)
-          dene('KK-RSS', 'https://kariyerkapisi.gov.tr/RSS', b'<item', url_ac)
-          dene('KK-API', 'https://api.kariyerkapisi.gov.tr/api/', b'', url_ac)
-          dene('ISKUR', 'https://www.iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/', b'svg-turkiye-haritasi', urllib.request.urlopen)
-          PY
+      - run: python -m pip install -q Pillow==11.3.0 beautifulsoup4==4.13.5 pypdf==6.0.0 pdfplumber==0.11.7
+      - run: python bot/ilan_bot.py --prepare
+      - run: python -c "import json;v=json.load(open('docs/ilanlar.json',encoding='utf-8'));print('KAYNAK',v['guncelleme'],json.dumps(v['kaynak_durumlari']),'BEKLEYEN',len(v['telegram_bekleyen']))"
