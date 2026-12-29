@@ -52,6 +52,20 @@ class PuanSayfalariTest(unittest.TestCase):
         self.assertIn('og:url', h)
         self.assertIn('../../../sayfa.css', h)
 
+    def test_hub_son_donemin_gercek_sayilari(self):
+        h = (self.k / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<h1>KPSS 2026/1 Taban Puanları ve En Düşük Atama Puanları</h1>', h)
+        self.assertIn('<dt>En düşük puan</dt><dd>71,23</dd>', h)
+        self.assertIn('<dt>En yüksek puan</dt><dd>88,10</dd>', h)
+        self.assertIn('2022/1 dönemine göre 7,83 yüksek', h)   # (71,2346+75+80)/3 − (70,5+72,25+60)/3
+        self.assertIn('data-ad="hemşire" data-k="2" data-m="71.2346 75.0"><th scope="row"><a href="lisans/hemsire/">Hemşire</a><small>2 kadro</small>', h)
+        self.assertIn('<th scope="row">Memur<small>1 kadro</small>', h)   # ayrıntı sayfası olmayan kadroda bağlantı yok
+        self.assertNotIn('data-ad="işçi"', h)   # son dönemde olmayan kadro tabloda yok
+        self.assertIn('data-alt="75" href="lisans/75-80-puan/" aria-label="75–80 puan: 1 kadro"', h)
+        for ad in ('taban.css', 'taban.js'):
+            self.assertIn(f'../{ad}?v={ps.HUB_SURUM}', h)
+            self.assertTrue((Path(__file__).resolve().parents[1] / 'docs' / ad).exists())
+
     def test_uzun_unvanda_baslik_ogrenim_duzeyini_korur(self):
         # 'Veri Hazırlama ve Kontrol İşletmeni' lisans ve önlisans sayfaları aynı <title>'ı alıyordu (düzey sondan kesiliyordu).
         import site_uret as su

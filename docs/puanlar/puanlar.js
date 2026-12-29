@@ -239,7 +239,10 @@ SEC['robot-bolum'].onAc=bolumListesiDoldur;
 $('robot-form').onsubmit=e=>{e.preventDefault();robotSinir=ROBOT_ILK;const p=parseFloat(String($('robot-puan').value).replace(',','.'));if(p>0)A('tikla',{a:'robot',x:duzey,n:Math.floor(p/5)*5});robot();};
 {
   const pr=profilOku(),kayitliDuzey=readStore('kit-puan-duzey','');
-  duzeyAc(pr?pr.ogrenim:PUAN_TURU[kayitliDuzey]?kayitliDuzey:'lisans').then(async()=>{
+  /* Taban puanları sayfasından gelen puan (#lisans-82,5) profilden önce gelir. */
+  const gelen=(typeof location!=='undefined'&&location.hash||'').match(/^#(lisans|onlisans|ortaogretim)-(\d{2,3}(?:[.,]\d{1,5})?)$/);
+  duzeyAc(gelen?gelen[1]:pr?pr.ogrenim:PUAN_TURU[kayitliDuzey]?kayitliDuzey:'lisans').then(async()=>{
+    if(gelen){$('robot-puan').value=gelen[2];robot();return;}
     /* Profil varsa robot sessizce doldurulur; açıklama kutusu gösterilmez (sade sayfa, 9 Ekim 2026). */
     if(!pr)return;
     /* Bölüm adı listedeki bir bölümle (büyük/küçük harf farkı gözetmeden) eşleşirse robota yazılır; profildeki iller de seçilir. */
