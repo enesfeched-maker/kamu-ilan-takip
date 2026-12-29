@@ -553,31 +553,123 @@ def kisa_bilgiler(docs):
     return sonuc
 
 
-def hub_sayfasi(base, ozetler, ilk_yil, son_yil, csv_satir=0):
-    """ozetler: [(duzey_slug, duzey_ad, kadro_unvan_sayisi, son_donem, [(unvan_adi, slug)])]."""
+HUB_SURUM = 1   # docs/taban.css ve docs/taban.js değişince artır
+HUB_SATIR = 12  # tabloda ilk açılışta görünen kadro; kalanı düğmeyle açılır (betik yoksa hepsi görünür)
+PUAN_TURU = {'lisans': 'P3', 'onlisans': 'P93', 'ortaogretim': 'P94'}
+
+
+def _yuzde(x, alt, ust):
+    return round(max(0, min(100, (x - alt) / (ust - alt) * 100)), 2)
+
+
+def _hub_dagilim(p):
+    """Son dönemde kadroların taban puana göre dağılımı; her sütun o aralığın 'bu puanla nereye atanılır' sayfasına gider."""
+    gruplar = araliklari_grupla(p['donemler'][p['son']])
+    if not gruplar:
+        return ''
+    en_cok = max(len(v) for v in gruplar.values())
+    sutun = ''
+    for a in range(min(gruplar), max(gruplar) + ARALIK, ARALIK):
+        n = len(gruplar.get(a, []))
+        ic = f'<b>{tam(n)}</b><i style="--o:{n / en_cok:.4f}"></i><span>{a}–{a + ARALIK}</span>'
+        etiket = f'aria-label="{a}–{a + ARALIK} puan: {tam(n)} kadro"'
+        sutun += (f'<a class="tp-sutun" data-alt="{a}" href="{p["slug"]}/{aralik_slug(a)}/" {etiket}>{ic}</a>' if a in p['araliklar']
+                  else f'<span class="tp-sutun" data-alt="{a}" role="img" {etiket}>{ic}</span>')
+    return (f'<div class="tp-grafik"><h3>Kaç kadro hangi puanla doldu?</h3><div class="tp-dagilim">{sutun}</div>'
+            '<p class="tp-alt">Sütuna dokun, o puandaki kadroları gör.</p></div>')
+
+
+def _hub_seyir(p):
+    """Dönem dönem ortalama taban puan çizgisi. Yazılar SVG dışında: dar ekranda küçülmez."""
+    nokta = [(d, statistics.fmean(m)) for d in sorted(p['donemler'], key=_donem_anahtar) if (m := _puanlar(p['donemler'][d], 'min'))]
+    if len(nokta) < 2:
+        return ''
+    alt, ust = min(v for _, v in nokta), max(v for _, v in nokta)
+    ust = ust if ust > alt else alt + 1
+    yer = [((i + .5) / len(nokta) * 100, 100 - _yuzde(v, alt, ust)) for i, (_, v) in enumerate(nokta)]
+    cizgi = ' '.join(f'{x:.2f},{y:.2f}' for x, y in yer)
+    noktalar = ''
+    for i, ((x, y), (_, v)) in enumerate(zip(yer, nokta)):   # yazı çizginin üstüne binmesin: çukurda alta, yokuşta sola, inişte sağa
+        once, sonra = nokta[i - 1][1] if i else None, nokta[i + 1][1] if i + 1 < len(nokta) else None
+        cukur = all(k is None or v < k for k in (once, sonra))
+        yon = 'cukur' if cukur else 'yokus' if sonra is not None and sonra > v else 'inis' if once is not None and sonra is not None and once > v else ''
+        noktalar += f'<li{f" class={chr(34)}{yon}{chr(34)}" if yon else ""} style="left:{x:.2f}%;top:{y:.2f}%"><b>{sayi(v, 1)}</b></li>'
+    eksen = ''.join(f'<span>{esc(donem_yaz(d)[2:])}</span>' for d, _ in nokta)
+    return (f'<div class="tp-grafik"><h3>Ortalama taban puan nasıl değişti?</h3><div class="tp-seyir"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polyline points="{cizgi}"/></svg><ul>{noktalar}</ul></div><div class="tp-eksen">{eksen}</div></div>')
+
+
+def _hub_tablo(p):
+    son, onceki = p['son'], p['onceki']
+    satirlar = [(u, d[son], d.get(onceki) or []) for u, d in p['grup'].items() if d.get(son)]
+    satirlar.sort(key=lambda s: (-sum(r.get('kontenjan') or 0 for r in s[1]), _kucuk(s[0])))
+    minler = _puanlar(p['donemler'][son], 'min')
+    alt = int(min(min(minler), 95) // 5 * 5) if minler else 50
+    govde = ''
+    for u, rows, eski in satirlar:
+        o, e, ad = _ozet(rows), _ozet(eski), baslik_hali(u)
+        ad_h = f'<a href="{p["slug"]}/{esc(p["sluglar"][u])}/">{esc(ad)}</a>' if u in p['sluglar'] else esc(ad)
+        bar = ''
+        if o['min'] is not None and o['max'] is not None:
+            sol, sag = _yuzde(o['min'], alt, 100), _yuzde(o['max'], alt, 100)
+            bar = f'<span class="tp-bar" aria-hidden="true"><i style="left:{sol:g}%;width:{max(sag - sol, 0):.2f}%"></i></span>'
+        m = ' '.join(str(x) for x in sorted(_puanlar(rows, 'min')))
+        govde += (f'<tr data-ad="{esc(_kucuk(ad))}" data-k="{o["kontenjan"]}" data-m="{m}"><th scope="row">{ad_h}<small>{tam(o["kadro"])} kadro</small></th>'
+                  f'<td class="tp-kont" data-et="Kontenjan">{tam(o["kontenjan"])}</td><td class="tp-min">{_p(o["min"])}</td><td class="tp-ara">{bar}</td>'
+                  f'<td class="tp-max">{_p(o["max"])}</td>'
+                  + (f'<td class="tp-eski{"" if e["min"] is not None else " bos"}" data-et="{esc(donem_yaz(onceki))} en düşük">{_p(e["min"])}</td>' if onceki else '') + '</tr>')
+    bas = ('<th scope="col">Kadro</th><th scope="col" class="tp-kont">Kontenjan</th><th scope="col" class="tp-min">En düşük puan</th><td></td>'
+           '<th scope="col" class="tp-max">En yüksek puan</th>' + (f'<th scope="col" class="tp-eski">{esc(donem_yaz(onceki))} en düşük</th>' if onceki else ''))
+    return ('<div class="tp-suz"><label><span class="sr-only">Kadro ara</span><input type="search" class="tp-ara-kutu" placeholder="Kadro ara: memur, mühendis…" autocomplete="off"></label>'
+            '<label class="tp-sira">Sırala<select><option value="k">Kontenjan: çoktan aza</option><option value="d">En düşük puan: düşükten</option>'
+            '<option value="y">En düşük puan: yüksekten</option><option value="a">Kadro adı: A–Z</option></select></label></div>'
+            f'<div class="tablo-kap"><table class="tp-tablo" data-alt="{alt}" data-ilk="{HUB_SATIR}"><thead><tr>{bas}</tr></thead><tbody>{govde}</tbody></table></div>'
+            f'<p class="tp-yok" hidden>Bu adla kadro yok.</p><button type="button" class="btn btn-ikinci tp-hepsi" hidden>{len(satirlar)} kadro adının hepsini göster</button>')
+
+
+def _hub_panel(p):
+    """Bir mezuniyetin bölümü: dört sayı, iki grafik, kadro tablosu."""
+    son, onceki, ad = p['son'], p['onceki'], p['ad']
+    o = _ozet(p['donemler'][son])
+    eski = _ozet(p['donemler'][onceki])['ort'] if onceki else None
+    degisim = ''
+    if o['ort'] is not None and eski is not None:
+        fark = round(o['ort'] - eski, 2)
+        degisim = f'{donem_yaz(onceki)} ile aynı' if fark == 0 else f'{donem_yaz(onceki)} dönemine göre {sayi(abs(fark))} {"yüksek" if fark > 0 else "düşük"}'
+    kutular = [('En düşük puan', _p(o['min']), ''), ('Ortalama taban', _p(o['ort']), degisim), ('En yüksek puan', _p(o['max']), ''),
+               ('Kontenjan', tam(o['kontenjan']), f'{tam(o["kadro"])} kadroda')]
+    sayilar = ''.join(f'<div><dt>{esc(a)}</dt><dd>{b}</dd>' + (f'<dd class="tp-ek">{esc(c)}</dd>' if c else '') + '</div>' for a, b, c in kutular)
+    grafik = _hub_dagilim(p) + _hub_seyir(p)
+    diger = f'<a href="{p["slug"]}/">Eski dönemlerle birlikte bütün {esc(ad.lower())} kadroları →</a>'
+    if p['bolum_n']:
+        diger += f'<a href="{p["slug"]}/bolumler/">Bölümüne göre {esc(ad.lower())} taban puanları →</a>'
+    return (f'<section class="tp-panel" id="{p["slug"]}" data-duzey="{p["slug"]}" aria-labelledby="tp-{p["slug"]}"><h2 id="tp-{p["slug"]}">KPSS {esc(ad)} Taban Puanları {esc(donem_yaz(son))}</h2>'
+            f'<dl class="tp-sayilar">{sayilar}</dl>' + (f'<div class="tp-grafikler">{grafik}</div>' if grafik else '')
+            + f'{_hub_tablo(p)}<p class="tp-diger">{diger}</p></section>')
+
+
+def hub_sayfasi(base, paneller, ilk_yil, son_yil, csv_satir=0):
+    """paneller: her mezuniyet için {'slug','ad','son','onceki','donemler','grup','sluglar','araliklar','bolum_n'}."""
     kok = '../'
-    kartlar = ''.join(
-        f'<li><a href="{s}/">KPSS {esc(ad)} taban puanları</a> — {tam(n)} kadro unvanı, son dönem {esc(donem_yaz(d))}</li>' for s, ad, n, d, _ in ozetler)
-    one_cikan = ''.join(
-        f'<h3>{esc(ad)} kadroları</h3><ul>' + ''.join(f'<li><a href="{s}/{esc(k)}/">KPSS {esc(u)} taban puanları</a></li>' for u, k in liste) + '</ul>'
-        for s, ad, _, _, liste in ozetler if liste)
-    son = donem_yaz(max((d for _, _, _, d, _ in ozetler), key=_donem_anahtar))
+    son = donem_yaz(max((p['son'] for p in paneller), key=_donem_anahtar))
     baslik = f'KPSS {son} Taban Puanları ve En Düşük Atama Puanları'
     aciklama = (f'KPSS {son} yerleştirme taban puanları: lisans, önlisans ve ortaöğretim kadrolarının en düşük ve en yüksek atama puanları, '
                 f'{ilk_yil}–{son_yil} karşılaştırmasıyla.')
-    giris = (f'KPSS merkezi yerleştirmede kadrolara atanan adayların en düşük ve en yüksek puanlarını {ilk_yil}–{son_yil} dönemleri için '
-             f'kadro (ünvan) bazında inceleyin. Tercih döneminde hangi puanın hangi kadroya yettiğini geçmiş yıllarla karşılaştırmak için kullanışlıdır.')
-    icerik = (_hero(_crumbs(kok, [('KPSS Taban Puanları', None)]), baslik, giris)
-              + f'<main id="icerik" class="wrap kp-main"><section class="bolum"><div class="bolum-bas"><h2>Mezuniyete göre taban puanları</h2></div><ul>{kartlar}</ul>'
-              f'<p><a href="{kok}puanlar/">Puanını gir, hangi kadrolara yettiğini gör: tercih robotu →</a></p>'
-              f'<p><a href="{kok}analiz/">Puan istatistikleri: değişim, il il karşılaştırma, kadro sıralaması →</a></p>'
-              f'<p><a href="{kok}il/">İllere göre açık ilanlar ve taban puanları →</a></p></section>'
-              + (f'<section class="bolum"><div class="bolum-bas"><h2>En çok yerleştirme yapılan kadrolar</h2></div>{one_cikan}</section>' if one_cikan else '')
-              + (f'<section class="bolum"><div class="bolum-bas"><h2>Tabloyu indir</h2></div><p>{ilk_yil}–{son_yil} arasındaki {tam(csv_satir)} kadro: kurum, il, kontenjan, '
-                 f'en düşük ve en yüksek puan, nitelik kodları. Kaynak: ÖSYM yerleştirme sonuçları.</p>'
-                 f'<p><a href="{CSV_ADI}" download data-a="tikla" data-a-x="csv">Excel’de açılan tabloyu indir (CSV)</a></p>'
-                 f'<p>Haberinde ya da çalışmanda kullanabilirsin; kaynak olarak KPSS Tercihi’ni (kpsstercihi.com) göster.</p></section>' if csv_satir else '')
-              + '</main>')
+    dugme = ''.join(f'<a class="tab" href="#{p["slug"]}" data-duzey="{p["slug"]}">{esc(p["ad"])}<small>({PUAN_TURU[p["slug"]]})</small></a>' for p in paneller)
+    hero = (f'<section class="kp-hero tp-hero"><div class="wrap">{_crumbs(kok, [("KPSS Taban Puanları", None)])}<h1>{esc(baslik)}</h1>'
+            f'<div class="tp-arac"><nav class="tp-duzey" aria-label="Mezuniyet">{dugme}</nav>'
+            '<form class="tp-form" hidden><label for="tp-puan">KPSS puanın</label><input id="tp-puan" type="text" inputmode="decimal" placeholder="ör. 82,5" autocomplete="off" maxlength="9"></form>'
+            '<p class="tp-sonuc" aria-live="polite" hidden></p></div></div></section>')
+    kart = [('puanlar/', 'Tercih robotu', 'Puanına, bölümüne ve iline göre kadroları listele.'),
+            ('analiz/', 'Puan istatistikleri', 'Dönem değişimi ve kadro puan sıralaması.'),
+            ('il/', 'İl il taban puanları', 'İlindeki kadrolar ve açık ilanlar.')]
+    kartlar = ''.join(f'<a class="tp-kart" href="{kok}{h}"><strong>{a}</strong><span>{b}</span></a>' for h, a, b in kart)
+    if csv_satir:
+        kartlar += (f'<a class="tp-kart" href="{CSV_ADI}" download data-a="tikla" data-a-x="csv"><strong>Excel tablosunu indir</strong>'
+                    f'<span>{ilk_yil}–{son_yil} arasındaki {tam(csv_satir)} kadro (CSV).</span></a>')
+    icerik = (f'<link rel="stylesheet" href="{kok}taban.css?v={HUB_SURUM}">{hero}<main id="icerik" class="wrap kp-main tp-main">'
+              + ''.join(_hub_panel(p) for p in paneller)
+              + f'<nav class="tp-kartlar" aria-label="İlgili sayfalar">{kartlar}</nav></main><script src="{kok}taban.js?v={HUB_SURUM}"></script>')
     kirinti = [('Ana sayfa', base), ('KPSS Taban Puanları', base + KLASOR + '/')]
     return _sayfa(base, '', 1, baslik, aciklama, kirinti, icerik)
 
@@ -906,7 +998,7 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
         return []
     yillar = [_donem_anahtar(d)[0] for _, v in veriler.values() for d in v['donemler']]
     ilk_yil, son_yil = min(yillar), max(yillar)
-    adresler, ozetler, bolum_basliklari = [], [], set()
+    adresler, paneller, bolum_basliklari = [], [], set()
     kok_url = base + KLASOR + '/'
     for slug, (ad, veri) in veriler.items():
         grup = unvanlari_grupla(veri)
@@ -942,11 +1034,11 @@ def puan_sayfalarini_uret(docs, base, ilanlar=None, sayfali=None, noindex=None, 
         _degisim_yaz(url, acik_d)
         _yaz(docs, slug, h)
         adresler.insert(0, url)
-        en_cok = sorted(sluglar, key=lambda u: (-sum(len(r) for r in grup[u].values()), _kucuk(u)))[:10]
-        ozetler.append((slug, ad, len(grup), son_donem, [(baslik_hali(u), sluglar[u]) for u in en_cok]))
-    if not ozetler:
+        paneller.append({'slug': slug, 'ad': ad, 'son': son_donem, 'onceki': sirali_d[-2] if len(sirali_d) >= 2 else None, 'donemler': veri['donemler'],
+                         'grup': grup, 'sluglar': sluglar, 'araliklar': araliklar, 'bolum_n': bolum_n})
+    if not paneller:
         return []
-    url, h = hub_sayfasi(base, ozetler, ilk_yil, son_yil, csv_satir)
+    url, h = hub_sayfasi(base, paneller, ilk_yil, son_yil, csv_satir)
     _yaz(docs, '', h)
     (docs / KLASOR / CSV_ADI).write_bytes(csv_ham.encode('utf-8-sig'))
     return [url] + adresler
