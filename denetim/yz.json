@@ -4241,11 +4241,11 @@
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=2f53c74a-2c45-4002-9d62-4c7a08b8bfff": {
-  "zaman": "2026-12-25T12:45:44+03:00",
+  "zaman": "2026-12-29T21:36:45+03:00",
   "surum": 4,
   "model": "claude",
   "kaynak": "metin",
-  "imza": "8985487463a5d4b8",
+  "imza": "3e60d580993f130a",
   "baslik": "ŞIRNAK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
   "farklar": [],
   "yz": {
@@ -4258,7 +4258,8 @@
      "en_dusuk_puan": 70,
      "il": "Şırnak",
      "kosullar": [
-      "Fakültelerin Makine Mühendisliği, Makine ve İmalat Mühendisliği, Makine ve Üretim Mühendisliği ile Makine ve Malzeme Mühendisliği lisans bölümlerinden birinden mezun olmak."
+      "Makine Mühendisliği, Makine ve İmalat Mühendisliği, Makine ve Malzeme Mühendisliği lisans bölümlerinden birinden mezun olmak.",
+      "2026 KPSS P3 puan türünden en az 70 puan almak."
      ]
     },
     {
@@ -4269,7 +4270,8 @@
      "en_dusuk_puan": 70,
      "il": "Şırnak",
      "kosullar": [
-      "Fakültelerin Elektrik Mühendisliği, Elektrik ve Elektronik Mühendisliği veya Elektrik-Elektronik Mühendisliği lisans bölümlerinden birinden mezun olmak."
+      "Elektrik Mühendisliği, Elektrik ve Elektronik Mühendisliği ya da Elektrik-Elektronik Mühendisliği lisans bölümlerinden birinden mezun olmak.",
+      "2026 KPSS P3 puan türünden en az 70 puan almak."
      ]
     },
     {
@@ -4281,10 +4283,8 @@
      "il": "Şırnak",
      "kosullar": [
       "Herhangi bir önlisans programından mezun olmak.",
-      "Özel Güvenlik Görevlisi Kimlik Kartına sahip olmak; kartın geçerliliği son başvuru tarihinde en az 6 ay sürmek.",
-      "5188 sayılı Kanun'un 10. maddesindeki şartlara sahip olmak.",
-      "170 cm'den kısa boylu olmamak; boyun son iki rakamı ile kilo farkı en çok 15, en az 10 olmak.",
-      "24 saat esaslı vardiyalı, iç ve dış mekânda çalışmaya engel durumu olmamak."
+      "Geçerli Özel Güvenlik Görevlisi Kimlik Kartı olmak (son başvuruda en az 6 ay geçerli).",
+      "Erkek olmak; 5188 sayılı Kanun'un 10. maddesindeki şartları taşımak."
      ]
     },
     {
@@ -4295,8 +4295,8 @@
      "en_dusuk_puan": 60,
      "il": "Şırnak",
      "kosullar": [
-      "Ortaöğretim kurumlarının Elektrik-Elektronik Teknolojisi alanı ve dallarından ya da Endüstriyel Otomasyon Teknolojileri alanından mezun olmak.",
-      "Mesai dışı ve hafta sonu çalışmaya engel durumu olmamak."
+      "Ortaöğretimde Elektrik-Elektronik Teknolojisi ya da Endüstriyel Otomasyon Teknolojileri alanı mezunu olmak.",
+      "Mesai dışı ve hafta sonu çalışmaya engeli olmamak."
      ]
     },
     {
@@ -4307,9 +4307,9 @@
      "en_dusuk_puan": 60,
      "il": "Şırnak",
      "kosullar": [
-      "Ortaöğretim kurumlarından (lise ve dengi) mezun olmak.",
+      "Lise ve dengi okul mezunu olmak.",
       "1 Ocak 2000 öncesi doğumlu olmak.",
-      "7/24 vardiyalı, açık ve kapalı alanda çalışmaya engel sağlık sorunu bulunmamak."
+      "7/24 vardiyalı çalışmaya engel sağlık sorunu olmamak."
      ]
     },
     {
@@ -4320,9 +4320,9 @@
      "en_dusuk_puan": 60,
      "il": "Şırnak",
      "kosullar": [
-      "Ortaöğretim kurumlarından (lise ve dengi) mezun olmak.",
+      "Lise ve dengi okul mezunu olmak.",
       "1 Ocak 2000 öncesi doğumlu olmak.",
-      "7/24 vardiyalı, açık ve kapalı alanda çalışmaya engel sağlık sorunu bulunmamak."
+      "7/24 vardiyalı çalışmaya engel sağlık sorunu olmamak."
      ]
     }
    ],
@@ -4335,11 +4335,13 @@
     "Şırnak"
    ],
    "ortak_kosullar": [
-    "Sınav yapılmaz; 2026 KPSS (B) grubu puan sıralaması esas alınır.",
-    "Yükseköğretim kurumlarında örgün eğitime devam ediyor olmamak.",
-    "Şahsen veya posta ile başvuru kabul edilmez."
+    "2026 KPSS (B) grubu: lisans için P3, önlisans için P93, ortaöğretim için P94 puanı.",
+    "Yükseköğretimde örgün eğitime devam etmiyor olmak.",
+    "Emeklilik veya yaşlılık aylığı almıyor olmak.",
+    "Koruma ve güvenlik adayları: en az 170 cm boy ve boy-kilo şartı.",
+    "Sınav yok; KPSS puan sırasına göre alınır. Şahsen ya da posta ile başvuru kabul edilmez."
    ],
-   "ozet": "Şırnak Üniversitesi 16 sözleşmeli personel alacak: 2 mühendis, 3 koruma ve güvenlik görevlisi, 1 teknisyen, 10 destek personeli. Sınavsız, KPSS puanıyla alınır; son başvuru 11 Ocak 2027 saat 13:00.",
+   "ozet": "Şırnak Üniversitesi 16 sözleşmeli personel alacak: 2 mühendis, 3 koruma ve güvenlik görevlisi, 1 teknisyen, 10 destek personeli. Son başvuru 11 Ocak 2027, saat 13.00.",
    "okunabilirlik": "iyi",
    "akademik": false,
    "iptal_veya_duzeltme": false,
@@ -11131,6 +11133,89 @@
    "ortak_kosullar": []
   }
  },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=bb42eb01-c598-4aa6-97dc-8bcf885b65eb": {
+  "zaman": "2026-12-29T21:36:45+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "b09469c50cc44424",
+  "baslik": "HAZİNE VE MALİYE BAKANLIĞI - HAZİNE VE MALİYE BAKANLIĞI-HAZİNE VE MALİYE UZMAN YARDIMCILIĞI GİRİŞ SINAVI DUYURUSU",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı — Alan-1 Genel",
+     "adet": 36,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "Alana uygun öğrenim şartı ilandaki tabloda yazıyor; tablo metne alınamadı.",
+      "KPSS puan türlerinden herhangi birinden en az 75 puan almak."
+     ]
+    },
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı — Alan-2 Hukuk",
+     "adet": 16,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "Alana uygun öğrenim şartı ilandaki tabloda yazıyor; tablo metne alınamadı.",
+      "KPSS puan türlerinden herhangi birinden en az 75 puan almak."
+     ]
+    },
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı — Alan-3 İktisat",
+     "adet": 9,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "Alana uygun öğrenim şartı ilandaki tabloda yazıyor; tablo metne alınamadı.",
+      "KPSS puan türlerinden herhangi birinden en az 75 puan almak."
+     ]
+    },
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı — Alan-4 Endüstri Mühendisliği/İstatistik",
+     "adet": 13,
+     "ogrenim": "lisans",
+     "puan_turu": null,
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "Alana uygun öğrenim şartı ilandaki tabloda yazıyor; tablo metne alınamadı.",
+      "KPSS puan türlerinden herhangi birinden en az 75 puan almak."
+     ]
+    }
+   ],
+   "toplam": 74,
+   "son_basvuru_tarihi": "2027-01-22",
+   "son_basvuru_saati": "18:00",
+   "baslangic_tarihi": "2027-01-11",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "01/01/1992 ve sonrası doğumlu olmak (35 yaşını doldurmamış olmak).",
+    "2025 veya 2026 KPSS'ye girmiş olmak.",
+    "Son 5 yılda YDS/e-YDS İngilizce'den en az 70 puan almak (ya da denk belge).",
+    "Giriş sınavına iki defadan fazla katılmamış olmak.",
+    "Başvuru e-Devlet'ten Kariyer Kapısı ya da e-insan üzerinden yapılır; bir alana başvurulabilir."
+   ],
+   "ozet": "Hazine ve Maliye Bakanlığı 74 uzman yardımcısı alacak (4 alan). Başvurular 11–22 Ocak 2027'de Kariyer Kapısı üzerinden elektronik yapılır.",
+   "okunabilirlik": "kismi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": []
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=bbb712a1-b716-42c9-b235-b8eee837643f": {
   "zaman": "2026-10-31T01:13:12+03:00",
   "surum": 4,
@@ -12254,11 +12339,11 @@
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=e158058d-46df-47ab-9964-82895bb858f9": {
-  "zaman": "2026-12-28T00:44:29+03:00",
+  "zaman": "2026-12-29T21:36:45+03:00",
   "surum": 4,
   "model": "claude",
   "kaynak": "metin",
-  "imza": "cc0c81277d261342",
+  "imza": "64e18d9b8122af31",
   "baslik": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - DHMİ - STAJYER HAVA TRAFİK KONTROLÖRÜ VE ASİSTAN HAVA TRAFİK KONTROLÖRÜ ALIM İLANI (ARALIK 2026)",
   "farklar": [],
   "yz": {
@@ -12273,8 +12358,7 @@
      "kosullar": [
       "Fakülte veya 4 yıllık yüksekokul mezunu olmak.",
       "Geçerli bir hava trafik kontrolör lisansına sahip olmak.",
-      "Son 5 yıl içinde İngilizce dil sınavından en az 'C' düzeyinde puan almış olmak (06.01.2022'den sonraki belgeler).",
-      "SHT-MED hükümlerine göre Sınıf 3 Sağlık Sertifikası almak."
+      "KPSS P3 puan türünden en az 70 puan almak."
      ]
     },
     {
@@ -12286,10 +12370,8 @@
      "il": null,
      "kosullar": [
       "Fakülte veya 4 yıllık yüksekokul mezunu olmak.",
-      "Kurs başlangıcı 03/05/2027 itibarıyla 27 yaşından gün almamış olmak (03/05/2001 ve sonrası doğumlu).",
-      "Son 5 yıl içinde İngilizce dil sınavından en az 'C' düzeyinde puan almış olmak (06.01.2022'den sonraki belgeler).",
-      "SHT-MED hükümlerine göre Sınıf 3 Sağlık Sertifikası almak.",
-      "Daha önce disiplin, başarısızlık veya idari nedenle kursla ya da Genel Müdürlükle ilişiği kesilmemiş olmak."
+      "Kurs başlangıcı 03/05/2027'de 27 yaşından gün almamış olmak (03/05/2001 ve sonrası doğumlu).",
+      "KPSS P3 puan türünden en az 70 puan almak."
      ]
     }
    ],
@@ -12304,7 +12386,7 @@
     "Erzurum",
     "Gaziantep",
     "Gümüşhane",
-    "Hakkari",
+    "Hakkâri",
     "Iğdır",
     "Kars",
     "Kütahya",
@@ -12317,11 +12399,13 @@
     "Şırnak"
    ],
    "ortak_kosullar": [
-    "KPSS P3 puanından en az 70 puan almış olmak.",
-    "Kadro sayısının 5 katı aday, en yüksek P3 puanından başlayarak sınava çağrılır.",
-    "Başvuru e-Devlet'teki Kariyer Kapısı üzerinden yapılır."
+    "Sınıf 3 Sağlık Sertifikası almak (SHT-MED).",
+    "Son 5 yılda İngilizce yabancı dil sınavından en az C düzeyi belgelemek (06.01.2022 sonrası belgeler).",
+    "Belirgin aksan, pelteklik, gizli kekemelik ya da aşırı heyecan sahibi olmamak.",
+    "Pozisyon sayısının 5 katı aday KPSS P3 sırasına göre sınava çağrılır.",
+    "Başvuru 30.12.2026 – 06.01.2027 arası e-Devlet ya da Kariyer Kapısı üzerinden yapılır."
    ],
-   "ozet": "DHMİ 11 asistan ve 19 stajyer hava trafik kontrolörü alacak (toplam 30). Başvuru 30 Aralık 2026 – 6 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "ozet": "DHMİ 11 asistan ve 19 stajyer hava trafik kontrolörü alacak (toplam 30). Başvurular 30 Aralık 2026 – 6 Ocak 2027'de Kariyer Kapısı üzerinden yapılır.",
    "okunabilirlik": "iyi",
    "akademik": false,
    "iptal_veya_duzeltme": false,
@@ -12947,6 +13031,56 @@
     "ortaogretim"
    ],
    "puan_turleri": []
+  }
+ },
+ "https://kariyerkapisi.gov.tr/IlanDetay?i=f3197781-c62d-476c-a0fa-4e11a3c7764e": {
+  "zaman": "2026-12-29T21:36:45+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "metin",
+  "imza": "8fc057e096a817b5",
+  "baslik": "RECEP TAYYİP ERDOĞAN ÜNİVERSİTESİ - SÖZLEŞMELİ PERSONEL (657-4/B) ALIM İLÂNI -2026/3-",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Büro Personeli",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Rize",
+     "kosullar": [
+      "İşletme, İktisat, Maliye, İşletme-Maliye, İşletme ve Maliye, Maliye-Muhasebe, Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi, Uluslararası İlişkiler lisans programlarının birinden mezun olmak.",
+      "2026 KPSS P3 puan türünden en az 70 puan almak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-01-12",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-29",
+   "kpss_gerekli": true,
+   "iller": [
+    "Rize"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu P3 puan türünden sınava girmiş olmak.",
+    "Emeklilik veya yaşlılık aylığı almıyor olmak.",
+    "Sınav yok; KPSS puan sırasına göre yerleştirme yapılır.",
+    "Başvuru Kariyer Kapısı üzerinden 29 Aralık 2026 saat 09.00 – 12 Ocak 2027 saat 13.00 arasında yapılır."
+   ],
+   "ozet": "Recep Tayyip Erdoğan Üniversitesi Rize'de 1 büro personeli (sözleşmeli) alacak. Başvurular 29 Aralık 2026 – 12 Ocak 2027'de Kariyer Kapısı üzerinden yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
   }
  },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=f47c1f01-069e-42b9-b3f6-d656c9633777": {
