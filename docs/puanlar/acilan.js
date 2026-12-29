@@ -1,11 +1,11 @@
 'use strict';
-/* KPSS merkezi atama kadroları (bot/acilan_kadrolar.py): puan, bölüm, il ve ünvana göre süzme + 30'luk tercih listesi.
-   Veri: acilan-<dönem>.json. Eşleme kuralı puanlar.js'deki bolumDurumu ile aynıdır. */
+/* KPSS merkezi atama (bot/acilan_kadrolar.py) ve Sağlık Bakanlığı (bot/saglik_alimi.py) kadroları: puan, bölüm, il ve ünvana göre süzme + 30'luk tercih listesi.
+   Veri: acilan-<dönem>.json ya da saglik-<dönem>.json. Eşleme kuralı puanlar.js'deki bolumDurumu ile aynıdır. */
 (function(){
   const kap=document.getElementById('kadrolar');if(!kap)return;
   const $=id=>document.getElementById(id);
   const ILK=40,SINIR=2,EN_COK=30;
-  let veri=null,duzey='lisans',bolumListesi=[],gorunen=ILK,aranan=false;
+  let veri=null,duzey='lisans',bolumListesi=[],gorunen=ILK,aranan=false,kesinUnvan=null;
   const E=(t,c,y)=>{const n=document.createElement(t);if(c)n.className=c;if(y!=null)n.textContent=y;return n;};
   const kucuk=s=>String(s||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim();
   const ad=s=>kucuk(s).split(' ').map((w,n)=>n&&/^(ve|ile|veya)$/.test(w)?w:w.replace(/(^|[-("./])([a-zçğıöşü])/g,(_,a,b)=>a+b.toLocaleUpperCase('tr'))).join(' ').replace(/^Kit Söz/,'KİT söz');
@@ -51,12 +51,12 @@
   /* 'uygun' | 'kismi' (aynı adlı program kodlarının yalnız bir kısmı) | 'belirsiz' (kılavuzda kod yok) | null */
   function bolumDurumu(k,kodlar){
     if(!k.o.length)return 'belirsiz';
-    const kabul=new Set();let soru=false;
-    for(const o of k.o){const b=(veri.nit[duzey][o]||{}).b||[];if(b.includes('?'))soru=true;
+    const kabul=new Set();let soru=false,yuksek=true;
+    for(const o of k.o){const n=veri.nit[duzey][o]||{},b=n.b||[];if(b.includes('?'))soru=true;if(!n.yl)yuksek=false;
       for(const s of kodlar)if(b.includes('*')||b.some(e=>e===s||e.endsWith('-*')&&s.startsWith(e.slice(0,-1))))kabul.add(s);}
-    return kabul.size===kodlar.length?'uygun':kabul.size?'kismi':soru?'belirsiz':null;
+    return kabul.size&&yuksek?'yuksek':kabul.size===kodlar.length?'uygun':kabul.size?'kismi':soru?'belirsiz':null;
   }
-  const NOT={belirsiz:'Bölüm şartını kılavuzdan kontrol et.',kismi:'Aynı adlı programların yalnız bir kısmı kabul ediliyor; diplomandaki program kodunu kılavuzdan kontrol et.'};
+  const NOT={yuksek:'Bölümünün üzerine yüksek lisans gerekiyor; şartı aşağıda yazıyor.',belirsiz:'Bölüm şartını kılavuzdan kontrol et.',kismi:'Aynı adlı programların yalnız bir kısmı kabul ediliyor; diplomandaki program kodunu kılavuzdan kontrol et.'};
   const ROZET={yeter:['guclu','Geçmiş tabanı geçiyorsun'],sinir:['sinirda','Geçmiş tabana yakınsın'],yok:['uygun','Geçmiş taban yok'],dusuk:['uygun','Geçmiş taban daha yüksek']};
   const SIRA={yeter:0,sinir:1,yok:2,dusuk:3};
 
@@ -65,13 +65,14 @@
     if(durum)li.append(E('span','rozet '+ROZET[durum][0],ROZET[durum][1]));else li.append(E('span','rozet','Kod '+k.k));
     const orta=E('div');orta.append(E('h3',null,ad(k.u)));
     const ilce=k.ic&&k.ic!=='TÜM İLÇELER'&&k.ic!=='MERKEZ'?' / '+ad(k.ic):'';
-    orta.append(E('p',null,ad(k.ku)+' · '+ad(k.il)+ilce+' · '+k.n+' kişi · '+ad(k.is)));
+    orta.append(E('p',null,ad(k.ku)+' · '+ad(k.il)+ilce+' · '+k.n+' kişi'+(k.is?' · '+ad(k.is):'')));
     if(durum)orta.append(E('p',null,'ÖSYM kodu: '+k.k));
     if(NOT[bd])orta.append(E('p','bolum-not',NOT[bd]));
     const det=E('details','ac-sart');det.append(E('summary',null,k.s.length?'Öğrenim ve '+k.s.length+' ek şart':'Öğrenim şartı'));
     const ul=E('ul');
     for(const o of k.o)ul.append(E('li',null,o+': '+((veri.nit[duzey][o]||{}).m||'')));
     for(const s of k.s)ul.append(E('li',null,s+': '+(veri.sart[s]||'')));
+    if(k.a!=null)ul.append(E('li',null,veri.not[k.a]));
     if(!ul.children.length)ul.append(E('li',null,'Şartlar kılavuzda yazıyor.'));
     det.append(ul);orta.append(det);
     const sag=E('div','robot-puan');
@@ -85,9 +86,12 @@
     sag.append(ek);li.append(orta,sag);return li;
   }
 
+  /* Kılavuzda geçmeyen yaygın adlar ('paramedik') resmî ünvana çevrilir (veri.es). */
+  function aranacak(s){const q=kucuk(s);for(const a in veri.es||{})if((' '+q+' ').includes(' '+a+' '))return (' '+q+' ').replace(' '+a+' ',' '+veri.es[a]+' ').trim();return q;}
+
   function ciz(){
     const kutu=$('ac-sonuc');if(!veri||!aranan){kutu.replaceChildren();return;}
-    const puan=parseFloat(String($('ac-puan').value).replace(',','.')),il=$('ac-il').value,ara=kucuk($('ac-ara').value).split(' ').filter(Boolean);
+    const puan=parseFloat(String($('ac-puan').value).replace(',','.')),il=$('ac-il').value,ham=kucuk($('ac-ara').value),unvan=kesinUnvan&&ham===kucuk(kesinUnvan)?kesinUnvan:null,ara=unvan?[]:aranacak(ham).split(' ').filter(a=>a&&a!=='ve');
     const sec=bolumSec($('ac-bolum').value);
     kutu.replaceChildren();
     if(sec&&!sec.adlar.length){kutu.append(E('p','not','Bu adla bölüm bulunamadı. Kılavuzdaki adını yazmayı dene.'));return;}
@@ -98,7 +102,7 @@
     }
     const kodlar=sec?Object.entries(veri.bolum[duzey]).filter(([,a])=>sec.adlar.includes(a)).map(([k])=>k):null,sonuc=[];
     for(const k of veri.kadrolar[duzey]){
-      if(il&&k.il!==il)continue;
+      if(il&&k.il!==il)continue;if(unvan&&k.u!==unvan)continue;
       const metin=kucuk(k.u+' '+k.ku+' '+k.il);if(!ara.every(a=>metin.includes(a)))continue;
       const bd=kodlar?bolumDurumu(k,kodlar):null;if(kodlar&&!bd)continue;
       const durum=!(puan>0)?null:!k.tb?'yok':puan>=k.tb[1]?'yeter':puan>=k.tb[1]-SINIR?'sinir':'dusuk';
@@ -130,7 +134,9 @@
     const ilk=[q.get('duzey'),p.ogrenim].find(x=>x&&v.kadrolar[x])||'lisans';duzeyAc(ilk);listeCiz();
     if(p.ogrenim===ilk){if(typeof p.puan==='number'&&p.puan>0&&p.puan<=100)$('ac-puan').value=p.puan.toLocaleString('tr-TR',{maximumFractionDigits:5});if(typeof p.bolum==='string'&&p.bolum&&(bolumSec(p.bolum)||{}).kesin)$('ac-bolum').value=ad(p.bolum);}
     if(q.get('bolum'))$('ac-bolum').value=q.get('bolum').slice(0,80);
-    if(q.get('bolum')||$('ac-puan').value){aranan=true;ciz();}
+    if(q.get('ara'))$('ac-ara').value=q.get('ara').slice(0,80);
+    if(q.get('unvan')&&v.kadrolar[ilk].some(k=>k.u===q.get('unvan'))){kesinUnvan=q.get('unvan');$('ac-ara').value=ad(kesinUnvan);}
+    if(q.get('bolum')||$('ac-ara').value||$('ac-puan').value){aranan=true;ciz();}
   }).catch(()=>{$('ac-sonuc').replaceChildren(E('p','not','Kadro listesi yüklenemedi. Sayfayı yenile.'));});
   for(const b of document.querySelectorAll('#ac-duzey .tab'))b.onclick=()=>{if(!veri)return;duzeyAc(b.dataset.duzey);$('ac-bolum').value='';ciz();};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-bolum]');if(!a||!veri)return;

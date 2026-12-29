@@ -17,6 +17,7 @@ import analiz_sayfalari as an
 import alim_sayfalari as al
 import ince_sayfa
 import puan_sayfalari as ps
+import saglik_alimi
 from puan_sayfalari import esc, sayi, tam, donem_yaz, _crumbs, _tablo, _donem_anahtar
 
 KLASOR = 'nitelik-kodu'
@@ -117,7 +118,8 @@ def duzey_baglami(docs, duzey, veri, acilan=None):
             'slug': {b: sayfalar[ana][0] for b, (_, ana) in sayfalar.items()}}
 
 
-def kod_bilgisi(kod, ctx):
+def kod_bilgisi(kod, ctx, saglik=''):
+    """saglik: Sağlık Bakanlığı alımındaki kadroların hazır bölümü (saglik_alimi.nitelik_eki) ya da ''."""
     liste, yeni = ctx['harita'][kod], ctx['yeni']
     acilan, degisti = [], False
     if yeni:
@@ -134,8 +136,8 @@ def kod_bilgisi(kod, ctx):
     tablo.sort(key=lambda x: (tuple(-v for v in _donem_anahtar(x[0])), x[1]['min'] if isinstance(x[1].get('min'), (int, float)) else 1e9,
                               str(x[1].get('kurum')), str(x[1].get('unvan'))))
     return {'yildiz': yildiz, 'adlar': [] if yildiz else ctx['adlar'](liste), 'kul': kul, 'son': son, 'tablo': tablo, 'tablo_n': ctx['tablo_n'],
-            'anlam': ctx['anlam'].get(kod), 'yeni': yeni, 'acilan': acilan, 'degisti': degisti,
-            'dizin': yildiz or sum(len(kul.get(d, [])) for d in ctx['son_n']) + len(acilan) >= NITELIK_MIN_SATIR}
+            'anlam': ctx['anlam'].get(kod), 'yeni': yeni, 'acilan': acilan, 'degisti': degisti, 'saglik': saglik,
+            'dizin': yildiz or sum(len(kul.get(d, [])) for d in ctx['son_n']) + len(acilan) >= NITELIK_MIN_SATIR or bool(saglik)}
 
 
 def _aralik(donemler):
@@ -289,6 +291,7 @@ def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme,
             g = esc(ctx['gorunen'][b])
             return f'<a href="{kok}{ps.KLASOR}/{duzey}/bolumler/{esc(s)}/">{g}</a>' if s and al.dosya_var(docs, ps.KLASOR, duzey, 'bolumler', s) else g
         bolum_listesi = al.bolum('Başvurabilen bölümler', '<ul>' + ''.join(f'<li>{bolum_html(b)}</li>' for b in adlar) + '</ul>')
+    acilan_html = bilgi['saglik'] + acilan_html
     bolumler = bolum_listesi + acilan_html if len(adlar) <= BOLUM_ONCE else acilan_html + bolum_listesi
     tablo_rows, donem = bilgi['tablo'], ctx['son']
     if donem:
@@ -361,7 +364,7 @@ def yaz(docs, base, simdi=None, kodlar=None):
     veriler = an._veriler(docs)
     sluglar = an._slug_haritasi(veriler)
     guncelleme = an._tarih_yazi(simdi.date())
-    acilan = acilan_verisi(docs)
+    acilan, saglik = acilan_verisi(docs), saglik_alimi.oku(docs)
     yazilan, tablolar, adresler, yeni_donem = set(), [], [], None
     for duzey, ad, on in DUZEYLER:
         if duzey not in veriler:
@@ -376,7 +379,7 @@ def yaz(docs, base, simdi=None, kodlar=None):
             if kod in yazilan or (kodlar is not None and kod not in kodlar):
                 continue
             yazilan.add(kod)
-            bilgi = kod_bilgisi(kod, ctx)
+            bilgi = kod_bilgisi(kod, ctx, saglik_alimi.nitelik_eki(docs, duzey, kod, '../../', saglik)[0] if saglik else '')
             url, html = nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme, simdi)
             if bilgi['dizin'] and ince_sayfa.ana_kelime_sayisi(html) < ince_sayfa.MIN_KELIME:
                 # ince sayfa kalkanı bunu zaten haritadan çıkarırdı: baştan noindex yazılır, ana sayfa listesine ve sayısına girmez

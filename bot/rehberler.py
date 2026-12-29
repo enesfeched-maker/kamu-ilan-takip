@@ -784,15 +784,16 @@ REHBERLER = [
                     'Tercih süresi bitmeden listeni yeniden kontrol et. Süre içinde değiştirebilirsin; süre bitince değiştiremezsin.']),
          'Tercih için kuruma ayrıca dilekçe ya da belge göndermezsin. Belgeler yerleştikten sonra, atama aşamasında istenir.']),
       ('KPSS tercih ücreti nasıl yatırılır?', [
-         'KPSS-2026/2’de ücret yatırman gerekmez. Ücret alınan dönemlerde önce tercihlerini kaydet, sonra ücreti yatır. Aşağıdaki yollar '
-         'KPSS-2026/1 kılavuzundan alındı.',
+         'Önce tercihlerini kaydet, sonra ücreti yatır. Aşağıdaki yollar KPSS-2026/3 kılavuzundan alındı.',
          ('madde', ['Kredi kartı ya da banka kartı: ÖSYM’nin sitesinde e-İşlemler, ardından Ödemeler (sanalpos.osym.gov.tr).',
-                    'Ziraat Bankası: yalnız internet ve mobil bankacılık. Şubeden ve ATM’den yatırılmaz.',
-                    'Halkbank, İş Bankası, Akbank, Ziraat Katılım, Vakıf Katılım, Kuveyt Türk ve Albaraka Türk: şube, ATM ve internet bankacılığı.',
+                    'İş Bankası, Akbank, Ziraat Katılım, Vakıf Katılım ve Albaraka Türk: şube, ATM, internet ve mobil bankacılık.',
+                    'Halkbank ve Kuveyt Türk: şube, ATM ve internet bankacılığı.',
+                    'Ziraat Bankası: şube, internet ve mobil bankacılık. ATM’den yatırılmaz.',
+                    'Ziraat Dinamik: internet ve mobil bankacılık.',
                     'QNB: şube, ATM ve mobil bankacılık.',
-                    'ING: şube ve internet bankacılığı.',
+                    'ING: şube, internet ve mobil bankacılık.',
                     'Yapı Kredi: yalnız mobil bankacılık.']),
-         'Ödemenin son günü, tercihin son gününden farklı olabilir. KPSS-2026/1’de tercihler 16 Temmuz’da bitti, ücret 17 Temmuz’a kadar yatırılabildi. '
+         'Ödemenin son günü, tercihin son gününden farklı olabilir. KPSS-2026/3’te tercihler 7 Ocak’ta, ücret ödeme süresi 8 Ocak 2027’de bitiyor. '
          'Yatırılan ücret geri verilmez.',
          'Gaziler ile gazi ve şehitlerin eş ve çocukları ücret ödemez. Bunun için yakınlık bilgisinin ÖSYM sistemine işlenmiş olması gerekir.']),
       ('Tercih kılavuzunda nelere bakılır?', [
@@ -843,7 +844,7 @@ REHBERLER = [
                     'Listeyi yalnız yüksek taban puanlı kadrolarla doldurmak.',
                     'Tercih süresi bitmeden son listeyi kontrol etmemek.',
                     'Kurumların kendi ilanlarını ÖSYM tercihiyle karıştırmak: onlara Kariyer Kapısı ya da kurumun sitesinden başvurulur.'])])],
-     [('KPSS 2026/2 merkezi atama kadroları', 'kpss-2026-2-merkezi-atama/'), ('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
+     [('Sağlık Bakanlığı KPSS 2026/3 kadroları', 'kpss-2026-3-saglik-bakanligi/'), ('KPSS 2026/2 merkezi atama kadroları', 'kpss-2026-2-merkezi-atama/'), ('Tercih robotu', 'puanlar/'), ('KPSS taban puanları', 'kpss-taban-puanlari/'),
       ('Nitelik kodu nasıl okunur?', 'rehber/kpss-nitelik-kodu-nasil-okunur/'), ('Nitelik kodu listesi', 'nitelik-kodu/'),
       ('KPSS puan türleri', 'rehber/kpss-puan-turleri/'), ('Yerleştirme sonuçları ne zaman?', 'rehber/kpss-yerlestirme-sonuclari/')]),
 
@@ -887,11 +888,12 @@ REHBERLER = [
 # Yeni dönem duyurulunca buraya satır eklenir; sayfadaki ilk kısa cevap ve başlıktaki yıl tarihe göre kendiliğinden değişir.
 TERCIH_DONEMLERI = [
     ('KPSS-2026/2', 'Bazı kurum ve kuruluşların kadro ve pozisyonlarına 2. yerleştirme', '2026-12-17', '2026-12-24'),
+    ('KPSS-2026/3', 'Sağlık Bakanlığı sözleşmeli personel yerleştirmesi', '2026-12-30', '2027-01-07'),
 ]
 # Kılavuz çıkınca iki satır eklenir: yayım günü ve kılavuzda yazan yerleştirme ücreti (TL). Kaynak: ÖSYM duyurusu ve kılavuzun son sayfası.
 # 0 = ücret alınmaz: sınavdan sonraki ilk yerleştirme ücretsizdir. 2026/2 için kaynak: 2026-KPSS Lisans başvuru kılavuzu (madde 5.1 ve son sayfa).
-KILAVUZ_GUNU = {'KPSS-2026/1': '2026-07-03', 'KPSS-2026/2': '2026-12-17'}
-TERCIH_UCRETI = {'KPSS-2026/1': 170, 'KPSS-2026/2': 0}
+KILAVUZ_GUNU = {'KPSS-2026/1': '2026-07-03', 'KPSS-2026/2': '2026-12-17', 'KPSS-2026/3': '2026-12-29'}
+TERCIH_UCRETI = {'KPSS-2026/1': 170, 'KPSS-2026/2': 0, 'KPSS-2026/3': 170}
 _AYLAR = ('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık')
 
 
@@ -935,13 +937,19 @@ def tercih_yili(simdi):
     return int(d[2][:4]) if durum in ('yaklasan', 'suruyor') else simdi.year
 
 
+def _donem_adi(d):
+    """Cümle içinde dönem adı: kurum adı ("Sağlık Bakanlığı ...") büyük harfini korur."""
+    ad = d[1]
+    return ad if ad.split()[1][:1].isupper() else ad[0].lower() + ad[1:]
+
+
 def tercih_cevaplari(simdi):
     durum, d = tercih_donemi(simdi)
     if durum == 'yaklasan':
-        ne_zaman = (f'{d[0]} {d[1][0].lower() + d[1][1:]} için tercihler {_tarih(d[2])} günü başlar, {_tarih(d[3])} günü biter. '
+        ne_zaman = (f'{d[0]} {_donem_adi(d)} için tercihler {_tarih(d[2])} günü başlar, {_tarih(d[3])} günü biter. '
                     'Tercihler ÖSYM’nin ais.osym.gov.tr adresinden yapılır.')
     elif durum == 'suruyor':
-        ne_zaman = (f'{d[0]} {d[1][0].lower() + d[1][1:]} için tercihler sürüyor; son gün {_tarih(d[3])}. '
+        ne_zaman = (f'{d[0]} {_donem_adi(d)} için tercihler sürüyor; son gün {_tarih(d[3])}. '
                     'Tercihler ÖSYM’nin ais.osym.gov.tr adresinden yapılır.')
     else:
         ne_zaman = ((f'Son tercih dönemi ({d[0]}) {_tarih(d[3])} günü bitti. ' if d else '')

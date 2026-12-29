@@ -60,6 +60,7 @@ on:
       - 'bot/puanla_sayfalari.py'
       - 'bot/acilan_kadrolar.py'
       - 'bot/nitelik_sayfalari.py'
+      - 'bot/saglik_alimi.py'
       - 'bot/trend_icerik.py'
       - 'sosyal/trend-icerik.json'
       - 'bot/ilan_baglanti.py'
