@@ -561,9 +561,10 @@ def hub_sayfasi(base, ozetler, ilk_yil, son_yil, csv_satir=0):
     one_cikan = ''.join(
         f'<h3>{esc(ad)} kadroları</h3><ul>' + ''.join(f'<li><a href="{s}/{esc(k)}/">KPSS {esc(u)} taban puanları</a></li>' for u, k in liste) + '</ul>'
         for s, ad, _, _, liste in ozetler if liste)
-    baslik = f'KPSS Taban Puanları ({ilk_yil}–{son_yil})'
-    aciklama = (f'KPSS lisans, önlisans ve ortaöğretim taban puanları ({ilk_yil}–{son_yil}): kadro kadro en düşük ve en yüksek yerleşme puanları, '
-                f'dönem dönem karşılaştırma.')
+    son = donem_yaz(max((d for _, _, _, d, _ in ozetler), key=_donem_anahtar))
+    baslik = f'KPSS {son} Taban Puanları ve En Düşük Atama Puanları'
+    aciklama = (f'KPSS {son} yerleştirme taban puanları: lisans, önlisans ve ortaöğretim kadrolarının en düşük ve en yüksek atama puanları, '
+                f'{ilk_yil}–{son_yil} karşılaştırmasıyla.')
     giris = (f'KPSS merkezi yerleştirmede kadrolara atanan adayların en düşük ve en yüksek puanlarını {ilk_yil}–{son_yil} dönemleri için '
              f'kadro (ünvan) bazında inceleyin. Tercih döneminde hangi puanın hangi kadroya yettiğini geçmiş yıllarla karşılaştırmak için kullanışlıdır.')
     icerik = (_hero(_crumbs(kok, [('KPSS Taban Puanları', None)]), baslik, giris)

@@ -1098,9 +1098,29 @@ def _baslik(r, simdi=None):
     if '{donem}' in r[1]:
         import yerlestirme_sonuclari as ys
         ad = r[1].replace('{donem}', ys.ilgili_donem(simdi))
-        # Sonuç açıklandıysa başlık soru sormaz.
-        return ad if ys.durum(simdi)[0] != 'aciklandi' else ad.replace('ne zaman açıklanacak?', 'açıklandı')
+        # Sonuç açıklandıysa başlık soru sormaz; arayanın yazdığı sözlerle (yerleştirme sonuçları, taban puanları) kurulur.
+        if _aciklanan(simdi):
+            return f'KPSS {ys.ilgili_donem(simdi)} yerleştirme sonuçları açıklandı: taban puanları'
+        return ad
     return r[1].replace('{yil}', str(tercih_yili(simdi)))
+
+
+def _aciklanan(simdi):
+    """Sayfanın anlattığı dönemin açıklanan sonuç kaydı; henüz açıklanmadıysa None."""
+    import yerlestirme_sonuclari as ys
+    ad = 'KPSS-' + ys.ilgili_donem(simdi)
+    return next((g for g in ys.gecmis() if g['donem'] == ad), None)
+
+
+def _aciklama(slug, aciklama, simdi=None):
+    import statik_icerik as si
+    g = _aciklanan(simdi or datetime.now(si.TR)) if slug == 'kpss-yerlestirme-sonuclari' else None
+    if not g:
+        return aciklama
+    from puan_sayfalari import tam
+    ad = g['donem'].replace('-', ' ', 1)
+    return (f'{ad} yerleştirme sonuçları {_tarih(g["sonuc"])} günü açıklandı: {tam(g["kontenjan"])} kontenjana {tam(g["yerlesen"])} aday yerleşti. '
+            'Kadro kadro taban puanları, atama için yapılacaklar ve itiraz süresi.')
 
 
 def kisa_cevaplar(slug, simdi=None):
@@ -1137,7 +1157,10 @@ def sayfa(r, base, acik=None, simdi=None):
     import site_uret as su
     slug, _, aciklama, giris, bolumler, ilgili = r
     baslik = _baslik(r, simdi)
+    aciklama = _aciklama(slug, aciklama, simdi)
     yayin, guncelleme = YAYINLAR.get(slug, YAYIN), GUNCELLEMELER.get(slug, GUNCELLEME)
+    if slug == 'kpss-yerlestirme-sonuclari' and (g := _aciklanan(simdi or datetime.now(su.TR))):
+        guncelleme = max(guncelleme, g['sonuc'])
     canonical = f'{base}rehber/{slug}/'
     kok = '../../'
     ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': baslik, 'description': aciklama,
