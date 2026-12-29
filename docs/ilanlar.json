@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T10:05:48+03:00",
+ "guncelleme": "2026-12-29T10:09:51+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -63222,11 +63222,11 @@
    "kaynak_kimlikleri": [
     "sbb-654fb844a4da9c0380fde30c"
    ],
-   "duzeltme_of": "sbb-6c44f4c6086e07ee501e8492",
-   "duzeltme_degisen": "diger",
    "ogrenim": [
     "lisans"
-   ]
+   ],
+   "duzeltme_of": "sbb-6c44f4c6086e07ee501e8492",
+   "duzeltme_degisen": "diger"
   },
   {
    "id": "iskur-8e0689129dbc99dd99f13697",
@@ -67387,6 +67387,7 @@
   "sbb-649fc699f7ba30ddee6ff00f",
   "sbb-64af125b2e04ca2aeb62b563",
   "sbb-65137cf0664cab0c596469e2",
+  "sbb-654fb844a4da9c0380fde30c",
   "sbb-6599de4d7ab75fdadb1de2a8",
   "sbb-65ede48cba2b173ce38963c2",
   "sbb-66d7ba5846cebebda3352495",
@@ -67584,7 +67585,6 @@
  ],
  "telegram_bekleyen": [
   "https://kariyerkapisi.gov.tr/IlanDetay?i=f3197781-c62d-476c-a0fa-4e11a3c7764e",
-  "sbb-654fb844a4da9c0380fde30c",
   "sbb-d64a376e1b59dd7b92dcd8df"
  ],
  "telegram_yayin_surumu": 2,
@@ -67796,6 +67796,7 @@
   "sbb-5f3fa2414e8b9e9a456461d8": 445,
   "sbb-60d850a0c27b9b6af78a65a1": 534,
   "sbb-640399631ffdc58dbd4c6e44": 709,
+  "sbb-654fb844a4da9c0380fde30c": 844,
   "sbb-65ede48cba2b173ce38963c2": 810,
   "sbb-67cf5bf56470e9cd52b1f184": 720,
   "sbb-6975c78c3d45204d44f373ea": 488,
@@ -67890,6 +67891,7 @@
   "m:duzeltme:belediye:bergama|": "2026-12-03",
   "m:duzeltme:belediye:malazgirt|": "2026-10-09",
   "m:duzeltme:belediye:tokat|itfaiy": "2026-10-09",
+  "m:duzeltme:kurum:gebze teknik universitesi|2026,33474,gazete,ilanda,resmi,sayili,tarih,yayiml": "2026-12-29",
   "m:duzeltme:kurum:hazine ve maliye bakanligi|kontro,stajye": "2026-11-17",
   "m:iptal:belediye:asarcik|memur": "2026-11-09",
   "m:iptal:belediye:doganyol|": "2026-10-26",
@@ -67907,11 +67909,12 @@
   "m:iptal:|beledi,elmaka": "2026-10-21",
   "o:duzeltme:csb-478573:diger:2026-12-03": "2026-12-03",
   "o:duzeltme:iskur-ef51733cb5e328b633bf6e26:diger:2026-11-17": "2026-11-17",
+  "o:duzeltme:sbb-6c44f4c6086e07ee501e8492:diger:2026-12-29": "2026-12-29",
   "o:iptal:csb-478572": "2026-11-09"
  },
  "telegram_toplu_hatirlatma_gunu": "2026-12-29",
  "telegram_aksam_gunu": "2026-12-28",
- "telegram_son_ilan": "2026-12-28T21:29:53+03:00",
+ "telegram_son_ilan": "2026-12-29T10:09:47+03:00",
  "telegram_hatirlatilan": [
   "[\"https://kariyerkapisi.gov.tr/IlanDetay?i=1f94b6b1-1143-4b0a-9d84-c7dcfa542586\", \"2026-09-30T13:00:00+03:00\"]",
   "[\"https://kariyerkapisi.gov.tr/IlanDetay?i=27cf966f-b2b9-4671-a21a-731cb060436a\", \"2026-09-29T13:00:00+03:00\"]",
