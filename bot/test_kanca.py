@@ -88,7 +88,7 @@ class PuanDizileri(unittest.TestCase):
         gecmis = [{'anahtar': ilk['anahtar'], 'zaman': SIMDI.isoformat(), 'vakit': 'sabah'}]
         ikinci = kanca.konu('aksam', acik, SIMDI.replace(hour=21), gecmis, self.docs)
         self.assertNotEqual(ilk['seri'], ikinci['seri'])
-        self.assertIn(ilk['palet'], kanca.PALETLER)
+        self.assertEqual(ilk['bicim'], 'hikaye')   # 29 Aralık 2026: liste yerine mesajlaşma hikâyesi
 
     def bolum_dosyasi(self, kayitlar):
         puan_dosyasi(self.docs, 'lisans', [dict(x, nit=['4']) for x in kayitlar], '2026-1')
@@ -155,7 +155,7 @@ class PuanDizileri(unittest.TestCase):
 
     def test_gercek_veride_otuz_gun_baslik_tekrari_yok(self):
         gecmis, basliklar = [], []
-        with mock.patch.object(kanca, '_taban_videosu', lambda seri, param, donem, *a: {
+        with mock.patch.object(kanca, '_taban_videosu', lambda seri, param, donem, *a, **kw: {
                 'anahtar': f'{kanca._onek(seri, param)}{donem}:x', 'baslik': a[3]}), \
                 mock.patch.dict(kanca.KURUCU, {d: lambda *a: None for d in ('puanla', 'atanan', 'aralik')}):
             for g in range(30):

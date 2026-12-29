@@ -31,6 +31,8 @@ on:
       - 'bot/liste_verisi.py'
       - 'bot/site_uret.py'
       - 'bot/kanca.py'
+      - 'bot/hikaye.py'
+      - 'bot/reels_sohbet.py'
       - 'bot/yayin_tamlik.py'
       - 'bot/arama_indeksi.py'
       - 'bot/asistan_bilgi.py'

@@ -19,6 +19,9 @@ TEKRAR_GUN dolmadan yapılmaz; günün iki videosunu yaklaşık 100 ayrı başl�
 ortanca 3,3 saniye izlendi, kapak 3 saniye. Artık kapakta cevap yok: aynı kurumun aynı kadrosunda iki il (ya da aynı ilde iki
 kurum) arasındaki puan farkı durur (puan_farki); fark yoksa soru ve kadro sayısı kalır, puanlar listede gelir.
 
+29 Aralık 2026 (kullanıcı: "artık böyle paylaş"): konu() seçilen başlığı hikaye.py ile mesajlaşma hikâyesine çevirir; liste sahneleri
+yalnız hikâye kurulamazsa çıkar. Kadroların tam listesi açıklama metninde kalır.
+
 Sayıların hepsi veriden; tahmin yok. Kadroların puan şartı yalnız her kadroda 1–100 arası sayı varsa kullanılır.
 Kullanım (önizleme): python bot/kanca.py puanla|atanan|aralik|bolum|il [--secim 'lisans:Hukuk' ya da ANKARA] [--cikti klasör]"""
 import argparse
@@ -46,6 +49,7 @@ ATANAN_SATIR = 8
 ARALIK_EN_AZ, ARALIK_GOSTER = 6, 8
 DUZEYLER = (('onlisans', 'Önlisans', 'ÖNLİSANSTA'), ('ortaogretim', 'Ortaöğretim', 'LİSEDE'), ('lisans', 'Lisans', 'LİSANSTA'))
 BULUNMA = {'onlisans': 'Önlisansta', 'ortaogretim': 'Lisede', 'lisans': 'Lisansta'}
+MEZUN = {'Önlisans': 'önlisans mezunu', 'Ortaöğretim': 'lise mezunu', 'Lisans': 'lisans mezunu'}
 ARALIKLAR = (('lisans', 70), ('onlisans', 70), ('ortaogretim', 70), ('lisans', 65), ('onlisans', 65),
              ('lisans', 75), ('ortaogretim', 65), ('onlisans', 75), ('lisans', 60))
 BOLUM_EN_AZ, IL_EN_AZ, TABAN_GOSTER = 6, 8, 8
@@ -179,7 +183,13 @@ def puanla_konusu(acik, simdi, docs=None):
             'giris': f"KPSS'de 85-90 şart değil. Şu an açık ilanlarda en düşük puan şartı {puan_yaz(t)}. {ilk}.",
             'satirlar': [f'• {_kisa_kurum(i)}: {ad} ({puan_yaz(p)})' for p, i, ad in goster[:6]],
             'etiketler': ['#kpss', '#memuralımı', '#kpss2026'], 'sorular': SORULAR['puanla'], 'kapanis': KAPANIS,
-            'sahneler': sahneler}
+            'hikaye': ilan_ozeti(*sartlar[0]), 'sahneler': sahneler}
+
+
+def ilan_ozeti(puan, ilan, kadro):
+    """hikaye.ilan_hikayesi için ilandaki bilgiler."""
+    b = _bitis(ilan)
+    return {'tur': 'ilan', 'puan': puan, 'kurum': _kisa_kurum(ilan), 'kadro': kadro, 'bitis': f'{b.day} {AYLAR[b.month - 1]}' if b else None}
 
 
 def _bitis(i):
@@ -229,7 +239,7 @@ def atanan_konusu(acik, simdi, docs=None, duzey=None):
                      f'{haftalik.basliga(en["unvan"])}, {_yer(en)}. En düşük puanla atanılan kadrolar:',
             'satirlar': [f'• {haftalik.basliga(r["unvan"])}, {_yer(r)}: {puan_yaz(r["min"])}' for r in liste[:6]],
             'etiketler': ['#kpss', '#tabanpuan', f'#kpss{kod}'], 'sorular': SORULAR['atanan'], 'kapanis': KAPANIS,
-            'sahneler': sahneler}
+            'hikaye': {'tur': 'taban', 'donem': dy, 'mezun': MEZUN[ad], 'satirlar': liste, 'alt': _yer}, 'sahneler': sahneler}
 
 
 def aralik_konusu(acik, simdi, docs=None, secim=None):
@@ -268,7 +278,7 @@ def aralik_konusu(acik, simdi, docs=None, secim=None):
                      f'Bu puanla atanılan kadrolardan bazıları:',
             'satirlar': [f'• {haftalik.basliga(r["unvan"])}, {_yer(r)}: {puan_yaz(r["min"])}' for r in liste[:6]],
             'etiketler': ['#kpss', '#kpsstercih', f'#kpss{kod}'], 'sorular': SORULAR['aralik'], 'kapanis': KAPANIS,
-            'sahneler': sahneler}
+            'hikaye': {'tur': 'taban', 'donem': dy, 'mezun': MEZUN[ad], 'satirlar': liste, 'alt': _yer}, 'sahneler': sahneler}
 
 
 # ---------------------------------------------------------------- bölüm ve il dizileri (22 Aralık 2026)
@@ -368,7 +378,7 @@ def _soru_kapagi(o, manset, seri, kadro, alt_yazi):
 
 
 def _taban_videosu(seri, param, donem, donem_ad, hap_yazi, manset, baslik, giris, alt_yazi, liste, liste_basligi, satir_alt, etiketler, simdi,
-                   satirlar=(), kadro=0, fark=None):
+                   satirlar=(), kadro=0, fark=None, mezun=None, yer=None):
     """bölüm ve il dizilerinin ortak kurgusu: kapakta puan farkı (yoksa soru), ardından kadrolar ve puanları."""
     import haftalik
     R = reels.R
@@ -405,7 +415,9 @@ def _taban_videosu(seri, param, donem, donem_ad, hap_yazi, manset, baslik, giris
     return {**ek, 'tur': 'kanca', 'seri': seri, 'muzik': 'sabah', 'anahtar': f'{_onek(seri, param)}{donem}:{simdi.date()}',
             'ilanlar': [], 'baslik': baslik, 'giris': giris,
             'satirlar': [f'• {haftalik.basliga(r["unvan"])}, {satir_alt(r)}: {puan_yaz(r["min"])}' for r in liste[:6]],
-            'etiketler': etiketler, 'sorular': SORULAR[seri], 'kapanis': KAPANIS, 'sahneler': sahneler}
+            'etiketler': etiketler, 'sorular': SORULAR[seri], 'kapanis': KAPANIS, 'sahneler': sahneler,
+            'hikaye': {'tur': 'taban', 'donem': donem_ad, 'il_mi': seri == 'il', 'fark': fark, 'yer': yer, 'satirlar': liste, 'alt': satir_alt,
+                       'mezun': mezun or MEZUN[(fark['alt'] if fark else liste[0])['_duzey']]}}
 
 
 def bolum_konusu(acik, simdi, docs=None, secim=None, atla=()):
@@ -434,7 +446,8 @@ def bolum_konusu(acik, simdi, docs=None, secim=None, atla=()):
         f'{puan_yaz(liste[0]["min"])}. Kadrolardan bazıları:',
         'Bölümünü arayan kadro sayısı', liste, 'KADROLAR VE TABANLAR', _yer,
         ['#kpss', '#tabanpuan', '#' + ''.join(_sade(ad).split())], simdi, secilen, kadro,
-        puan_farki(secilen, lambda r: (r['unvan'], r.get('kurum') or ''), lambda r: r.get('il'), atla) if n == 1 else None)   # iki dönemin puanı karşılaştırılmaz
+        puan_farki(secilen, lambda r: (r['unvan'], r.get('kurum') or ''), lambda r: r.get('il'), atla) if n == 1 else None,   # iki dönemin puanı karşılaştırılmaz
+        mezun=kisi[0].lower() + kisi[1:] if onlisans else kisi)
 
 
 SERT = 'fstkçşhp'
@@ -486,7 +499,7 @@ def il_konusu(acik, simdi, docs=None, il=None):
         'Lise, önlisans ve lisans birlikte', liste, 'KADROLAR VE TABANLAR',
         lambda r: f'{r["_duzey"]} · {haftalik._kisa(r.get("kurum"))}',
         ['#kpss', '#tabanpuan', '#' + ''.join(_sade(il).split())], simdi, iller[il], kadro,
-        puan_farki(iller[il], lambda r: (r['unvan'], r['_duzey']), lambda r: r.get('kurum')))
+        puan_farki(iller[il], lambda r: (r['unvan'], r['_duzey']), lambda r: r.get('kurum')), yer=yer)
 
 
 # ---------------------------------------------------------------- seçim
@@ -570,7 +583,8 @@ def konu(vakit, acik, simdi, gecmis=(), docs=None):
             continue
         if sonuc:
             sonuc['palet'] = palet
-            return sonuc
+            import hikaye
+            return hikaye.uygula(sonuc, simdi.toordinal() * 2 + (1 if vakit == 'aksam' else 0))
     return None
 
 
@@ -583,6 +597,7 @@ if __name__ == '__main__':
     p.add_argument('--cikti', default='kanca-onizleme')
     p.add_argument('--secim', help="atanan: düzey, aralik: 'lisans:70', bolum: 'lisans:Hukuk', il: ANKARA")
     p.add_argument('--video', action='store_true')
+    p.add_argument('--hikaye', type=int, help='mesajlaşma hikâyesi olarak kur; sayı kurguyu, kişiyi ve rengi seçer')
     a = p.parse_args()
     simdi = datetime.now(TR)
     acik = sm.acik_ilanlar(sm.ilanlari_yukle(), simdi)
@@ -594,6 +609,9 @@ if __name__ == '__main__':
     c = KURUCU[a.dizi](acik, simdi, None, secim)
     if not c:
         raise SystemExit('Veri yetersiz.')
+    if a.hikaye is not None:
+        import hikaye
+        c = hikaye.uygula(c, a.hikaye)
     cikti = Path(a.cikti)
     cikti.mkdir(parents=True, exist_ok=True)
     for n, im in enumerate(reels.sahne_kareleri(c['sahneler']), 1):

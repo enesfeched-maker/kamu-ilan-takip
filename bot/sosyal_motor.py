@@ -469,6 +469,8 @@ def sablon_uret(konu, vakit, cikti, simdi, gecmis, gecmis_yolu, video=True, agir
         kayit['seri'] = konu['seri']
     if konu.get('fark'):   # kapaktaki karşılaştırma (kanca.puan_farki): yakında yeniden kapak olmasın
         kayit['fark'] = konu['fark']
+    if konu.get('bicim'):   # 'hikaye': liste videolarıyla karşılaştırmak için
+        kayit['bicim'] = konu['bicim']
     gecmis_yaz(gecmis, kayit, gecmis_yolu)
     print(f'Konu: {konu["anahtar"]} ({len(sahneler)} sahne, {reels.video_suresi(sahneler):.1f} sn)')
     return ozet
