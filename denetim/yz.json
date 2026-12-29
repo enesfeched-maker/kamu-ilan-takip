@@ -19852,6 +19852,54 @@
    ]
   }
  },
+ "sbb-4cad56a8b2b69c37cdcd9216": {
+  "zaman": "2026-12-30T01:06:50+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "a66963021bbeaafb",
+  "baslik": "MUCUR BELEDİYE BAŞKANLIĞI - 1 MEMUR ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Memur",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 70,
+     "il": "Kırşehir",
+     "kosullar": [
+      "Lise ve dengi okullardan mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Kadın veya erkek olabilir."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-02-19",
+   "baslangic_tarihi": "2027-02-17",
+   "kpss_gerekli": true,
+   "iller": [
+    "Kırşehir"
+   ],
+   "ortak_kosullar": [
+    "Başvuru formu ve belgeler e-hizmet@mucur.bel.tr adresine e-postayla gönderilir.",
+    "Yazılı sınav 18.03.2027 saat 10:00'da Mucur Belediyesi Meclis Salonu'nda yapılır."
+   ],
+   "ozet": "Mucur Belediyesi (Kırşehir) 1 memur alacak. Başvurular 17–19 Şubat 2027 arasında e-posta ile yapılır; yazılı sınav 18 Mart 2027'de.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P94"
+   ]
+  }
+ },
  "sbb-523d0b7762e2359fd412ad1d": {
   "zaman": "2026-12-24T00:42:56+03:00",
   "surum": 4,
@@ -26242,6 +26290,170 @@
    ]
   }
  },
+ "sbb-ba3887340b12e4a97039f066": {
+  "zaman": "2026-12-30T01:06:50+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "686bd172b740166b",
+  "baslik": "TİCARET BAKANLIĞI - 245 PERSONEL ALACAK",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "lisans",
+     "ortaogretim"
+    ],
+    [
+     "lisans",
+     "onlisans",
+     "ortaogretim"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Sözleşmeli Muayene Memuru — Erkek",
+     "adet": 24,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Erkek olmak.",
+      "35 yaşını doldurmamış olmak (23.01.1992 ve sonrası doğanlar).",
+      "Çalışma ekonomisi ve endüstri ilişkileri, ekonometri, ekonomi, finans ve bankacılık, gümrük işletme, iktisat, işletme, kamu yönetimi, maliye, muhasebe ve finans yönetimi, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler, uluslararası ilişkiler, uluslararası ticaret ve finansman, uluslararası ticaret ve işletmecilik ile uluslararası ticaret ve lojistik bölümlerinden (ya da YÖK'ün denk saydığı bölümlerden) mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Sözleşmeli Muayene Memuru — Kadın",
+     "adet": 6,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Kadın olmak.",
+      "35 yaşını doldurmamış olmak (23.01.1992 ve sonrası doğanlar).",
+      "Çalışma ekonomisi ve endüstri ilişkileri, ekonometri, ekonomi, finans ve bankacılık, gümrük işletme, iktisat, işletme, kamu yönetimi, maliye, muhasebe ve finans yönetimi, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler, uluslararası ilişkiler, uluslararası ticaret ve finansman, uluslararası ticaret ve işletmecilik ile uluslararası ticaret ve lojistik bölümlerinden (ya da YÖK'ün denk saydığı bölümlerden) mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Sözleşmeli Gümrük Muhafaza Memuru — Erkek",
+     "adet": 135,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Erkek olmak.",
+      "30 yaşından gün almamış olmak (11.01.1998 ve sonrası doğanlar).",
+      "En az 172 cm boyunda olmak.",
+      "Çalışma ekonomisi ve endüstri ilişkileri, ekonometri, ekonomi, finans ve bankacılık, gümrük işletme, iktisat, işletme, kamu yönetimi, maliye, muhasebe ve finans yönetimi, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler, uluslararası ilişkiler, uluslararası ticaret ve finansman, uluslararası ticaret ve işletmecilik ile uluslararası ticaret ve lojistik bölümlerinden (ya da YÖK'ün denk saydığı bölümlerden) mezun olmak.",
+      "“Yurdun her yerinde görev yapabilir ve silah kullanabilir” ibareli sağlık kurulu raporu almak."
+     ]
+    },
+    {
+     "unvan": "Sözleşmeli Gümrük Muhafaza Memuru — Kadın",
+     "adet": 15,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Kadın olmak.",
+      "30 yaşından gün almamış olmak (11.01.1998 ve sonrası doğanlar).",
+      "En az 165 cm boyunda olmak.",
+      "Çalışma ekonomisi ve endüstri ilişkileri, ekonometri, ekonomi, finans ve bankacılık, gümrük işletme, iktisat, işletme, kamu yönetimi, maliye, muhasebe ve finans yönetimi, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler, uluslararası ilişkiler, uluslararası ticaret ve finansman, uluslararası ticaret ve işletmecilik ile uluslararası ticaret ve lojistik bölümlerinden (ya da YÖK'ün denk saydığı bölümlerden) mezun olmak.",
+      "“Yurdun her yerinde görev yapabilir ve silah kullanabilir” ibareli sağlık kurulu raporu almak."
+     ]
+    },
+    {
+     "unvan": "Sözleşmeli Destek Personeli (Temizlik, Basit Bakım Onarım) — Erkek, Merkez",
+     "adet": 25,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Lise ve dengi okulların herhangi bir alanından mezun olmak.",
+      "35 yaşını doldurmamış olmak (01.01.1992 ve sonrası doğanlar).",
+      "Yükseköğretim kurumunda örgün öğrenci olmamak.",
+      "MEB onaylı Hijyen Belgesi’ne sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Sözleşmeli Destek Personeli (Temizlik, Basit Bakım Onarım) — Taşra",
+     "adet": 7,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Lise ve dengi okulların herhangi bir alanından mezun olmak.",
+      "35 yaşını doldurmamış olmak (01.01.1992 ve sonrası doğanlar).",
+      "Yükseköğretim kurumunda örgün öğrenci olmamak.",
+      "MEB onaylı Hijyen Belgesi’ne sahip olmak.",
+      "Yerler: Ankara, Aydın, Balıkesir, Muğla, Şırnak, Tekirdağ, Van (her biri 1)."
+     ]
+    },
+    {
+     "unvan": "Kadrolu Memur — Merkez",
+     "adet": 10,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Çalışma ekonomisi ve endüstri ilişkileri, ekonometri, ekonomi, finans ve bankacılık, gümrük işletme, iktisat, işletme, kamu yönetimi, maliye, muhasebe ve finans yönetimi, siyaset bilimi ve kamu yönetimi, siyaset bilimi ve uluslararası ilişkiler, uluslararası ilişkiler, uluslararası ticaret ve finansman, uluslararası ticaret ve işletmecilik ile uluslararası ticaret ve lojistik bölümlerinden (ya da YÖK'ün denk saydığı bölümlerden) mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Kadrolu Makinist — Taşra",
+     "adet": null,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Gemi Makineleri İşletmeciliği, Gemi İnşaatı, Deniz Ulaştırma ve İşletme, Deniz ve Liman İşletmeciliği ön lisans programından (ya da YÖK'ün denk saydığı bölümlerden) mezun olmak.",
+      "En az Makine Zabiti yeterliğine sahip olmak.",
+      "STCW sertifika eğitimleri ve belgelerine sahip olmak.",
+      "Gemiadamları Sağlık Yoklama Belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 245,
+   "son_basvuru_tarihi": "2027-01-22",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": "2027-01-11",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "Başvuru yalnızca e-Devlet / Kariyer Kapısı üzerinden yapılır; posta ile başvuru kabul edilmez.",
+    "Adaylar yalnızca bir pozisyon ya da kadroya başvurabilir.",
+    "Gümrük Muhafaza ve Muayene Memuru için KPSS puanına göre 3 katı aday sözlü sınava çağrılır.",
+    "Destek personeli ve kadrolu memur/makinist KPSS puanı ve tercih sırasına göre, sınavsız yerleştirilir."
+   ],
+   "ozet": "Ticaret Bakanlığı 225 sözleşmeli ve 20 kadrolu, toplam 245 personel alacak. Başvurular 11–22 Ocak 2027 arasında e-Devlet/Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "kismi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
+  }
+ },
  "sbb-ba64f036d28f7cdc45b05960": {
   "zaman": "2026-12-02T14:49:44+03:00",
   "surum": 4,
@@ -26994,6 +27206,89 @@
     "P3",
     "P93",
     "P94"
+   ]
+  }
+ },
+ "sbb-ca6d471ee681bf041f4b3846": {
+  "zaman": "2026-12-30T01:06:50+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "d5ad564064c56742",
+  "baslik": "TÜRK PATENT VE MARKA KURUMU - 18 SINAİ MÜLKİYET UZMAN YARDIMCISI ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Sınai Mülkiyet Uzman Yardımcısı — 1. Grup (Bilgisayar)",
+     "adet": 11,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Bölüm şartı: Bilgisayar Bilimleri, Bilgisayar Bilimleri ve Mühendisliği, Bilgisayar Mühendisliği, Bilgisayar Teknolojisi ve Bilişim Sistemleri, Bilgisayar ve Yazılım Mühendisliği, Bilgisayar Sistemleri Mühendisliği, Bilişim Sistemleri ve Teknolojileri, Yazılım Mühendisliği, Yapay Zeka Mühendisliği, Yapay Zeka ve Veri Mühendisliği bölümlerinden mezun olmak.",
+      "En az (C) düzeyinde YDS (İngilizce) veya dengi belgeye sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Sınai Mülkiyet Uzman Yardımcısı — 2. Grup (Elektrik-Elektronik)",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Elektronik ve Haberleşme Mühendisliği, Elektrik-Elektronik Mühendisliği, Elektrik Mühendisliği, Elektronik Mühendisliği bölümlerinden mezun olmak.",
+      "En az (C) düzeyinde YDS (İngilizce) veya dengi belgeye sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Sınai Mülkiyet Uzman Yardımcısı — 3. Grup (Makine, Mekatronik)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Endüstriyel Tasarım Mühendisliği, Makine Mühendisliği, Mekatronik Mühendisliği, Mekatronik Sistemler Mühendisliği bölümlerinden mezun olmak.",
+      "En az (C) düzeyinde YDS (İngilizce) veya dengi belgeye sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Sınai Mülkiyet Uzman Yardımcısı — 4. Grup (İşletme)",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P24",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "İşletme bölümünden mezun olmak.",
+      "En az (C) düzeyinde YDS (İngilizce) veya dengi belgeye sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 18,
+   "son_basvuru_tarihi": "2027-01-30",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "01.01.1992 ve sonrası doğanlar (35 yaşını doldurmamış) başvurabilir.",
+    "Başvuru e-Devlet / Kariyer Kapısı üzerinden yapılır; şahsen veya posta ile başvuru kabul edilmez.",
+    "Her grupta KPSS puanına göre kadro sayısının 4 katı aday sözlü sınava çağrılır."
+   ],
+   "ozet": "Türk Patent ve Marka Kurumu 18 Sınai Mülkiyet Uzman Yardımcısı alacak. Başvurular 31 Aralık 2026 – 30 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P1",
+    "P24"
    ]
   }
  },
