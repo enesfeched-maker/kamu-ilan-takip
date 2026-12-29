@@ -65,6 +65,16 @@ class IndexNowTest(unittest.TestCase):
         self.assertEqual(liste, [BASE, BASE + 'llms.txt', BASE + 'ilan/b/'])
         self.assertEqual(indexnow.bildirilecek(self.harita('', 'ilan/a/'), self.harita('', 'ilan/a/')), [])
 
+    def test_degisen_ve_kalkan_adresler_de_bildirilir(self):
+        def harita(**gunler):
+            return '<urlset>' + ''.join(f'<url><loc>{BASE}{y}/</loc>' + (f'<lastmod>{g}</lastmod>' if g else '') + '</url>'
+                                        for y, g in gunler.items()) + '</urlset>'
+        eski = harita(ayni='2026-12-01', degisen='2026-12-01', tarihsiz=None, tarihikalkan='2026-12-01')
+        yeni = harita(ayni='2026-12-01', degisen='2026-12-29', tarihsiz=None, tarihikalkan=None)
+        self.assertEqual(indexnow.bildirilecek(yeni, eski), [BASE + 'degisen/'])
+        self.assertEqual(indexnow.bildirilecek(harita(ayni='2026-12-01'), harita(ayni='2026-12-01', giden='2026-12-01')),
+                         [BASE, BASE + 'llms.txt', BASE + 'giden/'])
+
     def test_gonderim_anahtar_ve_host_tasir(self):
         gelen = {}
 

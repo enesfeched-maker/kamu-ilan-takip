@@ -1,7 +1,7 @@
-"""Yeni yayımlanan sayfaları IndexNow ile Bing'e (ChatGPT aramasının dayandığı dizin), Yandex vb. bildirir.
+"""Yeni, içeriği değişen ve kalkan sayfaları IndexNow ile Bing'e (ChatGPT aramasının dayandığı dizin), Yandex vb. bildirir.
 
 Ücretsizdir, hesap gerektirmez: anahtar docs/<ANAHTAR>.txt olarak sitede yayımlanır, gizli değildir.
-Kullanım: python bot/indexnow.py <eski-sitemap.xml>   → yalnız yeni adresler
+Kullanım: python bot/indexnow.py <eski-sitemap.xml>   → yeni, değişen (lastmod) ve kalkan adresler
           python bot/indexnow.py --hepsi                → tüm site haritası (ilk kurulum)
 Bu adım işi asla düşürmez.
 """
@@ -22,16 +22,30 @@ def adresler(metin):
     return re.findall(r'<loc>([^<]+)</loc>', metin or '')
 
 
+def tarihler(metin):
+    """{adres: lastmod ya da None}"""
+    sonuc = {}
+    for blok in re.findall(r'<url>(.*?)</url>', metin or '', re.S):
+        adres, tarih = re.search(r'<loc>([^<]+)</loc>', blok), re.search(r'<lastmod>([^<]+)</lastmod>', blok)
+        if adres:
+            sonuc[adres.group(1)] = tarih.group(1) if tarih else None
+    return sonuc
+
+
 def bildirilecek(yeni_harita, eski_harita=None):
-    """eski_harita None ise hepsi; değilse yalnız yeni adresler (+ yeni varsa ana sayfa ve llms.txt)."""
-    yeni = adresler(yeni_harita)
+    """eski_harita None ise hepsi; değilse yeni, lastmod'u değişen ve haritadan kalkan adresler.
+
+    Bing, sayfa eklenince, güncellenince ve silinince bildirim ister (Webmaster Guidelines). Tarihi olmayan sayfanın
+    değiştiği bilinemez, bildirilmez. Yeni ya da kalkan sayfa varsa ana sayfa ve llms.txt de değişmiştir.
+    """
     if eski_harita is None:
-        return yeni + [BASE + 'llms.txt']
-    eski = set(adresler(eski_harita))
-    fark = [u for u in yeni if u not in eski]
-    if not fark:
-        return []
-    return list(dict.fromkeys([BASE, BASE + 'llms.txt'] + fark))
+        return adresler(yeni_harita) + [BASE + 'llms.txt']
+    yeni, eski = tarihler(yeni_harita), tarihler(eski_harita)
+    eklenen = [u for u in yeni if u not in eski]
+    degisen = [u for u, gun in yeni.items() if u in eski and gun and gun != eski[u]]
+    kalkan = [u for u in eski if u not in yeni]
+    bas = [BASE, BASE + 'llms.txt'] if eklenen or kalkan else []
+    return list(dict.fromkeys(bas + eklenen + degisen + kalkan))
 
 
 def gonder(liste, ac=urllib.request.urlopen):
@@ -54,7 +68,7 @@ def main(argv):
             eski = yol.read_text(encoding='utf-8', errors='replace')
         liste = bildirilecek(yeni, eski)
         if not liste:
-            print('Yeni sayfa yok; IndexNow bildirimi gerekmedi.')
+            print('Yeni, değişen ya da kalkan sayfa yok; IndexNow bildirimi gerekmedi.')
             return
         print(f'IndexNow: {len(liste)} adres bildirildi (HTTP {gonder(liste)}).')
     except Exception as hata:  # noqa: BLE001 - bildirim hatası yayını durdurmaz
