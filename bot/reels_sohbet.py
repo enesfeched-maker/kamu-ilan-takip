@@ -121,6 +121,26 @@ def ilan_balonu(kart, ilan, logo, saat, giden, renk):
     return im
 
 
+def esya_balonu(esya, saat, giden, renk):
+    """Sırrı anlatıcı yerine açığa çıkaran eşya (dekont, belge): başlık + etiket/değer satırları. Banka/kurum adı ve logosu konmaz."""
+    dolgu, yazi_renk = (renk[0], renk[1]) if giden else (GELEN, GELEN_YAZI)
+    w, ic_w = BALON_EN, BALON_EN - 32
+    ic_h = 104 + 108 * len(esya['satirlar'])
+    kt = panel(ic_w, ic_h, '#ffffff' if giden else '#f3eee6', 26)
+    d = ImageDraw.Draw(kt)
+    d.text((30, 26), esya['baslik'], font=F(42, True), fill=GELEN_YAZI)
+    for n, (etiket, deger) in enumerate(esya['satirlar']):
+        y = 92 + n * 108
+        d.line((30, y, ic_w - 30, y), fill='#d8cfc0', width=2)
+        d.text((30, y + 14), etiket, font=F(27, False), fill=SAAT)
+        d.text((30, y + 48), deger, font=F(38, True), fill=GELEN_YAZI)
+    h = ic_h + 16 + 56
+    im = _balon_zemin(w, h, dolgu, giden)
+    im.alpha_composite(kt, (16, 16))
+    ImageDraw.Draw(im).text((w - 28, h - 18), saat, font=F(26, False), fill=_soluk(dolgu, yazi_renk) if giden else SAAT, anchor='rs')
+    return im
+
+
 def yaziyor_balonu(t0, t):
     w, h = 150, 84
     im = _balon_zemin(w, h, GELEN, False)
@@ -234,7 +254,8 @@ def okuma_suresi(metin):
 
 
 def sahneler_kur(sn, ilan, logo):
-    """sn: SENARYOLAR öğesi. mesaj: ('o'|'ben', metin) ya da ('o'|'ben', 'KART'). İlk iki mesaj kapakta hazır durur."""
+    """sn: SENARYOLAR öğesi. mesaj: ('o'|'ben', metin | 'KART' | 'ESYA'). İlk iki mesaj kapakta hazır durur.
+    kapanis None ise kapanış ekranı yoktur: son mesaj ilk mesajı sorar, video başa döner."""
     renk = renk_sec(sn['renk'])
     saat_h, saat_d = map(int, sn.get('saat', '21:02').split(':'))
     m, t = [], 2.4
@@ -247,10 +268,15 @@ def sahneler_kur(sn, ilan, logo):
             if not giden:
                 t += YAZIYOR
             bas = t
-        kat = ilan_balonu(sn['kart'], ilan, logo, saat, giden, renk) if metin == 'KART' else balon(metin, giden, saat, renk)
+        if metin == 'KART':
+            kat = ilan_balonu(sn['kart'], ilan, logo, saat, giden, renk)
+        elif metin == 'ESYA':
+            kat = esya_balonu(sn['esya'], saat, giden, renk)
+        else:
+            kat = balon(metin, giden, saat, renk)
         m.append((bas, giden, kat))
         if n >= 2:
-            t += 2.8 if metin == 'KART' else okuma_suresi(metin)
+            t += 2.8 if metin in ('KART', 'ESYA') else okuma_suresi(metin)
     bitis = t + 1.2
     sohbet = Sohbet(m)
     zemin_ogeleri = kanca(sn['kanca'][0], sn['kanca'][1], renk) + [Sabit(telefon(sn['kisi'], renk[2]), SOL, TEL_UST)]
@@ -259,7 +285,8 @@ def sahneler_kur(sn, ilan, logo):
     for s in sureler:
         sahneler.append(Sahne(s, zemin_ogeleri + [SohbetOgesi(sohbet, an)], son=True))
         an += s
-    sahneler.append(r.kapanis_sahnesi(sn['kapanis'], 3.0))   # sohbetin üstünü örtmez, ayrı sahne
+    if sn['kapanis']:
+        sahneler.append(r.kapanis_sahnesi(sn['kapanis'], 3.0))   # sohbetin üstünü örtmez, ayrı sahne
     return sahneler
 
 
@@ -391,6 +418,26 @@ SENARYOLAR = {
                   ('o', '2001 doğumluyum, boyum 178. Tutuyor'),
                   ('ben', 'Başvuru e-Devlet ile personeltemin.jandarma.gov.tr\'den. Son gün 7 Aralık 23.59'),
                   ('o', 'Bu akşam başvuruyorum')]),
+    # 29 Aralık 2026, kanca düzeni: çelişkili olay, üç adımda gerilim, sırrı eşya (dekont) açığa çıkarır, yanlış bilinen tek cümlede
+    # düzelir, son mesaj ilk mesajı sorar ve video başa döner. Bilgiler KPSS-2026/3 kılavuzundan (saglik_alimi.BILGI, ana_sorular).
+    'tercih-ucreti': dict(
+        ilan=None, renk='zift', kisi='Derya', saat='21:12',
+        kanca=('Tercihlerini gönderdi', 'YİNE DE SİLİNECEK.'),
+        esya=dict(baslik='DEKONT', satirlar=[('Ödemenin konusu', 'KPSS sınav başvurusu'), ('Durum', 'Ödendi')]),
+        kapanis=None,
+        mesajlar=[('o', 'Sağlık Bakanlığı tercihlerimi gönderdim'), ('o', 'İşim bitti, sonucu bekliyorum'),
+                  ('ben', 'Bitmedi. Böyle kalırsa listen silinir'),
+                  ('o', 'Nasıl silinir? Hepsi kayıtlı'),
+                  ('ben', 'Kayıtlı olması yetmiyor. Dekontunu atsana'),
+                  ('o', 'ESYA'),
+                  ('ben', 'Ödemenin konusunu oku'),
+                  ('o', 'Sınav başvurusu… Bu tercih ücreti değil'),
+                  ('o', 'Ama 2026/2\'de tercih yaptım, ücret istemediler'),
+                  ('ben', 'Yalnız sınavdan sonraki ilk tercih ücretsiz. Bu alımda 170 TL yatmazsa listen silinir'),
+                  ('o', 'Son gün ne zaman?'),
+                  ('ben', '8 Ocak. Bankada mesai bitimine, kartla ÖSYM\'nin sitesinde 23.59\'a kadar'),
+                  ('o', 'Yatırdım! Kardeşim de tercih yapacaktı, ona yazıyorum'),
+                  ('o', '“Tercihlerini gönderdin mi?”')]),
     # 23 Kasım 2026: bilgiler İçişleri Bakanlığı 4/B sözleşmeli personel sözlü sınav duyurusundan (genel ve özel şartlar, başvuru)
     'icisleri-1170': dict(
         ilan='sbb-53a97ba8ac5d1f551782effd', renk='lacivert', kisi='Elif', saat='20:05',
@@ -420,8 +467,8 @@ SENARYOLAR = {
 def uret(ad, cikti, acik):
     from kurum_gorseli import kurum_logosu
     sn = SENARYOLAR[ad]
-    ilan = next(i for i in acik if sn['ilan'] in i['id'])
-    sahneler = sahneler_kur(sn, ilan, kurum_logosu(ilan))
+    ilan = next(i for i in acik if sn['ilan'] in i['id']) if sn['ilan'] else None
+    sahneler = sahneler_kur(sn, ilan, kurum_logosu(ilan) if ilan else None)
     cikti = Path(cikti)
     cikti.mkdir(parents=True, exist_ok=True)
     r.kare(sahneler, 0.0).save(cikti / f'{ad}-kapak.png')
