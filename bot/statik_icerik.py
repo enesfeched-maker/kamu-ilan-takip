@@ -144,14 +144,16 @@ PUAN_BAG = (('kpss-taban-puanlari/', 'Yeni taban puanları (kutu)', 'Taban puanl
 
 
 def kadro_bagi(simdi, docs=None):
-    """Süren dönemin kılavuz kadroları yayındaysa (acilan_kadrolar) o sayfanın kutu bağlantısı, değilse None."""
-    from acilan_kadrolar import klasor, son_donem
+    """Süren dönemin kılavuz kadroları yayındaysa (acilan_kadrolar, saglik_alimi) o sayfanın kutu bağlantısı, değilse None."""
+    import acilan_kadrolar
+    import saglik_alimi
     from rehberler import tercih_donemi
     _, d = tercih_donemi(simdi)
-    donem = son_donem(docs) if docs else None
-    if not d or not donem or d[0] != 'KPSS-' + donem.replace('-', '/'):
-        return None
-    return klasor(donem) + '/', 'Yeni kadrolar (kutu)', 'Kadroları gör'
+    for kaynak in (saglik_alimi, acilan_kadrolar) if d and docs else ():
+        donem = kaynak.son_donem(docs)
+        if donem and d[0] == 'KPSS-' + donem.replace('-', '/'):
+            return kaynak.klasor(donem) + '/', 'Yeni kadrolar (kutu)', 'Kadroları gör'
+    return None
 
 
 def _kutu(baslik, baglar):

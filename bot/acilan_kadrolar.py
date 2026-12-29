@@ -31,7 +31,7 @@ BOLUMLER = {
                  'ANESTEZİ', 'AĞIZ VE DİŞ SAĞLIĞI', 'BİLGİSAYAR PROGRAMCILIĞI', 'DİYALİZ', 'ELEKTRİK', 'BANKACILIK VE SİGORTACILIK', 'DIŞ TİCARET', 'LOJİSTİK',
                  'İLK VE ACİL YARDIM', 'İNŞAAT TEKNOLOJİSİ', 'ELEKTRONİK TEKNOLOJİSİ', 'ADALET', 'AŞÇILIK', 'TIBBİ LABORATUVAR', 'İNSAN KAYNAKLARI YÖNETİMİ'),
 }
-JS_SURUM = 3
+JS_SURUM = 4
 KUTU_SURUM = 1
 CSS_SURUM = 10
 KAYNAK = 'Kaynak: ÖSYM KPSS-{d} tercih kılavuzu kadro tabloları. Geçmiş taban puanları: ÖSYM yerleştirme sayısal bilgileri.'
@@ -168,19 +168,20 @@ def _taban(k):
     return f'{ps._p(k["tb"][1])} ({donem_yaz(k["tb"][0])})' if k.get('tb') else '—'
 
 
-def arac(veri, kok):
+def arac(veri, kok, on='acilan', ornek='ör. memur', bolum='ör. işletme'):
+    """Kadro arama kutusu; `on` veri dosyasının ön eki (saglik_alimi 'saglik' kullanır)."""
     d = veri['donem']
     sekme = ''.join(f'<button class="tab{" secili" if n == 0 else ""}" type="button" data-duzey="{x}" aria-pressed="{"true" if n == 0 else "false"}">{ad} ({p})</button>'
                     for n, (x, ad, p) in enumerate(DUZEYLER))
-    return (f'<section class="kutu robot" id="kadrolar" data-veri="{kok}puanlar/acilan-{esc(d)}.json" aria-labelledby="kadro-baslik">'
+    return (f'<section class="kutu robot" id="kadrolar" data-veri="{kok}puanlar/{on}-{esc(d)}.json" aria-labelledby="kadro-baslik">'
             f'<h2 id="kadro-baslik">Puanına ve bölümüne göre kadro bul</h2>'
             f'<div class="segment" role="group" aria-label="Mezuniyet" id="ac-duzey">{sekme}</div>'
             '<form id="ac-form" class="robot-form"><label>KPSS puanın<input id="ac-puan" type="text" inputmode="decimal" placeholder="ör. 82,5" autocomplete="off"></label>'
-            '<div class="alan"><label for="ac-bolum">Bölümün</label><div class="secim secim-yaz"><input id="ac-bolum" type="text" placeholder="ör. işletme" autocomplete="off" '
+            '<div class="alan"><label for="ac-bolum">Bölümün</label><div class="secim secim-yaz"><input id="ac-bolum" type="text" placeholder="' + esc(bolum) + '" autocomplete="off" '
             'role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-bolumler"><span class="secim-ok" aria-hidden="true"></span>'
             '<ul class="secim-panel secim-liste" id="ac-bolumler" role="listbox" aria-label="Bölümler" hidden></ul></div></div>'
             '<label>İl<select id="ac-il"><option value="">Tüm iller</option></select></label>'
-            '<label>Kadro / kurum<input id="ac-ara" type="search" placeholder="ör. memur" autocomplete="off"></label>'
+            '<label>Kadro / kurum<input id="ac-ara" type="search" placeholder="' + esc(ornek) + '" autocomplete="off"></label>'
             '<button class="btn btn-ana" type="submit">Kadroları bul</button></form>'
             '<div id="ac-liste" hidden></div><div id="ac-sonuc" aria-live="polite"></div>'
             '<noscript><p>Kadro arama için JavaScript gerekir. Kadroların özeti aşağıda.</p></noscript></section>')

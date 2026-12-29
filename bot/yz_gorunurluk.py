@@ -60,8 +60,13 @@ def _yeni_kadrolar(base):
     """Yeni tercih kılavuzunun kadro sayfası (acilan_kadrolar) varsa llms.txt satırı."""
     from pathlib import Path
     import acilan_kadrolar as ak
-    d = ak.son_donem(Path(__file__).resolve().parent.parent / 'docs')
-    return [f'- [KPSS {d.replace("-", "/")} merkezi atama kadroları]({base}{ak.klasor(d)}/): tercih kılavuzundaki kadroların tamamı; puan, bölüm ve ile göre arama'] if d else []
+    import saglik_alimi as sa
+    docs = Path(__file__).resolve().parent.parent / 'docs'
+    d, s = ak.son_donem(docs), sa.son_donem(docs)
+    return ([f'- [KPSS {d.replace("-", "/")} merkezi atama kadroları]({base}{ak.klasor(d)}/): tercih kılavuzundaki kadroların tamamı; puan, bölüm ve ile göre arama'] if d else []) + (
+        [f'- [KPSS {s.replace("-", "/")} Sağlık Bakanlığı alımı]({base}{sa.klasor(s)}/): hastane kadroları meslek meslek ve il il, geçmiş taban puanları',
+         f'- [Sağlık Bakanlığı alımı başvuru şartları]({base}{sa.klasor(s)}/{sa.SART}/): 4/B kuralı, yaş, mezuniyet, atama evrakı',
+         f'- [Sağlık Bakanlığı alımı nitelik kodları]({base}{sa.klasor(s)}/{sa.NITELIK}/): her kodun kabul ettiği bölümler'] if s else [])
 
 
 def llms_metni(kayitlar, base, simdi, sayfasi_olan=None, en_cok=LLMS_EN_COK, puan_bilgileri=None):

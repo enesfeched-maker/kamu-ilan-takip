@@ -1797,6 +1797,11 @@ def main():
     except Exception as hata:
         print(f'Uyarı: merkezi atama kadro sayfası üretilemedi: {hata}')
     try:
+        import saglik_alimi   # Sağlık Bakanlığı KPSS alımı (/kpss-2026-3-saglik-bakanligi/): nitelik kodu sayfalarından önce (bağlantı denetimi)
+        urls += saglik_alimi.yaz(docs, BASE, datetime.now(TR))
+    except Exception as hata:
+        print(f'Uyarı: Sağlık Bakanlığı alımı sayfaları üretilemedi: {hata}')
+    try:
         import nitelik_sayfalari   # nitelik kodu sayfaları (/nitelik-kodu/): bölüm ve kadro sayfalarından sonra (bağlantı denetimi)
         urls += nitelik_sayfalari.yaz(docs, BASE, datetime.now(TR))
     except Exception as hata:

@@ -102,6 +102,8 @@ SAYFALAR = (
     ('Ortaöğretim taban puanları', 'kpss-taban-puanlari/ortaogretim/', ['ortaogretim', 'lise', 'p94']),
     ('Tercih robotu', 'puanlar/', ['tercih', 'tercih robotu', 'puan turu', 'yerlestirme']),
     ('KPSS 2026/2 merkezi atama kadroları', 'kpss-2026-2-merkezi-atama/', ['2026/2', 'merkezi atama', 'yeni kadro', 'kilavuz', '4001', '3001', '2001']),
+    ('Sağlık Bakanlığı KPSS 2026/3 alımı', 'kpss-2026-3-saglik-bakanligi/', ['2026/3', 'saglik bakanligi', 'saglik personeli', 'hemsire alimi', 'ebe alimi', 'tibbi sekreter', 'paramedik', 'att']),
+    ('Sağlık Bakanlığı başvuru şartları', 'kpss-2026-3-saglik-bakanligi/basvuru-sartlari/', ['4/b', '4b', 'sozlesmeli', 'yas siniri', 'atanamaz', 'atama evraki']),
     ('Sonuç duyuruları', 'sonuclar/', ['sonuc', 'sonuclar', 'sinav sonucu', 'aday listesi', 'mulakat']),
     ('Katiplik klavye sınavı', 'katiplik/', ['katip', 'katiplik', 'zabit katibi', 'klavye', 'adliye']),
     ('Hakkımızda ve sık sorulan sorular', 'hakkimizda/', ['sss', 'sik sorulan', 'soru', 'hakkimizda']),
@@ -128,6 +130,9 @@ def _uretilir(yol):
     if yol.endswith('-merkezi-atama/'):
         import acilan_kadrolar
         return yol.rstrip('/') in {acilan_kadrolar.klasor(f.stem[len('acilan-'):]) for f in acilan_kadrolar.dosyalar(ROOT / 'docs')}
+    if '-saglik-bakanligi/' in yol:
+        import saglik_alimi
+        return yol.split('/')[0] in {saglik_alimi.klasor(f.stem[len('saglik-'):]) for f in saglik_alimi.dosyalar(ROOT / 'docs')}
     if yol == 'hakkimizda/':
         return (Path(__file__).resolve().parent / 'bilgi_sayfalari.py').exists()
     if yol.startswith('kpss-taban-puanlari/'):

@@ -221,7 +221,9 @@ class Sayfalar(unittest.TestCase):
         yeni = ('KPSS-2098/1', 'Örnek yerleştirme', '2099-03-10', '2099-03-17')
         self.assertNotIn('Evet', rehberler.kilavuz_cevabi(yeni))
         self.assertIn('170 TL’ydi', rehberler.ucret_cevabi(yeni))          # eski tutar eski dönemin adıyla yazılır
-        self.assertIn('KPSS-2026/1', rehberler.ucret_cevabi(yeni))
+        self.assertIn(max(ad for ad, u in rehberler.TERCIH_UCRETI.items() if u), rehberler.ucret_cevabi(yeni))
+        self.assertEqual(rehberler._donem_adi(('', 'Sağlık Bakanlığı yerleştirmesi')), 'Sağlık Bakanlığı yerleştirmesi')
+        self.assertEqual(rehberler._donem_adi(('', 'Merkezi yerleştirme')), 'merkezi yerleştirme')
         self.assertNotIn('None', rehberler.ucret_cevabi(None) + rehberler.kilavuz_cevabi(None))
         for ad, deger in (('KILAVUZ_GUNU', '2099-03-09'), ('TERCIH_UCRETI', 500)):
             self.addCleanup(setattr, rehberler, ad, getattr(rehberler, ad))
