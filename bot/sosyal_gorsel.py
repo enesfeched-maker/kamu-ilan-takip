@@ -96,8 +96,8 @@ def _yayinda(g):
 
 def ilan_adaylari(acik, simdi, gecmis, en_cok=ILAN_CALISMA):
     """Karuseli yapılacak ilanlar: son ILAN_TAZE_SAAT saatte eklenmiş, daha önce karuseli paylaşılmamış; önce eskiler."""
-    from sosyal_motor import _zaman
-    yapilan = {g.get('ilan_id') for g in gecmis if g.get('tur') == 'ilan' and _yayinda(g)}
+    from sosyal_motor import _zaman, paylasilanlar
+    yapilan = paylasilanlar(acik, {g.get('ilan_id') for g in gecmis if g.get('tur') == 'ilan' and _yayinda(g)} - {None}, simdi)
     bugun = sum(1 for g in gecmis if g.get('tur') == 'ilan' and _yayinda(g) and str(g.get('zaman', ''))[:10] == simdi.date().isoformat())
     en_cok = min(en_cok, max(0, ILAN_GUNLUK - bugun))
     if not en_cok:

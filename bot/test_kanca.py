@@ -88,7 +88,7 @@ class PuanDizileri(unittest.TestCase):
         gecmis = [{'anahtar': ilk['anahtar'], 'zaman': SIMDI.isoformat(), 'vakit': 'sabah'}]
         ikinci = kanca.konu('aksam', acik, SIMDI.replace(hour=21), gecmis, self.docs)
         self.assertNotEqual(ilk['seri'], ikinci['seri'])
-        self.assertIn(ilk['palet'], reels.PALET_SIRASI)
+        self.assertIn(ilk['palet'], kanca.PALETLER)
 
     def bolum_dosyasi(self, kayitlar):
         puan_dosyasi(self.docs, 'lisans', [dict(x, nit=['4']) for x in kayitlar], '2026-1')
@@ -104,6 +104,43 @@ class PuanDizileri(unittest.TestCase):
         i = kanca.il_konusu([], SIMDI, self.docs, 'ANKARA')
         self.assertEqual(i['baslik'], "Ankara'da KPSS ile kaç puanla atanılır? (2026/1)")
         self.assertIn('70', i['satirlar'][0])
+
+    def test_kapak_cevabi_vermez_puan_farkini_gosterir(self):
+        ayni = [dict(kayit(n, p, 'MUHASEBECİ'), kurum='TOPRAK OFİSİ', il=il)
+                for n, (p, il) in enumerate(((84.61, 'IĞDIR'), (91.5, 'HATAY'), (97.78, 'GİRESUN')))]
+        self.bolum_dosyasi(ayni + [kayit(n, 70 + n) for n in range(10, 20)])
+        with mock.patch.object(kanca, 'yazi', wraps=kanca.yazi) as y, mock.patch.object(kanca, '_satir', wraps=kanca._satir) as s, \
+                mock.patch.object(kanca, '_liste_sahneleri', return_value=[]):
+            b = kanca.bolum_konusu([], SIMDI, self.docs, ('lisans', 'Hukuk'))
+            kapak = [c.args[2] for c in s.call_args_list[:2]]
+        self.assertEqual(kapak, ['84,61', '97,78'])
+        self.assertFalse([c for c in y.call_args_list if '80' in str(c.args[0])])   # en düşük taban kapakta yok
+        self.assertEqual(b['fark'], 'MUHASEBECİ|TOPRAK OFİSİ')
+        self.assertTrue(b['giris'].startswith('Aynı kurum, aynı kadro: Iğdır 84,61, Giresun 97,78.'))
+
+    def test_fark_yoksa_soru_kapagi(self):
+        self.bolum_dosyasi([kayit(n, 70 + n) for n in range(10)])   # her kurumun tek kadrosu
+        with mock.patch.object(kanca, 'yazi', wraps=kanca.yazi) as y, mock.patch.object(kanca, '_liste_sahneleri', return_value=[]):
+            b = kanca.bolum_konusu([], SIMDI, self.docs, ('lisans', 'Hukuk'))
+        self.assertNotIn('fark', b)
+        metin = [str(c.args[0]) for c in y.call_args_list]
+        self.assertIn('10 kadro', metin)
+        self.assertNotIn('70,00', metin)
+
+    def test_puan_farki_yalniz_ayni_sartli_kadroyu_karsilastirir(self):
+        grup, yer = (lambda r: (r['unvan'], r['kurum'])), (lambda r: r['il'])
+        r = lambda n, p, il, nit: dict(kayit(n, p, 'MEMUR'), kurum='X', il=il, nit=nit)
+        self.assertIsNone(kanca.puan_farki([r(1, 70, 'ANKARA', ['1']), r(2, 90, 'VAN', ['2'])], grup, yer))   # şartlar farklı
+        self.assertIsNone(kanca.puan_farki([r(1, 70, 'ANKARA', ['1']), r(2, 90, 'ANKARA', ['1'])], grup, yer))   # aynı yer
+        self.assertIsNone(kanca.puan_farki([r(1, 88, 'ANKARA', ['1']), r(2, 90, 'VAN', ['1'])], grup, yer))   # fark küçük
+        s = [r(1, 70, 'ANKARA', ['1']), r(2, 90, 'VAN', ['1'])]
+        self.assertEqual(kanca.puan_farki(s, grup, yer)['fark'], 20)
+        self.assertIsNone(kanca.puan_farki(s, grup, yer, {'MEMUR|X'}))   # yakında kapak oldu
+
+    def test_buyuk_iller_yeni_donemde_beklemez(self):
+        eski = [{'anahtar': 'kanca:il:ANKARA:2026-1:2026-12-22', 'zaman': (SIMDI - timedelta(days=6)).isoformat()}]
+        self.assertFalse(kanca._yakin(eski, 'il', 'ANKARA', SIMDI, '2026-2'))
+        self.assertTrue(kanca._yakin(eski, 'il', 'ANKARA', SIMDI, '2026-1'))
 
     def test_il_eki(self):
         for il, beklenen in (('SİVAS', "Sivas'ta"), ('ARTVİN', "Artvin'de"), ('IĞDIR', "Iğdır'da"), ('GAZİANTEP', "Gaziantep'te")):

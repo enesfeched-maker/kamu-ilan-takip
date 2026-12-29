@@ -47,6 +47,7 @@ il/kurum/meslek/puan aralığı sayfaları, /nereye/ aracı, site asistanı, AdS
    - Kanalda sabit tercih gönderisi (metin göndermeden önce kullanıcıya gösterilir).
 2. **Sosyal büyüme**: günde 3 video (12:30 kanca, 18:00 yeni ilan/özel, 21:00 kanca), gece paylaşım yok
    (bot/yayin_kapisi.py). Kancalı biçimin izlenmesi 2 haftada ölçülür (≈11 Aralık); tutmazsa dizi/kanca metni değişir.
+   29 Aralık: kapakta cevap (en düşük taban) yazmaz; aynı kadronun iki yerdeki puan farkı durur (kanca.puan_farki).
 3. **Telegram**: gece 23–08 ilan yok, ilanlar gün boyu aralıklı (config telegram_aralikli). Abone büyümesi izlenir.
 4. **Gelir ölçümü**: ≈8 Aralık otomatik reklam karşılaştırması (17–21 Kasım: RPM ₺26,9, görünürlük %35–40).
 5. Sonra: sponsor (5 bin aboneden önce teklif yok), mobil uygulama (#277, mağaza ücreti gelirden), yerel analiz.

@@ -121,6 +121,16 @@ class SahneTest(unittest.TestCase):
 class GunlukTest(unittest.TestCase):
     """Bota bağlanan akış: vakte göre sabit biçim, ilan başına sıra ve günlük sınır, paylasim.json ve geçmiş kaydı."""
 
+    def test_kimligi_degisen_ve_birlesmemis_kopya_ikinci_kez_paylasilmaz(self):
+        gecmis = [{'tur': 'kimler', 'zaman': (SIMDI - timedelta(days=1)).isoformat(), 'ilanlar': ['sbb-1']}]
+        yeni = dict(ilan('kk-1', 50), kaynak_kimlikleri=['kk-1', 'sbb-1'])   # esas kayıt SBB'den KK'ye geçti
+        self.assertIsNone(reels.siradaki_ilan([yeni], SIMDI, gecmis))
+        kopya = ilan('kk-2', 50)   # aynı kurum, son gün ve kadro; ayrı kayıt
+        self.assertIsNone(reels.siradaki_ilan([yeni, kopya], SIMDI, gecmis))
+        self.assertEqual(reels.siradaki_ilan([yeni, kopya, ilan('baska', 7)], SIMDI, gecmis)['id'], 'baska')
+        ayri = [dict(yeni, baslik='10 Uzman Yardımcısı alımı'), dict(kopya, baslik='20 Uzman Yardımcısı alımı')]
+        self.assertEqual(reels.siradaki_ilan(ayri, SIMDI, gecmis)['id'], 'kk-2')   # başlıktaki sayı farklı: ayrı ilan
+
     def test_siradaki_ilan_sirasi_ve_siniri(self):
         acik = [ilan('eski', 9, gorulme=5), ilan('kucuk', 9, 'Toplam 2 kişi — 2 Memur'), ilan('buyuk', 9)]
         self.assertEqual(reels.siradaki_ilan(acik, SIMDI)['id'], 'buyuk')
