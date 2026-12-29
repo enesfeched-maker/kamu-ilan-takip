@@ -447,14 +447,22 @@
    "bitis": "2027-01-28",
    "sorular": [
     {
-     "soru": "KPSS taban puanları 2026 için hangi dönem var?",
-     "cevap": "Sitedeki son dönem 2026/1'dir. Lisans için 75, önlisans için 36, ortaöğretim için 20 kadro unvanının taban puanı yayımlanıyor.",
+     "soru": "KPSS 2026 taban puanları hangi dönem için var?",
+     "cevap": "Sitede 2026/1 döneminin taban puanları var. Lisans için 75, önlisans için 36, ortaöğretim için 20 kadro unvanının taban puanı yer alıyor.",
      "kaynak": "kpss-taban-puanlari/",
      "alinti": "KPSS Lisans taban puanları — 75 kadro unvanı, son dönem 2026/1 KPSS Önlisans taban puanları — 36 kadro unvanı, son dönem 2026/1 KPSS Ortaöğretim taban puanları — 20 kadro unvanı, son dönem 2026/1"
     }
    ],
    "neden": "'kpss taban puanları 2026' aramasına sitedeki son dönemi ve kadro sayılarını yazdım; 2026/2 verisi kaynakta yok.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "KPSS taban puanları 2026 için hangi dönem var?",
+     "karar": "duzelt",
+     "neden": "Bilgi kaynakla tutuyor; 'son dönem' sözü 2026/2 verisi eklenince yanlış kalacağı için cevap dönemi açıkça söyleyecek biçimde sadeleştirildi."
+    }
+   ]
   }
  ]
 }
