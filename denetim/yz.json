@@ -2663,6 +2663,54 @@
    ]
   }
  },
+ "csb-480124": {
+  "zaman": "2026-12-29T14:52:00+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "ff9dcc6df1b972a8",
+  "baslik": "BÜNYAN BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Memur",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": "Kayseri",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin işletme, basım teknolojileri, aile ve tüketici bilimleri programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2027-02-10",
+   "baslangic_tarihi": "2027-02-08",
+   "kpss_gerekli": true,
+   "iller": [
+    "Kayseri"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS'den P3 puan türünden en az 60 puan almış olmak.",
+    "Başvuru e-posta (info@bunyan.bel.tr), şahsen ya da iadeli taahhütlü posta ile yapılır.",
+    "Sözlü sınav 25 Şubat 2027 saat 10:00'da Bünyan Belediyesi'nde yapılır."
+   ],
+   "ozet": "Bünyan Belediyesi (Kayseri) 2 memur alacak. Başvurular 8–10 Şubat 2027'de e-posta, şahsen veya posta ile yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d": {
   "zaman": "2026-12-24T10:42:46+03:00",
   "surum": 4,
@@ -25948,6 +25996,116 @@
    "akademik": false,
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "sbb-ba385d32eeac3966f5458653": {
+  "zaman": "2026-12-29T14:52:00+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "74bd9d81fe374a2b",
+  "baslik": "HAZİNE VE MALİYE BAKANLIĞI - 74 HAZİNE VE MALİYE UZMAN YARDIMCISI ALACAK",
+  "farklar": [
+   [
+    "puan_turleri",
+    [
+     "P1",
+     "P14",
+     "P17",
+     "P18",
+     "P2",
+     "P22",
+     "P23",
+     "P27",
+     "P28",
+     "P32",
+     "P33",
+     "P4",
+     "P47",
+     "P48"
+    ],
+    [
+     "P1,P2",
+     "P14",
+     "P17,P18,P22,P23,P27,P28,P32,P33,P47,P48",
+     "P4"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı (Alan-1 Genel)",
+     "adet": 36,
+     "ogrenim": "lisans",
+     "puan_turu": "P17,P18,P22,P23,P27,P28,P32,P33,P47,P48",
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "En az dört yıllık lisans eğitimi veren siyasal bilgiler, iktisat, işletme, iktisadi ve idari bilimler fakültelerinin birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı (Alan-2 Hukuk)",
+     "adet": 16,
+     "ogrenim": "lisans",
+     "puan_turu": "P4",
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "En az dört yıllık lisans eğitimi veren yükseköğretim kurumlarının Hukuk bölümünden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı (Alan-3 İktisat)",
+     "adet": 9,
+     "ogrenim": "lisans",
+     "puan_turu": "P14",
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "En az dört yıllık lisans eğitimi veren yükseköğretim kurumlarının İktisat bölümünden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Hazine ve Maliye Uzman Yardımcısı (Alan-4 Endüstri Mühendisliği/İstatistik)",
+     "adet": 13,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2",
+     "en_dusuk_puan": 75,
+     "il": null,
+     "kosullar": [
+      "En az dört yıllık lisans eğitimi veren yükseköğretim kurumlarının Endüstri Mühendisliği veya İstatistik bölümünden mezun olmak."
+     ]
+    }
+   ],
+   "toplam": 74,
+   "son_basvuru_tarihi": "2027-01-22",
+   "baslangic_tarihi": "2027-01-11",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "01/01/1992 ve sonraki doğumlular başvurabilir (35 yaşını doldurmamış olmak).",
+    "2025 veya 2026 KPSS'den alanın puan türlerinden birinden en az 75 puan almak.",
+    "Son 5 yıl içinde YDS/e-YDS İngilizce en az 70 puan (veya denk belge); YÖKDİL kabul edilmez.",
+    "Giriş sınavına iki defadan fazla katılmamış olmak.",
+    "Başvuru Kariyer Kapısı'ndan; yazılı sınav 20 Mart 2027'de Ankara'da."
+   ],
+   "ozet": "Hazine ve Maliye Bakanlığı 74 uzman yardımcısı alacak. Başvurular 11–22 Ocak 2027'de Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P1,P2",
+    "P14",
+    "P17,P18,P22,P23,P27,P28,P32,P33,P47,P48",
+    "P4"
+   ]
   }
  },
  "sbb-ba64f036d28f7cdc45b05960": {
