@@ -132,8 +132,9 @@ def esya_balonu(esya, saat, giden, renk):
     for n, (etiket, deger) in enumerate(esya['satirlar']):
         y = 92 + n * 108
         d.line((30, y, ic_w - 30, y), fill='#d8cfc0', width=2)
-        d.text((30, y + 14), etiket, font=F(27, False), fill=SAAT)
-        d.text((30, y + 48), deger, font=F(38, True), fill=GELEN_YAZI)
+        for metin, dy, boylar, kalin, dolgu_ in ((etiket, 14, [27, 25, 23], False, '#6b6176'), (deger, 48, [38, 34, 30, 27], True, GELEN_YAZI)):
+            satir, yz = k.sigdir(d, metin, kalin, boylar, ic_w - 60, 1)
+            d.text((30, y + dy), satir[0], font=yz, fill=dolgu_)
     h = ic_h + 16 + 56
     im = _balon_zemin(w, h, dolgu, giden)
     im.alpha_composite(kt, (16, 16))
@@ -439,6 +440,70 @@ SENARYOLAR = {
                   ('o', 'Yatırdım! Kardeşim de tercih yapacaktı, ona yazıyorum'),
                   ('o', '“Tercihlerini gönderdin mi?”')]),
     # 23 Kasım 2026: bilgiler İçişleri Bakanlığı 4/B sözleşmeli personel sözlü sınav duyurusundan (genel ve özel şartlar, başvuru)
+    # 29 Aralık 2026: Sağlık Bakanlığı 2026/3 sırası aynı düzende. Sayılar docs/puanlar/saglik-2026-3.json, kurallar saglik_alimi.sart_bolumleri
+    'saglik-atanmaz': dict(
+        ilan=None, renk='kobalt', kisi='Merve', saat='20:40', kapanis=None,
+        kanca=('Puanı yetiyor', 'YİNE DE ATANMAYACAK.'),
+        esya=dict(baslik='SÖZLEŞME', satirlar=[('Çalıştığı yer', 'Üniversite hastanesi'), ('Statü', '4/B sözleşmeli')]),
+        mesajlar=[('o', 'Sağlık Bakanlığı\'na tercih yaptım'), ('o', 'Puanım geçen tabanın üstünde, yerim hazır'),
+                  ('ben', 'Şu an bir yerde çalışıyor musun?'), ('o', 'Hemşireyim. Yerleşince istifa edip geçeceğim'),
+                  ('ben', 'İstifa etme, önce sözleşmeni at'), ('o', 'ESYA'),
+                  ('ben', '4/B yazıyor. 7 Ocak\'ta sözleşmen sürüyorsa atanmazsın'),
+                  ('o', 'O zaman bugün istifa edeyim'),
+                  ('ben', 'O da olmaz. Sözleşmesi biten bir yıl bekliyor'),
+                  ('ben', 'Yerleşmek atanmak değil: sözleşmeliysen yerleşsen de ataman yapılmaz'),
+                  ('o', 'Hiç istisnası yok mu?'),
+                  ('ben', 'Bekleme süresinin dört istisnası var, hepsi kpsstercihi.com\'da'),
+                  ('o', 'İyi ki sordum. Servisteki Ece\'ye de yazıyorum'), ('o', '“Tercih yaptın mı?”')]),
+    'saglik-tekniker': dict(
+        ilan=None, renk='gece', kisi='Tolga', saat='19:25', kapanis=None,
+        kanca=('9.582 kadro geldi', 'ONA YİNE YARAMADI.'),
+        esya=dict(baslik='KADRO SAYISI', satirlar=[('Tıbbi sekreter', '1.370\'ten 2.533\'e'), ('Radyoloji', '917\'den 1.644\'e'), ('Paramedik', '1.809\'dan 1.791\'e')]),
+        mesajlar=[('o', 'Paramedik mezunuyum'), ('o', 'Önlisansa 9.582 kadro gelmiş, bu sefer tamam'),
+                  ('ben', 'Kendi bölümüne baktın mı?'), ('o', 'Geçen alımda 6.339\'du. Bize de artmıştır'),
+                  ('ben', 'Bölüm bölüm bak'), ('o', 'Alt tarafı bir tablo'), ('o', 'ESYA'),
+                  ('o', 'Öbürleri artmış, biz azalmışız!'),
+                  ('ben', 'Toplamın artması senin bölümünün arttığını göstermez'),
+                  ('o', 'Peki geçen alımda taban kaçtı?'),
+                  ('ben', 'Paramedikte en düşük 85,16. İl il tabanlar kpsstercihi.com\'da'),
+                  ('o', 'Listeyi ona göre yapıyorum. Ev arkadaşıma da soruyorum'), ('o', '“Sen ne mezunusun?”')]),
+    'saglik-lise': dict(
+        ilan=None, renk='lacivert', kisi='Gizem', saat='21:03', kapanis=None,
+        kanca=('“Lise mezunusun, olmaz”', 'DİPLOMASINI GÖSTERDİ.'),
+        esya=dict(baslik='DİPLOMA', satirlar=[('Mezuniyet', 'Lise'), ('Dal', 'Hemşirelik')]),
+        mesajlar=[('o', 'Lise mezunuyum, hemşirelik okudum'), ('o', '“Üniversite yok, hemşire olamazsın” dediler'),
+                  ('ben', 'Kim dedi?'), ('o', 'Herkes. Tercih bile yapmadım'),
+                  ('ben', 'Diplomanda ne yazıyor?'), ('o', 'ESYA'),
+                  ('ben', 'Bu diplomaya 1.703 hemşire kadrosu var'), ('o', 'Lise mezununa mı?!'),
+                  ('ben', 'Evet. Lisede hemşirelik, ebelik-hemşirelik ya da sağlık memurluğu dalını bitiren yazabiliyor'),
+                  ('o', 'Kaç puan lazım?'),
+                  ('ben', 'Son alımda en düşük 79,60 oldu. Son gün 7 Ocak'),
+                  ('ben', 'Hastaneler tek tek kpsstercihi.com\'da'),
+                  ('o', 'Hemen yazıyorum. Sıra arkadaşıma da soruyorum'), ('o', '“Sen ne mezunusun?”')]),
+    'saglik-iller': dict(
+        ilan=None, renk='zift', kisi='Büşra', saat='20:18', kapanis=None,
+        kanca=('11.263 hemşire alınıyor', 'ONUN İLİNE SIFIR.'),
+        esya=dict(baslik='HEMŞİRE KADROSU', satirlar=[('Rize', '785 kişi'), ('Sakarya', '840 kişi'), ('Mersin', 'Kadro yok')]),
+        mesajlar=[('o', 'Mersin\'e dönüyorum!'), ('o', '11.263 hemşire alınıyor, evi bile tuttum'),
+                  ('ben', 'Mersin\'de kaç kadro var?'), ('o', 'Bakmadım. O kadar alımda çıkar bir tane'),
+                  ('ben', 'İl listesini aç'), ('o', 'Koskoca Mersin, yok olur mu?'), ('o', 'ESYA'),
+                  ('o', 'Hiç yok…'),
+                  ('ben', 'Kadrolar illere eşit dağılmıyor: lisans mezunu hemşireye 21 ilde kadro yok'),
+                  ('o', 'Hangi illerde var?'),
+                  ('ben', 'İl il kpsstercihi.com\'da. Tercihin son günü 7 Ocak'),
+                  ('o', 'Ev sahibini arıyorum. Ablama da soruyorum'), ('o', '“Sen nereye dönüyorsun?”')]),
+    'saglik-songun': dict(
+        ilan=None, renk='kobalt', kisi='Onur', saat='22:10', kapanis=None,
+        kanca=('30 tercih yazdı', 'ÖSYM\'YE HİÇBİRİ GİTMEDİ.'),
+        esya=dict(baslik='TERCİH EKRANI', satirlar=[('Yazılan tercih', '30'), ('“ÖSYM’ye bildirildi” yazısı', 'Yok')]),
+        mesajlar=[('o', '30 tercihimi de yazdım'), ('o', 'Yarın son gün ama ben rahatım'),
+                  ('ben', 'Gönderdin mi?'), ('o', 'Yazdım ya, listede duruyor'),
+                  ('ben', 'Listede durması yetmez. Ekranını at'), ('o', 'ESYA'),
+                  ('ben', '“ÖSYM\'ye bildirildi” yazısı yok'), ('o', 'Hiçbiri gitmemiş mi yani?!'),
+                  ('ben', 'Yazmak göndermek değil: o yazıyı görmediysen tercihin gitmemiştir'),
+                  ('o', 'Kaça kadar vaktim var?'),
+                  ('ben', 'Tercih yarın 23.59\'a kadar. 170 TL için son gün 8 Ocak'),
+                  ('o', 'Yazı çıktı! Nöbetteki arkadaşa da soruyorum'), ('o', '“Tercihlerini yazdın mı?”')]),
     'icisleri-1170': dict(
         ilan='sbb-53a97ba8ac5d1f551782effd', renk='lacivert', kisi='Elif', saat='20:05',
         kanca=('“60 puanla nereye girilir?”', 'İÇİŞLERİ 1.170 KİŞİ ALIYOR.'),

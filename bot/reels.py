@@ -1226,10 +1226,14 @@ def _yeni_konu(vakit, acik, simdi, logo, gecmis):
         if len(ad) > 40:   # YouTube başlığı 100 karakterde kesilir; 'Kimler Başvurabilir?' görünsün
             ad = 'Personel'
         ne = f'{binlik(sayi)} kişi alacak' if sayi else f'{alt} alacak'
-        return {'tur': 'kimler', 'muzik': 'kimler', 'anahtar': f'ilan:{ilan["id"]}', 'ilanlar': [ilan['id']],
+        import hikaye
+        import kanca
+        sart = next((x for x in kanca.puan_sartlari([ilan], simdi) if x[0] <= kanca.PUANLA_SINIR), None)   # düşük puan şartı varsa hikâye
+        return hikaye.uygula({'tur': 'kimler', 'hikaye': kanca.ilan_ozeti(*sart) if sart else None, 'muzik': 'kimler',
+                'anahtar': f'ilan:{ilan["id"]}', 'ilanlar': [ilan['id']],
                 'baslik': f'{kisa_kurum(ilan)} {binlik(sayi) + " " if sayi else ""}{ad} Alımı {yil}: Kimler Başvurabilir?',
                 'giris': f'📢 {kisa_kurum(ilan)} {ne}. Kimler başvurabilir, şartlar ve son başvuru tarihi:',
-                'satirlar': [_satir(ilan, simdi)], 'etiketler': ['#kamuilanı', '#kpss', '#kimlerbaşvurabilir'], 'sahneler': sahneler}
+                'satirlar': [_satir(ilan, simdi)], 'etiketler': ['#kamuilanı', '#kpss', '#kimlerbaşvurabilir'], 'sahneler': sahneler}, simdi.toordinal())
     if vakit == 'aksam':
         g = meslek_grubu_sec(acik, simdi, gecmis)
         sahneler = _meslek_sahneleri(g, simdi, logo) if g else None
