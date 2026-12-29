@@ -48,10 +48,40 @@ def ilanlari_yukle(docs=ROOT / 'docs'):
     ilanlar = elle_uygula(data.get('ilanlar', []))
     try:
         kopyalar = kopya.kopya_bul(ilanlar)
-        ilanlar = [i for i in kopya.birlestir(ilanlar, kopyalar) if i.get('id') not in kopyalar['kopya_of']]
+        uyeler = kopyalar.get('uyeler') or {}
+        ilanlar = [_kimlik_ekle(i, uyeler.get(i.get('id'))) for i in kopya.birlestir(ilanlar, kopyalar) if i.get('id') not in kopyalar['kopya_of']]
     except Exception as hata:  # kopya birleştirme yalnız güzelleştirir; hata paylaşımı durdurmaz
         print(f'Uyarı: kopya birleştirme yapılamadı: {hata}')
     return ilanlar
+
+
+def kimlikler(ilan):
+    """İlanın bütün kaynak kimlikleri. Esas kayıt SBB'den Kariyer Kapısı'na geçince id değişir; eskisi burada kalır
+    (25–26 Aralık 2026: DHMİ ARFF ilanı bu yüzden iki gün üst üste paylaşıldı)."""
+    return {ilan.get('id'), *(ilan.get('kaynak_kimlikleri') or [])} - {None, ''}
+
+
+def paylasilanlar(acik, yapilan, simdi):
+    """Videosu ya da görseli yapılmış ilanların şimdiki id'leri: kimliği eşleşenler ve birleşmemiş kopyaları
+    (aynı kurum, aynı son gün, aynı kadro sayısı; iki kaynaktan ayrı kayıt olarak gelebiliyor). Başlıklarındaki sayılar
+    farklıysa ayrı ilandır ('10 İl Planlama…' ile '20 İl Planlama…')."""
+    import kart_tasarimlari as ik
+    from sosyal_tasarim import kisa_kurum
+
+    def iz(i):
+        bitis, toplam = ik._bitis(i)[0], ik.veri(i, None, simdi)['toplam']
+        kurum = ik._norm(kisa_kurum(i.get('kurum') or ''))
+        return (kurum, bitis.date(), toplam) if kurum and bitis and toplam else None
+    ayni = [i for i in acik if kimlikler(i) & yapilan]
+    sayi = lambda i: set(re.findall(r'\d+', i.get('baslik') or ''))
+    izler = [(iz(i), sayi(i)) for i in ayni if iz(i)]
+    kopya_mi = lambda i: any(iz(i) == z and (not s or not sayi(i) or s & sayi(i)) for z, s in izler)
+    return {i.get('id') for i in ayni} | {i.get('id') for i in acik if izler and kopya_mi(i)}
+
+
+def _kimlik_ekle(ilan, uyeler):
+    """Kopya grubundaki kayıtların kimlikleri esas kayda işlenir; paylaşılmış ilan hangi kimlikle gelirse gelsin tanınsın."""
+    return {**ilan, 'kaynak_kimlikleri': sorted(set().union(kimlikler(ilan), *map(kimlikler, uyeler)))} if uyeler else ilan
 
 
 def _zaman(iso):
@@ -437,6 +467,8 @@ def sablon_uret(konu, vakit, cikti, simdi, gecmis, gecmis_yolu, video=True, agir
              'ilanlar': konu['ilanlar'], 'muzik': ozet['muzik'], 'palet': palet, 'soru': metin['soru'], 'sure': sure}
     if konu.get('seri'):
         kayit['seri'] = konu['seri']
+    if konu.get('fark'):   # kapaktaki karşılaştırma (kanca.puan_farki): yakında yeniden kapak olmasın
+        kayit['fark'] = konu['fark']
     gecmis_yaz(gecmis, kayit, gecmis_yolu)
     print(f'Konu: {konu["anahtar"]} ({len(sahneler)} sahne, {reels.video_suresi(sahneler):.1f} sn)')
     return ozet

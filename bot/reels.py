@@ -1155,11 +1155,11 @@ def _ayar(ad):
 def siradaki_ilan(acik, simdi, gecmis=()):
     """Videosu yapılacak sıradaki yeni ilan: son ILAN_TAZE_SAAT saatte eklenmiş, daha önce tek ilan videosu olmamış, en
     kalabalık alım önce. Günlük sınır dolduysa ya da aday yoksa None."""
-    from sosyal_motor import _zaman
+    from sosyal_motor import _zaman, paylasilanlar
     tekler = [g for g in gecmis if g.get('tur') in ('ilan', 'kimler')]   # kimler: 23 Kasım 2026'dan sonraki tek ilan biçimi
     if sum(1 for g in tekler if (_zaman(g.get('zaman')) or simdi - timedelta(days=9)).astimezone(k.TR).date() == simdi.date()) >= _ayar('ilan_gunluk'):
         return None
-    yapilan = {i for g in tekler for i in g.get('ilanlar') or []}
+    yapilan = paylasilanlar(acik, {i for g in tekler for i in g.get('ilanlar') or []}, simdi)
     adaylar = [i for i in acik if i.get('id') not in yapilan
                and (_zaman(i.get('ilk_gorulme')) or simdi - timedelta(days=9)) >= simdi - timedelta(hours=ILAN_TAZE_SAAT)]
     adaylar.sort(key=lambda i: (-(k.veri(i, None, simdi)['toplam'] or 0), i.get('id') or ''))
