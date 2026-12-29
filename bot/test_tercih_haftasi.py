@@ -96,6 +96,13 @@ class SonucDonemi(Donem):
         self.assertIn('"datePublished": "2026-12-15"', html)
         self.assertNotIn('{donem}', html + rehberler.hub('https://kpsstercihi.com/')[1])
 
+    def test_aciklaninca_baslik_ve_aciklama(self):
+        ys.gecmis = lambda: [{'donem': 'KPSS-2098/1', 'bas': '2099-03-10', 'son': '2099-03-17', 'sonuc': '2099-03-27', 'tercih': 10, 'kontenjan': 5, 'yerlesen': 5}]
+        r = next(r for r in rehberler.REHBERLER if r[0] == ys.SLUG)
+        _, html = rehberler.sayfa(r, 'https://kpsstercihi.com/', None, an(3, 28))
+        self.assertIn('<h1>KPSS 2098/1 yerleştirme sonuçları açıklandı: taban puanları</h1>', html)
+        self.assertIn('5 kontenjana 5 aday yerleşti', html)
+
     def test_sonuc_dosyasi_tutarli(self):
         v = json.loads(ys.TARIH_DOSYASI.read_text(encoding='utf-8'))
         for d in v:
