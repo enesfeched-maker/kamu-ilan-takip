@@ -16650,6 +16650,57 @@
    "puan_turleri": []
   }
  },
+ "sbb-0129489ee80a5c6910cdbeee": {
+  "zaman": "2026-12-30T09:07:12+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf-gorsel",
+  "imza": "6afb8721b5c809f8",
+  "baslik": "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ - 3 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Koruma ve Güvenlik Görevlisi — Erkek",
+     "adet": 3,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": null,
+     "il": "Malatya",
+     "kosullar": [
+      "Yükseköğretim kurumlarının herhangi bir ön lisans programından mezun olmak.",
+      "Geçerli silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak.",
+      "Erkeklerde 170 cm'den kısa boylu olmamak; boy-kilo farkı 15'ten fazla, 13'ten az olmamak.",
+      "Vardiyalı çalışma usulüne uygun olmak; 5188 sayılı Kanun'un 10. maddesindeki şartları taşımak."
+     ]
+    }
+   ],
+   "toplam": 3,
+   "son_basvuru_tarihi": "2027-01-13",
+   "son_basvuru_saati": "17:00",
+   "baslangic_tarihi": "2026-12-30",
+   "kpss_gerekli": true,
+   "iller": [
+    "Malatya"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B) grubu sınavına girmiş olmak.",
+    "Başvuru e-Devlet üzerinden Kariyer Kapısı'ndan yapılır.",
+    "Sınavsız, KPSS puan sırasına göre yerleştirme yapılır."
+   ],
+   "ozet": "Malatya Turgut Özal Üniversitesi 3 erkek koruma ve güvenlik görevlisi alacak. Başvurular 30 Aralık 2026–13 Ocak 2027 arasında Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans"
+   ],
+   "puan_turleri": [
+    "P93"
+   ]
+  }
+ },
  "sbb-01c3b03910b5c8afac701566": {
   "zaman": "2026-12-18T16:12:04+03:00",
   "surum": 4,
@@ -21693,6 +21744,29 @@
     "P93",
     "P94"
    ]
+  }
+ },
+ "sbb-6790641ea641d582cd3169ea": {
+  "zaman": "2026-12-30T09:07:12+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "0404f81cbbd800a1",
+  "baslik": "ARDAHAN ÜNİVERSİTESİ - 22 ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [],
+   "toplam": 0,
+   "kpss_gerekli": false,
+   "iller": [
+    "Ardahan"
+   ],
+   "ortak_kosullar": [],
+   "ozet": "Akademik kadro ilanı (öğretim üyesi).",
+   "okunabilirlik": "kotu",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan"
   }
  },
  "sbb-67cf5bf56470e9cd52b1f184": {
