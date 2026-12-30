@@ -2951,6 +2951,72 @@
    ]
   }
  },
+ "csb-480176": {
+  "zaman": "2026-12-30T16:07:36+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "71c48714581eedb3",
+  "baslik": "AKDAĞMADENİ BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR VE İTFAİYE ERİ ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Şoför",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Yozgat",
+     "kosullar": [
+      "Otobüs kaptanlığı, ulaştırma ve trafik hizmetleri, lojistik veya ulaştırma ön lisans programlarından mezun olmak.",
+      "En az (C) sınıfı sürücü belgesine sahip olmak."
+     ]
+    },
+    {
+     "unvan": "İtfaiye Eri",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Yozgat",
+     "kosullar": [
+      "Lisans düzeyinde eğitim veren fakültelerin kamu yönetimi, yerel yönetimler, siyaset bilimi ve kamu yönetimi programlarının herhangi birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak.",
+      "Erkek olmak.",
+      "Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak.",
+      "Erkeklerde en az 1,67 m, kadınlarda en az 1,60 m boyunda olmak; boy-kilo farkı en çok 10 kg."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2027-02-10",
+   "son_basvuru_saati": "17:30",
+   "baslangic_tarihi": "2027-02-08",
+   "kpss_gerekli": true,
+   "iller": [
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "Başvuru: 8–10 Şubat 2027, belediye internet sitesinden ya da Yazı İşleri Müdürlüğüne (itfaiye eri için yalnız şahsen).",
+    "Sözlü sınav 26 Şubat 2027; itfaiye eri için uygulamalı sınav da aynı gün.",
+    "2026 KPSS puanı esas alınır; adaylar yalnız bir kadroya başvurabilir."
+   ],
+   "ozet": "Akdağmadeni Belediyesi 1 şoför ve 1 itfaiye eri alacak. Başvurular 8–10 Şubat 2027'de belediye internet sitesinden ya da Yazı İşleri Müdürlüğüne yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d": {
   "zaman": "2026-12-24T10:42:46+03:00",
   "surum": 4,
