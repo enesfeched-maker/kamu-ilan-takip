@@ -4,11 +4,11 @@ Metin docs/portal.js 'bilgi/gizlilik' ve 'bilgi/hakkimizda' ile aynı tutulur.""
 
 ILETISIM = 'https://t.me/kpsstercihi'
 ILETISIM_EPOSTA = 'iletisim@kpsstercihi.com'   # Cloudflare Email Routing ile yönlenir; boşsa /iletisim/ sayfasında E-posta bölümü çıkmaz
-GUNCELLEME = '2026-12-15'   # sayfa metinleri değişince elle artırılır; sayfada "Son güncelleme" olarak görünür
+GUNCELLEME = '2026-12-30'   # sayfa metinleri değişince elle artırılır; sayfada "Son güncelleme" olarak görünür
 SEMA_TURU = {'hakkimizda': 'AboutPage', 'iletisim': 'ContactPage'}
 
 SAYFALAR = {
-    'gizlilik': ('Gizlilik politikası', 'KPSS Tercihi gizlilik politikası: tarayıcıda saklanan bilgiler, çerezsiz ziyaret istatistikleri ve Google AdSense reklamları.',
+    'gizlilik': ('Gizlilik politikası', 'KPSS Tercihi gizlilik politikası: tarayıcıda saklanan bilgiler, ziyaret istatistikleri, izne bağlı Google Analytics ve Google AdSense reklamları.',
                  'Bu site üyelik zorunlu tutmaz; üyelik yalnızca foruma katılmak ve kaydettiğin ilanları hesabına bağlamak içindir. Özgeçmiş, kimlik bilgisi veya başvuru belgesi toplamak için bir form içermez.', [
         ('Bu cihazda saklanan bilgiler', 'Kaydettiğin ilanların kimlikleri, profilin (mezuniyet, puan, iller), son ziyaret zamanın ve renk teması '
          'tercihin tarayıcının yerel depolamasında tutulur. Katiplik klavye sınavı, ders, antrenman ve oyunlarındaki sonuçların, hatalı kelimelerin ve tuş istatistiklerin de yalnızca bu tarayıcıda tutulur; yazdığın metin sunucuya gönderilmez. Giriş yapmadıysan bunlar başka cihazlara taşınmaz ve sunucumuza gönderilmez. Tarayıcı verilerini silerek '
@@ -18,6 +18,10 @@ SAYFALAR = {
         ('Ziyaret istatistikleri', 'Hangi sayfaların ve özelliklerin kullanıldığını anlamak için anonim ve çerezsiz ziyaret istatistikleri toplanır; '
          'IP adresin saklanmaz, kişisel veri toplanmaz ve seni sonraki günlerde tanıyacak bir kimlik tutulmaz. Tarayıcında “Do Not Track” ya da '
          'Global Privacy Control (GPC) açıksa hiç ölçüm yapılmaz. Bu ölçüm verisi üçüncü taraflarla paylaşılmaz.'),
+        ('Google Analytics', 'Google Analytics yalnızca izin verirsen çalışır. İzin vermezsen hiç yüklenmez. İzin verirsen açtığın sayfalar, sayfadaki kaydırma ve tıklamaların, siteye nereden geldiğin, cihazın, tarayıcın ve yaklaşık konumun Google’a gönderilir; Google bunları yurt dışındaki sunucularında işleyebilir. Google seni sonraki ziyaretlerinde tanımak için tarayıcına _ga adlı çerezleri kaydeder; bunlar en çok 2 yıl kalır. Aradığın kelimeler, profilin ve üyelik bilgilerin Google Analytics’e gönderilmez. '
+         'Kararını aşağıdan istediğin zaman değiştirebilirsin; izni kaldırınca bu çerezler silinir.',
+         '<p><button type="button" class="btn" data-izin="yok">İzin verme</button> <button type="button" class="btn" data-izin="var">İzin ver</button> '
+         '<span id="izin-durum" role="status"></span></p>'),
         ('Site asistanı', 'Site asistanına yazdığın sorular ve verilen cevaplar, hizmeti geliştirmek için kimlik bilgisi (IP adresi gibi) olmadan en çok 120 gün saklanır; e-posta, telefon ve kimlik numarası gibi bilgiler kaydedilmeden önce gizlenir.'),
         ('Reklamlar ve çerezler', 'Sitede Google AdSense reklamları gösterilir. Google dahil üçüncü taraf sağlayıcılar, bu siteye ve internetteki '
          'başka sitelere yaptığın önceki ziyaretlere dayanarak reklam sunmak için çerez kullanır. Google’ın reklam çerezlerini kullanması, Google ve iş '
