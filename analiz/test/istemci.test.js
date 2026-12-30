@@ -53,6 +53,43 @@ test('geçiş dönemi: her paket yeni toplayıcıya da aynen gider; yeni adres h
   assert.equal(k.gonderilen.length, 1);
 });
 
+test('Google Analytics yalnız izinle yüklenir, sorgu gönderilmez, izin kaldırılınca çerez silinir', () => {
+  function kur(store, nav = {}) {
+    const eklenen = [], dinle = {}, cerez = [];
+    const oge = (ad) => ({ ad, setAttribute() {}, remove() { this.silindi = true; } });
+    const belge = { hidden: false, readyState: 'interactive', referrer: 'https://kpsstercihi.com/?q=gizli', documentElement: { hasAttribute: () => false },
+      createElement: oge, getElementById: () => null, head: { appendChild: (x) => eklenen.push(x) }, body: { appendChild: (x) => eklenen.push(x) },
+      addEventListener(t, f) { (dinle[t] = dinle[t] || []).push(f); }, get cookie() { return '_ga=1; baska=2'; }, set cookie(v) { cerez.push(v); } };
+    const depo = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } };
+    const pencere = { navigator: { language: 'tr', sendBeacon: () => true, ...nav }, addEventListener() {}, sessionStorage: { getItem: () => null, setItem() {} }, localStorage: depo,
+      location: { hostname: 'kpsstercihi.com', protocol: 'https:', pathname: '/', search: '?q=gizli&utm_source=telegram', origin: 'https://kpsstercihi.com' } };
+    vm.runInNewContext(KAYNAK, { window: pencere, document: belge, URLSearchParams, URL, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 0 });
+    const bas = (s) => dinle.click.forEach((f) => f({ target: { closest: (q) => (q === '[data-izin]' ? { getAttribute: () => s } : null) } }));
+    return { pencere, eklenen, cerez, bas, google: () => eklenen.filter((x) => /googletagmanager/.test(x.src || '')).length, bant: () => eklenen.find((x) => x.className === 'izin-bant') };
+  }
+  const yeni = kur({});
+  assert.equal(yeni.google(), 0);
+  assert.ok(yeni.bant());
+  yeni.bas('var');
+  assert.equal(yeni.google(), 1);
+  assert.equal(yeni.bant().silindi, true);
+  const komut = [...yeni.pencere.dataLayer].map((x) => [...x]);
+  assert.deepEqual(komut.map((x) => x[0]), ['set', 'js', 'config']); // sıra önemli: 'set' sonra gelirse Google adresi değiştirmez
+  assert.equal(komut[2][1], 'G-6NGMB1Q7BF');
+  assert.equal(komut[0][1].page_location, 'https://kpsstercihi.com/?utm_source=telegram');
+  assert.equal(komut[0][1].page_referrer, 'https://kpsstercihi.com/');
+  yeni.bas('yok');
+  assert.equal(yeni.pencere['ga-disable-G-6NGMB1Q7BF'], true);
+  assert.ok(yeni.cerez.length && yeni.cerez.every((x) => x.startsWith('_ga=;')));
+  const var_ = kur({ 'kit-izin': 'var' });
+  assert.equal(var_.google(), 1);
+  assert.equal(var_.bant(), undefined);
+  const yok = kur({ 'kit-izin': 'yok' });
+  assert.equal(yok.google(), 0);
+  assert.equal(yok.bant(), undefined);
+  assert.equal(kur({ 'kit-izin': 'var' }, { globalPrivacyControl: true }).eklenen.length, 0);
+});
+
 test('yerel adreste, file: üzerinde, DNT/GPC açıkken ve otomasyonda hiçbir şey kurulmaz', () => {
   for (const o of [{ host: 'localhost' }, { host: '127.0.0.1' }, { protocol: 'file:', host: '' }, { host: 'ornek.com' }, { host: 'kpsstercihi.com', protocol: 'http:' },
     { nav: { doNotTrack: '1' } }, { nav: { globalPrivacyControl: true } }, { nav: { webdriver: true } }, { beacon: false, fetchVar: false }]) {

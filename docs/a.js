@@ -1,4 +1,4 @@
-/* KPSS Tercihi - çerezsiz, anonim ziyaret istatistiği. Bağımlılık yok.
+/* KPSS Tercihi - çerezsiz, anonim ziyaret istatistiği + izne bağlı Google Analytics (dosya sonu). Bağımlılık yok.
    Ölçmez: DNT/GPC açıkken, yerel geliştirmede, file:, otomasyon tarayıcılarında. IP ve kalıcı kimlik yok;
    yalnız sekme ömürlü rastgele oturum kodu (sessionStorage 'kit-a') kullanılır. */
 (function () {
@@ -197,4 +197,68 @@
   /* Ana sayfa portal.js ile kendi görünümünü bildirir; bildirmeyen sayfalar için ilk sayfa görüntülemesi. */
   function baslat() { if (!sonSayfa) w.kpssA('sayfa', {}); }
   if (d.readyState === 'complete') setTimeout(baslat, 0); else d.addEventListener('DOMContentLoaded', baslat);
+
+  /* Google Analytics: yalnız izin verilince yüklenir (kit-izin = 'var'). Adresin soru işaretinden sonrası (arama, süzgeç, forum
+     başlığı) Google'a gönderilmez; yalnız kampanya etiketleri kalır. DNT/GPC açıkken buraya hiç gelinmez. */
+  (function () {
+    var GA = 'G-6NGMB1Q7BF', acildi = false, bant = null;
+    if (!d.body || !d.createElement) return;
+    function izin() { return w.localStorage.getItem('kit-izin'); }
+    function adres() {
+      var q = new URLSearchParams(L.search), k = new URLSearchParams();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid'].forEach(function (a) { if (q.get(a)) k.set(a, q.get(a)); });
+      var s = k.toString();
+      return L.origin + L.pathname + (s ? '?' + s : '');
+    }
+    function gelinen() { try { var u = new URL(d.referrer); return u.origin + u.pathname; } catch (e) { return ''; } }
+    function gtag() { w.dataLayer.push(arguments); }
+    function ac() {
+      w['ga-disable-' + GA] = false;
+      if (acildi) return;
+      acildi = true;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = gtag;
+      /* 'set' mutlaka 'js'den önce: sonra gelirse ya da 'config' içinde verilirse Google adresi değiştirmiyor (30 Aralık 2026 denendi). */
+      gtag('set', { page_location: adres(), page_referrer: gelinen(), allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag('js', new Date());
+      gtag('config', GA);
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+      d.head.appendChild(s);
+    }
+    function kapat() {
+      w['ga-disable-' + GA] = true;
+      String(d.cookie || '').split(';').forEach(function (c) {
+        var ad = c.split('=')[0].trim();
+        if (ad !== '_ga' && ad !== '_ga_' + GA.slice(2)) return;
+        ['', '; domain=.kpsstercihi.com'].forEach(function (alan) { d.cookie = ad + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + alan; });
+      });
+    }
+    function goster() {
+      var st = d.createElement('style');
+      st.textContent = '.izin-bant{position:fixed;left:16px;bottom:16px;z-index:60;max-width:460px;padding:14px 16px;border-radius:14px;background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.45}' +
+        '.izin-bant p{margin:0 0 10px}.izin-bant a{color:inherit;text-decoration:underline}.izin-bant div{display:flex;gap:8px}' +
+        '.izin-bant button{flex:1;min-height:44px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}' +
+        '@media(max-width:900px){.izin-bant{left:8px;right:8px;max-width:none;bottom:calc(72px + env(safe-area-inset-bottom))}}@media print{.izin-bant{display:none}}';
+      d.head.appendChild(st);
+      bant = d.createElement('div');
+      bant.className = 'izin-bant';
+      bant.setAttribute('role', 'region');
+      bant.setAttribute('aria-label', 'Çerez izni');
+      bant.innerHTML = '<p>Siteyi geliştirmek için Google Analytics kullanmak istiyoruz. İzin verirsen Google tarayıcına çerez kaydeder. <a href="/gizlilik/">Ayrıntılar</a></p>' +
+        '<div><button type="button" data-izin="yok">İzin verme</button><button type="button" data-izin="var">İzin ver</button></div>';
+      d.body.appendChild(bant);
+    }
+    d.addEventListener('click', function (ev) {
+      var el = ev.target && ev.target.closest ? ev.target.closest('[data-izin]') : null;
+      if (!el) return;
+      var s = el.getAttribute('data-izin'), durum = d.getElementById('izin-durum');
+      try { w.localStorage.setItem('kit-izin', s); } catch (e) { return; }
+      if (s === 'var') ac(); else kapat();
+      if (bant) { bant.remove(); bant = null; }
+      if (durum) durum.textContent = s === 'var' ? 'Kaydedildi: izin verdin.' : 'Kaydedildi: izin vermedin.';
+    });
+    try { if (izin() === 'var') ac(); else if (izin() !== 'yok') goster(); } catch (e) { /* depolama kapalı: tercih saklanamaz, sorulmaz */ }
+  })();
 })();
