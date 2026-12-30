@@ -474,19 +474,32 @@
    "sorular": [
     {
      "soru": "KPSS tercih sıralaması nasıl yapılmalı?",
-     "cevap": "En çok istediğin kadroyu listenin başına yaz. ÖSYM seni puanının yettiği ilk tercihine yerleştirir; bu yüzden sıralama puanını değil, isteğini göstermeli.",
+     "cevap": "En çok istediğin kadroyu başa yaz, sona da taban puanı seninkinden düşük kadroları koy. Listeyi yalnız taban puanı seninkinden çok yüksek kadrolarla doldurursan hiçbir yere yerleşmeyebilirsin.",
      "kaynak": "rehber/kpss-tercih/",
-     "alinti": "ÖSYM adayları puan sırasına göre dizer ve her adayı, puanının yettiği ilk tercihine yerleştirir. Yani listenin başına en çok istediğin kadroyu yaz; sıralama puanı değil, isteğini göstermeli."
+     "alinti": "Listeyi yalnız taban puanı seninkinden çok yüksek kadrolarla doldurursan hiçbir yere yerleşmeyebilirsin. Güvenli seçenekleri listenin sonuna koymak bu riski azaltır."
     },
     {
      "soru": "KPSS tercih yaparken nelere dikkat edilmeli?",
-     "cevap": "Önce nitelik kodlarını tek tek kontrol et. Şartını taşımadığın bir kadroya yerleşirsen ataman yapılmaz ve o tercih boşa gider.",
+     "cevap": "ÖSYM'de görünen bölümün ve mezuniyet tarihin diplomandakiyle aynı olmalı. Kadro kodunu kurum, unvan, il ve ilçeyle birlikte oku; aynı kurumun başka ilçedeki kadrosunu seçmiş olabilirsin. Tercihin kaydedildiğini ekranda gör ve çıktısını sakla.",
      "kaynak": "rehber/kpss-tercih/",
-     "alinti": "Bir kadroyu listene eklemeden önce nitelik kodlarının her birini tek tek kontrol et. Şartını taşımadığın bir kadroya yerleşirsen ataman yapılmaz ve o tercih boşa gider."
+     "alinti": "Mezuniyet: ÖSYM’de görünen bölümün ve mezuniyet tarihin diplomandakiyle aynı olmalı. KPSS-2026/1’de tercihi gönderdiğin gün mezun olman gerekiyordu. Kadro kodu: kodu kurum, unvan, il ve ilçeyle birlikte oku. Aynı kurumun başka ilçedeki kadrosunu seçmiş olabilirsin. Onay: tercihinin kaydedildiğini ekranda gör ve çıktısını sakla."
     }
    ],
    "neden": "kpss tercih sıralaması ve tercih yaparken dikkat edilecekler aramalarına cevap verdim; ortaöğretim ve başvuru soruları sayfada zaten cevaplı ya da dönem bilgisi kaynakta net değil.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "KPSS tercih sıralaması nasıl yapılmalı?",
+     "karar": "duzelt",
+     "neden": "İlk cevap sayfadaki 'tercih hakkı kaç tane' cevabını tekrarlıyordu; kaynaktaki güvenli seçenekleri sona koyma bilgisi eklenerek yeni bir şey katması sağlandı."
+    },
+    {
+     "soru": "KPSS tercih yaparken nelere dikkat edilmeli?",
+     "karar": "duzelt",
+     "neden": "Nitelik kodu uyarısı sayfadaki 'kılavuzda neye bakılır' cevabında zaten vardı ve genel soruya tek madde yetmiyordu; kaynaktaki son kontrol maddeleriyle değiştirildi."
+    }
+   ]
   }
  ]
 }
