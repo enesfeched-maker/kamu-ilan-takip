@@ -20565,6 +20565,101 @@
    ]
   }
  },
+ "sbb-4acf924bbe146845e07a360b": {
+  "zaman": "2026-12-30T14:38:47+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "eaaeda71c53fd11e",
+  "baslik": "GÜNEY EGE KALKINMA AJANSI - 3 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [
+   [
+    "puan_turleri",
+    [
+     "P1",
+     "P6"
+    ],
+    [
+     "P1,P2,P3",
+     "P6,P7,P9,P13,P14,P15,P17,P18,P22,P23,P24,P25,P26,P27,P29,P30,P31,P32,P33,P34,P35,P36,P39,P40,P41,P42,P43"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Uzman Personel (Şehir ve Bölge Planlama)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 80,
+     "il": null,
+     "kosullar": [
+      "Şehir ve Bölge Planlama bölümünden lisans düzeyinde mezun olmak.",
+      "Son 5 yılda YDS/e-YDS İngilizce en az (C) düzeyinde puan almış olmak.",
+      "KPSS ile başvuruda 2025 veya 2026 KPSS P1, P2 veya P3 puanından en az 80 almış olmak.",
+      "KPSS yerine: planlama, proje, strateji vb. alanlarda en az 5 yıl çalışmış ve 50 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "Uzman Personel (Ekonomi, İşletme, Kamu Yönetimi, Finans)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P6,P7,P9,P13,P14,P15,P17,P18,P22,P23,P24,P25,P26,P27,P29,P30,P31,P32,P33,P34,P35,P36,P39,P40,P41,P42,P43",
+     "en_dusuk_puan": 80,
+     "il": null,
+     "kosullar": [
+      "Ekonomi, Ekonometri, İşletme, Çalışma Ekonomisi ve Endüstri İlişkileri, Siyaset Bilimi ve Kamu Yönetimi, Bankacılık, Finans ve Bankacılık bölümlerinden lisans düzeyinde mezun olmak.",
+      "Son 5 yılda YDS/e-YDS İngilizce en az (C) düzeyinde puan almış olmak.",
+      "KPSS ile başvuruda 2025 veya 2026 KPSS puan türlerinden (P6, P7, P9, P13, P14, P15, P17, P18, P22-P27, P29-P36, P39-P43) en az birinden 80 almış olmak.",
+      "KPSS yerine: ilgili alanlarda en az 5 yıl çalışmış ve 50 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "Uzman Personel (Mühendislik ve Bilişim)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1,P2,P3",
+     "en_dusuk_puan": 80,
+     "il": null,
+     "kosullar": [
+      "Endüstri Mühendisliği, Gıda Mühendisliği, İşletme Mühendisliği, Yapay Zeka ve Veri Mühendisliği, Ziraat Mühendisliği, Yönetim Bilişim Sistemleri, Bilişim Sistemleri Mühendisliği, Enerji Sistemleri Mühendisliği, Yapay Zeka Mühendisliği bölümlerinden lisans düzeyinde mezun olmak.",
+      "Son 5 yılda YDS/e-YDS İngilizce en az (C) düzeyinde puan almış olmak.",
+      "KPSS ile başvuruda 2025 veya 2026 KPSS P1, P2 veya P3 puanından en az 80 almış olmak.",
+      "KPSS yerine: ilgili alanlarda en az 5 yıl çalışmış ve 50 yaşını doldurmamış olmak."
+     ]
+    }
+   ],
+   "toplam": 3,
+   "son_basvuru_tarihi": "2027-02-15",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": false,
+   "iller": [
+    "Aydın",
+    "Denizli",
+    "Muğla"
+   ],
+   "ortak_kosullar": [
+    "Her aday yalnızca bir pozisyona başvurabilir.",
+    "Başvuru e-Devlet veya Kariyer Kapısı üzerinden elektronik ortamda yapılır.",
+    "Sınav sözlüdür; sözlü sınav başarı notu en az 70'tir."
+   ],
+   "ozet": "Güney Ege Kalkınma Ajansı 3 uzman personel alacak. Başvurular 1–15 Şubat 2027'de e-Devlet veya Kariyer Kapısı'ndan yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P1,P2,P3",
+    "P6,P7,P9,P13,P14,P15,P17,P18,P22,P23,P24,P25,P26,P27,P29,P30,P31,P32,P33,P34,P35,P36,P39,P40,P41,P42,P43"
+   ]
+  }
+ },
  "sbb-4cad56a8b2b69c37cdcd9216": {
   "zaman": "2026-12-30T01:06:50+03:00",
   "surum": 4,
