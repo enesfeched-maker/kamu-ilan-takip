@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T10:05:15+03:00",
+ "guncelleme": "2026-12-30T10:09:45+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -71102,7 +71102,7 @@
    "kurum": "SAĞLIK BAKANLIĞI",
    "ilan_turu": "Merkezi Yerleştirme (ÖSYM)",
    "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=fff457d4-87c4-4ed0-9c04-737e93bf86e5",
-   "son_tarih": null,
+   "son_tarih": "",
    "ilk_gorulme": "2026-12-30T10:03:36+03:00",
    "kaynaklar": [
     {
@@ -71120,7 +71120,7 @@
    "kurum": "TİCARET BAKANLIĞI",
    "ilan_turu": "B Grubu Memur,Sözleşmeli Personel İlanları",
    "link": "https://kariyerkapisi.gov.tr/IlanDetay?i=8ceea7ca-f98b-4ced-acfd-ab6b1dbb3348",
-   "son_tarih": null,
+   "son_tarih": "",
    "ilk_gorulme": "2026-12-30T10:03:36+03:00",
    "kaynaklar": [
     {
@@ -71489,6 +71489,7 @@
   "iskur-fc9b33928a57ae4db08d1056",
   "iskur-ffab6091b5ff1a990fb82b84",
   "sbb-009d404a87069a3456793865",
+  "sbb-0129489ee80a5c6910cdbeee",
   "sbb-01c3b03910b5c8afac701566",
   "sbb-0307aa96ca160288bc423cf0",
   "sbb-05bd202525c1efe95b84c488",
@@ -71819,7 +71820,6 @@
  "telegram_bekleyen": [
   "https://kariyerkapisi.gov.tr/IlanDetay?i=7d4e1629-5a20-4e48-9693-61af8118ee0a",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=fff457d4-87c4-4ed0-9c04-737e93bf86e5",
-  "sbb-0129489ee80a5c6910cdbeee",
   "sbb-4cad56a8b2b69c37cdcd9216",
   "sbb-6790641ea641d582cd3169ea",
   "sbb-ca6d471ee681bf041f4b3846",
@@ -71971,6 +71971,7 @@
   "iskur-e51f92a5e529a34a35001120": 648,
   "iskur-eff2c498c4b816ac6944fc4e": 565,
   "iskur-ffab6091b5ff1a990fb82b84": 704,
+  "sbb-0129489ee80a5c6910cdbeee": 854,
   "sbb-01c3b03910b5c8afac701566": 762,
   "sbb-0307aa96ca160288bc423cf0": 789,
   "sbb-05bd202525c1efe95b84c488": 751,
@@ -72158,7 +72159,7 @@
  },
  "telegram_toplu_hatirlatma_gunu": "2026-12-30",
  "telegram_aksam_gunu": "2026-12-29",
- "telegram_son_ilan": "2026-12-30T09:11:14+03:00",
+ "telegram_son_ilan": "2026-12-30T10:09:41+03:00",
  "telegram_hatirlatilan": [
   "[\"https://kariyerkapisi.gov.tr/IlanDetay?i=1f94b6b1-1143-4b0a-9d84-c7dcfa542586\", \"2026-09-30T13:00:00+03:00\"]",
   "[\"https://kariyerkapisi.gov.tr/IlanDetay?i=27cf966f-b2b9-4671-a21a-731cb060436a\", \"2026-09-29T13:00:00+03:00\"]",
