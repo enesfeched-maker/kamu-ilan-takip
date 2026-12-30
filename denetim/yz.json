@@ -2855,6 +2855,102 @@
    ]
   }
  },
+ "csb-480149": {
+  "zaman": "2026-12-30T12:06:23+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "ff9dcc6df1b972a8",
+  "baslik": "BÜNYAN BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Memur",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": "Kayseri",
+     "kosullar": [
+      "İşletme, basım teknolojileri veya aile ve tüketici bilimleri programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2027-02-10",
+   "baslangic_tarihi": "2027-02-08",
+   "kpss_gerekli": true,
+   "iller": [
+    "Kayseri"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS'den P3 puan türünde en az 60 puan almış olmak.",
+    "Başvuru e-posta (info@bunyan.bel.tr), şahsen veya posta ile yapılır.",
+    "Sözlü sınav 25 Şubat 2027 saat 10:00'da yapılır."
+   ],
+   "ozet": "Kayseri Bünyan Belediyesi 2 memur alacak. Başvuru 8–10 Şubat 2027 tarihlerinde e-posta, şahsen veya posta ile yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
+ "csb-480150": {
+  "zaman": "2026-12-30T12:06:23+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "csb",
+  "imza": "5f5e61ac154c64d1",
+  "baslik": "ÇANDIR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE SÖZLEŞMELİ PERSONEL ALIM İLANI",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 65,
+     "il": "Yozgat",
+     "kosullar": [
+      "Harita mühendisliği, jeodezi ve fotogrametri mühendisliği, jeodezi ve haritacılık, geomatik mühendisliği veya inşaat mühendisliği programlarının birinden mezun olmak.",
+      "En az (B) sınıfı sürücü belgesine sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 1,
+   "son_basvuru_tarihi": "2027-02-04",
+   "baslangic_tarihi": "2027-02-01",
+   "kpss_gerekli": true,
+   "iller": [
+    "Yozgat"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS'den P3 puan türünde en az 65 puan almış olmak.",
+    "Başvuru e-posta (bilgi@candir.bel.tr), şahsen veya posta ile yapılır.",
+    "Sözlü sınav 25 Şubat 2027 saat 14:30'da yapılır."
+   ],
+   "ozet": "Yozgat Çandır Belediyesi 1 sözleşmeli mühendis alacak. Başvuru 1–4 Şubat 2027 tarihlerinde e-posta, şahsen veya posta ile yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d": {
   "zaman": "2026-12-24T10:42:46+03:00",
   "surum": 4,
@@ -18767,6 +18863,376 @@
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan",
    "ortak_kosullar": []
+  }
+ },
+ "sbb-31de2b62410a1eafcfa64f89": {
+  "zaman": "2026-12-30T12:06:23+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "ed5b515540846e7f",
+  "baslik": "MİLLİ SAVUNMA BAKANLIĞI - MİLLÎ SAVUNMA BAKANLIĞI, GENELKURMAY BAŞKANLIĞI VE KUVVET KOMUTANLIKLARINA UZMAN YARDIMCISI TEMİNİ",
+  "farklar": [
+   [
+    "puan_turleri",
+    [
+     "P1",
+     "P12",
+     "P16",
+     "P22",
+     "P3",
+     "P4",
+     "P7"
+    ],
+    [
+     "P1",
+     "P12,P13,P18,P23,P28,P29,P31,P34,P36,P43,P48",
+     "P16,P18,P23,P43",
+     "P22,P23,P33",
+     "P3",
+     "P4",
+     "P7,P34",
+     "P7,P34,P35"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Milli Savunma Uzman Yardımcısı (1)",
+     "adet": 18,
+     "ogrenim": "lisans",
+     "puan_turu": "P12,P13,P18,P23,P28,P29,P31,P34,P36,P43,P48",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Uluslararası İlişkiler, Uluslararası İlişkiler ve Avrupa Birliği, Küresel ve Uluslararası ilişkiler, Küresel Siyaset ve Uluslararası ilişkiler, Siyaset Bilimi, Siyaset Bilimi ve Uluslararası İlişkiler, Kamu Yönetimi, Siyaset Bilimi ve Kamu Yönetimi, İşletme, Muhasebe ve Finans Yönetimi, Yönetim Bilimleri, Ekonomi, İktisat, Maliye, Çalışma Ekonomisi ve Endüstri İlişkileri veya Ekonometri lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Milli Savunma Uzman Yardımcısı (2)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P4",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Hukuk lisans programından mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Milli Savunma Uzman Yardımcısı (3)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Makine Mühendisliği, Makine ve İmalat Mühendisliği veya Mekatronik Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Milli Savunma Uzman Yardımcısı (4)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Elektrik ve Elektronik Mühendisliği, Elektrik - Elektronik Mühendisliği, Elektrik Mühendisliği, Elektronik Mühendisliği, Elektronik ve Haberleşme Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Milli Savunma Uzman Yardımcısı (5)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Endüstri Mühendisliği, Endüstri Sistemleri Mühendisliği veya Endüstri ve Sistem Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Milli Savunma Uzman Yardımcısı (6)",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Bilgisayar Mühendisliği, Bilişim Sistemleri Mühendisliği, Yazılım Mühendisliği veya Matematik Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (1)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P4",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Hukuk lisans programından mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (2)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Halkla İlişkiler ve Tanıtım, Gazetecilik, Radyo, Televizyon ve Sinema, Yeni Medya ve İletişim programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (3)",
+     "adet": 7,
+     "ogrenim": "lisans",
+     "puan_turu": "P7,P34",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Uluslararası İlişkiler, Uluslararası İlişkiler ve Avrupa Birliği, Küresel ve Uluslararası İlişkiler, Küresel Siyaset ve Uluslararası İlişkiler, Siyaset Bilimi ve Uluslararası İlişkiler lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (4)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P4",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Hukuk lisans programından mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (5)",
+     "adet": 4,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "İstatistik, İstatistik ve Bilgisayar Bilimleri, Matematik ve İstatistik lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (6)",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P7,P34,P35",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Uluslararası İlişkiler, Küresel Siyaset ve Uluslararası İlişkiler, Siyaset Bilimi ve Uluslararası İlişkiler lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (7)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "İnşaat Mühendisliği lisans programından mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (8)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P16,P18,P23,P43",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "İktisat, İşletme, Ekonometri, İşletme Yönetimi, Çalışma Ekonomisi ve Endüstri İlişkileri lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (9)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Elektrik ve Elektronik Mühendisliği, Elektrik- Elektronik Mühendisliği, Elektrik Mühendisliği, Elektronik Mühendisliği, Elektronik ve Haberleşme Mühendisliği, Telekomünikasyon Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (10)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Makine Mühendisliği, Makine ve İmalat Mühendisliği, Mekatronik Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (11)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Bilgisayar Mühendisliği, Yazılım Mühendisliği, Yapay Zeka Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (12)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P4",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Hukuk lisans programından mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (13)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Elektrik ve Elektronik Mühendisliği, Elektronik ve Haberleşme Mühendisliği, Elektronik Mühendisliği lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (14)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Çevre Mühendisliği lisans programından mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (15)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P22,P23,P33",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Maliye, İstatistik, İktisat lisans programlarının birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (16)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Bilgisayar Mühendisliği veya Yazılım Mühendisliği lisans programlarının herhangi birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (17)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "İnşaat Mühendisliği, Elektrik -Elektronik Mühendisliği, Makine Mühendisliği, Makine ve İmalat Mühendisliği veya Makine ve Malzeme Mühendisliği lisans programlarının herhangi birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (18)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Elektrik-Elektronik Mühendisliği, Bilgisayar Mühendisliği, Bilgisayar Bilimleri Mühendisliği veya Yazılım Mühendisliği lisans programlarının herhangi birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Silahlı Kuvvetler Uzman Yardımcısı (19)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P1",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Elektrik-Elektronik Mühendisliği, Uçak Elektrik-Elektronik veya Havacılık Elektrik ve Elektroniği lisans programlarının herhangi birinden mezun olmak.",
+      "Yabancı dil sınavından (YDS/e-YDS) en az 60 puan almış olmak."
+     ]
+    }
+   ],
+   "toplam": 68,
+   "son_basvuru_tarihi": "2027-02-01",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-30",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "01.01.1992 ve sonrasında doğmuş olmak.",
+    "2025 veya 2026 KPSS'den kadronun puan türünde en az 70 puan almış olmak.",
+    "Başvuru yalnızca personeltemin.msb.gov.tr adresinden e-Devlet ile yapılır; her aday tek tercih yapabilir.",
+    "Sınav ücreti 600 TL; sözlü sınava çağrılan adaylar yatırır.",
+    "Sözlü sınav tarihi sonra duyurulacak; kadro sayısının 4 katı aday çağrılır."
+   ],
+   "ozet": "Millî Savunma Bakanlığı, Genelkurmay ve kuvvet komutanlıkları 68 uzman yardımcısı alacak (hepsi Ankara). Başvuru 30 Aralık 2026 – 1 Şubat 2027, yalnızca internetten.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P1",
+    "P12,P13,P18,P23,P28,P29,P31,P34,P36,P43,P48",
+    "P16,P18,P23,P43",
+    "P22,P23,P33",
+    "P3",
+    "P4",
+    "P7,P34",
+    "P7,P34,P35"
+   ]
   }
  },
  "sbb-321120c3a40b2fc439961e8a": {
