@@ -463,6 +463,30 @@
      "neden": "Bilgi kaynakla tutuyor; 'son dönem' sözü 2026/2 verisi eklenince yanlış kalacağı için cevap dönemi açıkça söyleyecek biçimde sadeleştirildi."
     }
    ]
+  },
+  {
+   "konu": "tercih:nasil",
+   "ad": "KPSS tercihi nasıl yapılır",
+   "sayfa": "rehber/kpss-tercih/",
+   "istek": "2026-12-30T08:30:57+03:00",
+   "tarih": "2026-12-30",
+   "bitis": "2027-01-29",
+   "sorular": [
+    {
+     "soru": "KPSS tercih sıralaması nasıl yapılmalı?",
+     "cevap": "En çok istediğin kadroyu listenin başına yaz. ÖSYM seni puanının yettiği ilk tercihine yerleştirir; bu yüzden sıralama puanını değil, isteğini göstermeli.",
+     "kaynak": "rehber/kpss-tercih/",
+     "alinti": "ÖSYM adayları puan sırasına göre dizer ve her adayı, puanının yettiği ilk tercihine yerleştirir. Yani listenin başına en çok istediğin kadroyu yaz; sıralama puanı değil, isteğini göstermeli."
+    },
+    {
+     "soru": "KPSS tercih yaparken nelere dikkat edilmeli?",
+     "cevap": "Önce nitelik kodlarını tek tek kontrol et. Şartını taşımadığın bir kadroya yerleşirsen ataman yapılmaz ve o tercih boşa gider.",
+     "kaynak": "rehber/kpss-tercih/",
+     "alinti": "Bir kadroyu listene eklemeden önce nitelik kodlarının her birini tek tek kontrol et. Şartını taşımadığın bir kadroya yerleşirsen ataman yapılmaz ve o tercih boşa gider."
+    }
+   ],
+   "neden": "kpss tercih sıralaması ve tercih yaparken dikkat edilecekler aramalarına cevap verdim; ortaöğretim ve başvuru soruları sayfada zaten cevaplı ya da dönem bilgisi kaynakta net değil.",
+   "durum": "taslak"
   }
  ]
 }
