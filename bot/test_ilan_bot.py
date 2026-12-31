@@ -75,7 +75,7 @@ class TelegramDeliveryTests(unittest.TestCase):
         self.data.write_text(json.dumps({'guncelleme': ilan_bot.simdi().isoformat(),
                                         'ilanlar': self.items}), encoding='utf-8')
 
-    def run_bot(self, *args, success=True, zaman=None, donus=None):
+    def run_bot(self, *args, success=True, zaman=None, donus=None, yerel=None):
         self.gonderimler = []
         self.stdout = io.StringIO()
         if zaman is None:  # varsayılan: gerçek an, ama 09:00 öncesine çekilir (sabah özeti duvar saatine bağlı olmasın)
@@ -90,7 +90,7 @@ class TelegramDeliveryTests(unittest.TestCase):
              patch.object(ilan_bot, 'kurum_logosu', return_value=None), \
              patch.object(ilan_bot, 'yayina_hazir', side_effect=lambda g: g), \
              patch.object(ilan_bot, 'ilan_sayfasi', return_value='https://example.com/ilan/test/'), \
-             patch.object(ilan_bot, 'yerel_oku', return_value={}), \
+             patch.object(ilan_bot, 'yerel_oku', return_value=yerel or {}), \
              patch.object(ilan_bot.time, 'sleep'), \
              patch.dict(os.environ, {'TELEGRAM_BOT_TOKEN': 'test', 'TELEGRAM_CHAT_ID': '@test', 'RSS_URLS': ''}), \
              patch('sys.argv', ['bot', '--cikti', str(self.data), *args]), \
@@ -224,6 +224,19 @@ class TelegramDeliveryTests(unittest.TestCase):
             self.assertEqual(self.run_bot('--duyur-mevcut'), 15)
             fetch.assert_not_called()
         self.assertEqual(json.loads(self.data.read_text())['ilanlar'][0]['son_tarih'], '2099-10-09')
+
+    def test_servis_yanit_vermese_de_telefondan_gelen_ayrinti_islenir(self):
+        cfg = json.loads(self.cfg.read_text())
+        cfg['resmi_detaylari_oku'] = True
+        self.cfg.write_text(json.dumps(cfg))
+        son = self.items[-1]['id']   # ilk üç ilan okunamayınca ağ denemesi biter; sonuncunun hazır ayrıntısı yine işlenmeli
+        yerel = {'detaylar': {son: {'son_tarih': '2099-01-04', 'detay_guncelleme': ilan_bot.simdi().isoformat(),
+                                    'kk_detay_surumu': __import__('resmi_detay').SURUM}}}
+        with patch.object(ilan_bot, 'detay_oku', side_effect=TimeoutError('ağ')) as okuma, contextlib.redirect_stderr(io.StringIO()):
+            self.run_bot(yerel=yerel)
+        self.assertEqual(okuma.call_count, 3)
+        kayit = next(i for i in json.loads(self.data.read_text())['ilanlar'] if i['id'] == son)
+        self.assertEqual(kayit['son_tarih'], '2099-01-04')
 
     def test_akistan_dusen_tarihsiz_kayit_yeniden_okunur(self):
         cfg = json.loads(self.cfg.read_text())
