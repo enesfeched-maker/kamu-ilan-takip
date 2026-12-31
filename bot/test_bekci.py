@@ -67,6 +67,23 @@ class YerelKaynak(unittest.TestCase):
         self.assertEqual(bekci.yerel_gecikenler(SIMDI, {'csb': {'kontrol': '2026-01-01T00:00:00'}}), ['ÇŞB'])
 
 
+class KariyerKapisiAyrintisi(unittest.TestCase):
+    def ilan(self, ad, saat_once, **ek):
+        return {'id': ad, 'link': 'https://kariyerkapisi.gov.tr/IlanDetay?i=' + ad,
+                'ilk_gorulme': (SIMDI - timedelta(hours=saat_once)).isoformat(), **ek}
+
+    def test_yalniz_yayindaki_uc_saatlik_ayrintisiz_ilan_sayilir(self):
+        veri = {'canli_kimlikler': ['eksik', 'yeni', 'okunmus', 'sbb', 'tarihsiz'], 'ilanlar': [
+            self.ilan('eksik', 4), self.ilan('yeni', 1), self.ilan('okunmus', 9, detay_guncelleme=SIMDI.isoformat()),
+            self.ilan('sbb', 9, kaynak_turu='sbb'), self.ilan('kalkmis', 90), dict(self.ilan('tarihsiz', 9), ilk_gorulme=None)]}
+        self.assertEqual(bekci.ayrintisiz_kk(veri, SIMDI), 1)
+
+    def test_uyari(self):
+        s = bekci.sorunlar(SIMDI, SAGLIKLI, SAGLIKLI, SITE_TAZE, None, 0, ayrintisiz=4)
+        self.assertEqual(list(s), ['kk_ayrinti'])
+        self.assertIn('4 Kariyer Kapısı', s['kk_ayrinti'])
+
+
 class GithubKaynak(unittest.TestCase):
     def durum(self, saat_once):
         return {'kontrol': (SIMDI - timedelta(hours=saat_once)).isoformat(), 'hata_sayisi': 0}
@@ -103,7 +120,7 @@ class Ana(unittest.TestCase):
                 patch.object(bekci, 'DURUM', Path(klasor) / 'durum.json'), \
                 patch.object(bekci, 'calismalar', return_value=[]), \
                 patch.object(bekci, 'site_oku', return_value=site), \
-                patch.object(bekci, 'depo_oku', return_value=(0, {})), \
+                patch.object(bekci, 'depo_oku', return_value=(0, {}, 0)), \
                 patch.object(bekci, 'telegram', side_effect=lambda t, s, m: giden.append(m) or True), \
                 patch.dict(os.environ, {'TELEGRAM_BOT_TOKEN': 't', 'TELEGRAM_YONETICI_ID': '1'}), \
                 patch('sys.argv', ['bekci.py']), contextlib.redirect_stdout(io.StringIO()):

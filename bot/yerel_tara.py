@@ -10,7 +10,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 from ek_kaynaklar import read_sbb,fresh
 from csb_kaynak import csb_oku
-from resmi_detay import detay_oku, SURUM
+from resmi_detay import detay_oku, SURUM, YayindaDegil
 
 ROOT=Path(__file__).resolve().parents[1]
 REPO='enesfeched-maker/kamu-ilan-takip'
@@ -86,6 +86,10 @@ def collect(registry,old,sure=None):
         try:
             result['detaylar'][item['id']]=detay_oku(item['link'])
             failures=0
+        except YayindaDegil:
+            # 28 Aralık 2026: kalkmış 4 ilan hata sayılınca okuma her taramada durdu, yeni ilanlar hiç okunmadı.
+            failures=0
+            print('Yayından kalkmış Kariyer Kapısı ilanı geçildi:',item.get('baslik','')[:70],flush=True)
         except Exception as exc:
             failures+=1
             print(f'Kariyer Kapısı ayrıntısı okunamadı ({type(exc).__name__}: {str(exc)[:150]}): {item.get("baslik","")[:70]}',flush=True)

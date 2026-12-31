@@ -152,7 +152,9 @@ assert.doesNotMatch(text(get('takvim-icerik').children[0]),/gün$/m);
 const sg=JSON.parse(J("seritGunleri(takvimGruplari(takvimRows('tumu')).gr,new Set(['"+iso(1)+"']))"));
 assert.equal(sg.length,14);assert.equal(sg[0].bugun,true);assert.equal(sg[0].acil,false,'today not orange');assert.equal(sg[1].acil,true);assert.equal(sg[1].kayitli,true);assert.equal(sg[10].c,1);assert.equal(sg[2].c,0);
 assert.equal(get('takvim-serit').children.length,14);
-const ay=JSON.parse(J("(()=>{const h=ayHucreleri(takvimGruplari(takvimRows('tumu')).gr,new Set(),0);return{say:h.hucreler.length,c:h.hucreler.find(x=>x.d==='"+iso(1)+"').c,sev:h.hucreler.find(x=>x.d==='"+iso(1)+"').seviye}})()"));
+// Ayın son günü yarın sonraki aydadır; ızgara tek ay gösterir (31 Aralık 2026'da test burada düştü).
+const ayKay=iso(1).slice(0,7)===iso(0).slice(0,7)?0:1;
+const ay=JSON.parse(J("(()=>{const h=ayHucreleri(takvimGruplari(takvimRows('tumu')).gr,new Set(),"+ayKay+");return{say:h.hucreler.length,c:h.hucreler.find(x=>x.d==='"+iso(1)+"').c,sev:h.hucreler.find(x=>x.d==='"+iso(1)+"').seviye}})()"));
 assert.equal(ay.c,1);assert.equal(ay.sev,1);
 run("tkSeg='kayitli';renderTakvim()");assert.match(text(get('takvim-icerik')),/Kaydettiğin açık ilan yok/);
 run("saved.add(liste[0].id);tkSeg='kayitli';renderTakvim()");assert.equal(get('takvim-icerik').children.length,1,'saved segment only shows saved');

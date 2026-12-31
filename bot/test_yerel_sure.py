@@ -40,6 +40,24 @@ class SureSiniri(unittest.TestCase):
             yerel_tara.collect(self.registry, self.old, sure=600)
         self.assertEqual(sorted(okunan), [KK + 'eski', KK + 'yeni'])
 
+    def test_kalkmis_ilanlar_yeni_ilanin_okunmasini_durdurmaz(self):
+        kalkmis = [{'id': KK + f'kalkmis{n}', 'link': KK + f'kalkmis{n}'} for n in range(4)]
+        self.registry['ilanlar'] = kalkmis + self.registry['ilanlar']
+
+        def oku(link):
+            if 'kalkmis' in link:
+                raise yerel_tara.YayindaDegil('yok')
+            return ayrinti(0)
+        with mock.patch.object(yerel_tara, 'detay_oku', side_effect=oku):
+            sonuc = yerel_tara.collect(self.registry, self.old, sure=600)
+        self.assertEqual(sorted(sonuc['detaylar']), [KK + 'eski', KK + 'yeni'])
+
+    def test_gercek_ariza_uc_hatada_durdurur(self):
+        self.registry['ilanlar'] = [{'id': KK + str(n), 'link': KK + str(n)} for n in range(6)]
+        with mock.patch.object(yerel_tara, 'detay_oku', side_effect=TimeoutError('ağ')) as okuma:
+            yerel_tara.collect(self.registry, {}, sure=600)
+        self.assertEqual(okuma.call_count, 3)
+
 
 if __name__ == '__main__':
     unittest.main()

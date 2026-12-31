@@ -19,7 +19,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from resmi_detay import detay_oku
+from resmi_detay import YayindaDegil, detay_oku
 from resmi_ag import url_ac
 from ilan_gorsel import gorsel_olustur
 from ek_kaynaklar import read_sbb, read_iskur, merge_sources, norm
@@ -1685,6 +1685,9 @@ def _ana():
                 continue
             try:
                 i.update(detay_oku(i['link']))
+                ardisik_hata = 0
+            except YayindaDegil:   # servis çalışıyor, ilan kalkmış: arıza sayılmaz
+                detay_hatalari.add(i['id'])
                 ardisik_hata = 0
             except Exception as h:
                 detay_hatalari.add(i['id'])
