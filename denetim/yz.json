@@ -17838,6 +17838,88 @@
    ]
   }
  },
+ "sbb-0e55a5879a1117307c165468": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "3ea08d0877321fee",
+  "baslik": "DANIŞTAY BAŞKANLIĞI - 1 HİZMETLİ (KASAP) (ORTAÖĞRETİM), 4 HİZMETLİ (ORTAÖĞRETİM) VE 1 TEKNİSYEN (SIHHİ TESİSAT) (ORTAÖĞRETİM) MEMUR ALACAK",
+  "farklar": [
+   [
+    "toplam",
+    5,
+    6,
+    true
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Hizmetli (Ortaöğretim)",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Lise veya dengi okul mezunu olmak.",
+      "En az altı ay sigortalı olarak çalışmış olmak (SGK hizmet dökümü ve işe giriş bildirgesi).",
+      "Başvurunun son günü itibarıyla yükseköğretimde örgün öğrenci olmamak."
+     ]
+    },
+    {
+     "unvan": "Hizmetli (Kasap) (Ortaöğretim)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının Yiyecek İçecek Hizmetleri alanının aşçılık, kasaplık dallarından mezun olmak veya herhangi bir ortaöğretim kurumundan mezun olup kasaplıkla ilgili İŞKUR, MEB, MYK ya da üniversite belgesine sahip olmak.",
+      "Kasaplıkla ilgili işlerde en az bir yıl sigortalı çalışmış olmak.",
+      "Başvurunun son günü itibarıyla yükseköğretimde örgün öğrenci olmamak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Sıhhi Tesisat) (Ortaöğretim)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının Tesisat Teknolojisi ve İklimlendirme alanı ve dallarından mezun olmak veya herhangi bir ortaöğretim kurumundan mezun olup sıhhi tesisatla ilgili İŞKUR, MEB, MYK ya da üniversite belgesine sahip olmak.",
+      "Sıhhi tesisatla ilgili işlerde en az bir yıl sigortalı çalışmış olmak.",
+      "Başvurunun son günü itibarıyla yükseköğretimde örgün öğrenci olmamak."
+     ]
+    }
+   ],
+   "toplam": 6,
+   "son_basvuru_tarihi": "2027-01-15",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2027-01-04",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "31.12.2027 itibarıyla 35 yaşını bitirmemiş olmak.",
+    "2026 KPSS (B grubu) P94 puanı esas alınır.",
+    "Başvuru Kariyer Kapısı'ndan (kariyerkapisi.gov.tr/isealim) 4-15 Ocak 2027 arasında yapılır.",
+    "Kasap ve sıhhi tesisat kadrolarında uygulama sınavı, tüm kadrolarda sözlü sınav yapılır."
+   ],
+   "ozet": "Danıştay Başkanlığı 6 kadrolu personel alacak: 4 hizmetli, 1 hizmetli (kasap), 1 sıhhi tesisat teknisyeni (hepsi lise mezunu). Başvuru Kariyer Kapısı'ndan 4–15 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P94"
+   ]
+  }
+ },
  "sbb-0ed253aa9d58b88bea30d35e": {
   "zaman": "2026-12-14T17:38:06+03:00",
   "surum": 4,
@@ -17900,6 +17982,85 @@
     "lisans"
    ],
    "puan_turleri": []
+  }
+ },
+ "sbb-0fa013cd7705d6163cd25147": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "857ffd603e877163",
+  "baslik": "GAZİANTEP İSLAM BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ - 3 ADET SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis (Erkek) — Makine",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 60,
+     "il": "Gaziantep",
+     "kosullar": [
+      "Fakültelerin Makine Mühendisliği bölümünden mezun olmak.",
+      "Başvuru bitimi tarihi itibarıyla 35 yaşını bitirmemiş olmak."
+     ]
+    },
+    {
+     "unvan": "Tekniker (Erkek)",
+     "adet": 1,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": 60,
+     "il": "Gaziantep",
+     "kosullar": [
+      "Yükseköğretim kurumlarının Bilgisayar Programcılığı ön lisans programından mezun olmak.",
+      "Mezuniyet sonrası alanında 2 yıl tecrübeye sahip olmak (meslek kodlu SGK hizmet dökümü).",
+      "Müracaat tarihi itibariyle 35 yaşını doldurmamış olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Erkek) — İnşaat",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "Gaziantep",
+     "kosullar": [
+      "Ortaöğretim kurumlarının İnşaat Teknolojisi alanı ve dallarından mezun olmak.",
+      "Müracaat tarihi itibariyle 35 yaşını doldurmamış olmak.",
+      "İhtiyaç halinde vardiyalı çalışma düzenine uyum sağlamak."
+     ]
+    }
+   ],
+   "toplam": 3,
+   "son_basvuru_tarihi": "2027-01-14",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": true,
+   "iller": [
+    "Gaziantep"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B grubu) puanı esas alınır; yazılı/sözlü sınav yapılmaz.",
+    "Başvuru Kariyer Kapısı'ndan (kariyerkapisi.gov.tr/isealim) yapılır; adaylar yalnız tek unvana başvurabilir.",
+    "Sonuçlar 21.01.2027'de ilan edilir."
+   ],
+   "ozet": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi 3 sözleşmeli erkek personel alacak (makine mühendisi, bilgisayar programcılığı teknikeri, inşaat teknisyeni). Başvuru Kariyer Kapısı'ndan 31 Aralık 2026 – 14 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P93",
+    "P94"
+   ]
   }
  },
  "sbb-1475f1226246f9b916697ddb": {
@@ -18568,6 +18729,107 @@
    "duyuru_tipi": "yeni_ilan",
    "ogrenim": [],
    "puan_turleri": []
+  }
+ },
+ "sbb-2945d8e2b5fc4b98669bfb63": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "a08c4cc62e787416",
+  "baslik": "İZMİR DEMOKRASİ ÜNİVERSİTESİ - 8 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [
+   [
+    "ogrenim",
+    [
+     "lisans",
+     "onlisans",
+     "ortaogretim"
+    ],
+    [
+     "lisans",
+     "ortaogretim"
+    ],
+    false
+   ],
+   [
+    "puan_turleri",
+    [
+     "P3",
+     "P93",
+     "P94"
+    ],
+    [
+     "P3",
+     "P94"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Mühendis (Bilgisayar Mühendisi)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İzmir",
+     "kosullar": [
+      "Bilgisayar Mühendisliği, Yazılım Mühendisliği, Bilişim Sistemleri Mühendisliği lisans programlarından birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Büro Personeli",
+     "adet": 3,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "İzmir",
+     "kosullar": [
+      "Maliye, Muhasebe, Muhasebe ve Finans Yönetimi, İktisat, Ekonomi, İşletme, Siyaset Bilimi, Siyaset Bilimi ve Kamu Yönetimi, Kamu Yönetimi, Siyaset Bilimi ve Uluslararası İlişkiler, Uluslararası İlişkiler, Çalışma Ekonomisi ve Endüstri İlişkileri lisans programlarından birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Temizlik/Erkek)",
+     "adet": 4,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": "İzmir",
+     "kosullar": [
+      "Lise ve dengi okul mezunu olmak.",
+      "Son başvuru tarihi itibariyle 40 yaşını doldurmamış olmak.",
+      "Herhangi bir önlisans veya lisans programında kayıtlı öğrenci ya da yükseköğretim mezunu olmamak."
+     ]
+    }
+   ],
+   "toplam": 8,
+   "son_basvuru_tarihi": "2027-01-14",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": true,
+   "iller": [
+    "İzmir"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS (B grubu) puanı esas alınır; yazılı/sözlü sınav yapılmaz.",
+    "Başvuru Kariyer Kapısı'ndan (kariyerkapisi.gov.tr/isealim) yapılır.",
+    "Sonuçlar 29.01.2027'de ilan edilir; sözleşme için İzmir'de ikamet etmek gerekir."
+   ],
+   "ozet": "İzmir Demokrasi Üniversitesi 8 sözleşmeli personel alacak (1 bilgisayar mühendisi, 3 büro personeli, 4 temizlik destek personeli). Başvuru Kariyer Kapısı'ndan 31 Aralık 2026 – 14 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P3",
+    "P94"
+   ]
   }
  },
  "sbb-2a7662aed2b08030660a2828": {
@@ -19983,6 +20245,94 @@
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan",
    "ogrenim": [],
+   "puan_turleri": []
+  }
+ },
+ "sbb-40f355ea675e181b51d91dc4": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "80350a3095a41767",
+  "baslik": "İSTANBUL TEKNİK ÜNİVERSİTESİ - 7 ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [],
+   "toplam": 0,
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [],
+   "ozet": "",
+   "okunabilirlik": "kotu",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan"
+  }
+ },
+ "sbb-42381d05ab10ffe57d318a7f": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "1ef8d7cbb6a9eceb",
+  "baslik": "DEVLET DEMİRYOLLARI TAŞIMACILIK A.Ş GENEL MÜDÜRLÜĞÜ - 171 TREN MAKİNİST İŞÇİSİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Tren Makinist İşçisi",
+     "adet": 171,
+     "ogrenim": "onlisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Meslek yüksekokulunun Elektrik Elektronik Teknolojisi, Otomotiv Teknolojisi, Mekatronik, Makine, Raylı Sistemler Makine Teknolojisi, Raylı Sistemler Elektrik ve Elektronik, Raylı Sistemler Makinistliği programlarından birinden mezun olmak.",
+      "MYK 11UY0035-4 Tren Makinisti (Seviye 4) Belgesine sahip olmak.",
+      "Sağlık kurulu raporunda \"Tren Makinisti olarak çalışır\" ibaresi bulunmak."
+     ]
+    }
+   ],
+   "toplam": 171,
+   "son_basvuru_tarihi": "2027-01-04",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": true,
+   "iller": [
+    "Edirne",
+    "İstanbul",
+    "Çankırı",
+    "Kırıkkale",
+    "Kayseri",
+    "Yozgat",
+    "İzmir",
+    "Denizli",
+    "Manisa",
+    "Uşak",
+    "Aydın",
+    "Sivas",
+    "Erzurum",
+    "Kars",
+    "Tokat",
+    "Diyarbakır",
+    "Malatya",
+    "Bitlis",
+    "Van",
+    "Mersin",
+    "Niğde"
+   ],
+   "ortak_kosullar": [
+    "Başvuru İŞKUR'dan 31.12.2026–04.01.2027 arasında yapılır; aday İŞKUR'daki taleplerden yalnız birine başvurabilir.",
+    "KPSS sonuç belgesi (30.10.2026 açıklama tarihli) istenir.",
+    "Nihai listedeki adaylar evraklarını TCDD Taşımacılık Genel Müdürlüğüne (Ankara) şahsen teslim eder, sonra sözlü sınava girer."
+   ],
+   "ozet": "TCDD Taşımacılık 25 işyerine toplam 171 önlisans mezunu tren makinist işçisi alacak. Başvuru İŞKUR üzerinden 31 Aralık 2026 – 4 Ocak 2027'de yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans"
+   ],
    "puan_turleri": []
   }
  },
@@ -22092,6 +22442,71 @@
    ]
   }
  },
+ "sbb-5ce68d0ee9c5706043371ae1": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "21a68366c65e5f62",
+  "baslik": "DEVLET DEMİRYOLLARI TAŞIMACILIK A.Ş GENEL MÜDÜRLÜĞÜ - 51 ESKİ HÜKÜMLÜ İŞÇİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Lokomotif Tamircisi, Vagon İmal ve Tamircisi veya Elektrikçi (Eski Hükümlü)",
+     "adet": 51,
+     "ogrenim": "onlisans",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Önlisans düzeyinde Makine, Elektrik, Elektronik Teknolojisi, Raylı Sistemler Elektrik-Elektronik Teknolojisi, Raylı Sistemler Makine Teknolojisi, Mekatronik, Elektronik Haberleşme Teknolojisi, Elektrik Enerjisi Üretim İletim Dağıtımı, İklimlendirme ve Soğutma Teknolojisi programlarından birinden mezun olmak.",
+      "Eski hükümlü olmak (Eski Hükümlü Belgesi ve gerekçeli mahkeme kararı istenir).",
+      "18-50 yaş arası erkek olmak."
+     ]
+    }
+   ],
+   "toplam": 51,
+   "son_basvuru_tarihi": "2027-01-04",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": true,
+   "iller": [
+    "İstanbul",
+    "Kocaeli",
+    "Edirne",
+    "Ankara",
+    "Eskişehir",
+    "Kırıkkale",
+    "Kayseri",
+    "Yozgat",
+    "Zonguldak",
+    "İzmir",
+    "Balıkesir",
+    "Sivas",
+    "Kars",
+    "Malatya",
+    "Adana",
+    "Hatay",
+    "Gaziantep",
+    "Afyonkarahisar",
+    "Konya"
+   ],
+   "ortak_kosullar": [
+    "Başvuru İŞKUR'dan 31.12.2026–04.01.2027 arasında yapılır; il düzeyinde KPSS puanıyla başvuru kabul edilir.",
+    "KPSS sonuç belgesi (30.10.2026 açıklama tarihli) istenir.",
+    "Nihai listedeki adaylar evraklarını TCDD Taşımacılık Genel Müdürlüğüne (Ankara) şahsen teslim eder, sonra sözlü sınava girer."
+   ],
+   "ozet": "TCDD Taşımacılık işyerlerine 51 eski hükümlü daimi işçi (önlisans mezunu, 18-50 yaş erkek) alacak. Başvuru İŞKUR üzerinden 31 Aralık 2026 – 4 Ocak 2027'de yapılır.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans"
+   ],
+   "puan_turleri": []
+  }
+ },
  "sbb-5e79f0bb94375a5983455b84": {
   "zaman": "2026-12-08T11:38:53+03:00",
   "surum": 4,
@@ -22224,6 +22639,64 @@
    "iptal_veya_duzeltme": false,
    "duyuru_tipi": "yeni_ilan",
    "ogrenim": [],
+   "puan_turleri": []
+  }
+ },
+ "sbb-621a75136d8523f0d962f139": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf-gorsel",
+  "imza": "bab97424cc4d7199",
+  "baslik": "TRABZON ÜNİVERSİTESİ - 2 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Canlı Model (Kadın)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Trabzon",
+     "kosullar": [
+      "En az lise mezunu olmak.",
+      "Vücut bütünlüğüne sahip olmak."
+     ]
+    },
+    {
+     "unvan": "Canlı Model (Erkek)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": null,
+     "en_dusuk_puan": null,
+     "il": "Trabzon",
+     "kosullar": [
+      "En az lise mezunu olmak.",
+      "Vücut bütünlüğüne sahip olmak."
+     ]
+    }
+   ],
+   "toplam": 2,
+   "son_basvuru_tarihi": "2027-01-14",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": false,
+   "iller": [
+    "Trabzon"
+   ],
+   "ortak_kosullar": [
+    "KPSS şartı aranmaz; adaylar mülakat sonucuna göre belirlenir.",
+    "Mülakat 22.01.2027'de Güzel Sanatlar ve Tasarım Fakültesi Dekanlığında yapılır.",
+    "Belgelerle birlikte Güzel Sanatlar ve Tasarım Fakültesi Dekanlığına şahsen başvurulur (posta kabul edilmez)."
+   ],
+   "ozet": "Trabzon Üniversitesi Güzel Sanatlar ve Tasarım Fakültesi için 1 kadın, 1 erkek canlı model alacak. KPSS aranmaz; başvuru 31 Aralık 2026 – 14 Ocak 2027, mülakat 22 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
    "puan_turleri": []
   }
  },
@@ -27808,6 +28281,27 @@
    "puan_turleri": []
   }
  },
+ "sbb-c494010ed2724abec47e8044": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf-gorsel",
+  "imza": "7a2a3258a897d555",
+  "baslik": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 21 ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [],
+   "toplam": 0,
+   "kpss_gerekli": false,
+   "iller": [],
+   "ortak_kosullar": [],
+   "ozet": "",
+   "okunabilirlik": "kotu",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan"
+  }
+ },
  "sbb-c4ddd49ec79e45dea5987f05": {
   "zaman": "2026-12-15T16:24:20+03:00",
   "surum": 4,
@@ -28234,6 +28728,70 @@
    "puan_turleri": [
     "P1",
     "P24"
+   ]
+  }
+ },
+ "sbb-cb0c1bed8888958f84901101": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "0fdaff747e03a210",
+  "baslik": "EMNİYET GENEL MÜDÜRLÜĞÜ - 20 ELEKTRİK TEKNİSYENİ ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Elektrik Teknisyeni",
+     "adet": 20,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Meslek liselerinin Elektrik-Elektronik Teknolojisi alanı Elektrik Tesisatları ve Pano Montörlüğü dalından mezun olmak.",
+      "Elektrik alanında en az 2 yıl sigortalı çalışmış olmak (SGK hizmet dökümü).",
+      "Başvuru tarihi itibariyle 36 yaşından gün almamış olmak."
+     ]
+    }
+   ],
+   "toplam": 20,
+   "son_basvuru_tarihi": "2027-01-17",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2027-01-09",
+   "kpss_gerekli": true,
+   "iller": [
+    "Artvin",
+    "Bayburt",
+    "Bitlis",
+    "Siirt",
+    "Aydın",
+    "Malatya",
+    "Yozgat",
+    "Antalya",
+    "Çankırı",
+    "Eskişehir",
+    "Adana",
+    "İzmir",
+    "Konya",
+    "Samsun",
+    "Trabzon"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS P94 puanından en az 60 puan almış olmak.",
+    "Başvuru Kariyer Kapısı'ndan e-Devlet ile 9-17 Ocak 2027 arasında yapılır.",
+    "Sözlü ve/veya uygulamalı sınav yapılır; atananlar en az 3 yıl atandıkları birimde çalışır."
+   ],
+   "ozet": "Emniyet Genel Müdürlüğü 20 kadrolu elektrik teknisyeni alacak (meslek lisesi elektrik tesisatı mezunu, 2 yıl deneyimli). Başvuru Kariyer Kapısı'ndan 9–17 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P94"
    ]
   }
  },
@@ -29933,6 +30491,79 @@
    ]
   }
  },
+ "sbb-d51a0c6470c339da35794afb": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "77a4eb55cbac6a46",
+  "baslik": "İNÖNÜ ÜNİVERSİTESİ - 5 SÖZLEŞMELİ PERSONEL ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Sağlık Teknikeri (Ağız ve Diş Sağlığı)",
+     "adet": 3,
+     "ogrenim": "onlisans",
+     "puan_turu": "P93",
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Ağız Diş Sağlığı, Ağız ve Diş Sağlığı, Diş Hekimliği-Hijyen, Diş Teknik Sekreterliği ön lisans programlarından birinden mezun olmak."
+     ]
+    },
+    {
+     "unvan": "Teknisyen (Elektrik-Elektronik Teknisyeni)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": null,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının Elektrik-Elektronik Teknolojisi alanı ve dallarından, Endüstriyel Otomasyon Teknolojileri Alanı-Endüstriyel Elektronik Dalından veya Endüstriyel Kontrol Dalından mezun olmak.",
+      "Kamera ve güvenlik sistemleri alanında en az 1 yıl çalıştığını belgelendirmek.",
+      "Son başvuru tarihi itibarıyla ön lisans ve lisans programlarında örgün öğrenci olmamak."
+     ]
+    },
+    {
+     "unvan": "Destek Personeli (Hizmetli)",
+     "adet": 1,
+     "ogrenim": "ortaogretim",
+     "puan_turu": "P94",
+     "en_dusuk_puan": 60,
+     "il": null,
+     "kosullar": [
+      "Ortaöğretim kurumlarının herhangi bir alanından mezun olmak.",
+      "Temizlik hizmetinde en az 90 gün tecrübesini belgelendirmek.",
+      "Son başvuru tarihi itibarıyla ön lisans ve lisans programlarında örgün öğrenci olmamak."
+     ]
+    }
+   ],
+   "toplam": 5,
+   "son_basvuru_tarihi": "2027-01-14",
+   "son_basvuru_saati": "13:00",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": true,
+   "iller": [],
+   "ortak_kosullar": [
+    "2026 KPSS (B grubu) puanı esas alınır; yazılı/sözlü sınav yapılmaz.",
+    "Başvuru Kariyer Kapısı'ndan yapılır; adaylar yalnız bir pozisyona başvurabilir."
+   ],
+   "ozet": "İnönü Üniversitesi 5 sözleşmeli personel alacak (3 ağız ve diş sağlığı teknikeri, 1 elektrik-elektronik teknisyeni, 1 hizmetli). Başvuru Kariyer Kapısı'ndan 31 Aralık 2026 – 14 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "onlisans",
+    "ortaogretim"
+   ],
+   "puan_turleri": [
+    "P93",
+    "P94"
+   ]
+  }
+ },
  "sbb-d568ee9cba7f99929eb258d5": {
   "zaman": "2026-10-30T15:39:28+03:00",
   "surum": 4,
@@ -30262,6 +30893,58 @@
    ]
   }
  },
+ "sbb-de628e133e0d859c29292de5": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "37e7105a632f42e6",
+  "baslik": "EMNİYET GENEL MÜDÜRLÜĞÜ - 5 MEMUR ALACAK",
+  "farklar": [],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Avukat",
+     "adet": 5,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": null,
+     "kosullar": [
+      "Hukuk fakültesinden mezun olmak.",
+      "Avukatlık ruhsatnamesi sahibi olmak.",
+      "En az 3 yıl (staj hariç) mesleki tecrübeye sahip olmak.",
+      "Baro belgesiyle disiplin ve adli yönden cezası olmadığını göstermek.",
+      "Başvuru tarihi itibariyle 36 yaşından gün almamış olmak."
+     ]
+    }
+   ],
+   "toplam": 5,
+   "son_basvuru_tarihi": "2027-01-17",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2027-01-09",
+   "kpss_gerekli": true,
+   "iller": [
+    "Mardin"
+   ],
+   "ortak_kosullar": [
+    "2026 KPSS P3 puanından en az 70 puan almış olmak.",
+    "Başvuru Kariyer Kapısı'ndan e-Devlet ile 9-17 Ocak 2027 arasında yapılır.",
+    "Sözlü ve/veya uygulamalı sınav yapılır; atananlar en az 3 yıl atandıkları birimde çalışır."
+   ],
+   "ozet": "Emniyet Genel Müdürlüğü 5 kadrolu avukat alacak (4'ü Hukuk Müşavirliği, 1'i Mardin). Başvuru Kariyer Kapısı'ndan 9–17 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P3"
+   ]
+  }
+ },
  "sbb-df22de83b55afe5d5d95edea": {
   "zaman": "2026-11-05T21:14:02+03:00",
   "surum": 4,
@@ -30483,6 +31166,102 @@
    ],
    "puan_turleri": [
     "P94"
+   ]
+  }
+ },
+ "sbb-e303619456dcbada7fd3279d": {
+  "zaman": "2026-12-31T22:26:37+03:00",
+  "surum": 4,
+  "model": "claude",
+  "kaynak": "pdf",
+  "imza": "4225d93f74c01fe7",
+  "baslik": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ - 9 DOĞA KORUMA VE MİLLİ PARKLAR UZMAN YARDIMCISI ALACAK",
+  "farklar": [
+   [
+    "puan_turleri",
+    [
+     "P14",
+     "P19",
+     "P24",
+     "P29",
+     "P3",
+     "P34",
+     "P39",
+     "P4"
+    ],
+    [
+     "P14,P19,P24,P29,P34,P39",
+     "P3",
+     "P4"
+    ],
+    false
+   ]
+  ],
+  "yz": {
+   "kadrolar": [
+    {
+     "unvan": "Doğa Koruma ve Milli Parklar Uzman Yardımcısı (Hukuk)",
+     "adet": 2,
+     "ogrenim": "lisans",
+     "puan_turu": "P4",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Hukuk fakültesi mezunu olmak.",
+      "YDS/e-YDS İngilizceden en az (D) düzeyinde puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Doğa Koruma ve Milli Parklar Uzman Yardımcısı (Siyasal Bilgiler, İktisadi ve İdari Bilimler, İşletme, İktisat)",
+     "adet": 6,
+     "ogrenim": "lisans",
+     "puan_turu": "P14,P19,P24,P29,P34,P39",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Siyasal bilgiler, iktisadi ve idari bilimler, işletme ve iktisat fakültelerinden birinden mezun olmak.",
+      "YDS/e-YDS İngilizceden en az (D) düzeyinde puan almış olmak."
+     ]
+    },
+    {
+     "unvan": "Doğa Koruma ve Milli Parklar Uzman Yardımcısı (Orman Mühendisliği)",
+     "adet": 1,
+     "ogrenim": "lisans",
+     "puan_turu": "P3",
+     "en_dusuk_puan": 70,
+     "il": "Ankara",
+     "kosullar": [
+      "Orman mühendisliği bölümü mezunu olmak.",
+      "YDS/e-YDS İngilizceden en az (D) düzeyinde puan almış olmak."
+     ]
+    }
+   ],
+   "toplam": 9,
+   "son_basvuru_tarihi": "2027-01-13",
+   "son_basvuru_saati": "23:59",
+   "baslangic_tarihi": "2026-12-31",
+   "kpss_gerekli": true,
+   "iller": [
+    "Ankara"
+   ],
+   "ortak_kosullar": [
+    "2025 veya 2026 KPSS'den tablodaki puan türlerinden birinden en az 70 puan almış olmak.",
+    "Ulusal Elektronik Tebligat Sistemine (UETS) kayıtlı olmak.",
+    "01.01.1992 ve sonrası doğumlu olmak (35 yaşını doldurmamış olmak).",
+    "Yazılı ve sözlü sınav Ankara'da yapılır; başvuru Kariyer Kapısı'ndan e-Devlet ile yapılır."
+   ],
+   "ozet": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü 9 uzman yardımcısı alacak (2 hukuk, 6 iktisadi-idari bilimler/işletme/iktisat, 1 orman mühendisliği). Başvuru Kariyer Kapısı'ndan 31 Aralık 2026 – 13 Ocak 2027.",
+   "okunabilirlik": "iyi",
+   "akademik": false,
+   "iptal_veya_duzeltme": false,
+   "duyuru_tipi": "yeni_ilan",
+   "ogrenim": [
+    "lisans"
+   ],
+   "puan_turleri": [
+    "P14,P19,P24,P29,P34,P39",
+    "P3",
+    "P4"
    ]
   }
  },
