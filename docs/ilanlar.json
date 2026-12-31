@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T11:37:06+03:00",
+ "guncelleme": "2026-12-31T12:05:35+03:00",
  "ilanlar": [
   {
    "id": "https://kariyerkapisi.gov.tr/IlanDetay?i=9c82aab5-022e-43c8-b7f1-e6cf329d205b",
@@ -73558,27 +73558,7 @@
   "https://kariyerkapisi.gov.tr/IlanDetay?i=f1658061-583e-4ea2-afbd-03bf72ae4ed2",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=f3197781-c62d-476c-a0fa-4e11a3c7764e",
   "https://kariyerkapisi.gov.tr/IlanDetay?i=fee80219-ba9b-4468-ba37-61ef1efd3d44",
-  "https://kariyerkapisi.gov.tr/IlanDetay?i=fff457d4-87c4-4ed0-9c04-737e93bf86e5",
-  "iskur-08f1c72400b23cce6d56ad50",
-  "iskur-1d01f57db805b137ffb4d6f3",
-  "iskur-1d09c7889f53e4e2d5106458",
-  "iskur-1e2acfa8ac4efdbef5d7ce28",
-  "iskur-26a99415af5dc2074036f1b9",
-  "iskur-2f9f8af77c3f0f5f7eba9633",
-  "iskur-3b3b365f913bb1ad6108c912",
-  "iskur-40b22935e450ea8eb8928a34",
-  "iskur-8bdad6390d230c804ff68aec",
-  "iskur-8e0689129dbc99dd99f13697",
-  "iskur-c770464287f139b86ce9bfc2",
-  "iskur-d62307f6a0191b81a18a7410",
-  "iskur-da0cb53d44e24e5475a1ac08",
-  "iskur-f3c7382b30547d342cc01d0d",
-  "iskur-ffab6091b5ff1a990fb82b84",
-  "sbb-0c97e86d715497ad0c726e56",
-  "sbb-321120c3a40b2fc439961e8a",
-  "sbb-5e79f0bb94375a5983455b84",
-  "sbb-d1eb32dc9bfe5de170778384",
-  "sbb-e718a5eb53602efec07aea86"
+  "https://kariyerkapisi.gov.tr/IlanDetay?i=fff457d4-87c4-4ed0-9c04-737e93bf86e5"
  ],
  "kaynak_durumlari": {
   "sbb": {
@@ -73587,12 +73567,13 @@
    "hata_sayisi": 1,
    "yerel_kontrol": "2026-12-30T13:32:00.972145+00:00",
    "calisma_yeri": "yerel",
-   "son_deneme": "2026-12-31T11:33:45+03:00"
+   "son_deneme": "2026-12-31T12:03:25+03:00"
   },
   "iskur": {
    "kontrol": "2026-12-31T11:34:32+03:00",
    "ilan_sayisi": 22,
-   "hata_sayisi": 0
+   "hata_sayisi": 1,
+   "son_deneme": "2026-12-31T12:03:26+03:00"
   },
   "csb": {
    "kontrol": "2026-12-30T17:34:38+03:00",
@@ -73600,10 +73581,10 @@
    "hata_sayisi": 1,
    "yerel_kontrol": "2026-12-30T13:32:15.030465+00:00",
    "calisma_yeri": "yerel",
-   "son_deneme": "2026-12-31T11:34:32+03:00"
+   "son_deneme": "2026-12-31T12:03:26+03:00"
   },
   "kariyerkapisi": {
-   "kontrol": "2026-12-31T11:33:43+03:00",
+   "kontrol": "2026-12-31T12:03:24+03:00",
    "ilan_sayisi": 52,
    "hata_sayisi": 0
   }
