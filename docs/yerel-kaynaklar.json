@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "guncelleme": "2026-12-31T18:41:18.406942+00:00",
+ "guncelleme": "2026-12-31T19:39:01.553247+00:00",
  "kaynaklar": {
   "sbb": {
-   "kontrol": "2026-12-31T18:58:53.825730+00:00",
-   "hata_sayisi": 4,
+   "kontrol": "2026-12-31T19:40:10.649665+00:00",
+   "hata_sayisi": 0,
    "ilanlar": [
     {
      "id": "sbb-42381d05ab10ffe57d318a7f",
@@ -2161,6 +2161,34 @@
       }
      ],
      "ozet": "117 ÖĞRETİM ÜYESİ alımı. Son başvuru: 14.01.2027. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/8b4520f8599d751798cfef6345132bc4e27d089d696bd6d2108429d5540e5dd1.pdf",
+     "belge_sha256": "8b4520f8599d751798cfef6345132bc4e27d089d696bd6d2108429d5540e5dd1",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
+     "id": "sbb-d66f6234bde263e96b35229f",
+     "baslik": "ATATÜRK ÜNİVERSİTESİ - 28 ÖĞRETİM ELEMANI ALACAK",
+     "kurum": "ATATÜRK ÜNİVERSİTESİ",
+     "kadro": "28 ÖĞRETİM ELEMANI ALACAK",
+     "ilan_turu": "Öğretim Elemanı",
+     "son_tarih": "2027-01-14",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 31 Aralık - 14 Ocak)",
+     "baslangic_zaman": "2026-12-31T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-31T22:39:13+03:00",
+     "belge_ozeti": "8b4520f8599d751798cfef6345132bc4e27d089d696bd6d2108429d5540e5dd1",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "28 ÖĞRETİM ELEMANI alımı. Son başvuru: 14.01.2027. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
      "sartlar": [],
      "basvuru_notu": "",
      "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/8b4520f8599d751798cfef6345132bc4e27d089d696bd6d2108429d5540e5dd1.pdf",
@@ -6113,6 +6141,34 @@
      "sbb_detay_surumu": 6
     },
     {
+     "id": "sbb-3615a8dee132b087d08218fc",
+     "baslik": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ - 11 ÖĞRETİM ÜYESİ ALACAK",
+     "kurum": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ",
+     "kadro": "11 ÖĞRETİM ÜYESİ ALACAK",
+     "ilan_turu": "Öğretim Üyesi",
+     "son_tarih": "2027-01-14",
+     "kaynak": "SBB Kamu İlan",
+     "kaynak_turu": "sbb",
+     "donem": "( 31 Aralık - 14 Ocak)",
+     "baslangic_zaman": "2026-12-31T00:00:00+03:00",
+     "link": "https://kamuilan.sbb.gov.tr/",
+     "detay_guncelleme": "2026-12-31T22:39:19+03:00",
+     "belge_ozeti": "1e016feabd5bd18815a60a17e2c17bd885eb2a592d42cf3bf3617735fc7625c9",
+     "kaynaklar": [
+      {
+       "ad": "SBB Kamu İlan",
+       "link": "https://kamuilan.sbb.gov.tr/"
+      }
+     ],
+     "ozet": "11 ÖĞRETİM ÜYESİ alımı. Son başvuru: 14.01.2027. Özel şartlar aşağıdaki ilan belgesinde yer alıyor.",
+     "sartlar": [],
+     "basvuru_notu": "",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/1e016feabd5bd18815a60a17e2c17bd885eb2a592d42cf3bf3617735fc7625c9.pdf",
+     "belge_sha256": "1e016feabd5bd18815a60a17e2c17bd885eb2a592d42cf3bf3617735fc7625c9",
+     "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
+     "sbb_detay_surumu": 6
+    },
+    {
      "id": "sbb-b61049a7ed191f4a94187d20",
      "baslik": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ - 4 ÖĞRETİM ELEMANI ALACAK",
      "kurum": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ",
@@ -8196,7 +8252,7 @@
      "donem": "( 30 Aralık - 13 Ocak)",
      "baslangic_zaman": "2026-12-30T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-31T21:50:09+03:00",
+     "detay_guncelleme": "2026-12-31T22:39:27+03:00",
      "belge_ozeti": "689d56a6d43604caf79f87273b99cd4545f03709029edb96e26b5ed199514f59",
      "kaynaklar": [
       {
@@ -12657,7 +12713,7 @@
      "donem": "( 28 Aralık - 12 Ocak)",
      "baslangic_zaman": "2026-12-28T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-31T21:54:31+03:00",
+     "detay_guncelleme": "2026-12-31T22:39:47+03:00",
      "belge_ozeti": "c1ef81e07f7e9c7787fe3a39648b682894d3fd7a0e1469cae7bc5ad360c1fea9",
      "kaynaklar": [
       {
@@ -12787,8 +12843,8 @@
      "donem": "( 28 Aralık - 4 Ocak)",
      "baslangic_zaman": "2026-12-28T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-31T21:54:41+03:00",
-     "belge_ozeti": "67313647582e0738b4ec1d3311587ea2cbef5d46c2931a1b2c89f434e7648f0a",
+     "detay_guncelleme": "2026-12-31T21:54:42+03:00",
+     "belge_ozeti": "79bee3d898998ab6b6b30ca7fd856202bf4a221c7d32c7158833e2dd4b0ce3b2",
      "kaynaklar": [
       {
        "ad": "SBB Kamu İlan",
@@ -12798,40 +12854,21 @@
      "ozet": "48 SüREKLİ İŞÇİ alımı. Son başvuru: 04.01.2027. Açıklama 2- Kuruluşumuza yapılacak başvurular geçersizdir. Başvurular, başvuru süreci içerisinde Türkiye İş Kurumu web sayfasından ya da Türkiye İş Kurumu Hizmet Merkezlerine şahsen gidilerek yapılabilecektir. Kadroya göre değişen eğitim ve deneyim koşulları aşağıda ayrı olarak gösterilmiştir.",
      "sartlar": [
       {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "TALEP EDİLEN ÖĞRENİM MEZUN OLUNAN BÖLÜM KPSS PUAN DİĞER NİTELİKLER VE ŞARTLAR ÜNVAN İŞÇİ SAYISI DURUMU TÜRÜ • En az Uzakyol Birinci Zabiti yeterliliğine sahip olmak. • Yeterliliği ile alakalı her türlü güncel ve uluslararası kuralların gerektirdiği sertifikalara (stcw vb.) ve belgelere sahip olmak. • Herhangi bir sosyal güvenlik Kurumundan emekliye ayrılmış olmamak."
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "• Başvuru yapan ve/veya işe girmeye hak kazanan aday, işyerinde uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul etmiş sayılacaktır. Aksi halde 1 aylık deneme süresi içerisinde hizmet akdini sonlandırma hakkı bulunmaktadır. Noter Aracılığı • Başvuran adaylardan işe girmeye hak kazanan adaylar, hakkında yaptırılacak olan güvenlik soruşturması ve arşiv araştırmasının olumlu gelmesi halinde işbaşı yaptırılacaktır. Gemici 24 En az lise ve dengi En az lise ve dengi okul mezunu olmak. ile Aday Tespiti • Bu kapsamda işe başlayacak aday Kuruluşun öngördüğü yerde çalışmaya muvafakat vermiş sayılır."
       },
       {
-       "kadro": "Belgedeki kadro koşullarından alıntı",
-       "metin": "Aksi halde 1 aylık deneme süresi içerisinde hizmet akdini sonlandırma hakkı bulunmaktadır. mezun olmak. • Başvuran adaylardan işe girmeye hak kazanan adaylar, hakkında yaptırılacak olan güvenlik soruşturması ve arşiv araştırmasının olumlu gelmesi halinde işbaşı yaptırılacaktır. • Bu kapsamda işe başlayacak aday Kuruluşun öngördüğü yerde çalışmaya muvafakat vermiş sayılır. • Alım süreci ile ilgili tüm duyurular; Kuruluş web sayfası duyurular bölümünden yapılacak olup, ayrıca adreslere başka tebligat yapılmayacaktır. • Adaylar başvurularında sundukları belgelerin doğruluğundan sorumludurlar."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "TALEP EDİLEN ÖĞRENİM MEZUN OLUNAN BÖLÜM KPSS PUAN DİĞER NİTELİKLER VE ŞARTLAR ÜNVAN İŞÇİ SAYISI DURUMU TÜRÜ • En az Uzakyol Birinci Zabiti yeterliliğine sahip olmak. • Yeterliliği ile alakalı her türlü güncel ve uluslararası kuralların gerektirdiği sertifikalara (stcw vb.) ve belgelere sahip olmak. • Herhangi bir sosyal güvenlik Kurumundan emekliye ayrılmış olmamak."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Üniversitelerin en az lisans düzeyinde eğitim veren denizcilikle ilgili fakültelerinin • Başvuru yapan ve/veya işe girmeye hak kazanan aday, işyerinde uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul etmiş İkinci Kaptan 24 Lisans güverte, deniz ulaştırma işletme mühendisliği bölümlerinden birinden lisans düzeyinde KPSSP3 sayılacaktır."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "Üniversitelerin en az lisans düzeyinde eğitim veren denizcilikle ilgili fakültelerinin • Başvuru yapan ve/veya işe girmeye hak kazanan aday, işyerinde uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul İkinci Mühendis 24 Lisans gemi makineleri işletme mühendisliği ile fakültelerin gemi inşaatı ve gemi makineleri KPSSP3 etmiş sayılacaktır."
-      },
-      {
-       "kadro": "Sınav puanı koşulu · kadroya göre muafiyetler için belgeyi inceleyin",
-       "metin": "KPSS'den muaf öncelikli adayların sınavda başarılı sayılması için sözlü sınavda kurul üyelerince verilen puanların aritmetik ortalamasının en az 60 olması şarttır."
+       "kadro": "Belgede belirtilen koşullar",
+       "metin": "• Başvuru yapan ve/veya işe girmeye hak kazanan aday, işyerinde uygulanan ücret, tazminat, prim, fazla mesai, eğitim, görev yeri ve benzeri çalışma şartları hakkındaki uygulamaları kabul etmiş sayılacaktır. Aksi halde 1 aylık deneme süresi içerisinde hizmet akdini sonlandırma hakkı bulunmaktadır. Noter Aracılığı • Başvuran adaylardan işe girmeye hak kazanan adaylar, hakkında yaptırılacak olan güvenlik soruşturması ve arşiv araştırmasının olumlu gelmesi halinde işbaşı yaptırılacaktır. Yağcı 24 En az lise ve dengi En az lise ve dengi okul mezunu olmak. ile Aday Tespiti • Bu kapsamda işe başlayacak aday Kuruluşun öngördüğü yerde çalışmaya muvafakat vermiş sayılır."
       }
      ],
      "basvuru_notu": "",
-     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/67313647582e0738b4ec1d3311587ea2cbef5d46c2931a1b2c89f434e7648f0a.pdf",
-     "belge_sha256": "67313647582e0738b4ec1d3311587ea2cbef5d46c2931a1b2c89f434e7648f0a",
+     "belge_kopyasi": "https://kpsstercihi.com/belgeler/sbb/79bee3d898998ab6b6b30ca7fd856202bf4a221c7d32c7158833e2dd4b0ce3b2.pdf",
+     "belge_sha256": "79bee3d898998ab6b6b30ca7fd856202bf4a221c7d32c7158833e2dd4b0ce3b2",
      "belge_aciklamasi": "SBB’den alınan ilan belgesinin değiştirilmemiş kopyasıdır. Sonradan yayımlanan düzeltmeleri kurumun duyurularından kontrol edin.",
      "sbb_detay_surumu": 6,
-     "puan_turleri": [
-      "P3"
-     ],
      "belge_ogrenim": [
-      "lisans"
+      "ortaogretim"
      ]
     },
     {
@@ -14705,7 +14742,7 @@
      "donem": "( 22 Aralık - 5 Ocak)",
      "baslangic_zaman": "2026-12-22T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-30T15:57:01+03:00",
+     "detay_guncelleme": "2026-12-31T22:39:57+03:00",
      "belge_ozeti": "94b853e0113b706eed94b3cebb9f2b716d496eddf5d6371d766028adfb3e04a3",
      "kaynaklar": [
       {
@@ -15545,7 +15582,7 @@
      "donem": "( 17 Aralık - 4 Ocak)",
      "baslangic_zaman": "2026-12-17T00:00:00+03:00",
      "link": "https://kamuilan.sbb.gov.tr/",
-     "detay_guncelleme": "2026-12-30T11:12:27+03:00",
+     "detay_guncelleme": "2026-12-31T22:40:02+03:00",
      "belge_ozeti": "c929e3dbb2cc3a81a80df4a81acf0447c42f8dcc457d8da4c869a70de84395b6",
      "kaynaklar": [
       {
@@ -16856,7 +16893,7 @@
    ]
   },
   "csb": {
-   "kontrol": "2026-12-31T18:59:26.170678+00:00",
+   "kontrol": "2026-12-31T19:40:13.823220+00:00",
    "hata_sayisi": 0,
    "ilanlar": [
     {
@@ -42968,7 +43005,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:31+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:17+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=0e649e12-a1b8-4d2f-a855-540f983ac98e": {
@@ -42988,7 +43025,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "Adaylar, ilanın Resmî Gazete’de yayımlandığı tarihten itibaren 30 gün içerisinde e-Devlet Kapısı üzerinden “Türkiye Su Enstitüsü – Kariyer Kapısı Kamu İşe Alım” hizmeti veya Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) platformu üzerinden başvuru yapabileceklerdir. Başvurular yalnızca elektronik ortamda alınacak olup, posta yolu veya şahsen yapılan müracaatlar kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:05:32+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:18+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -43042,7 +43079,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "3-Başvuru inceleme sonuçlarına itirazlar, sonuçların duyurulmasından itibaren 7 takvim günü içinde şahsen teslim edilecek veya posta ya da sinav@ytb.gov.tr adresine gönderilecek e-posta yoluyla iletilecek dilekçe ile Başkanlığa yapılacaktır. Süresinde yapılmayan itirazlar, telefon veya benzeri kanallar üzerinden dilekçe olmaksızın yapılan itirazlar veya adaylar ve adaylar adına yakınları tarafından yapılan itirazlar herhangi bir şekilde…",
-   "detay_guncelleme": "2026-12-30T10:05:33+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:19+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -43142,7 +43179,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "2- Elektronik ortamda yapılan başvuru tek başına yeterli olmayıp, sistem üzerinden alınan 'Aday Başvuru Bilgileri' belgesi ile istenilen diğer tüm belgelerin başvuru tarihleri içinde Üniversitemize (Göztepe Yerleşkesi - Personel Daire Başkanlığı) şahsen teslim edilmesi zorunludur. Belgelerini teslim etmeyen adayların başvuruları geçersiz sayılacaktır.",
-   "detay_guncelleme": "2026-12-30T10:05:34+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:20+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -43214,7 +43251,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:35+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:21+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -43304,7 +43341,7 @@
    ],
    "sart_kadro_sayisi": 30,
    "basvuru_notu": "3) Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) üzerinden yapılmayan; posta yoluyla veya şahsen yapılan başvurular ile bu ilanda belirtilen esaslara uygun olmayan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:05:36+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:23+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -44123,7 +44160,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:38+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:24+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=bb122087-4ebe-45f8-81b7-81511740466f": {
@@ -44138,7 +44175,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:39+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:25+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=5136b022-b233-438f-bba7-6bcfa2c22b13": {
@@ -44158,7 +44195,7 @@
    ],
    "sart_kadro_sayisi": 8,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:40+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:26+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -44604,7 +44641,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "1) Adaylar başvurularını 21.12.2026-27.12.2026 tarihleri arasında son gün saat 23:59’a kadar Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) üzerinden e-Devlet şifresi ile giriş yaparak gerçekleştireceklerdir. Belirtilen süre içinde Kariyer Kapısı haricinde şahsen, posta yoluyla vb. şekilde yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:05:41+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:27+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -44686,7 +44723,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "Başvurular, başlangıç tarihinde saat 09:00 itibarıyla başlayıp bitiş tarihinde saat 13:00'te sona erecektir. Elektronik ortamda yaşanabilecek teknik aksaklıklar ve yoğunluk riski göz önünde bulundurularak, başvuruların son güne bırakılmaması gerekmektedir. Başvuruların Kariyer Kapısı platformu üzerinden eksiksiz ve hatasız bir şekilde tamamlanması sorumluluğu tamamen adaya aittir. Sistem genelinde meydana gelebilecek ve belgelenen teknik…",
-   "detay_guncelleme": "2026-12-30T10:05:44+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:28+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -44789,7 +44826,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:45+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:29+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -44877,7 +44914,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "3. Şahsen, posta, dilekçe veya diğer yöntemlerle yapılacak başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:05:45+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:30+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -44983,7 +45020,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:46+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:31+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=e4593a8e-7d37-47f6-b284-f40018c9b3b9": {
@@ -44998,7 +45035,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:47+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:32+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=92135805-df9f-4c53-b2c8-4ef7f03e7595": {
@@ -45013,7 +45050,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:48+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:34+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=fd2c023e-494f-4d6f-a5f5-d1248ec0f650": {
@@ -45028,7 +45065,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:49+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:35+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746": {
@@ -45068,7 +45105,7 @@
    ],
    "sart_kadro_sayisi": 7,
    "basvuru_notu": "Şahsen veya posta yolu ile yapılan müracaatlar kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:05:50+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:36+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -45331,7 +45368,7 @@
    ],
    "sart_kadro_sayisi": 6,
    "basvuru_notu": "a. Başvurular Kariyer Kapısı platformundan yapılacak olup, adaylar 15.12.2026-29.12.2026 tarihleri arasında saat 23.59.59’a kadar Kariyer Kapısı https://kariyerkapisi.gov.tr/isealim üzerinden başvurularını gerçekleştireceklerdir. Şahsen veya posta yoluyla yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:05:52+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:37+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -46207,7 +46244,7 @@
    ],
    "sart_kadro_sayisi": 5,
    "basvuru_notu": "Başvurular Kariyer Kapısı platformundan yapılacak olup, adaylar 15.12.2026 – 29.12.2026 tarihleri arasında saat 23.59.59’a kadar Kariyer Kapısı https://kariyerkapisi.gov.tr/isealim üzerinden başvurularını gerçekleştireceklerdir. Şahsen veya posta yoluyla yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:05:54+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:39+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -46599,7 +46636,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "2) Adayların başvurularının kabul edilebilmesi için Kariyer Kapısı Platformu üzerinden başvuru tarihleri arasında yapacakları başvuru sonrasında, Kariyer Kapısı Platformu (https://kariyerkapisi.gov.tr/) “Başvurularım” sayfasında “Bilgiler” butonu üzerinden indirebilecekleri “Aday Başvuru Bilgileri” dokümanını en geç 05/01/2027 tarihi 17:00 mesai bitimine kadar Üniversitemiz Rektörlüğü Genel Evrak Birimine şahsen elden teslim etmeleri…",
-   "detay_guncelleme": "2026-12-30T10:05:55+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:40+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -46700,7 +46737,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:56+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:41+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -46819,7 +46856,7 @@
    ],
    "sart_kadro_sayisi": 3,
    "basvuru_notu": "Adaylar, başvurularını 15.12.2026 - 30.12.2026 tarihleri arasında e-Devlet üzerinde Kariyer Kapısı https://kariyerkapisi.gov.tr/isealim üzerinden gerçekleştirecek olup duyuruda belirtilen süre içinde şahsen veya posta yoluyla yapılan başvurular kabul edilmeyecektir. Aranan şartlardan herhangi birini taşımadığı tespit edilen adayların başvurusu değerlendirmeye alınmayacaktır.",
-   "detay_guncelleme": "2026-12-30T10:05:57+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:42+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -47031,7 +47068,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "2.9. Kariyer Kapısı Platformu aracılığıyla yapılmayan başvurular dikkate alınmayacak, şahsen, kargo veya posta yoluyla yapılan başvurular kabul edilmeyecektir. Elektronik ortamda meydana gelebilecek aksaklıklar nedeniyle başvuruların son güne bırakılmamasına dikkat edilmelidir. Elektronik ortamda meydana gelebilecek aksaklıklardan Sağlık Bakanlığı sorumlu değildir.",
-   "detay_guncelleme": "2026-12-30T10:05:58+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:44+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -47098,7 +47135,7 @@
    ],
    "sart_kadro_sayisi": 7,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:05:59+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:45+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -47215,7 +47252,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:06:01+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:46+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -47288,7 +47325,7 @@
    ],
    "sart_kadro_sayisi": 13,
    "basvuru_notu": "5. Süresi içerisinde yapılmayan ve nitelikleri uygun olmayan adayların başvuruları ile faks, şahsen veya posta yolu ile yapılacak başvurular işleme alınmayacaktır.",
-   "detay_guncelleme": "2026-12-30T10:06:02+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:47+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -47646,7 +47683,7 @@
    ],
    "sart_kadro_sayisi": 7,
    "basvuru_notu": "Şahsen veya posta yoluyla yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:04+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:48+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -47897,7 +47934,7 @@
    ],
    "sart_kadro_sayisi": 5,
    "basvuru_notu": "b) Şahsen veya posta yoluyla yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:05+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:50+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -48254,7 +48291,7 @@
    ],
    "sart_kadro_sayisi": 3,
    "basvuru_notu": "2-Başvurmak isteyen adaylar, e-Devlet üzerinden Devlet Tiyatroları Genel Müdürlüğü Kariyer Kapısı-Kamu İşe Alım veya Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) üzerinden başvurularını gerçekleştirecektir. Şahsen başvuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:06+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:51+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -48411,7 +48448,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "10- Başvurular, başlangıç tarihinde saat 09:00 itibarıyla başlayıp bitiş tarihinde saat 13:00'te sona erecektir. Elektronik ortamda yaşanabilecek teknik aksaklıklar ve yoğunluk riski göz önünde bulundurularak, başvuruların son güne bırakılmaması gerekmektedir. Başvuruların Kariyer Kapısı platformu üzerinden eksiksiz ve hatasız bir şekilde tamamlanması sorumluluğu tamamen adaya aittir. Sistem genelinde meydana gelebilecek ve belgelenen teknik…",
-   "detay_guncelleme": "2026-12-30T10:06:08+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:52+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -48472,7 +48509,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:06:09+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:53+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=77de54d9-3a42-4d02-95f7-5d843fba5a11": {
@@ -48492,7 +48529,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "* Posta ile yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:10+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:54+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -48635,7 +48672,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğünce duyurulan pozisyonların sayısının 5 (beş) katı kadar aday KPSSP3 puanı en yüksekten başlamak üzere bilgisayar destekli seçme sınavına veya yazılı sınava çağrılacaktır. Başvurular 30.12.2026-06.01.2027 tarihleri arasında e-Devlet üzerinde Devlet Hava Meydanları İşletmesi Genel Müdürlüğü - Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı https://kariyerkapisi.gov.tr/isealim üzerinden…",
-   "detay_guncelleme": "2026-12-30T10:06:11+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:55+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -48765,7 +48802,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğünce duyurulan pozisyon sayısının 5 (beş) katı kadar aday KPSS P93 puanı en yüksekten başlamak üzere yazılı sınava çağrılacaktır. Başvurular 30.12.2026-06.01.2027 tarihleri arasında e-Devlet üzerinde Devlet Hava Meydanları İşletmesi Genel Müdürlüğü- Kariyer Kapısı Kamu İşe Alım https://kariyerkapisi.gov.tr/isealim üzerinden gerçekleştirilecek olup ilanda belirtilen şartlara uygun olmayan başvurular…",
-   "detay_guncelleme": "2026-12-30T10:06:12+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:56+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -48860,7 +48897,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "2. Şahsen başvuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:13+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:57+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -48922,7 +48959,7 @@
    ],
    "sart_kadro_sayisi": 4,
    "basvuru_notu": "Başvuru Adresi: Başvurular, e-Devlet Kapısı “Ankara Hacı Bayram Veli Üniversitesi-Kariyer Kapısı Kamu İşe Alım” hizmeti veya “Kariyer Kapısı” (https://kariyerkapisi.gov.tr/isealim) internet adresi üzerinden yapılacaktır. Şahsen başvuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:14+03:00",
+   "detay_guncelleme": "2026-12-31T22:40:58+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -49024,7 +49061,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:06:15+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:00+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=28d3c018-8533-4786-914c-4566328ad160": {
@@ -49044,7 +49081,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "Elektronik ortam dışında şahsen, kargo veya posta yoluyla yapılan başvurular kabul",
-   "detay_guncelleme": "2026-12-30T10:06:16+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:01+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -49136,7 +49173,7 @@
    ],
    "sart_kadro_sayisi": 4,
    "basvuru_notu": "2. Başvurmak isteyen adaylar, e-Devlet üzerinden Kültür ve Turizm Bakanlığı- Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı https://kariyerkapisi.gov.tr/isealim üzerinden yalnızca elektronik ortamda başvurularını gerçekleştirecek ve şahsen, posta/kargo yoluyla veya e-posta ile başvuru kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:17+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:02+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -49381,7 +49418,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "Sadece elektronik ortamda yapılan başvurular geçerli olup ilanda belirtilen şartlara uygun olmayan başvurular ile elden, e-posta veya posta yoluyla yapılacak başvurular kabul edilmeyecektir. Sınav başvurularına ilişkin olarak yapılan itirazlar, aday listesinin Ajans internet sitesinde yayımlanmasını müteakip 5 iş gün içinde yapılabilecektir. Yapılan itirazlar, en geç 5 iş günü içerisinde sonuçlandırılır.",
-   "detay_guncelleme": "2026-12-30T10:06:18+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:03+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -49570,7 +49607,7 @@
    ],
    "sart_kadro_sayisi": 13,
    "basvuru_notu": "Atanmaya hak kazanan adaylar, başvuru sırasında ibraz ettikleri belgeler dışında, Bakanlığımızın ve Başkanlığımızın resmî internet sitelerinde duyurulacak diğer belgeleri, sonuçların ilan edildiği tarihten itibaren en geç 15 gün içinde Kapadokya Alan Başkanlığının (Fatih Sultan Mehmet Mahallesi Ali Dirikoç Bulvarı No:93 Merkez/Nevşehir) adresine elden veya posta yoluyla teslim edecektir. Gerekli belgeleri belirtilen süre içerisinde eksiksiz…",
-   "detay_guncelleme": "2026-12-30T10:06:19+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:04+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -50084,7 +50121,7 @@
    ],
    "sart_kadro_sayisi": 6,
    "basvuru_notu": "3- Şahsen veya posta ile yapılan başvurular kabul edilmeyecektir. Şırnak Üniversitesi Personel Daire Başkanlığı Bilgi için: 04862164008 – 1078 – 1077",
-   "detay_guncelleme": "2026-12-30T10:06:21+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:06+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -50331,7 +50368,7 @@
    ],
    "sart_kadro_sayisi": 7,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:06:22+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:07+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -50533,7 +50570,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "12.01.2027 tarihinden sonra yapılan başvurular kabul edilmeyecektir. Şahsen veya posta yoluyla başvuru ve belge kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:23+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:08+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -50622,7 +50659,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "Başvurular, e-Devlet üzerinden “Recep Tayyip Erdoğan Üniversitesi-Kariyer Kapısı Kamu İşe Alım” hizmeti veya “Kariyer Kapısı” (https://kariyerkapisi.gov.tr/) internet adresi üzerinden 29 Aralık 2026-12 Ocak 2027 tarihleri arasında yapılacaktır. Şahsen başvuru alınmayacak, posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir. Başvurular, başlangıç tarihinde saat 09.00 itibarıyla başlayıp bitiş tarihinde saat 13.00'te sona…",
-   "detay_guncelleme": "2026-12-30T10:06:24+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:09+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -50752,7 +50789,7 @@
    ],
    "sart_kadro_sayisi": 4,
    "basvuru_notu": "-ŞAHSEN, POSTA veya E-POSTA ile yapılacak başvurular KABUL EDİLMEYECEKTİR.",
-   "detay_guncelleme": "2026-12-30T10:06:25+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:10+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -50913,7 +50950,7 @@
    ],
    "sart_kadro_sayisi": 3,
    "basvuru_notu": "Başvurular, “Başvuru Formu” eksiksiz ve doğru bir şekilde doldurulmak suretiyle elektronik ortamda yapılacaktır. Adayların, yukarıda belirtilen sınav giriş şartlarını ve tercih nedenlerini kanıtlayıcı bilgi ve belgeleri elektronik ortamda başvuru formunun ilgili bölümlerine eklemeleri zorunludur. Sadece elektronik ortamda yapılan başvurular geçerli olup ilanda belirtilen şartlara uygun olmayan başvurular ile elden, e-posta veya posta yoluyla…",
-   "detay_guncelleme": "2026-12-30T10:06:26+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:12+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -51028,7 +51065,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "b) Kariyer Kapısı Platformu aracılığıyla yapılmayan başvurular dikkate alınmayacak, şahsen, kargo veya posta yoluyla yapılan başvurular kabul edilmeyecektir. Elektronik ortamda meydana gelebilecek veya oluşabilecek aksaklıklar nedeniyle başvuruların son güne bırakılmamasına dikkat edilmelidir.",
-   "detay_guncelleme": "2026-12-30T10:06:27+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:14+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -51092,7 +51129,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "2.1. Adaylar başvurularını 28/12/2026 Pazartesi günü saat 08.30’dan 15/01/2027 Cuma günü saat 23.59’a kadar e-Devlet üzerinden Kariyer Kapısı Kamu İşe Alım ve Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) internet adresi üzerinden gerçekleştirecektir. İlanda belirtilen şartlara uygun olmayan başvurular ile süresi içerisinde yapılmayan başvurular dikkate alınmayacaktır. Şahsen, posta yoluyla veya diğer şekillerde yapılan sınav…",
-   "detay_guncelleme": "2026-12-30T10:06:28+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:15+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -51154,7 +51191,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "Sadece elektronik ortamda yapılan başvurular geçerli olup ilanda belirtilen şartlara uygun olmayan başvurular ile elden, e-posta veya posta yoluyla yapılacak başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:29+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:16+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -51292,7 +51329,7 @@
    ],
    "sart_kadro_sayisi": 4,
    "basvuru_notu": "a) Başvurular, e-Devlet sisteminden Hazine ve Maliye Bakanlığı / Kariyer Kapısı - Kamu İşe Alım veya Kariyer Kapısı İşe Alım Platformu (https://www.kariyerkapisi.gov.tr) veya e-insan platformu üzerinden giriş yapmak suretiyle, sınav başvuru ekranı kullanılarak elektronik ortamda yapılacaktır. Bunların dışında yapılan başvurular dikkate alınmayacak, şahsen, kargo veya posta yoluyla yapılan başvurular kabul edilmeyecektir. Elektronik ortamda…",
-   "detay_guncelleme": "2026-12-30T10:06:31+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:18+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -51437,7 +51474,7 @@
    ],
    "sart_kadro_sayisi": 3,
    "basvuru_notu": "a) Başvurular, 01/02/2027 – 05/02/2027 tarihleri arasında e-Devlet Kapısı Tekirdağ Büyükşehir Belediyesi – Kariyer Kapısı Kamu İşe Alım hizmeti veya Kariyer Kapısı Platformu (https://kariyerkapisi.gov.tr) üzerinden sadece elektronik ortamda yapılacaktır. Şahsen, kargo ya da posta yoluyla yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:32+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:19+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -51546,7 +51583,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "- Başvurular, elektronik ortamda e-Devlet Kapısı üzerinden “Hazine ve Maliye Bakanlığı - Kariyer Kapısı Kamu İşe Alım” hizmeti veya Kariyer Kapısı Kamu İşe Alımı (https://kariyerkapisi.gov.tr/isealim) adresi üzerinden alınacaktır. Elden, kargo veya posta yoluyla yapılacak başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:34+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:20+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=9d784f37-317c-4daf-82c0-bbc483288d9f": {
@@ -51561,7 +51598,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 3,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:06:35+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:21+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -51679,7 +51716,7 @@
    ],
    "sart_kadro_sayisi": 18,
    "basvuru_notu": "1. Başvurular, e-Devlet Kapısı üzerinden “Kariyer Kapısı Kamu İşe Alım” hizmeti aracılığıyla Kariyer Kapısı (https://kariyerkapisi.gov.tr/isealim) üzerinden online yapılacak olup, şahsen veya posta yolu ile yapılacak başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:38+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:22+03:00",
    "kk_detay_surumu": 3,
    "kadro_detay": [
     {
@@ -52257,7 +52294,7 @@
    ],
    "sart_kadro_sayisi": 2,
    "basvuru_notu": "Başvurular ilanın Resmî Gazetede yayımlandığı günü izleyen 15 gün içinde e-Devlet Kapısı üzerinden “Tarsus Üniversitesi - Kariyer Kapısı Kamu İşe Alım” hizmeti veya “Kariyer Kapısı” https://kariyerkapisi.gov.tr internet adresi üzerinden alınacaktır. Şahsen başvuru alınmayacak olup posta veya diğer yollarla yapılan müracaatlar kabul edilmeyecektir. Adaylar ilanda yer alan pozisyonlardan sadece birine müracaat edebilecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:39+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:23+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -52366,7 +52403,7 @@
    ],
    "sart_kadro_sayisi": 18,
    "basvuru_notu": "5. Süresi içerisinde yapılmayan ve nitelikleri uygun olmayan adayların başvuruları ile faks, şahsen veya posta yolu ile yapılacak başvurular işleme alınmayacaktır.",
-   "detay_guncelleme": "2026-12-30T10:06:41+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:24+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
@@ -52834,7 +52871,7 @@
    "sartlar": [],
    "sart_kadro_sayisi": 0,
    "basvuru_notu": "",
-   "detay_guncelleme": "2026-12-30T10:06:42+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:25+03:00",
    "kk_detay_surumu": 3
   },
   "https://kariyerkapisi.gov.tr/IlanDetay?i=7d4e1629-5a20-4e48-9693-61af8118ee0a": {
@@ -52854,7 +52891,7 @@
    ],
    "sart_kadro_sayisi": 1,
    "basvuru_notu": "2) Elektronik başvuru dışında şahsen veya posta ile yapılan başvurular kabul edilmeyecektir.",
-   "detay_guncelleme": "2026-12-30T10:06:45+03:00",
+   "detay_guncelleme": "2026-12-31T22:41:12+03:00",
    "kk_detay_surumu": 3,
    "kadro_ortak": [
     [
