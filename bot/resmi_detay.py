@@ -14,6 +14,10 @@ SURUM = 3   # 2: tüm kadroların tam ayrıntısı (kadro_detay); 3: biçimden b
 # eski sürümle okunmuş kayıt taze sayılmaz, yeniden okunur
 
 
+class YayindaDegil(ValueError):
+    """Servis yanıt verdi ama ilan yayından kaldırılmış (HTTP 204): kaynak arızası değildir, okumayı durdurmaz."""
+
+
 def satirlar(metin):
     metin = html.unescape(metin or "")
     metin = re.sub(r"(?i)<(?:br\s*/?|/p|/div|/li)>", "\n", metin)
@@ -107,7 +111,7 @@ def api_oku(yol, kimlik):
         headers={"Content-Type": "application/json", "User-Agent": "kamu-ilan-takip/2.0"})
     with url_ac(req, timeout=10) as response:
         if response.status == 204:
-            raise ValueError("İlan ayrıntısı artık yayımlanmıyor")
+            raise YayindaDegil("İlan ayrıntısı artık yayımlanmıyor")
         return json.load(response)
 
 

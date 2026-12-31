@@ -22,7 +22,8 @@ TARAMA_EN_GEC = timedelta(minutes=100)   # tarama yarım saatte bir; GitHub geci
 SITE_EN_GEC = timedelta(minutes=170)
 HATIRLATMA = timedelta(hours=6)
 YEREL_EN_GEC = timedelta(hours=12)       # bilgisayar gece kapalı olabilir; yarım günden uzun kesinti gerçek sorundur
-YEREL_KAYNAKLAR = {'sbb': 'SBB', 'csb': 'ÇŞB'}   # yalnız kullanıcının bilgisayarındaki yerel tarayıcıdan gelen kaynaklar
+YEREL_KAYNAKLAR = {'sbb': 'SBB', 'csb': 'ÇŞB'}   # yalnız telefondaki yerel tarayıcıdan gelen kaynaklar
+KK_AYRINTI_EN_GEC = timedelta(hours=3)   # Kariyer Kapısı ayrıntısını da yalnız telefon okur (30 dk'da bir)
 GITHUB_KAYNAKLAR = {'kariyerkapisi': 'Kariyer Kapısı', 'iskur': 'İŞKUR'}   # GitHub taramasının kendi okuduğu kaynaklar
 TREND_EN_GEC = timedelta(hours=30)       # denetçinin bekleyen trend metnine karar vermesi (günde iki kez yeniden gönderilir)
 GITHUB_KAYNAK_EN_GEC = timedelta(hours=3)   # tarama 30 dk'da bir; 3 saat = yaklaşık 6 tarama üst üste okunamadı
@@ -68,7 +69,8 @@ def yerel_gecikenler(simdi, kaynak_durumlari):
     return geciken_kaynaklar(simdi, kaynak_durumlari, YEREL_KAYNAKLAR, YEREL_EN_GEC)
 
 
-def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_kontrol=None, kaynak_durumlari=None, trend=None):
+def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_kontrol=None, kaynak_durumlari=None, trend=None,
+             ayrintisiz=0):
     """{anahtar: 'insan okunur sorun'} — boşsa her şey yolunda. Saf işlev (testli)."""
     s = {}
     biten = [c for c in tarama if c.get('status') == 'completed' and c.get('conclusion') != 'cancelled']
@@ -107,8 +109,11 @@ def sorunlar(simdi, tarama, sosyal, site_guncelleme, site_hata, bekleyen, zaman_
         s['site_eski'] = f'Site {int((simdi - site_guncelleme).total_seconds() // 60)} dakikadır güncellenmemiş.'
     geciken = yerel_gecikenler(simdi, kaynak_durumlari)
     if geciken:
-        s['yerel_kaynak'] = (f'{" ve ".join(geciken)} ilanları 12 saatten uzun süredir gelmiyor: bilgisayardaki yerel tarayıcı '
+        s['yerel_kaynak'] = (f'{" ve ".join(geciken)} ilanları 12 saatten uzun süredir gelmiyor: telefondaki yerel tarayıcı '
                              'çalışmıyor ya da gönderdiği dosya okunamıyor. Yeni ilanlar kaçıyor olabilir.')
+    if ayrintisiz:
+        s['kk_ayrinti'] = (f'{ayrintisiz} Kariyer Kapısı ilanının ayrıntısı 3 saattir okunamadı; bu ilanlar sitede ve kanalda '
+                           'yayınlanmıyor. Telefondaki yerel tarayıcıya bakılmalı.')
     okunamayan = geciken_kaynaklar(simdi, kaynak_durumlari, GITHUB_KAYNAKLAR, GITHUB_KAYNAK_EN_GEC)
     if okunamayan:
         s['kaynak_okunamiyor'] = (f'{" ve ".join(okunamayan)} ilanları 3 saatten uzun süredir okunamıyor; kaynak sitesi değişmiş '
@@ -163,16 +168,32 @@ def canli_bekleyen(veri, bugun):
                if x in canli and x in kayitlar and (kayitlar[x].get('son_tarih') or '9999') >= bugun)
 
 
+def ayrintisiz_kk(veri, simdi):
+    """Yayında olup KK_AYRINTI_EN_GEC'ten uzun süredir ayrıntısı hiç okunamamış Kariyer Kapısı ilanı sayısı."""
+    canli = set(veri.get('canli_kimlikler') or [])
+    sayi = 0
+    for i in veri.get('ilanlar') or []:
+        if i['id'] not in canli or i.get('kaynak_turu') or i.get('detay_guncelleme') or 'kariyerkapisi.gov.tr/IlanDetay' not in (i.get('link') or ''):
+            continue
+        try:
+            ilk = zaman(i.get('ilk_gorulme'))
+        except ValueError:
+            continue
+        sayi += simdi - (ilk if ilk.tzinfo else ilk.replace(tzinfo=TR)) > KK_AYRINTI_EN_GEC
+    return sayi
+
+
 def depo_oku():
-    """Depodaki ilanlar.json: (Telegram sırasındaki ilan sayısı, kaynak durumları); okunamazsa (None, None)."""
+    """Depodaki ilanlar.json: (Telegram sırasındaki ilan sayısı, kaynak durumları, ayrıntısız ilan sayısı);
+    okunamazsa (None, None, 0)."""
     try:
         depo = os.environ.get('GITHUB_REPOSITORY', 'enesfeched-maker/kamu-ilan-takip')
         req = urllib.request.Request(f'https://raw.githubusercontent.com/{depo}/main/docs/ilanlar.json', headers={'User-Agent': 'kpsstercihi-bekci/1.0'})
         with urllib.request.urlopen(req, timeout=60) as r:
             veri = json.loads(r.read().decode('utf-8-sig'))
-        return canli_bekleyen(veri, datetime.now(TR).date().isoformat()), veri.get('kaynak_durumlari') or {}
+        return canli_bekleyen(veri, datetime.now(TR).date().isoformat()), veri.get('kaynak_durumlari') or {}, ayrintisiz_kk(veri, datetime.now(TR))
     except Exception:
-        return None, None
+        return None, None, 0
 
 
 def trend_oku(yol=Path(__file__).resolve().parents[1] / 'sosyal' / 'trend-icerik.json'):
@@ -223,8 +244,8 @@ def ana():
     sosyal = calismalar('sosyal.yml', 4)
     zk = calismalar('zaman-kontrol.yml', 3)
     guncelleme, site_hata = site_oku()
-    bekleyen, kaynak_durumlari = depo_oku()
-    s = sorunlar(simdi, tarama, sosyal, guncelleme, site_hata, bekleyen, zk, kaynak_durumlari, trend_oku())
+    bekleyen, kaynak_durumlari, ayrintisiz = depo_oku()
+    s = sorunlar(simdi, tarama, sosyal, guncelleme, site_hata, bekleyen, zk, kaynak_durumlari, trend_oku(), ayrintisiz)
     tr = simdi.astimezone(TR)
     ozet_zamani = tr.hour in (9, 21) and tr.minute < 30
     ozet = ozet_metni(tr, guncelleme, bekleyen)
