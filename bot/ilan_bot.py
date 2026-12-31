@@ -1674,13 +1674,15 @@ def _ana():
         eksikler = [k for k in mevcut.values() if k['id'] not in gelen_kimlik and not k.get('son_tarih')
                     and k.get('kaynak_turu') not in ('sbb', 'iskur', 'csb') and not k.get('duyuru_turu')
                     and 'kariyerkapisi.gov.tr/IlanDetay' in (k.get('link') or '') and (k.get('ilk_gorulme') or '') >= sinir][:5]
-        for i in [mevcut[g['id']] for g in gelen] + eksikler:
-            if i.get('kaynak_turu') in ('sbb','iskur','csb'):
-                continue
+        okunacak = [i for i in [mevcut[g['id']] for g in gelen] + eksikler if i.get('kaynak_turu') not in ('sbb', 'iskur', 'csb')]
+        # Telefondan gelen ayrıntılar ağ denemesinden ÖNCE hepsine işlenir. 31 Aralık 2026: servis GitHub'dan yanıt
+        # vermeyince 3. hatada döngü bitiyor, sonraki ilanların hazır ayrıntısı hiç işlenmiyordu.
+        for i in okunacak:
             local_detail=yerel.get('detaylar',{}).get(i['id'],{})
             if detay_taze(local_detail) and (local_detail.get('detay_guncelleme','')>i.get('detay_guncelleme','')):
                 i.pop('kadro_ortak', None)   # yeni okumada ortak koşul kalmadıysa eskisi sayfada kalmasın
                 i.update(local_detail)
+        for i in okunacak:
             if detay_taze(i):
                 continue
             try:
