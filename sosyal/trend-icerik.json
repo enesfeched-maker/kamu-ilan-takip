@@ -528,7 +528,15 @@
     }
    ],
    "neden": "'kpss tercih ücreti nasıl yatırılır' aramasına kılavuzdaki ödeme yolları ve sırasıyla kısa cevap yazıldı.",
-   "durum": "taslak"
+   "durum": "yayinda",
+   "onay": "denetci",
+   "denetim": [
+    {
+     "soru": "KPSS tercih ücreti nasıl yatırılır?",
+     "karar": "yayinla",
+     "neden": "Ödeme sırası ve yolları sayfadaki KPSS-2026/3 kılavuz bilgisiyle örtüşüyor, mevcut sorularda yok ve bitiş ödeme son günüyle (8 Ocak 2027) uyumlu."
+    }
+   ]
   }
  ]
 }
