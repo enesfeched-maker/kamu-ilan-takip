@@ -511,6 +511,24 @@
    "sorular": [],
    "neden": "Aramalar 2026/3 kılavuzu, kılavuzun nereden bulunacağı ve Sağlık Bakanlığı kılavuzunu soruyor; kaynaktaki metin bunlara doğrudan cevap vermiyor.",
    "durum": "atlandi"
+  },
+  {
+   "konu": "tercih:ucret",
+   "ad": "KPSS tercih ücreti",
+   "sayfa": "rehber/kpss-tercih/",
+   "istek": "2027-01-01T08:31:11+03:00",
+   "tarih": "2027-01-01",
+   "bitis": "2027-01-08",
+   "sorular": [
+    {
+     "soru": "KPSS tercih ücreti nasıl yatırılır?",
+     "cevap": "Önce tercihlerini kaydet, sonra ücreti yatır. KPSS-2026/3’te kredi kartı ya da banka kartıyla ÖSYM’nin sitesinde e-İşlemler, ardından Ödemeler bölümünden ödeyebilirsin. Bankalarda şube, ATM, internet ya da mobil bankacılık da kullanılır; yolu bankaya göre değişir.",
+     "kaynak": "rehber/kpss-tercih/",
+     "alinti": "Önce tercihlerini kaydet, sonra ücreti yatır. Aşağıdaki yollar KPSS-2026/3 kılavuzundan alındı. Kredi kartı ya da banka kartı: ÖSYM’nin sitesinde e-İşlemler, ardından Ödemeler (sanalpos.osym.gov.tr)."
+    }
+   ],
+   "neden": "'kpss tercih ücreti nasıl yatırılır' aramasına kılavuzdaki ödeme yolları ve sırasıyla kısa cevap yazıldı.",
+   "durum": "taslak"
   }
  ]
 }
