@@ -3,7 +3,7 @@
 Kod -> bölüm anlamı docs/puanlar/<düzey>-bolum.json'un en yeni dönem listesinden, kullanım ve puanlar docs/puanlar/<düzey>.json'dan gelir.
 Bölüm adı bağlantıları puan_sayfalari'ndaki bölüm sayfalarıyla aynı slug kuralını kullanır; hedef dosya yoksa düz metin kalır.
 Kod son NITELIK_DONEM dönemde en az NITELIK_MIN_SATIR kadro satırında geçiyorsa ya da her bölüme açıksa ('*') ve ana içeriği ince_sayfa.MIN_KELIME
-kelimeye ulaşıyorsa dizine girer; diğerleri açık kalır ama noindex olur, ana sayfada listelenmez. Eski dönemin kadro satırı, kodun o dönemki
+kelimeye ulaşıyorsa dizine girer; incelenen kodlarda iki farklı puanlı kadro karşılaştırması da satır koşulunu karşılar. Diğerleri açık kalır ama noindex olur, ana sayfada listelenmez. Eski dönemin kadro satırı, kodun o dönemki
 bölüm adları bugünküyle aynıysa sayılır. Yeni çıkan tercih kılavuzunun kadroları ve kodun resmî anlamı docs/puanlar/acilan-<dönem>.json'dan gelir;
 o dönemin taban puanları açıklanınca kadro tablosu kalkar, anlam kalır. Tamamı veriden hesaplanır; tahmin ya da sabit dolgu cümlesi yok."""
 import json
@@ -138,6 +138,55 @@ def kod_bilgisi(kod, ctx, saglik=''):
     return {'yildiz': yildiz, 'adlar': [] if yildiz else ctx['adlar'](liste), 'kul': kul, 'son': son, 'tablo': tablo, 'tablo_n': ctx['tablo_n'],
             'anlam': ctx['anlam'].get(kod), 'yeni': yeni, 'acilan': acilan, 'degisti': degisti, 'saglik': saglik,
             'dizin': yildiz or sum(len(kul.get(d, [])) for d in ctx['son_n']) + len(acilan) >= NITELIK_MIN_SATIR or bool(saglik)}
+
+
+# Aralık 2026'da aranan, kapsamı incelenen kodlar. Boş veya anlamı değişen kayıtlar açılmaz.
+KARSILASTIRMA_KODLARI = frozenset('''
+2043 2049 3219 3235 3246 3261 3291 3315 4063 4482 4505 4515 4528 4529
+4532 4537 4538 4541 4571 4577 4587 4596 4631 4777 4831 4849 4871
+'''.split())
+
+
+def yerlesim_ozeti(kod, bilgi, son):
+    '''Yalnız aynı anlamdaki son dört dönemden doğrulanabilir iki ayrı tercih örneği.'''
+    if kod not in KARSILASTIRMA_KODLARI or bilgi['degisti'] or not bilgi['adlar']:
+        return ''
+    kayit = {}
+    for d, r in bilgi['tablo']:
+        if (all(r.get(k) for k in ('kod', 'kurum', 'il', 'unvan', 'kontenjan', 'yerlesen'))
+                and isinstance(r.get('min'), (int, float)) and r['min'] > 0):
+            kayit[d, r['kod']] = r
+    if len(kayit) < 2:
+        return ''
+    donem = next(iter(kayit))[0]
+    sonuclar = [(d, r) for (d, _), r in kayit.items() if d == donem]
+    if len(sonuclar) < 2:
+        sonuclar = [(d, r) for (d, _), r in kayit.items()]
+    sonuclar.sort(key=lambda x: x[1]['min'])
+    ilk, sonuncu = sonuclar[0], sonuclar[-1]
+    fark = sonuncu[1]['min'] - ilk[1]['min']
+    donemler = sorted({d for d, _ in sonuclar}, key=_donem_anahtar)
+    iller = {r['il'] for _, r in sonuclar}
+    toplam = sum(r['yerlesen'] for _, r in sonuclar)
+    yer = sum(r['kontenjan'] for _, r in sonuclar)
+    metin = ''
+    if not bilgi['son']:
+        metin += (f'<p>{donem_yaz(son)} merkezi yerleştirme sonuçlarında bu kodla eşleşen kadro bulunmuyor. '
+                  f'Aşağıdaki örnekler geçmiş yerleştirmelerden alınmıştır.</p>')
+    metin += (f'<p>{esc(_aralik(donemler))} için taban puanı açıklanan {len(sonuclar)} ayrı tercih satırında '
+              f'{len(iller)} ilde toplam {yer} kişilik kontenjana {toplam} aday yerleşti. '
+              f'En yüksek ve en düşük taban puan arasındaki fark {sayi(fark, 5)} puandı.</p><ul>')
+    for d, r in (ilk, sonuncu):
+        metin += (f'<li><strong>{esc(ps.baslik_hali(r["il"]))} · KPSS {donem_yaz(d)}</strong> '
+                  f'({esc(str(r["kod"]))} tercih kodu). {esc(ps._kurum(r["kurum"]))}, '
+                  f'{esc(ps.baslik_hali(r["unvan"]))} kadrosu için {r["kontenjan"]} kişilik kontenjan ayırdı. '
+                  f'Yerleşen aday sayısı {r["yerlesen"]}, taban puan {sayi(r["min"], 5)} oldu.</li>')
+    metin += (f'</ul><p>ÖSYM sonuç tablosunda bu iki satırı bulmak için {esc(kod)} yerine '
+              f'{esc(str(ilk[1]["kod"]))} ve {esc(str(sonuncu[1]["kod"]))} tercih kodlarını kendi dönemlerinde arayın. '
+              f'{esc(kod)} mezuniyet koşulunu gösterir. Aynı koşulla açılan kadroların puanları kurum, il ve kontenjana göre değişebilir. '
+              'Geçmiş taban puanlar yeni tercih döneminde başvuru barajı değildir. '
+              'Tercih yapmadan önce güncel kılavuzda kadronun karşısındaki diğer özel koşulları da kontrol edin.</p>')
+    return al.bolum(f'{kod} koduyla kaç puanla yerleşildi?', metin)
 
 
 def _aralik(donemler):
@@ -312,6 +361,7 @@ def nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme,
             o = ps._ozet(bilgi['kul'][d])
             satirlar.append([esc(donem_yaz(d)), tam(o['kadro']), tam(o['kontenjan']), ps._p(o['ort']), ps._p(o['min'])])
         bolumler += al.bolum('Dönem dönem', _tablo(['Dönem', 'Kadro satırı', 'Kontenjan', 'Ortalama taban puan', 'En düşük puan'], satirlar))
+    bolumler += bilgi.get('karsilastirma', '')
     bolumler += ps._soru_bolumu(sorular(kod, ad, bilgi))
     bolumler += al.bolum('Devamı', f'<p><a href="{kok}{REHBER}">Nitelik kodu nasıl okunur? →</a> · <a href="{kok}puanlar/">Puanını gir, tercih robotunu dene →</a></p>')
     kaynak = KAYNAK.format(donem=donem_yaz(donem or ctx['donem']))
@@ -380,6 +430,9 @@ def yaz(docs, base, simdi=None, kodlar=None):
                 continue
             yazilan.add(kod)
             bilgi = kod_bilgisi(kod, ctx, saglik_alimi.nitelik_eki(docs, duzey, kod, '../../', saglik)[0] if saglik else '')
+            bilgi['karsilastirma'] = yerlesim_ozeti(kod, bilgi, ctx['son'])
+            if bilgi['karsilastirma']:
+                bilgi['dizin'] = True
             url, html = nitelik_sayfasi(base, kod, duzey, ad, ctx, bilgi, docs, sluglar, guncelleme, simdi)
             if bilgi['dizin'] and ince_sayfa.ana_kelime_sayisi(html) < ince_sayfa.MIN_KELIME:
                 # ince sayfa kalkanı bunu zaten haritadan çıkarırdı: baştan noindex yazılır, ana sayfa listesine ve sayısına girmez
