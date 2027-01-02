@@ -68,19 +68,25 @@
    "grup": 43,
    "youtube": 242,
    "tiktok": 575
+  },
+  "2027-01-02": {
+   "telegram": 1471,
+   "grup": 43,
+   "youtube": 244,
+   "tiktok": 569
   }
  },
  "video": {
-  "gun": "2027-01-01",
+  "gun": "2027-01-02",
   "hafta": {
    "adet": 22,
-   "ortanca": 1312,
+   "ortanca": 1344,
    "zayif": 1
   },
   "onceki": {
-   "adet": 23,
-   "ortanca": 700,
-   "zayif": 6
+   "adet": 22,
+   "ortanca": 885,
+   "zayif": 5
   }
  }
 }
