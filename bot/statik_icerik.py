@@ -259,6 +259,15 @@ def yaz(docs, gorunen, sayfali, noindex, simdi=None):
         import acilan_kadrolar as ak
         d = ak.son_donem(docs)
         kadro = (ak.klasor(d) + '/', f'KPSS {d.replace("-", "/")} merkezi atama kadroları') if d else None
+        # Sağlık tercihleri sürerken güncel kadroları göster, geçmiş puan tablosunu koru.
+        import saglik_alimi
+        from rehberler import tercih_donemi
+        durum, donem = tercih_donemi(simdi)
+        if durum == 'suruyor' and donem:
+            kod = donem[0].removeprefix('KPSS-').replace('/', '-')
+            hedef = saglik_alimi.klasor(kod)
+            if (docs / hedef / 'index.html').is_file():
+                kadro = (hedef + '/', f'{donem[0].replace("KPSS-", "KPSS ")} Sağlık Bakanlığı kadroları')
         sonuc.append(_yaz(puan, eski, puan_html(eski, puan_secimi(veri), kadro)))
     except Exception as hata:
         print(f'Uyarı: puanlar sayfası statik içeriği yazılamadı: {hata}')
